@@ -1023,10 +1023,16 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             _presentationKernelOrigin = kernelOrigin.Position;
             _presentationForward = reference.Forward;
             _presentationRight = reference.Right;
-            // The scene reference camera frames the open bridge area.  Keep a small lateral
-            // offset so the four heroes do not collapse behind the nearest rock pillar.
-            _presentationCameraPosition = reference.Position + _presentationRight * 17.25f;
-            _presentationOrigin = _presentationCameraPosition + _presentationForward * 20f;
+            // Keep the authored Unity close camera unchanged.  The old presentation bridge
+            // shifted the camera laterally and placed actors only 20 m in front of it, which
+            // put the battle on the near side of the bridge rock instead of on the open plaza.
+            // Map the kernel origin onto the authored close-frame target depth so the editor
+            // camera sees the same bridge, water and distant gate composition as the scene.
+            _presentationCameraPosition = reference.Position;
+            _presentationOrigin = _presentationCameraPosition
+                - _presentationRight * 9f
+                + _presentationForward * 30f
+                - new Float3(0f, 4.5f, 0f);
             _presentationCameraRotation =
                 Quaternion.AxisAngle(_presentationForward, MathF.PI) * reference.Rotation;
             _hasPresentationFrame = true;
@@ -1050,7 +1056,10 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         if (_hasPresentationFrame)
         {
             Float3 target = PresentationPosition(_leader.Position);
-            Float3 desiredPosition = target - _presentationForward * 20f;
+            // The authored close camera already sits 75 m from the presentation origin.  Moving
+            // it toward the target each frame put the camera inside the bridge rock.  Keep the
+            // camera fixture fixed and let the presentation mapping carry actor motion instead.
+            Float3 desiredPosition = _presentationCameraPosition;
             Float3 position = _battleCamera.Transform.Position;
             float blend = Math.Clamp(deltaTime * 8f, 0f, 1f);
             _battleCamera.Transform.Position = position + (desiredPosition - position) * blend;

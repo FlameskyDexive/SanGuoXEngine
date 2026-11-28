@@ -105,7 +105,7 @@
 | E1 战斗取景与角色可见性 | 完成首个可见性版本 | `evidence/replan/e1-camera-visibility/`，C# 51/51、Python 108/108，D3D12 GameView 可见四英雄、吕布和首波敌人；性能与材质保真门禁仍开放 |
 | E2 StaticBatchRegistry 稳定性 | 完成首个编辑器探针版本 | `evidence/replan/e2-static-registry-20261129/`，64 静态 + 64 动态探针，D3D12 记录 179 static groups / 814 static instances / 88 dynamic instances / 103 instanced draws |
 | E3 动态合批与 GPU Instancing | 完成首个失效验证版本 | `evidence/replan/e3-dynamic-instancing-20261129/`，动态物件移动不重建静态组，Static 移动使 StructureVersion 7011→7012 并重建可见组 |
-| E4 桃园场景保真 | 待开始 | `evidence/replan/v5/e4-taoyuan-visual/` |
+| E4 桃园场景保真 | 编辑器首个验收版本完成，保真差异开放 | `evidence/replan/v5/e4-taoyuan-visual/` |
 | E5 角色、敌人与 Boss 保真 | 待开始 | `evidence/replan/v5/e5-characters/` |
 | E6 战斗、特效、音频和交互 | 待开始 | `evidence/replan/v5/e6-battle-vfx-audio/` |
 | E7 编辑器终验 | 未通过 | `evidence/replan/v5/e7-editor-final/` |
