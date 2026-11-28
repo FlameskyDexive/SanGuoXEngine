@@ -258,9 +258,25 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private float _shakeRemaining;
     private float _shakeDuration;
     private float _shakeAmplitude;
+    private bool _performanceProbe;
+    private bool _performanceProbeReported;
+    private int _performanceProbeWarmupFrames;
+    private int _performanceProbeFrames;
+    private long _performanceProbeStartAllocated;
+    private int _performanceProbeStartGen0;
+    private long _performanceProbeSimulationAllocated;
+    private int _performanceProbeSimulationGen0;
+    private long _performanceProbeLateAllocated;
+    private int _performanceProbeLateGen0;
+    private long _performanceProbeFrameStartAllocated;
+    private int _performanceProbeFrameStartGen0;
+    private long _performanceProbeLateStartAllocated;
+    private int _performanceProbeLateStartGen0;
+    private bool _performanceProbeFrameActive;
     private const float FixedStep = 1f / 60f;
     private bool _started;
     private bool _over;
+    private bool _outcomeLogged;
 
     public override void OnEnable()
     {
@@ -273,6 +289,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     {
         _roleShowcase = Application.IsEditor
             && string.Equals(Environment.GetEnvironmentVariable("SANGUO_ROLE_SHOWCASE"), "1", StringComparison.Ordinal);
+        _performanceProbe = Application.IsEditor
+            && string.Equals(Environment.GetEnvironmentVariable("SANGUO_PERF_PROBE"), "1", StringComparison.Ordinal);
         SanguoSkillTable skills = Load<SanguoSkillTable>(SkillsGuid);
         foreach (SanguoSkill skill in skills.Skills) _skills[skill.ID] = skill;
         SanguoCallBulletTable bullets = Load<SanguoCallBulletTable>(CallBulletsGuid);
@@ -734,6 +752,12 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         }
         _updateCount += 1;
         if (_stage == null || _over) return;
+        bool probeFrame = BeginPerformanceProbeFrame();
+        if (probeFrame)
+        {
+            _performanceProbeFrameStartAllocated = GC.GetAllocatedBytesForCurrentThread();
+            _performanceProbeFrameStartGen0 = GC.CollectionCount(0);
+        }
         _fixedAccumulator += Math.Clamp(Time.DeltaTime, 0f, 0.25f);
         int steps = 0;
         while (_fixedAccumulator >= FixedStep && steps++ < 4)
@@ -741,6 +765,53 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             SimulateFixedStep(FixedStep);
             _fixedAccumulator -= FixedStep;
         }
+        if (probeFrame)
+        {
+            _performanceProbeSimulationAllocated += GC.GetAllocatedBytesForCurrentThread()
+                - _performanceProbeFrameStartAllocated;
+            _performanceProbeSimulationGen0 += GC.CollectionCount(0) - _performanceProbeFrameStartGen0;
+            _performanceProbeLateStartAllocated = GC.GetAllocatedBytesForCurrentThread();
+            _performanceProbeLateStartGen0 = GC.CollectionCount(0);
+        }
+    }
+
+    private bool BeginPerformanceProbeFrame()
+    {
+        if (!_performanceProbe || _performanceProbeReported || _performanceProbeFrameActive)
+            return false;
+        if (_performanceProbeWarmupFrames < 120)
+        {
+            _performanceProbeWarmupFrames++;
+            return false;
+        }
+        if (_performanceProbeFrames >= 600)
+            return false;
+        if (_performanceProbeFrames == 0)
+        {
+            _performanceProbeStartAllocated = GC.GetAllocatedBytesForCurrentThread();
+            _performanceProbeStartGen0 = GC.CollectionCount(0);
+        }
+        _performanceProbeFrameActive = true;
+        return true;
+    }
+
+    private void FinishPerformanceProbeFrame()
+    {
+        if (!_performanceProbeFrameActive) return;
+        _performanceProbeLateAllocated += GC.GetAllocatedBytesForCurrentThread()
+            - _performanceProbeLateStartAllocated;
+        _performanceProbeLateGen0 += GC.CollectionCount(0) - _performanceProbeLateStartGen0;
+        _performanceProbeFrameActive = false;
+        _performanceProbeFrames++;
+        if (_performanceProbeFrames < 600) return;
+        long allocated = GC.GetAllocatedBytesForCurrentThread() - _performanceProbeStartAllocated;
+        int gen0 = GC.CollectionCount(0) - _performanceProbeStartGen0;
+        Debug.Log("[SanguoPerf] 600-frame probe allocatedBytes=" + allocated + " gen0=" + gen0
+            + " simulationAllocatedBytes=" + _performanceProbeSimulationAllocated
+            + " simulationGen0=" + _performanceProbeSimulationGen0
+            + " lateAllocatedBytes=" + _performanceProbeLateAllocated
+            + " lateGen0=" + _performanceProbeLateGen0);
+        _performanceProbeReported = true;
     }
 
     public override void LateUpdate()
@@ -759,6 +830,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             presenter.SetAnimationFrameInterval(interval);
             presenter.ApplyKernelPose();
         }
+        FinishPerformanceProbeFrame();
     }
 
     private void SimulateFixedStep(float deltaTime)
@@ -777,8 +849,13 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
         if (_stage.Won || _stage.Lost)
         {
-            _over = true;
-            Debug.Log("[SanguoBattle] " + (_stage.Won ? "WIN" : "LOSE") + " at " + (_battleTimeMs / 1000f) + "s");
+            if (!_performanceProbe)
+                _over = true;
+            if (!_outcomeLogged)
+            {
+                _outcomeLogged = true;
+                Debug.Log("[SanguoBattle] " + (_stage.Won ? "WIN" : "LOSE") + " at " + (_battleTimeMs / 1000f) + "s");
+            }
             return;
         }
 
