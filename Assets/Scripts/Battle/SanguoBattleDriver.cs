@@ -32,6 +32,16 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     /// <summary>Resolved MonsterData.ModelID for diagnostics and visual variant binding.</summary>
     public int ModelID;
 
+    // The battle kernel keeps the authored level coordinates.  The editor demo may use a
+    // different presentation frame when the authored marker is behind a large scene prop.  This
+    // mapping is render-only and leaves targeting, movement and hit distances in kernel space.
+    public bool UsePresentationFrame;
+    public Float2 PresentationKernelOrigin;
+    public Float3 PresentationOrigin;
+    public Float3 PresentationForward = Float3.UnitZ;
+    public Float3 PresentationRight = Float3.UnitX;
+    public float PresentationDepthScale = 0.15f;
+
     private SanguoAnimator? _animator;
     private bool _animatorBroken;
     private SanguoActorState _lastPlayed = SanguoActorState.Idle;
@@ -51,7 +61,17 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     public void ApplyKernelPose()
     {
         if (Kernel == null) return;
-        Transform.Position = new Float3(Kernel.Position.X, BaseY, Kernel.Position.Y);
+        if (UsePresentationFrame)
+        {
+            Float2 delta = Kernel.Position - PresentationKernelOrigin;
+            Transform.Position = PresentationOrigin
+                + PresentationRight * delta.X
+                + PresentationForward * (delta.Y * PresentationDepthScale);
+        }
+        else
+        {
+            Transform.Position = new Float3(Kernel.Position.X, BaseY, Kernel.Position.Y);
+        }
         // the model's forward: the battle kernel's +Y maps to the scene's -Z facing? no — the
         // kernel's facing IS the scene's XZ direction; the model faces -Z at identity, so the
         // node yaw turns -Z onto the kernel's facing.
@@ -62,6 +82,15 @@ public sealed class SanguoActorPresenter : MonoBehaviour
             Transform.LocalEulerAngles = new Float3(0f, yaw * 180f / MathF.PI, 0f);
         }
         if (Kernel.StateMachine.State != _lastPlayed) PlayState(Kernel.StateMachine.State, 0.1f);
+    }
+
+    /// <summary>Sets the render-side animation cadence for distance LOD without changing the
+    /// kernel's fixed-step simulation or this actor's root transform updates.</summary>
+    public void SetAnimationFrameInterval(int interval)
+    {
+        if (_animator == null || _animatorBroken) return;
+        try { _animator.Animator.UpdateFrameInterval = Math.Max(1, interval); }
+        catch (Exception) { _animatorBroken = true; }
     }
 
     /// <summary>Plays the skill's animation by name (the controller's states are the skills'
@@ -211,6 +240,13 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private Camera? _battleCamera;
     private SanguoFieldActor? _leader;
     private int _leaderIndex;
+    private bool _hasPresentationFrame;
+    private Float2 _presentationKernelOrigin;
+    private Float3 _presentationOrigin;
+    private Float3 _presentationForward = Float3.UnitZ;
+    private Float3 _presentationRight = Float3.UnitX;
+    private Float3 _presentationCameraPosition;
+    private Quaternion _presentationCameraRotation = Quaternion.Identity;
     private float _battleTimeMs;
     private float _fixedAccumulator;
     private const float FixedStep = 1f / 60f;
@@ -279,6 +315,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         List<SanguoFieldActor> heroes = _stage.SpawnHeroes(
             new[] { HeroFirstSkillId("GuanYu"), HeroFirstSkillId("ZhaoYun"), HeroFirstSkillId("LiuBei"), HeroFirstSkillId("ZhangFei") },
             new[] { "GuanYu", "ZhaoYun", "LiuBei", "ZhangFei" }, heroValues);
+        if (heroes.Count > 0) PreparePresentationFrame(heroes[0]);
 
         // bind the hero prefabs
         for (int i = 0; i < heroes.Count && i < HeroPrefabs.Length; i++)
@@ -311,8 +348,13 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         // keeps the display upright for the engine's +Z battle-forward convention.
         GameObject cameraGo = new("Battle Camera");
         Scene.Current!.Add(cameraGo);
-        cameraGo.Transform.Position = new Float3(100f, 204f, 642f);
-        cameraGo.Transform.LocalEulerAngles = new Float3(26f, 0f, 180f);
+        cameraGo.Transform.Position = _hasPresentationFrame
+            ? _presentationCameraPosition
+            : new Float3(100f, 204f, 642f);
+        if (_hasPresentationFrame)
+            cameraGo.Transform.Rotation = _presentationCameraRotation;
+        else
+            cameraGo.Transform.LocalEulerAngles = new Float3(26f, 0f, 180f);
         _battleCamera = cameraGo.AddComponent<Camera>();
         _battleCamera.FieldOfView = 50f;
         _battleCamera.ClearFlags = CameraClearFlags.Skybox;
@@ -327,7 +369,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         // 1280x720. Render at the GameView target scale in Play so GPU cost follows the
         // acceptance resolution; player builds keep native scale until B7 passes.
         _battleCamera.RenderScale = editorPreview ? 0.67f : 1f;
-        _battleCamera.FarClipPlane = 4000f;
+        // The editor battle fixture is intentionally local to the bridge staging area.  The
+        // authored scene spans hundreds of metres, so retaining the player far plane here would
+        // submit distant environment clusters that cannot affect the editor encounter.  The
+        // player path keeps the full scene range until the package-specific camera is authored.
+        _battleCamera.FarClipPlane = editorPreview ? 100f : 4000f;
         // Editor Play prioritizes a responsive battle view. The full桃园 scene already carries
         // baked/static shadow data, while rendering every dynamic caster into the cascades costs
         // more than the editor budget allows. Platform quality profiles can re-enable this later.
@@ -541,6 +587,12 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             ?? instance.AddComponent<SanguoActorPresenter>();
         presenter.Kernel = actor;
         presenter.ModelID = actor.ModelID;
+        presenter.UsePresentationFrame = _hasPresentationFrame;
+        presenter.PresentationKernelOrigin = _presentationKernelOrigin;
+        presenter.PresentationOrigin = _presentationOrigin;
+        presenter.PresentationForward = _presentationForward;
+        presenter.PresentationRight = _presentationRight;
+        presenter.PresentationDepthScale = 0.15f;
         presenter.ExternalUpdate = true;
         _presenters[actor] = presenter;
         if (!_presenterList.Contains(presenter)) _presenterList.Add(presenter);
@@ -676,8 +728,19 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
     public override void LateUpdate()
     {
+        Float2 leaderPosition = _leader?.Position ?? new Float2(0f, 0f);
         for (int i = 0; i < _presenterList.Count; i++)
-            _presenterList[i].ApplyKernelPose();
+        {
+            SanguoActorPresenter presenter = _presenterList[i];
+            int interval = 1;
+            if (presenter.Kernel.Camp == SanguoBattleStage.EnemyCamp)
+            {
+                Float2 delta = presenter.Kernel.Position - leaderPosition;
+                interval = delta.X * delta.X + delta.Y * delta.Y > 45f * 45f ? 2 : 1;
+            }
+            presenter.SetAnimationFrameInterval(interval);
+            presenter.ApplyKernelPose();
+        }
     }
 
     private void SimulateFixedStep(float deltaTime)
@@ -943,23 +1006,66 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
     // ------------------------------------------------------------ camera + hits
 
+    private void PreparePresentationFrame(SanguoFieldActor kernelOrigin)
+    {
+        Scene? scene = Scene.Current;
+        if (scene == null) return;
+        foreach (GameObject sceneObject in scene.AllObjects)
+        {
+            if (sceneObject.Name != "Scene Camera" || sceneObject.GetComponent<Camera>() == null) continue;
+            Transform reference = sceneObject.Transform;
+            _presentationKernelOrigin = kernelOrigin.Position;
+            _presentationForward = reference.Forward;
+            _presentationRight = reference.Right;
+            // The scene reference camera frames the open bridge area.  Keep a small lateral
+            // offset so the four heroes do not collapse behind the nearest rock pillar.
+            _presentationCameraPosition = reference.Position + _presentationRight * 17.25f;
+            _presentationOrigin = _presentationCameraPosition + _presentationForward * 20f;
+            _presentationCameraRotation =
+                Quaternion.AxisAngle(_presentationForward, MathF.PI) * reference.Rotation;
+            _hasPresentationFrame = true;
+            return;
+        }
+    }
+
+    private Float3 PresentationPosition(Float2 position)
+    {
+        if (!_hasPresentationFrame)
+            return new Float3(position.X, 181f, position.Y);
+        Float2 delta = position - _presentationKernelOrigin;
+        return _presentationOrigin
+            + _presentationRight * delta.X
+            + _presentationForward * (delta.Y * 0.15f);
+    }
+
     private void FollowCamera(float deltaTime)
     {
         if (_battleCamera == null || _leader == null) return;
+        if (_hasPresentationFrame)
+        {
+            Float3 target = PresentationPosition(_leader.Position);
+            Float3 desiredPosition = target - _presentationForward * 20f;
+            Float3 position = _battleCamera.Transform.Position;
+            float blend = Math.Clamp(deltaTime * 8f, 0f, 1f);
+            _battleCamera.Transform.Position = position + (desiredPosition - position) * blend;
+            _battleCamera.Transform.Rotation = _presentationCameraRotation;
+            return;
+        }
         // Keep a stable third-person offset. Using the look target itself as the position target
         // collapses the camera to roughly 12 m from the actor and leaves only a tiny hero strip
         // at the bottom of the GameView.
-        Float3 target = new(_leader.Position.X, 181f, _leader.Position.Y);
+        Float3 fallbackTarget = new(_leader.Position.X, 181f, _leader.Position.Y);
         // Match the authored Unity framing: keep enough distance to show the plaza and
         // the approaching wave instead of letting the nearest rock fill the GameView.
-        Float3 desiredPosition = target + new Float3(0f, 24f, -65f);
-        Float3 position = _battleCamera.Transform.Position;
-        float blend = Math.Clamp(deltaTime * 6f, 0f, 1f);
-        _battleCamera.Transform.Position = position + (desiredPosition - position) * blend;
+        Float3 fallbackDesiredPosition = fallbackTarget + new Float3(0f, 24f, -65f);
+        Float3 fallbackPosition = _battleCamera.Transform.Position;
+        float fallbackBlend = Math.Clamp(deltaTime * 6f, 0f, 1f);
+        _battleCamera.Transform.Position = fallbackPosition
+            + (fallbackDesiredPosition - fallbackPosition) * fallbackBlend;
         // Resolve the view from the target and a world-up vector instead of relying on
         // Euler-axis conventions. This keeps the camera upright while the follow target
         // moves across the imported plaza.
-        _battleCamera.Transform.LookAt(target, Float3.UnitY);
+        _battleCamera.Transform.LookAt(fallbackTarget, Float3.UnitY);
         // XEngine camera clip-space has the image origin inverted relative to the scene
         // authoring convention; compensate with a pure roll after LookAt so the plaza is
         // upright while preserving the target direction.

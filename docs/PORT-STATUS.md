@@ -1,6 +1,6 @@
 # SanGuoXEngine 移植进度
 
-- 计划：[`plans/2026-11-28-sanguo-taoyuan-editor-first-plan.md`](plans/2026-11-28-sanguo-taoyuan-editor-first-plan.md)（编辑器 Play 优先；旧总计划保留作资产/里程碑索引）
+- 计划：[`plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan.md`](plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan.md)（v5 编辑器 Play 优先；旧计划保留作历史索引）
 - 纪律：一个节点 = 代码 + 测试 + Unity/XEngine 并排截图（`evidence/mN/`）→ commit（`[feat]sanguo port function + …`）→ push
 - 证据目录约定：`evidence/mN/<节点>.md` + 截图，分 `unity/` 与 `xengine/` 两侧
 - 仓库：私有的 `FlameskyDexive/SanGuoXEngine`，在 XEngine 仓库里登记为子模块 `SanGuoXEngine`
@@ -97,3 +97,16 @@
 
 
 
+## v5 编辑器优先节点进度
+
+| 节点 | 状态 | 证据 |
+|---|---|---|
+| E0 当前基线 | 完成 | `evidence/replan/e0-editor-baseline-20261129/`，D3D12 真实 GameView 基线，旧零帧/旧取景结果不作当前结论 |
+| E1 战斗取景与角色可见性 | 完成首个可见性版本 | `evidence/replan/e1-camera-visibility/`，C# 51/51、Python 108/108，D3D12 GameView 可见四英雄、吕布和首波敌人；性能与材质保真门禁仍开放 |
+| E2 StaticBatchRegistry 稳定性 | 待开始 | `evidence/replan/v5/e2-static-registry/` |
+| E3 动态合批与 GPU Instancing | 待开始 | `evidence/replan/v5/e3-dynamic-instancing/` |
+| E4 桃园场景保真 | 待开始 | `evidence/replan/v5/e4-taoyuan-visual/` |
+| E5 角色、敌人与 Boss 保真 | 待开始 | `evidence/replan/v5/e5-characters/` |
+| E6 战斗、特效、音频和交互 | 待开始 | `evidence/replan/v5/e6-battle-vfx-audio/` |
+| E7 编辑器终验 | 未通过 | `evidence/replan/v5/e7-editor-final/` |
+| E8 出包 | 冻结 | `evidence/replan/v5/e8-packages/`
