@@ -250,6 +250,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private bool _roleShowcase;
     private float _battleTimeMs;
     private float _fixedAccumulator;
+    private float _shakeRemaining;
+    private float _shakeDuration;
+    private float _shakeAmplitude;
     private const float FixedStep = 1f / 60f;
     private bool _started;
     private bool _over;
@@ -763,6 +766,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         foreach (KeyValuePair<SanguoFieldActor, Hud> pair in _huds)
             UpdateHud(pair.Key, pair.Value);
         FollowCamera(deltaTime);
+        if (_shakeRemaining > 0f)
+            _shakeRemaining = MathF.Max(0f, _shakeRemaining - deltaTime);
 
         if (_stage.Won || _stage.Lost)
         {
@@ -866,6 +871,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         }
         if (!leader.StateMachine.TryStartAttack(MathF.Max(0.3f, skill.SwitchAllTime / 1000f))) return;
         _casts[leader] = new SanguoCastState(skill);
+        TriggerCameraShake(0.18f, 0.12f);
         EmitSkillParticles(leader);
         var presenter = _presenters.GetValueOrDefault(leader);
         _ = presenter != null && presenter.PlaySkillClip(skill.AnimName);
@@ -1004,6 +1010,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         HashSet<int> hitSet = _hitSetPool.Count > 0 ? _hitSetPool.Pop() : new HashSet<int>(8);
         hitSet.Clear();
         EmitSkillParticles(actor);
+        TriggerCameraShake(0.12f, 0.09f);
         _liveBullets.Add((bullet, missile, actor, 0f, hitSet));
     }
 
@@ -1056,13 +1063,20 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private void FollowCamera(float deltaTime)
     {
         if (_battleCamera == null || _leader == null) return;
+        float shakeEnvelope = _shakeRemaining > 0f && _shakeDuration > 0f
+            ? _shakeRemaining / _shakeDuration
+            : 0f;
+        Float3 shakeOffset = shakeEnvelope > 0f
+            ? _presentationRight * (MathF.Sin(_battleTimeMs * 0.19f) * _shakeAmplitude * shakeEnvelope)
+                + Float3.UnitY * (MathF.Cos(_battleTimeMs * 0.23f) * _shakeAmplitude * 0.55f * shakeEnvelope)
+            : Float3.Zero;
         if (_hasPresentationFrame)
         {
             Float3 target = PresentationPosition(_leader.Position);
             // The authored close camera already sits 75 m from the presentation origin.  Moving
             // it toward the target each frame put the camera inside the bridge rock.  Keep the
             // camera fixture fixed and let the presentation mapping carry actor motion instead.
-            Float3 desiredPosition = _presentationCameraPosition;
+            Float3 desiredPosition = _presentationCameraPosition + shakeOffset;
             Float3 position = _battleCamera.Transform.Position;
             float blend = Math.Clamp(deltaTime * 8f, 0f, 1f);
             _battleCamera.Transform.Position = position + (desiredPosition - position) * blend;
@@ -1075,7 +1089,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         Float3 fallbackTarget = new(_leader.Position.X, 181f, _leader.Position.Y);
         // Match the authored Unity framing: keep enough distance to show the plaza and
         // the approaching wave instead of letting the nearest rock fill the GameView.
-        Float3 fallbackDesiredPosition = fallbackTarget + new Float3(0f, 24f, -65f);
+        Float3 fallbackDesiredPosition = fallbackTarget + new Float3(0f, 24f, -65f) + shakeOffset;
         Float3 fallbackPosition = _battleCamera.Transform.Position;
         float fallbackBlend = Math.Clamp(deltaTime * 6f, 0f, 1f);
         _battleCamera.Transform.Position = fallbackPosition
@@ -1095,10 +1109,19 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     {
         // the kernel already applied the damage (ResolveHits); this only drives the feedback
         _hitEvents++;
+        TriggerCameraShake(0.28f, 0.16f);
         PopHudNumber(hero, damage);
         if (hero.Health.Dead) return;
         hero.StateMachine.TakeHurt();
         var presenter = _presenters.GetValueOrDefault(hero);
         presenter?.PlayHurt();
+    }
+
+    private void TriggerCameraShake(float amplitude, float duration)
+    {
+        if (amplitude <= 0f || duration <= 0f) return;
+        _shakeAmplitude = MathF.Max(_shakeAmplitude, amplitude);
+        _shakeDuration = MathF.Max(_shakeDuration, duration);
+        _shakeRemaining = MathF.Max(_shakeRemaining, duration);
     }
 }
