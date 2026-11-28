@@ -401,7 +401,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     /// dynamic rows exercise the per-pass runtime promotion. The fixture is opt-in so normal
     /// TaoYuan captures retain the authored scene and budget.
     /// </summary>
-    private static void CreateBatchProbe()
+    private void CreateBatchProbe()
     {
         Scene scene = Scene.Current!;
         var meshRef = new AssetRef<Mesh>(BuiltinCubeMeshGuid);
@@ -415,6 +415,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
         Material material = new(Shader.LoadDefault(DefaultShader.Unlit));
         material.SetColor("_MainColor", new Color(0.18f, 0.42f, 0.72f, 1f));
+        Float3 probeOrigin = _hasPresentationFrame
+            ? _presentationOrigin - _presentationRight * 12f + _presentationForward * 8f
+            : new Float3(60f, 186f, 760f);
         const int side = 8;
         const float spacing = 5f;
         for (int i = 0; i < side * side; i++)
@@ -423,7 +426,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             int z = i / side;
             GameObject staticObject = new($"BatchProbe.Static.{i}") { IsStatic = true };
             scene.Add(staticObject);
-            staticObject.Transform.Position = new Float3(60f + x * spacing, 186f, 760f + z * spacing);
+            staticObject.Transform.Position = probeOrigin
+                + _presentationRight * (x * spacing)
+                + _presentationForward * (z * spacing);
             staticObject.Transform.LocalScale = new Float3(2.5f, 2.5f, 2.5f);
             MeshRenderer renderer = staticObject.AddComponent<MeshRenderer>();
             renderer.Mesh = mesh;
@@ -438,7 +443,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             int z = i / side;
             GameObject dynamicObject = new($"BatchProbe.Dynamic.{i}");
             scene.Add(dynamicObject);
-            dynamicObject.Transform.Position = new Float3(100f + x * spacing, 186f, 760f + z * spacing);
+            dynamicObject.Transform.Position = probeOrigin + _presentationRight * (40f + x * spacing)
+                + _presentationForward * (z * spacing);
             dynamicObject.Transform.LocalScale = new Float3(2.5f, 2.5f, 2.5f);
             MeshRenderer renderer = dynamicObject.AddComponent<MeshRenderer>();
             renderer.Mesh = mesh;

@@ -1,0 +1,43 @@
+[
+  {
+    "tag": "enter",
+    "tool": "runtime_eval",
+    "full": true,
+    "args": {
+      "code": "// Opens TaoYuanBattle, makes GameView visible, and enters Play mode for baseline captures.\n\nSystem.Type manager = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");\n    if (type != null) { manager = type; break; }\n}\nif (manager == null) return \"EditorSceneManager not found.\";\nbool opened = (bool)manager.GetMethod(\"OpenScene\").Invoke(null, new object[] { \"Scenes/TaoYuanBattle.scene\" });\nif (!opened) return \"OpenScene returned false.\";\n\nSystem.Type gameViewPanel = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\");\n    if (type != null) { gameViewPanel = type; break; }\n}\nif (gameViewPanel == null) return \"GameViewPanel type not found.\";\nvar openMethod = gameViewPanel.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\nif (openMethod != null) openMethod.Invoke(null, null);\n\nSystem.Type app = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.Core.EditorApplication\");\n    if (type != null) { app = type; break; }\n}\nif (app == null) return \"EditorApplication not found.\";\nvar instance = app.GetProperty(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\nif (instance == null) return \"EditorApplication.Instance not found.\";\nvar enter = app.GetMethod(\"EnterPlayMode\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);\nif (enter == null) return \"EnterPlayMode not found.\";\nenter.Invoke(instance, null);\nreturn \"entering TaoYuanBattle play mode\";\n"
+    }
+  },
+  {
+    "delay": 15
+  },
+  {
+    "tag": "probe_objects",
+    "tool": "runtime_eval",
+    "full": true,
+    "args": {
+      "code": "var s=XEngine.Runtime.Resources.Scene.Current; int stat=0; int dyn=0; foreach(var go in s.AllObjects){if(go.Name.StartsWith(\"BatchProbe.Static.\"))stat++; if(go.Name.StartsWith(\"BatchProbe.Dynamic.\"))dyn++;} return \"staticObjects=\"+stat+\" dynamicObjects=\"+dyn;"
+    }
+  },
+  {
+    "tag": "stats",
+    "tool": "runtime_stats",
+    "full": true,
+    "args": {}
+  },
+  {
+    "tag": "screenshot",
+    "tool": "runtime_screenshot",
+    "full": true,
+    "args": {
+      "path": "docs/evidence/replan/e2-static-registry-20261129/gameview-d3d12.png"
+    }
+  },
+  {
+    "tag": "exit",
+    "tool": "runtime_eval",
+    "full": true,
+    "args": {
+      "code": "XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exiting\";"
+    }
+  }
+]
