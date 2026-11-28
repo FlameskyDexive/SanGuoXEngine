@@ -247,6 +247,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private Float3 _presentationRight = Float3.UnitX;
     private Float3 _presentationCameraPosition;
     private Quaternion _presentationCameraRotation = Quaternion.Identity;
+    private bool _roleShowcase;
     private float _battleTimeMs;
     private float _fixedAccumulator;
     private const float FixedStep = 1f / 60f;
@@ -262,6 +263,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
     private void StartBattle()
     {
+        _roleShowcase = Application.IsEditor
+            && string.Equals(Environment.GetEnvironmentVariable("SANGUO_ROLE_SHOWCASE"), "1", StringComparison.Ordinal);
         SanguoSkillTable skills = Load<SanguoSkillTable>(SkillsGuid);
         foreach (SanguoSkill skill in skills.Skills) _skills[skill.ID] = skill;
         SanguoCallBulletTable bullets = Load<SanguoCallBulletTable>(CallBulletsGuid);
@@ -356,7 +359,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         else
             cameraGo.Transform.LocalEulerAngles = new Float3(26f, 0f, 180f);
         _battleCamera = cameraGo.AddComponent<Camera>();
-        _battleCamera.FieldOfView = 50f;
+        _battleCamera.FieldOfView = _roleShowcase ? 38f : 50f;
         _battleCamera.ClearFlags = CameraClearFlags.Skybox;
         // Keep the editor Play path responsive while leaving the player path at the authored
         // HDR/post-processing quality.  The editor GameView is the first acceptance target and
@@ -1030,9 +1033,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             // camera sees the same bridge, water and distant gate composition as the scene.
             _presentationCameraPosition = reference.Position;
             _presentationOrigin = _presentationCameraPosition
-                - _presentationRight * 9f
-                + _presentationForward * 30f
-                - new Float3(0f, 4.5f, 0f);
+                - _presentationRight * (_roleShowcase ? 2f : 9f)
+                + _presentationForward * (_roleShowcase ? 18f : 30f)
+                - new Float3(0f, _roleShowcase ? 2.5f : 4.5f, 0f);
             _presentationCameraRotation =
                 Quaternion.AxisAngle(_presentationForward, MathF.PI) * reference.Rotation;
             _hasPresentationFrame = true;

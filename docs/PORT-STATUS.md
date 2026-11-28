@@ -106,7 +106,7 @@
 | E2 StaticBatchRegistry 稳定性 | 完成首个编辑器探针版本 | `evidence/replan/e2-static-registry-20261129/`，64 静态 + 64 动态探针，D3D12 记录 179 static groups / 814 static instances / 88 dynamic instances / 103 instanced draws |
 | E3 动态合批与 GPU Instancing | 完成首个失效验证版本 | `evidence/replan/e3-dynamic-instancing-20261129/`，动态物件移动不重建静态组，Static 移动使 StructureVersion 7011→7012 并重建可见组 |
 | E4 桃园场景保真 | 编辑器首个验收版本完成，保真差异开放 | `evidence/replan/v5/e4-taoyuan-visual/` |
-| E5 角色、敌人与 Boss 保真 | 待开始 | `evidence/replan/v5/e5-characters/` |
+| E5 角色、敌人与 Boss 保真 | 编辑器首个近景验收版本完成，材质差异开放 | `evidence/replan/v5/e5-characters/` |
 | E6 战斗、特效、音频和交互 | 待开始 | `evidence/replan/v5/e6-battle-vfx-audio/` |
 | E7 编辑器终验 | 未通过 | `evidence/replan/v5/e7-editor-final/` |
 | E8 出包 | 冻结 | `evidence/replan/v5/e8-packages/`
