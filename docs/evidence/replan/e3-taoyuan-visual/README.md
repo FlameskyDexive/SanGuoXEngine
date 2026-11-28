@@ -75,3 +75,17 @@ Unity 桃园场景材质的导出契约是 `CullingOff`。此前移植代码只�
 `cpuFrameTimeP95Ms=23.916`。双面导入契约已落到资产并保持批处理可用；截图仍能看到
 光照图/材质变体造成的黑面和几何断片，因此 E3 场景保真节点继续保持开放，不能把本次
 迁移当作最终视觉通过。
+
+## Standard 双面光照常量契约（2026-11-29）
+
+Standard forward pass 的 GLSL/HLSL 路径现在在 `Cull Off` 或 `Cull Front` 的片元阶段按
+`FrontFacing` 翻转法线、切线和副切线。D3D12 使用的 `StandardSurfaceMaterial` 常量块把
+`_Cull` 放在既有 `_SurfaceOptions` 之后，C# 打包结构同步扩展到 112 字节，避免改变既有
+材质字段偏移；默认背面剔除材质仍保持原有路径。
+
+验证：`ShaderPassStateTests` 与采样相关运行时测试共 **22 passed**，编辑器构建成功，D3D12
+桃园 Play 的 1280×720 GameView 截图和原始结果见 `cull-shader-packed-gameview.png`、
+`cull-shader-packed-d3d12.json`。该样本记录 `staticBatchGroups=169`、
+`staticBatchInstances=790`、`dynamicBatchGroups=8`、`dynamicBatchInstances=111`、
+`instancedDrawCalls=94`、`gpuFrameTimeMs=7.399`、`cpuFrameTimeP95Ms=18.808`。
+洋红材质回归已消除，墙体光照、光照贴图和 SpeedTree 仍与 Unity 有差异，E3 保持未通过。
