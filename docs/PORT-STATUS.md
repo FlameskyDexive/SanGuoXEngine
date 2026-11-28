@@ -108,7 +108,7 @@
 | E4 桃园场景保真 | 编辑器首个验收版本完成，保真差异开放 | `evidence/replan/v5/e4-taoyuan-visual/` |
 | E5 角色、敌人与 Boss 保真 | 编辑器首个近景验收版本完成，材质差异开放 | `evidence/replan/v5/e5-characters/` |
 | E6 战斗、特效、音频和交互 | 编辑器首个反馈版本完成，音频和完整特效映射开放 | `evidence/replan/v5/e6-battle-vfx-audio/` |
-| E7 编辑器终验 | 未通过 | `evidence/replan/v5/e7-editor-final/` |
+| E7 编辑器终验 | 进行中，当前 D3D12 默认档未通过性能门禁 | `evidence/replan/v5/e7-editor-final/` |
 | E8 出包 | 冻结 | `evidence/replan/v5/e8-packages/`
 
 

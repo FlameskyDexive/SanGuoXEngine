@@ -189,8 +189,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     // the actors that can occupy the current encounter.  A hard presentation budget prevents
     // every logic actor from allocating a full model hierarchy and running a presenter every
     // frame.  The first wave groups are authored closest to the hero spawn, so they are the
-    // useful initial views while the remaining actors stay fully simulated in the kernel.
-    private const int MaxEnemyViewCount = 20;
+    // useful initial views while the remaining actors stay fully simulated in the kernel. The
+    // close role showcase opts into the larger budget while normal Play keeps the performance
+    // budget small.
+    private const int DefaultMaxEnemyViewCount = 8;
+    private const int ShowcaseMaxEnemyViewCount = 20;
 
     private static readonly (string Name, Guid Prefab)[] HeroPrefabs =
     [
@@ -248,6 +251,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private Float3 _presentationCameraPosition;
     private Quaternion _presentationCameraRotation = Quaternion.Identity;
     private bool _roleShowcase;
+    private int MaxEnemyViewCount => _roleShowcase ? ShowcaseMaxEnemyViewCount : DefaultMaxEnemyViewCount;
+    private float EnemyAnimationNearDistance => _roleShowcase ? 45f : 28f;
     private float _battleTimeMs;
     private float _fixedAccumulator;
     private float _shakeRemaining;
@@ -748,7 +753,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             if (presenter.Kernel.Camp == SanguoBattleStage.EnemyCamp)
             {
                 Float2 delta = presenter.Kernel.Position - leaderPosition;
-                interval = delta.X * delta.X + delta.Y * delta.Y > 45f * 45f ? 2 : 1;
+                interval = delta.X * delta.X + delta.Y * delta.Y
+                    > EnemyAnimationNearDistance * EnemyAnimationNearDistance ? 2 : 1;
             }
             presenter.SetAnimationFrameInterval(interval);
             presenter.ApplyKernelPose();
