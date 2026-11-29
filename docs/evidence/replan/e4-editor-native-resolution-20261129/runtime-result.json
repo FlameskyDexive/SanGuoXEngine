@@ -1,0 +1,32 @@
+[
+  {
+    "tag": "open_and_enter_play",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"entering play mode\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "shot_gameview",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261129-034337653.png\",\"width\":1091,\"height\":549}"
+  },
+  {
+    "tag": "capture_battle",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"captured play-battle.png | drivers 1 | drawCalls 178 tris 288448 drawn 238 lodHidden 526\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "combat_log",
+    "ok": true,
+    "text": "{\"succeeded\":false,\"error\":\"IOException: The process cannot access the file \\u0027D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\Logs\\\\Editor.log\\u0027 because it is being used by another process.\"}"
+  },
+  {
+    "tag": "runtime_stats",
+    "ok": true,
+    "text": "{\"frameTimeMs\":19.4903,\"colorPassMs\":0.2663,\"shadowPassMs\":0,\"postFxMs\":0.00080000004,\"gpuWaitMs\":7.0906,\"drawCalls\":178,\"instancedDrawCalls\":96,\"batches\":176,\"triangles\":288448,\"vertices\":865344,\"renderablesCollected\":777,\"renderablesCulled\":539,\"renderablesDrawn\":238,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":13,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[17.3545,17.2356,17.7932,17.4397,19.0544,17.4818,16.7916,18.0673,16.8323,19.3235,42.5742,18.5873,17.7134,17.6149,18.236,18.3098,17.493,19.9531,18.436,18.8792,17.1963,17.1644,17.3643,17.8404,19.9556,575.7384,19.1232,18.7064,18.5796,19.5736,31.766602,18.8787,18.3064,19.9616,38.8794,19.7498,18.7622,18.8797,19.2657,19.6957,20.3059,21.2489,20.6564,26.4951,31.5535,35.6056,109.9079,25.27,25.1793,26.0816,22.4024,21.9173,19.5333,19.4178,19.7207,22.2527,19.7167,20.1719,20.802,19.0702,19.0592,18.645,18.6154,18.8082,18.7062,19.1556,23.4299,20.8395,23.1758,21.3469,21.7777,22.402,20.7151,19.3817,21.0143,18.4964,18.2051,18.2285,18.6773,18.0855,20.4349,19.1691,18.4891,18.6072,20.5367,19.5194,21.1511,20.6033,19.4035,20.0036,46.1173,23.6209,22.7831,20.7164,18.7192,22.1144,20.6055,19.1902,21.2288,19.6454,19.5827,19.2116,19.1942,19.4067,19.498,20.734,19.9545,20.3037,19.4042,18.7633,19.108,18.7272,19.0563,20.602,18.5596,18.4789,18.0085,22.1443,165.8852,19.4903],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":6.2046876,\"gpuFrameId\":3984,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":103,\"uiRenderTargetBytes\":0,\"presentCount\":3985,\"presentWaitMs\":7.0906,\"presentFps\":42,\"sustainedFps\":31.531491690942374,\"cpuFrameMs\":11.9707,\"managedMemoryBytes\":481834696,\"privateMemoryBytes\":2974105600,\"managedAllocatedBytes\":3152532240,\"cpuFrameTimeP50Ms\":19.406700134277344,\"cpuFrameTimeP95Ms\":35.60559844970703,\"lodRenderersHidden\":526,\"staticBatchGroups\":168,\"staticBatchInstances\":674,\"dynamicBatchGroups\":8,\"dynamicBatchInstances\":62,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"dynamicCollectionCacheHits\":66,\"dynamicCollectionCacheBuilds\":114,\"renderCollectMs\":3.4670000076293945,\"staticRegistryMs\":0.027000000700354576,\"componentCollectMs\":2.703000068664551,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.6800000071525574,\"skinnedCollectMs\":1.70579993724823,\"particleCollectMs\":0.2354000061750412,\"skinningUpdateMs\":1.6062999963760376,\"boneTextureUploadMs\":0.013500000350177288,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1}"
+  },
+  {
+    "tag": "exit_play",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exiting\",\"resultType\":\"System.String\"}"
+  }
+]
