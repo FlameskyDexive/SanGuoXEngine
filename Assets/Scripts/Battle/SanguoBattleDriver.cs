@@ -1121,7 +1121,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             // put the battle on the near side of the bridge rock instead of on the open plaza.
             // Map the kernel origin onto the authored close-frame target depth so the editor
             // camera sees the same bridge, water and distant gate composition as the scene.
-            _presentationCameraPosition = reference.Position;
+            _presentationCameraPosition = reference.Position
+                + _presentationRight * (_roleShowcase ? 6f : 0f)
+                - _presentationForward * (_roleShowcase ? 8f : 0f);
             _presentationOrigin = _presentationCameraPosition
                 - _presentationRight * (_roleShowcase ? 2f : 9f)
                 + _presentationForward * (_roleShowcase ? 18f : 30f)
