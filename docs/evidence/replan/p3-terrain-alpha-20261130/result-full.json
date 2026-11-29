@@ -1,0 +1,27 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"entering TaoYuanBattle play mode\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "configure",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"panel missing\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "stats",
+    "ok": true,
+    "text": "{\"frameTimeMs\":0,\"colorPassMs\":0,\"shadowPassMs\":0,\"postFxMs\":0,\"gpuWaitMs\":5.7896,\"drawCalls\":0,\"instancedDrawCalls\":0,\"batches\":0,\"triangles\":0,\"vertices\":0,\"renderablesCollected\":0,\"renderablesCulled\":0,\"renderablesDrawn\":0,\"cameras\":0,\"lights\":0,\"directionalLights\":0,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":0,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":0,\"colorPassSubmissions\":0,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":0,\"uiSubmissions\":0,\"clearOperations\":0,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":0,\"recentFrameTimesMs\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":0.38625,\"gpuFrameId\":1289,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":1,\"uiRenderTargetBytes\":0,\"presentCount\":1290,\"presentWaitMs\":5.7896,\"presentFps\":1,\"sustainedFps\":0.6460245458318238,\"cpuFrameMs\":0.9205,\"managedMemoryBytes\":666819656,\"privateMemoryBytes\":6743023616,\"managedAllocatedBytes\":6218654200,\"cpuFrameTimeP50Ms\":0,\"cpuFrameTimeP95Ms\":0,\"lodRenderersHidden\":0,\"staticBatchGroups\":0,\"staticBatchInstances\":0,\"dynamicBatchGroups\":0,\"dynamicBatchInstances\":0,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":41,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":0,\"dynamicCollectionCacheHits\":0,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":0,\"staticRegistryMs\":0,\"componentCollectMs\":0,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0,\"skinnedCollectMs\":0,\"particleCollectMs\":0,\"skinningUpdateMs\":0,\"boneTextureUploadMs\":0,\"skinnedPaletteRows\":0,\"skinnedPaletteUploads\":0,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":true}"
+  },
+  {
+    "tag": "shot",
+    "ok": true,
+    "text": "{\"width\":0,\"height\":0,\"error\":\"No active GameView panel or render target. Open a visible GameView panel first.\"}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exit\",\"resultType\":\"System.String\"}"
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "enter_battle_play",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"entering TaoYuanBattle play mode\",\"resultType\":\"System.String\"}"
+  }
+]
