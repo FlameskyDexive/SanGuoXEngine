@@ -397,7 +397,12 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         // The editor surface is commonly a 1920x1080 dock even when GameView is set to
         // 1280x720. Render at the GameView target scale in Play so GPU cost follows the
         // acceptance resolution; player builds keep native scale until B7 passes.
-        _battleCamera.RenderScale = editorPreview ? 0.67f : 1f;
+        // Keep the editor GameView at native resolution.  RenderScale=0.67 renders the 1920x1080
+        // dock at roughly 1286x723 and then upscales it to the panel, which makes both the scene
+        // geometry and the skinned actors visibly soft.  The editor acceptance target is now
+        // sharpness-first.  GPU cost is measured separately by E7 instead of hiding blur behind
+        // a lower internal resolution.
+        _battleCamera.RenderScale = 1f;
         // The editor battle fixture is intentionally local to the bridge staging area.  The
         // authored scene spans hundreds of metres, so retaining the player far plane here would
         // submit distant environment clusters that cannot affect the editor encounter.  The
