@@ -1,0 +1,27 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"True\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "feedback",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"hit=144 skill=2 loop=True hitParticles=256 skillParticles=0\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "stats",
+    "ok": true,
+    "text": "{\"frameTimeMs\":22.8114,\"colorPassMs\":0.2696,\"shadowPassMs\":0,\"postFxMs\":0.00049999997,\"gpuWaitMs\":7.2164,\"drawCalls\":167,\"instancedDrawCalls\":88,\"batches\":165,\"triangles\":266124,\"vertices\":798372,\"renderablesCollected\":770,\"renderablesCulled\":548,\"renderablesDrawn\":222,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":13,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[19.6357,21.2823,17.7731,18.098,18.1306,18.2829,18.9218,18.7148,18.5141,18.749,18.0244,18.0897,17.8987,19.5592,19.453,21.2235,19.7942,19.2972,19.298,19.8014,22.5218,19.8116,19.5691,19.1516,18.9533,19.1738,20.8388,19.3317,19.2797,19.1634,18.9866,18.3448,18.3615,20.1024,19.3398,18.6864,19.906,19.8577,19.2068,20.0905,17.9799,17.9802,18.1311,18.7701,19.8939,18.5423,19.1399,19.4886,18.2575,20.0017,19.8124,20.2799,22.3516,22.9928,20.899,19.2653,19.2364,19.6385,20.3324,21.7568,20.4159,19.619,19.5026,19.287,22.1732,20.0307,20.147,19.5286,20.8899,21.8381,20.6874,21.204,27.5955,22.2078,20.516,20.5496,20.0417,20.2351,18.6414,20.4571,20.0482,18.995,19.1451,19.2244,19.2111,20.5311,18.0107,18.6005,20.2681,18.1364,20.0853,17.7198,18.3498,18.496,18.4622,19.0485,18.8331,19.0495,18.1304,17.7466,18.0321,18.7041,19.1344,23.8977,18.7503,18.001,18.4883,17.8891,19.3482,19.1292,18.4773,18.5188,17.9898,18.6709,18.4347,18.1881,20.9271,244.7723,22.65,22.8114],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":7.133125,\"gpuFrameId\":1450,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":108,\"uiRenderTargetBytes\":0,\"presentCount\":1451,\"presentWaitMs\":7.2164,\"presentFps\":41,\"sustainedFps\":27.563591638569033,\"cpuFrameMs\":12.3282,\"managedMemoryBytes\":740280040,\"privateMemoryBytes\":3051687936,\"managedAllocatedBytes\":2700800192,\"cpuFrameTimeP50Ms\":19.265300750732422,\"cpuFrameTimeP95Ms\":22.521799087524414,\"lodRenderersHidden\":526,\"staticBatchGroups\":155,\"staticBatchInstances\":620,\"dynamicBatchGroups\":7,\"dynamicBatchInstances\":57,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":1,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":122112,\"dynamicCollectionCacheHits\":173,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":3.3570001125335693,\"staticRegistryMs\":0.02539999969303608,\"componentCollectMs\":2.7272000312805176,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.5328999757766724,\"skinnedCollectMs\":1.8150999546051025,\"particleCollectMs\":0.23989999294281006,\"skinningUpdateMs\":1.7072999477386475,\"boneTextureUploadMs\":0.01850000023841858,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false}"
+  },
+  {
+    "tag": "gameview",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261129-221428275.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exit\",\"resultType\":\"System.String\"}"
+  }
+]
