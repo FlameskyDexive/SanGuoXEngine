@@ -171,3 +171,10 @@ docs/evidence/replan/v5/e7-editor-final/
 5. E6 特效和音频
 6. E7 CPU 收集、批次构建尖峰、GC 和长期稳定性
 7. E7 通过后再写 E8 出包计划
+
+## 7. 2026-11-29 并行调查补充
+
+- f98c884：编辑器 Battle Camera 和 CaptureSceneFrame 恢复 RenderScale=1.0。真实 D3D12 GameView 证明场景与角色清晰度显著提升，批次统计保持不变。
+- E4.2 岩体探针确认遮挡体是 Unity close fixture 视线中的真实静态几何。横移 40/80 m 会让角色出画，隐藏近体会挖空桥面，暂不提交相机或对象隐藏 workaround。
+- E4.3 材质探针确认桃园光照贴图由 EXR 导入链路的 Q8/Color4b 量化造成精度损失。正确修复需要 XEngine main 保留 HDR/EXR 浮点纹理，或经过受控曝光的离线 LDR 光照贴图。子模块不绕过引擎契约。
+- E4 后处理探针确认 Tonemapper 中间 Color4b RT、sRGB 标记、最终 Blit 编码和行序契约存在引擎缺口。当前编辑器默认后处理保持关闭，等待 XEngine main 独立节点完成 D3D12/Vulkan/GLSL/Slang 对照。

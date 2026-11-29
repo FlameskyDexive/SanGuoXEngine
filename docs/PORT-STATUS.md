@@ -115,3 +115,6 @@
 
 | E7 editor budget4 | 完成首轮预算验证 | `evidence/replan/e7-editor-budget4/`，默认 Play 真实敌人 presenter 上限 8→4，保留 234 逻辑敌人；D3D12 p95 22.87 ms / sustained 54.78 FPS，60 FPS 门禁仍未通过 |
 
+
+| E4.1b 编辑器原生分辨率清晰度 | 完成 | evidence/replan/e4-editor-native-resolution-20261129，RenderScale 0.67→1.0，真实 GameView 角色区域梯度提升约 52%，捕获路径同步恢复原始分辨率 |
+
