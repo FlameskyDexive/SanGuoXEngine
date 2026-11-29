@@ -780,6 +780,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private float _lastHeartbeatMs;
     private int _hitEvents;
     private int _heartbeatHitEvents;
+    private int _hudUpdateStep;
 
     public override void Update()
     {
@@ -881,8 +882,13 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         MonsterBrains(deltaTime);
         TickCasts(deltaTime);
         _stage!.Tick(deltaTime);
-        foreach (KeyValuePair<SanguoFieldActor, Hud> pair in _huds)
-            UpdateHud(pair.Key, pair.Value);
+        // Hudmesh already presents at 30 Hz. Keep the simulation at 60 Hz while matching the
+        // update cadence so 234 logical actors do not force a dictionary walk every fixed step.
+        if ((++_hudUpdateStep & 1) == 0)
+        {
+            foreach (KeyValuePair<SanguoFieldActor, Hud> pair in _huds)
+                UpdateHud(pair.Key, pair.Value);
+        }
         FollowCamera(deltaTime);
         if (_shakeRemaining > 0f)
             _shakeRemaining = MathF.Max(0f, _shakeRemaining - deltaTime);
