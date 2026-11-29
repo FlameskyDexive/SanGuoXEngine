@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scene": "TaoYuanBattle",
+  "source": {
+    "unityScene": "Assets/Scenes/C-ZhuoXian_TaoYuan.unity",
+    "exportPath": "Export/scene/scene.json",
+    "backend": "D3D12",
+    "renderTarget": [1920, 1080],
+    "gameView": [1280, 720],
+    "renderScale": 1.0
+  },
+  "fixtures": [
+    {
+      "name": "close-authored",
+      "purpose": "Unity close reference frame with no presentation remap",
+      "position": [38.0, 179.0, 470.0],
+      "rotation": [0.0193731431, 0.111198388, -0.00216812314, 0.993607044],
+      "target": [55.0, 176.0, 545.0],
+      "fov": 50.0,
+      "resolution": [960, 540],
+      "presentation": { "cameraOffsetRight": 0.0, "cameraOffsetForward": 0.0, "originOffsetRight": 0.0, "originOffsetForward": 0.0, "originOffsetUp": 0.0, "depthScale": 1.0 },
+      "occlusionPolicy": { "hideObjects": [], "reportObjects": ["Root/StaticObject/Building/b_zx_fangzi03_01 (4)", "Root/StaticObject/Building/b_zx_shitai02_01 (15)", "Root/Hid_lod1/item/i_ly_mutong01_01 (3)", "Root/Hid_lod1/item/i_ly_mutong01_01 (4)", "Root/wall/Cube (35)"] }
+    },
+    {
+      "name": "mid-authored",
+      "purpose": "Unity mid reference frame for scene landmarks and road depth",
+      "position": [95.0, 196.0, 415.0],
+      "rotation": [0.0505950972, -0.0797684342, 0.004054053, 0.995520353],
+      "target": [70.0, 180.0, 570.0],
+      "fov": 50.0,
+      "resolution": [960, 540],
+      "presentation": { "cameraOffsetRight": 0.0, "cameraOffsetForward": 0.0, "originOffsetRight": 0.0, "originOffsetForward": 0.0, "originOffsetUp": 0.0, "depthScale": 1.0 },
+      "occlusionPolicy": { "hideObjects": [], "reportObjects": ["Root/StaticObject/Building/b_zx_fangzi03_01 (4)", "Root/StaticObject/Building/b_zx_shitai02_01 (15)"] }
+    },
+    {
+      "name": "panorama-authored",
+      "purpose": "Unity panorama frame for whole-scene composition",
+      "position": [300.0, 280.0, 330.0],
+      "rotation": [0.168648154, -0.305407, 0.055054605, 0.9355498],
+      "target": [110.0, 160.0, 590.0],
+      "fov": 50.0,
+      "resolution": [960, 540],
+      "presentation": { "cameraOffsetRight": 0.0, "cameraOffsetForward": 0.0, "originOffsetRight": 0.0, "originOffsetForward": 0.0, "originOffsetUp": 0.0, "depthScale": 1.0 },
+      "occlusionPolicy": { "hideObjects": [], "reportObjects": [] }
+    },
+    {
+      "name": "battle-editor-default",
+      "purpose": "Editor Play battle fixture retaining authored close landmarks",
+      "position": [38.0, 179.0, 470.0],
+      "rotation": [0.0193731431, 0.111198388, -0.00216812314, 0.993607044],
+      "target": [55.0, 176.0, 545.0],
+      "fov": 50.0,
+      "resolution": [1920, 1080],
+      "presentation": { "cameraOffsetRight": 6.0, "cameraOffsetForward": -8.0, "originOffsetRight": -2.0, "originOffsetForward": 18.0, "originOffsetUp": -2.5, "depthScale": 0.15 },
+      "occlusionPolicy": { "hideObjects": [], "reportObjects": ["Root/StaticObject/Building/b_zx_fangzi03_01 (4)", "Root/StaticObject/Building/b_zx_shitai02_01 (15)", "Root/Hid_lod1/item/i_ly_mutong01_01 (3)", "Root/Hid_lod1/item/i_ly_mutong01_01 (4)", "Root/wall/Cube (35)"] }
+    },
+    {
+      "name": "battle-editor-open-road",
+      "purpose": "Reversible editor fixture that moves the camera across the foreground rock while preserving all scene objects",
+      "position": [38.0, 179.0, 470.0],
+      "rotation": [0.0193731431, 0.111198388, -0.00216812314, 0.993607044],
+      "target": [55.0, 176.0, 545.0],
+      "fov": 50.0,
+      "resolution": [1920, 1080],
+      "presentation": { "cameraOffsetRight": 17.25, "cameraOffsetForward": 0.0, "originOffsetRight": 0.0, "originOffsetForward": 20.0, "originOffsetUp": 0.0, "depthScale": 0.15 },
+      "occlusionPolicy": { "hideObjects": [], "reportObjects": ["Root/StaticObject/Building/b_zx_fangzi03_01 (4)", "Root/StaticObject/Building/b_zx_shitai02_01 (15)", "Root/Hid_lod1/item/i_ly_mutong01_01 (3)", "Root/Hid_lod1/item/i_ly_mutong01_01 (4)", "Root/wall/Cube (35)"] }
+    }
+  ]
+}
