@@ -148,3 +148,4 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P1 GameView 默认输出分辨率 | 完成首轮验收 | `evidence/replan/e8-gameview-hd-20261130/`，旧 Free Aspect 状态迁移到 HD 1280×720，真实 D3D12 GameView PNG 尺寸为 1280×720；60 FPS 和整体材质保真门禁仍开放 |
 | P8 音频反馈桥接 | 完成首轮编辑器验收 | `evidence/replan/e8-audio-feedback-20261130/`，战斗循环、音频 director、命中/技能 cue 触发计数和 1280×720 GameView 证据齐全；Wwise bank 转码与完整事件表仍开放 |
 | P8 Wwise 事件表报告 | 完成解析节点，转码未完成 | `evidence/replan/e8-audio-report-20261130/`，真实 SoundbanksInfo.xml 解析 17,341 事件；解码器和 Vorbis 编码器未验证，不能宣称完整音频资产完成 |
+| P7 Shove/HUD 热路径优化 | 完成实现和真实 integration 复测，性能门禁未通过 | `evidence/replan/e9-perf-shove-hud-20261130/`，推挤先平方距离过滤，HUD 按 30Hz 更新，真实 D3D12 1280×720 37.73 FPS / GPU 6.64 ms；CPU P95 80.55 ms，60 FPS 门禁继续开放 |
