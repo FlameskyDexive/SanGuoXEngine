@@ -350,9 +350,14 @@ public static partial class SanguoCaptureStudio
 
         using RenderTexture target = new(width, height, true, new[] { TextureImageFormat.Color4b });
         RenderTexture? original = camera.Target;
+        float originalRenderScale = camera.RenderScale;
         try
         {
             camera.Target = target;
+            // CaptureSceneFrame is an explicit pixel-size diagnostic path.  Do not inherit the
+            // editor battle preview scale here, otherwise a 960x540 request is rendered at
+            // 0.67x and then enlarged into the target, softening both scene props and characters.
+            camera.RenderScale = 1f;
             camera.UpdateRenderData();
             // Camera.Render draws through the default pipeline. It is the public entry point: the
             // pipeline class itself and its display-encoding switch are internal to the engine.
@@ -364,6 +369,7 @@ public static partial class SanguoCaptureStudio
         finally
         {
             camera.Target = original;
+            camera.RenderScale = originalRenderScale;
         }
 
         Texture2D texture = target.MainTexture;
