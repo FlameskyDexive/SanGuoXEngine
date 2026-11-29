@@ -15,8 +15,8 @@
 | M3 桃园场景 | 完成 | 场景 `Assets/Scenes/TaoYuan.scene` 已生成并验收：4047 对象 / 1378 LODGroup（精确）/ 2 页光照贴图 / 全景黄昏天空 / 1 盏方向光；天空源已按 Unity `Root/sky` 改为 `Tex_taoyuan_sky_Cube.tga` 的 PNG 版本并完成 Play 取样。三机位并排对照（D3D12）+ runtime_stats（13720 drawCalls / 11.7M 三角 / lod-hidden 4664）见 `evidence/m3/scene.md`。已知差异：远景白化（无 ACES/LUT 后期，M8 打磨）、粒子 M5、Effects 材质 42 个 M5、SpeedTree ×16 与 dir/shadowmask 消费在引擎缺口清单 | `evidence/m3/scene.md` |
 | M4 战斗内核 | 核心完成 | 数据管线（8 张 Lua 表 33963 行 → 7 张原生资产，Python 108 测试）+ 纯逻辑内核（判定几何/血量/状态机/移动/布阵/BattleStage/技能时间轴/连段窗口/导弹伤害帧，C# 45 测试）+ 场景侧驱动器（英雄 prefab/怪物 AI/输入/相机）+ `TaoYuanBattle.scene`。play 实测：234 怪全数追击接敌命中（日志为证）。引擎节点：描述符池规模化（Vulkan 256 池/D3D12 256 页）已落地。待 M4-5 收尾：可玩帧取景/M7 怪物 prefab/M7 HUD | `evidence/m4/battle.md` |
 | M5 特效 | 进行中 | `evidence/replan/b6-visual/hit-particles/`，B6b 接入共享 GPU 命中粒子反馈；完整 42 个 Effect 材质、技能特效和场景粒子仍待处理 | |
-| M6 音频 | 未开始 | `Tools/wwise2ogg` + `SanguoAudio` | |
-| M7 吕布 / 小兵 / 胜负 | 未开始 | Boss 状态机、小兵波次、结算 | |
+| M6 音频 | 进行中 | 编辑器 PCM 音频桥接、Wwise 事件报告已完成；WEM→OGG 转码和完整事件表仍开放 | |
+| M7 吕布 / 小兵 / 胜负 | 进行中 | 吕布基础 Boss、黄巾兵、血条/伤害数字和战斗胜负内核已落地；重开交互和完整结算仍开放 | |
 | M8 打磨 / 性能 / 出包 | 未开始 | 自写着色器、性能预算、出包验收、gitlink | |
 
 ## 重构计划进度
@@ -149,3 +149,4 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P8 音频反馈桥接 | 完成首轮编辑器验收 | `evidence/replan/e8-audio-feedback-20261130/`，战斗循环、音频 director、命中/技能 cue 触发计数和 1280×720 GameView 证据齐全；Wwise bank 转码与完整事件表仍开放 |
 | P8 Wwise 事件表报告 | 完成解析节点，转码未完成 | `evidence/replan/e8-audio-report-20261130/`，真实 SoundbanksInfo.xml 解析 17,341 事件；解码器和 Vorbis 编码器未验证，不能宣称完整音频资产完成 |
 | P7 Shove/HUD 热路径优化 | 完成实现和真实 integration 复测，性能门禁未通过 | `evidence/replan/e9-perf-shove-hud-20261130/`，推挤先平方距离过滤，HUD 按 30Hz 更新，真实 D3D12 1280×720 37.73 FPS / GPU 6.64 ms；CPU P95 80.55 ms，60 FPS 门禁继续开放 |
+
