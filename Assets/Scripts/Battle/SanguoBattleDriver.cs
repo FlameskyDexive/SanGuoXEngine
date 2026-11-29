@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using SanGuoXEngine.Battle;
 using SanGuoXEngine.Animation;
 using SanGuoXEngine.Data;
+using SanGuoXEngine.Audio;
 
 using XEngine.Animation;
 using XEngine.Hudmesh;
@@ -263,6 +264,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private HudManager? _hudManager;
     private ParticleSystemComponent? _hitParticles;
     private ParticleSystemComponent? _skillParticles;
+    private SanguoAudioDirector? _audioDirector;
     private long _nextHudId;
     private int _enemyViewCount;
 
@@ -363,6 +365,10 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             Scene.Current!.Add(_hudManager.GameObject);
         CreateHitParticles();
         CreateSkillParticles();
+        GameObject audioObject = new("Sanguo Audio");
+        Scene.Current!.Add(audioObject);
+        _audioDirector = audioObject.AddComponent<SanguoAudioDirector>();
+        _audioDirector.StartBattleLoop();
 
         // the four playable heroes enter at the spawn marker
         List<SanguoMonsterValue> heroValues = [];
@@ -761,7 +767,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
     private void PopHudNumber(SanguoFieldActor actor, int damage)
     {
-        if (damage <= 0 || !_huds.TryGetValue(actor, out Hud? hud)) return;
+        if (damage <= 0) return;
+        _audioDirector?.PlayHit();
+        if (!_huds.TryGetValue(actor, out Hud? hud)) return;
         hud.PopNumber(0, damage, new Float3(0f, 0.5f, 0f));
         EmitHitParticles(actor);
         UpdateHud(actor, hud);
@@ -986,6 +994,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         }
         if (!leader.StateMachine.TryStartAttack(MathF.Max(0.3f, skill.SwitchAllTime / 1000f))) return;
         _casts[leader] = new SanguoCastState(skill);
+        _audioDirector?.PlaySkill();
         TriggerCameraShake(0.18f, 0.12f);
         EmitSkillParticles(leader);
         var presenter = _presenters.GetValueOrDefault(leader);
