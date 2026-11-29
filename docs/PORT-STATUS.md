@@ -122,3 +122,5 @@
 
 | E3b 后处理输出契约 | 完成 | 引擎 `main` `807b9f3d4` 已收口 Tonemapper/Blit/sRGB/FlipY，D3D12 与 Vulkan 真实 GameView 证据见 `evidence/replan/e3b-tonemap-contract-20261129/`。颜色传输测试 5/5、行序测试 3/3、sRGB 采样测试 4/4。Magick.NET-Q16-HDRI 14.13.0 的 NU1902/NU1903 审计告警仍开放 |
 
+| E2 角色清晰度与材质复验 | 完成首轮编辑器近景复验 | 五角色 D3D12 真实离屏捕获、Unity/XEngine 对照和像素指标见 `evidence/replan/e2-role-fidelity-20261129/`。资源绑定、蒙皮、mip/过滤无新错误；IBL、边缘光/假皮肤、头发多遍透明叠加仍是后续材质差异 |
+
