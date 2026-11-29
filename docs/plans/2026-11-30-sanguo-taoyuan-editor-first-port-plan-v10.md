@@ -52,6 +52,7 @@
 
 - D3D12 是主后端，Vulkan 做相同机位回归，OpenGL 做启动和最小画面烟测。
 - 编辑器默认 GameView 为 **HD 1280×720**，内部 RT 与可见 GameView 使用同一尺寸，`RenderScale=1.0`，禁止低分辨率 RT 再放大。
+- GameView 可见显示链单独记录面板逻辑尺寸、DPI/backing scale、content display rect、effective zoom 和纹理采样过滤。`runtime_screenshot` 的原始 1280×720 PNG 不能替代可见面板验收；清晰度采样必须包含 auto-fit、1.0x 和整数 Point 过滤对照。
 - 1920×1080 只作为独立清晰度参考采样，不作为编辑器 60 FPS 门禁。
 - 场景为 `Assets/Scenes/TaoYuanBattle.scene`，固定 `close`、`mid`、`panorama`、`battle` 四个机位。
 - 固定曝光、Tonemap、Bloom、LUT、阴影距离、各向异性、纹理 mip 和相机 near/far。桃园场景使用能覆盖约 500 m 的远裁剪面。
@@ -100,13 +101,14 @@
 
 - GameView 默认从 Free Aspect 迁移到 HD 1280×720，确保 surface、相机 RT、最终 Blit 和截图尺寸一致。
 - 审计动态分辨率、RT 重建、sRGB 编码、FlipY、PNG 回读和窗口缩放，避免重复降采样。
+- 审计 GameView 面板 auto-fit 的二次缩放。固定一组 1.0x 或整数 Point 过滤样本，单独记录可见显示比例与 Linear/Nearest 过滤，避免把面板缩放造成的软化误判成相机或贴图问题。
 - 验证角色和场景的真实导入尺寸、mip 数、mip bias、过滤、各向异性、法线格式和压缩。
 - 近景验证 LOD 和包围盒不会错误选择低级资源。
 - 固定后处理开关，比较无后处理、ACES、Bloom、LUT 四种输出，定位运动模糊或 TAA 类路径。
 
 **门禁**
 
-D3D12 和 Vulkan 的 PNG 都是 1280×720，角色和场景 ROI 的边缘梯度达到 native-resolution 基线，模糊原因能够重复复现并由对应链路修复。保留真实 GameView 前后截图。
+D3D12 和 Vulkan 的 PNG 都是 1280×720，角色和场景 ROI 的边缘梯度达到 native-resolution 基线。可见 GameView 还必须记录 auto-fit 与 1.0x/整数 Point 对照，确认面板二次缩放不会把合格的 RT 再次显示成软图。模糊原因能够重复复现并由对应链路修复。保留真实 GameView 前后截图。
 
 ### P2 角色清晰度、材质和有效 IBL
 

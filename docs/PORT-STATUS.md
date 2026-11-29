@@ -157,7 +157,7 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | 节点 | 状态 | 证据 | 开放门禁 |
 |---|---|---|---|
 | P0 计划与证据协议 | 完成 | `plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v10.md`，提交 `4c87f02` | 后续节点必须继续遵守真实 GameView、runtime_stats、commit/push |
-| P1 GameView 原生 HD 输出复验 | 完成 | `evidence/replan/p1-gameview-native-20261130/`，D3D12/Vulkan `_resolutionIndex=9`、PNG 1280×720、同采样统计，提交 `c7756f6` | P7 60 FPS、P2/P3 材质与场景同帧保真仍开放 |
+| P1 GameView 原生 HD 输出复验 | 完成首轮 RT 验收，面板显示链开放 | `evidence/replan/p1-gameview-native-20261130/`，D3D12/Vulkan `_resolutionIndex=9`、PNG 1280×720、同采样统计，提交 `c7756f6`；并行审计确认宿主面板 auto-fit 约 0.76x 时会走 Linear 显示采样 | P7 60 FPS、P2/P3 材质与场景同帧保真、GameView auto-fit/1.0x/整数 Point 可见清晰度对照仍开放 |
 | P2 角色展示当前源码复验 | 完成首轮展示验收 | `evidence/replan/p2-role-showcase-current-20261130/`，`SANGUO_ROLE_SHOWCASE=1`，真实 D3D12 GameView，`ambientReflectionFallback=false`、`skinnedPaletteRows=46`，提交 `340d406` | Unity/XEngine 同帧材质、头发多遍透明、边缘光和 P7 60 FPS 仍开放 |
 | P6 静态运行时动态合批与 GPU Instancing | 完成首轮当前源码验收 | `evidence/replan/p6-batching-verified-20261130/`，D3D12 163 static groups / 748 static instances / 8 dynamic groups / 81 dynamic instances / 93 instanced draws；动态移动不改 StructureVersion，静态移动只产生 1 次 partial rebuild；Frame Debugger 179 leaf / 172 draws，提交 `00b3efc` | 跨 Vulkan 的批次回归、材质/Lightmap/阴影全 Pass 等价性和 P7 60 FPS 仍开放 |
 | P3 桃园雾设置迁移修复 | 完成当前源码双后端验收 | `evidence/replan/p3-fog-fix-20261130/`，D3D12/Vulkan 真实 GameView 均返回 `fogMode=Off`，PNG 1280×720；同步修正 Builder 与两份场景数据，提交 `fc107e5` | 光照图方向/阴影遮罩、材质高光、天空颜色、黑色缺失材质和 P7 60 FPS 仍开放 |
