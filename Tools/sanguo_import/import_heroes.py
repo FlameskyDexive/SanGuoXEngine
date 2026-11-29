@@ -94,7 +94,8 @@ class HeroImport:
         self.report = {
             "models": 0, "textures": 0, "texturesResizedToUnitySize": 0,
             "textureBytesSource": 0, "textureBytesPng": 0, "derivedMaps": 0,
-            "materials": 0, "materialNotes": [],
+            "materials": 0, "materialNotes": [], "reflectionMaterials": 0,
+            "reflectionCubemaps": 0,
         }
         self.textures = {}   # Unity guid -> decoded array as Unity imported it
         self.derived = {}    # Unity guid of the packed texture -> {"stem", "surface", "emission": {key: path}}
@@ -265,6 +266,14 @@ class HeroImport:
             "properties": properties,
             "notes": mapped["notes"],
         }
+        # Keep the source reflection contract beside the mapped properties.  The native material
+        # currently falls back to scene IBL, but the GUID must survive the offline import so a
+        # future ReflectionProbe/cubemap binder can resolve it without re-exporting Unity data.
+        if mapped.get("reflection") is not None:
+            self.manifest["materials"][unity_path]["reflection"] = mapped["reflection"]
+            self.report["reflectionMaterials"] += 1
+            if mapped["reflection"].get("textureKind") == "Cubemap":
+                self.report["reflectionCubemaps"] += 1
         self.report["materials"] += 1
         self.report["materialNotes"].append({"material": name, "shader": mapped["shader"], "notes": mapped["notes"]})
 
@@ -340,6 +349,7 @@ def main(argv=None):
           f"{report['textureBytesSource'] / 1048576:.1f} MB source -> {report['textureBytesPng'] / 1048576:.1f} MB PNG)")
     print(f"derived   {report['derivedMaps']} surface / emission maps")
     print(f"materials {report['materials']} mapped, {sum(1 for m in report['materialNotes'] if m['notes'])} with recorded approximations")
+    print(f"reflection {report['reflectionMaterials']} materials, {report['reflectionCubemaps']} Cubemap sources retained")
     print(f"heroes    {len(importer.manifest['heroes'])}")
     print(f"manifest  {manifest_path.relative_to(REPO_ROOT).as_posix()}")
     return 0

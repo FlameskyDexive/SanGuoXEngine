@@ -54,6 +54,27 @@ def _enabled(props, keywords, toggle_name, keyword):
     return bool(props.get(toggle_name, 0.0)) or keyword in keywords
 
 
+def _reflection_metadata(props):
+    """Describe the Unity reflection source so the native importer can bind it later.
+
+    XEngine's current material schema has no cubemap slot, so the importer must keep this
+    information in the manifest instead of dropping it or pretending that a 2D texture was
+    imported.  ``guid`` is present only for an actual Unity Cubemap.  A missing or non-cubemap
+    slot still records that the scene IBL fallback is the intended runtime source.
+    """
+    value = props.get("_Unity_SpecCube")
+    if not value or not value.get("texture"):
+        return None
+    kind = value.get("textureKind") or "Texture2D"
+    return {
+        "source": "UnityMaterialCubemap" if kind == "Cubemap" else "UnityMaterialTexture",
+        "guid": value.get("texture") if kind == "Cubemap" else None,
+        "textureKind": kind,
+        "fallback": "SceneIBL",
+        "binding": "pending-engine-ibl",
+    }
+
+
 def map_material(material):
     """Maps one exported Unity material record; see the module docstring for the result's shape."""
     shader_name = material.get("shader")
@@ -132,15 +153,17 @@ def map_material(material):
         notes.append("flow-light layer is not reproduced")
     if float(props.get("_PassColor", 0.0) or 0.0) != 0.0:
         notes.append("dye recolouring is not reproduced")
-    spec_cube = props.get("_Unity_SpecCube")
-    if _texture_guid(props, "_Unity_SpecCube"):
+    reflection = _reflection_metadata(props)
+    if reflection is not None:
+        spec_cube = props.get("_Unity_SpecCube")
         if spec_cube.get("textureKind") == "Cubemap":
             notes.append("per-material reflection cubemap replaced by the scene's image-based lighting "
                          "(Unity Cubemap GUID recorded; runtime binding is not reproduced)")
         else:
             notes.append("per-material reflection cubemap replaced by the scene's image-based lighting")
 
-    return {"shader": engine_shader, "properties": properties, "emission": emission, "notes": notes}
+    return {"shader": engine_shader, "properties": properties, "emission": emission,
+            "notes": notes, "reflection": reflection}
 
 
 # jws2 桃园 scene shader -> XEngine built-in shader that stands in for it. The Scene family shares
