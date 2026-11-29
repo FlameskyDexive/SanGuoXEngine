@@ -205,6 +205,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private static readonly Guid ModelsGuid = new("a0438efe-498e-e824-ea17-116c3ec8950a");
     private static readonly Guid ValuesGuid = new("c02e2542-06fc-9769-7bc9-547feca0eb7b");
     private static readonly Guid LayoutGuid = new("d435194f-f8cb-3612-f43e-56855330d375");
+    private static readonly Guid SkyReflectionCubemapGuid = new("3b39d3d2-fdf4-25a3-c67c-1fd6f451fdc8");
     private static readonly Guid BossViewPrefabGuid = new("2c30308a-0bae-3fc3-7d56-74cbebc23598");
     // The source package does not contain the original YellowArmy prefab yet. The imported
     // xiaobingyuanjing FBX is the closest real Yellow Turban soldier asset in this port and keeps
@@ -330,6 +331,21 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         SanguoMonsterModelTable models = Load<SanguoMonsterModelTable>(ModelsGuid);
         SanguoMonsterValueTable values = Load<SanguoMonsterValueTable>(ValuesGuid);
         SanguoLevelLayout layout = Load<SanguoLevelLayout>(LayoutGuid);
+
+        // Scene import can resolve the probe before the generated Cubemap asset has entered the
+        // dependency graph. Bind the already-imported panorama-derived cubemap at runtime so
+        // metallic roles use a real environment on the first Play frame.
+        var skyReflection = new AssetRef<Cubemap>(SkyReflectionCubemapGuid);
+        skyReflection.EnsureLoaded();
+        if (skyReflection.Res != null)
+        {
+            foreach (GameObject sceneObject in Scene.Current!.AllObjects)
+            foreach (ReflectionProbe probe in sceneObject.GetComponentsInChildren<ReflectionProbe>(includeInactive: true))
+            {
+                probe.Texture = skyReflection;
+                break;
+            }
+        }
 
         Dictionary<int, SanguoMonsterModel> modelById = new();
         foreach (SanguoMonsterModel model in models.Models)

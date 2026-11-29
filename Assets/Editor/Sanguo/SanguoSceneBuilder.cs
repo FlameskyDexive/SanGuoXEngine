@@ -70,8 +70,9 @@ public static class SanguoSceneBuilder
         Guid skyTextureGuid = Guid.Parse(manifest.GetProperty("sky")
             .GetProperty("customReflection").GetProperty("guid").GetString()!);
         Guid skyMaterialGuid = WriteSkyMaterial(assetsPath, skyTextureGuid);
+        Guid skyCubemapGuid = WriteSkyCubemap(assetsPath, skyTextureGuid);
         Dictionary<string, Guid> builtinMeshes = EnsureBuiltinMeshes(assetsPath, warnings);
-        Scene nativeScene = BuildScene(scene, manifest, skyMaterialGuid, builtinMeshes, warnings);
+        Scene nativeScene = BuildScene(scene, manifest, skyMaterialGuid, skyCubemapGuid, builtinMeshes, warnings);
 
         // the driver lives in the game assembly, which the editor project does not reference —
         // add it by type name (the game scripts always load before the generator runs)
@@ -108,12 +109,13 @@ public static class SanguoSceneBuilder
         Guid skyTextureGuid = Guid.Parse(manifest.GetProperty("sky")
             .GetProperty("customReflection").GetProperty("guid").GetString()!);
         Guid skyMaterialGuid = WriteSkyMaterial(assetsPath, skyTextureGuid);
+        Guid skyCubemapGuid = WriteSkyCubemap(assetsPath, skyTextureGuid);
 
         // Builtin Quad/Cube/Sphere meshes for the renderers whose Unity mesh lives in the engine's
         // default resources; the engine has no builtin mesh library, so the builder writes them.
         Dictionary<string, Guid> builtinMeshes = EnsureBuiltinMeshes(assetsPath, warnings);
 
-        Scene nativeScene = BuildScene(scene, manifest, skyMaterialGuid, builtinMeshes, warnings);
+        Scene nativeScene = BuildScene(scene, manifest, skyMaterialGuid, skyCubemapGuid, builtinMeshes, warnings);
 
         Guid sceneGuid = StableGuid("scene", "taoyuan");
         SanguoHeroGenerator.WriteNative(nativeScene, OutputSceneRelativePath, sceneGuid, "SceneImporter");
@@ -128,6 +130,7 @@ public static class SanguoSceneBuilder
     // ------------------------------------------------------------ scene assembly
 
     private static Scene BuildScene(JsonElement scene, JsonElement manifest, Guid skyMaterialGuid,
+        Guid skyCubemapGuid,
         Dictionary<string, Guid> builtinMeshes, List<string> warnings)
     {
         Scene nativeScene = new() { Name = "TaoYuan" };
@@ -143,6 +146,20 @@ public static class SanguoSceneBuilder
             .GetProperty("ambientIntensity").GetSingle();
         nativeScene.Ambient.SkyColor = ReadColor(ambient);
         nativeScene.Ambient.GroundColor = ReadColor(ground);
+
+        // A real panorama-derived cubemap lets Standard consume the same dusk environment as
+        // the sky instead of falling back to a flat ambient gradient for metallic characters.
+        if (skyCubemapGuid != Guid.Empty)
+        {
+            GameObject probeObject = new("TaoYuan Sky Reflection Probe");
+            nativeScene.Add(probeObject);
+            probeObject.Transform.Position = new Float3(0f, 180f, 0f);
+            ReflectionProbe probe = probeObject.AddComponent<ReflectionProbe>();
+            probe.Size = new Float3(4000f, 4000f, 4000f);
+            probe.BlendDistance = 0f;
+            probe.Resolution = 32;
+            probe.Texture = new AssetRef<Cubemap>(skyCubemapGuid);
+        }
 
         // Baked lightmap atlas pages: the manifest's colour maps (dir/shadowmask stay on disk for
         // a later node that teaches the engine to consume them).
@@ -341,6 +358,64 @@ public static class SanguoSceneBuilder
         // reference the same guid explicitly.
         Guid guid = StableGuid("material", "sky", "dusk");
         SanguoHeroGenerator.WriteNative(material, SkyMaterialRelativePath, guid, "MaterialImporter");
+        return guid;
+    }
+
+    private static Guid WriteSkyCubemap(string assetsPath, Guid panoramaGuid)
+    {
+        const int size = 32;
+        var panorama = new AssetRef<Texture2D>(panoramaGuid);
+        panorama.EnsureLoaded();
+        Texture2D? source = panorama.Res;
+        if (source == null || source.Width == 0 || source.Height == 0)
+            return Guid.Empty;
+
+        int width = checked((int)source.Width);
+        int height = checked((int)source.Height);
+        float[] pixels = new float[checked(width * height * 4)];
+        if (source.ImageFormat == TextureImageFormat.Float4)
+            source.GetData(pixels.AsMemory());
+        else
+        {
+            byte[] bytes = new byte[pixels.Length];
+            source.GetData(bytes.AsMemory());
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = bytes[i] / 255f;
+        }
+
+        Cubemap cubemap = new(size, mipChain: true, TextureImageFormat.Short4) { Name = "SkyDuskReflection" };
+        for (int face = 0; face < 6; face++)
+        {
+            Float3 forward = ReflectionProbe.FaceForward(face);
+            Float3 up = ReflectionProbe.FaceUp(face);
+            Float3 right = Float3.Normalize(Float3.Cross(forward, up));
+            for (int mip = 0; mip < cubemap.MipLevels; mip++)
+            {
+                int side = checked((int)cubemap.MipSize(mip));
+                Half[] facePixels = new Half[checked(side * side * 4)];
+                for (int y = 0; y < side; y++)
+                for (int x = 0; x < side; x++)
+                {
+                    float sx = (2f * (x + 0.5f) / side) - 1f;
+                    float sy = (2f * (y + 0.5f) / side) - 1f;
+                    Float3 direction = Float3.Normalize(forward + right * sx + up * sy);
+                    float u = MathF.Atan2(direction.Z, direction.X) / (MathF.PI * 2f) + 0.5f;
+                    float v = MathF.Asin(Math.Clamp(direction.Y, -1f, 1f)) / MathF.PI + 0.5f;
+                    int px = (int)(u * width) % width;
+                    int py = Math.Clamp((int)(v * height), 0, height - 1);
+                    if (px < 0) px += width;
+                    int sourceIndex = (py * width + px) * 4;
+                    int targetIndex = (y * side + x) * 4;
+                    facePixels[targetIndex] = (Half)pixels[sourceIndex];
+                    facePixels[targetIndex + 1] = (Half)pixels[sourceIndex + 1];
+                    facePixels[targetIndex + 2] = (Half)pixels[sourceIndex + 2];
+                    facePixels[targetIndex + 3] = (Half)1f;
+                }
+                cubemap.SetFaceData(face, facePixels.AsMemory(), mip);
+            }
+        }
+
+        Guid guid = StableGuid("cubemap", "sky", "dusk");
+        SanguoHeroGenerator.WriteNative(cubemap, "Scene/Sky/SkyDuskReflection.asset", guid, "ScriptableObjectImporter");
         return guid;
     }
 
