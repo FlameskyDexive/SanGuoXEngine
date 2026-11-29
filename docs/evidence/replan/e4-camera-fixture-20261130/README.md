@@ -24,3 +24,12 @@ py -3 -m pytest Tools/sanguo_import/tests/test_camera_fixtures.py -q
 ```
 
 编辑器验证时，在真实 Play 中分别采集 `battle-editor-default` 与 `battle-editor-open-road`，并在同一时间窗保存 D3D12/Vulkan GameView、`runtime_stats` 和当前 fixture 名称。只有角色、道路和门楼地标同帧可见且 `hideObjects=[]` 时才关闭 E4 门禁。
+
+## Real editor capture (2026-11-30)
+
+- D3D12 and Vulkan were run from the current source editor with GameView opened before Play. Both authored and open-road fixtures were paused and captured in the same Play session as their runtime_stats.
+- D3D12 authored: surface 1920x1080, drawCalls=178, instancedDrawCalls=96, staticBatchGroups=168, staticBatchInstances=674, dynamicBatchGroups=8, dynamicBatchInstances=62, cpuFrameTimeP95Ms=51.667, gpuFrameTimeMs=6.216, sustainedFps=10.025 while paused.
+- D3D12 open-road: drawCalls=185, instancedDrawCalls=96, staticBatchGroups=135, staticBatchInstances=540, dynamicBatchGroups=10, dynamicBatchInstances=71, cpuFrameTimeP95Ms=64.803, gpuFrameTimeMs=8.991, sustainedFps=9.794 while paused.
+- Vulkan authored: surface 1920x1080, drawCalls=178, instancedDrawCalls=96, staticBatchGroups=168, staticBatchInstances=674, cpuFrameTimeP95Ms=53.174, gpuFrameTimeMs=33.875, sustainedFps=27.232 while paused.
+- Vulkan open-road: drawCalls=184, instancedDrawCalls=96, staticBatchGroups=135, staticBatchInstances=540, dynamicBatchGroups=10, dynamicBatchInstances=71, cpuFrameTimeP95Ms=54.461, gpuFrameTimeMs=55.254, sustainedFps=22.693 while paused.
+- Fixture policy remained hideObjects=[] on both cameras. Foreground rock candidates are reported in occlusion-audit.json.
