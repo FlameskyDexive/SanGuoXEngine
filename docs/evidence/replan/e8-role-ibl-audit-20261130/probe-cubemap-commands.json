@@ -1,0 +1,6 @@
+[
+ {"tool":"runtime_eval","tag":"open","full":true,"args":{"code":"System.Type m=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\"); if(t!=null){m=t;break;}} return m.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"}).ToString();"}},
+ {"delay":45},
+ {"tool":"runtime_eval","tag":"probe","full":true,"args":{"code":"var scene=XEngine.Runtime.Resources.Scene.Current; if(scene==null)return \"no-scene\"; int probes=0; var sb=new System.Text.StringBuilder(); foreach(var go in scene.AllObjects) foreach(var c in go.GetComponents()) if(c is XEngine.Runtime.ReflectionProbe p){probes++; sb.Append(\"probe=\").Append(p.ResolvedTexture!=null).Append(\" size=\").Append(p.ResolvedTexture?.Size??0).Append(\";\");} var mgr=XEngine.Runtime.Rendering.ReflectionProbeManager.Instance; sb.Append(\" count=\").Append(probes).Append(\" prepared=\").Append(mgr.PreparedCount).Append(\" fallback=\").Append(mgr.UsingAmbientFallback); return sb.ToString();"}},
+ {"tool":"runtime_eval","tag":"close","full":true,"args":{"code":"return \"done\";"}}
+]
