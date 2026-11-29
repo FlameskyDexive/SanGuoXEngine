@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "capture_heroes",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"5 frame(s) of 512x768 in D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\Export/xengine-shots/heroes-e2-20261129\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "asset_probe",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"captured\",\"resultType\":\"System.String\"}"
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "tool": "runtime_eval",
+    "tag": "capture_heroes",
+    "full": true,
+    "args": {
+      "code": "System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){manager=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\"); if(manager!=null) break;} if(manager==null) return \"scene manager missing\"; if(!(bool)manager.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"})) return \"open failed\"; System.Type studio=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){studio=a.GetType(\"SanGuoXEngine.Editor.SanguoCaptureStudio\"); if(studio!=null) break;} if(studio==null) return \"studio missing\"; string root=XEngine.Editor.Projects.Project.Current.RootPath; string shots=System.IO.Path.Combine(root,\"Export/unity-refs/heroes/shots.json\"); string output=System.IO.Path.Combine(root,\"Export/xengine-shots/heroes-e2-20261129\"); System.IO.Directory.CreateDirectory(output); return (string)studio.GetMethod(\"CaptureHeroes\").Invoke(null,new object[]{shots,output});"
+    }
+  },
+  { "delay": 3 },
+  {
+    "tool": "runtime_eval",
+    "tag": "asset_probe",
+    "full": true,
+    "args": {
+      "code": "var root=XEngine.Editor.Projects.Project.Current.RootPath; return System.IO.File.Exists(System.IO.Path.Combine(root,\"Export/xengine-shots/heroes-e2-20261129/Hero_ZhaoYun.png\")) ? \"captured\" : \"missing\";"
+    }
+  }
+]

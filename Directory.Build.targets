@@ -1,0 +1,8 @@
+<Project>
+  <!-- XEngine 1.1.0-a19 exposes the HDR-capable Magick.NET Q16 assembly. Generated user
+       projects still list the legacy Q8 reference, whose duplicate public types prevent the
+       editor script assembly from compiling when both DLLs are present. -->
+  <ItemGroup>
+    <Reference Remove="Magick.NET-Q8-AnyCPU" Condition="Exists('$(MSBuildProjectDirectory)')" />
+  </ItemGroup>
+</Project>

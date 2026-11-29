@@ -387,7 +387,10 @@ public static partial class SanguoCaptureStudio
         var read = new PixelReadSettings((uint)width, (uint)height, StorageType.Char, PixelMapping.RGBA);
         using MagickImage image = new();
         image.ReadPixels(data, read);
-        if (ReadsBackBottomRowFirst) image.Flip();
+        // The E3b presentation contract keeps D3D12 GameView rows explicit. Its offscreen camera
+        // readback uses the same bottom-row convention after the hardware-sRGB split.
+        if (ReadsBackBottomRowFirst || Graphics.Device?.Backend == GraphicsBackend.Direct3D12)
+            image.Flip();
         image.Write(path, MagickFormat.Png24);
     }
 

@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "capture_heroes",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"studio missing\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "asset_probe",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"captured\",\"resultType\":\"System.String\"}"
+  }
+]
