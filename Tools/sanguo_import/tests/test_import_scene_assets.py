@@ -253,6 +253,7 @@ def test_scene_material_mapping_degrades_with_notes():
         }})
     assert mapped["shader"] == "Standard"
     assert mapped["properties"]["_MainTex"] == "t" * 32
+    assert mapped["properties"]["_AlphaClip"] == 0.0
     assert "_IndexTex" not in mapped["properties"]
     assert any("splat" in note for note in mapped["notes"])
 
