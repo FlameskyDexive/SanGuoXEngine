@@ -152,3 +152,10 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 
 | P2 角色有效 IBL | 完成运行时 Cubemap 和 GameView 首轮验收 | `evidence/replan/e8-role-ibl-audit-20261130/`，天空全景生成 32px mipmapped Cubemap，真实角色展示图与运行时 `ambientReflectionFallback=false` 已验证；Unity/XEngine 同帧材质和色彩对照仍开放 |
 
+## v10 当前执行状态（2026-11-30）
+
+| 节点 | 状态 | 证据 | 开放门禁 |
+|---|---|---|---|
+| P0 计划与证据协议 | 完成 | `plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v10.md`，提交 `4c87f02` | 后续节点必须继续遵守真实 GameView、runtime_stats、commit/push |
+| P1 GameView 原生 HD 输出复验 | 完成 | `evidence/replan/p1-gameview-native-20261130/`，D3D12/Vulkan `_resolutionIndex=9`、PNG 1280×720、同采样统计，提交 `c7756f6` | P7 60 FPS、P2/P3 材质与场景同帧保真仍开放 |
+
