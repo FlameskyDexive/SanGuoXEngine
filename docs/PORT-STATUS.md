@@ -118,5 +118,5 @@
 
 | E4.1b 编辑器原生分辨率清晰度 | 完成 | evidence/replan/e4-editor-native-resolution-20261129，RenderScale 0.67→1.0，真实 GameView 角色区域梯度提升约 52%，捕获路径同步恢复原始分辨率 |
 
-| E4.3 清晰度根因调查 | 已闭合根因，修复分两条引擎节点 | RenderScale 0.67 是场景和角色同时变糊的直接原因；EXR/HDR Q8/Color4b 量化造成光照图白化和细节损失；Tonemap 中间 RT/sRGB/Blit/FlipY 契约仍需引擎 main 单独修复。详见 `plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v7.md` |
+| E4.3 清晰度根因调查 | HDR/EXR 浮点导入节点完成，后处理节点开放 | RenderScale 0.67 是场景和角色同时变糊的直接原因；EXR/HDR Q8/Color4b 量化造成光照图白化和细节损失。引擎 `443a85ed3` 已让两张桃园光照图走 Float4，真实 D3D12 证据见 `evidence/replan/e4.3-hdr-float-20261129/`。Tonemap 中间 RT/sRGB/Blit/FlipY 契约仍需引擎 main 单独修复。详见 `plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v7.md` |
 
