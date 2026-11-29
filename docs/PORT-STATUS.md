@@ -135,3 +135,5 @@
 | V7 动画更新间隔守门 | 完成首个性能节点 | `evidence/replan/e6-animation-interval-guard/`，D3D12 实时 GameView，dynamic cache builds=0、hits=180 | CPU P95 31.541 ms，60 FPS 门禁仍开放 |
 
 V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9 终验。
+
+| V5 static registry partial rebuild | 完成首个真实编辑器节点 | `evidence/replan/e5-static-partial-registry-20261130/`，D3D12 178 draw / 96 instanced，`staticRegistryFullRebuilds=1`、`staticRegistryPartialRebuilds=1`、`staticInstanceUploadBytes=122112`，Frame Debugger 已显示 StaticBatch 源 GUID 列表 | V6 动态合批跨 Mesh 兼容性和 60 FPS 总门禁仍开放 |
