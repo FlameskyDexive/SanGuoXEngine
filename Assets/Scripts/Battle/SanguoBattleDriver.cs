@@ -45,6 +45,10 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     private SanguoAnimator? _animator;
     private bool _animatorBroken;
     private SanguoActorState _lastPlayed = SanguoActorState.Idle;
+    private bool _hasAppliedPosition;
+    private Float3 _lastAppliedPosition;
+    private bool _hasAppliedYaw;
+    private float _lastAppliedYawDegrees;
 
     public override void OnAddedToScene()
     {
@@ -61,16 +65,23 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     public void ApplyKernelPose()
     {
         if (Kernel == null) return;
+        Float3 position;
         if (UsePresentationFrame)
         {
             Float2 delta = Kernel.Position - PresentationKernelOrigin;
-            Transform.Position = PresentationOrigin
+            position = PresentationOrigin
                 + PresentationRight * delta.X
                 + PresentationForward * (delta.Y * PresentationDepthScale);
         }
         else
         {
-            Transform.Position = new Float3(Kernel.Position.X, BaseY, Kernel.Position.Y);
+            position = new Float3(Kernel.Position.X, BaseY, Kernel.Position.Y);
+        }
+        if (!_hasAppliedPosition || !_lastAppliedPosition.Equals(position))
+        {
+            Transform.Position = position;
+            _lastAppliedPosition = position;
+            _hasAppliedPosition = true;
         }
         // the model's forward: the battle kernel's +Y maps to the scene's -Z facing? no — the
         // kernel's facing IS the scene's XZ direction; the model faces -Z at identity, so the
@@ -79,7 +90,16 @@ public sealed class SanguoActorPresenter : MonoBehaviour
         if (Float2.Length(facing) > 1e-4f)
         {
             float yaw = MathF.Atan2(facing.X, facing.Y);        // kernel facing angle from +Z…
-            Transform.LocalEulerAngles = new Float3(0f, yaw * 180f / MathF.PI, 0f);
+            float yawDegrees = yaw * 180f / MathF.PI;
+            // Transform.LocalEulerAngles currently marks the hierarchy dirty on every setter,
+            // even when the value is unchanged. Presenters run every LateUpdate, so skip the
+            // setter when the kernel-facing yaw is stable and keep dynamic render caches valid.
+            if (!_hasAppliedYaw || MathF.Abs(MathF.IEEERemainder(yawDegrees - _lastAppliedYawDegrees, 360f)) > 0.01f)
+            {
+                Transform.LocalEulerAngles = new Float3(0f, yawDegrees, 0f);
+                _lastAppliedYawDegrees = yawDegrees;
+                _hasAppliedYaw = true;
+            }
         }
         if (Kernel.StateMachine.State != _lastPlayed) PlayState(Kernel.StateMachine.State, 0.1f);
     }

@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using SanGuoXEngine.Battle;
 using SanGuoXEngine.Data;
 
+using XEngine.Runtime;
+
 using Xunit;
 
 namespace SanGuoXEngine.Tests;
@@ -144,6 +146,24 @@ public sealed class SanguoBattleKernelTests
         Assert.Equal(1f, Float2.Length(motor.Facing), 2);           // still unit length
         motor.Tick(0.5f);
         Assert.Equal(-1f, motor.Facing.Y, 2);                       // fully facing -Y
+    }
+
+    [Fact]
+    public void Presenter_SkipsStableYawTransformWrites()
+    {
+        using var go = new GameObject("presenter-yaw-cache");
+        SanguoActorPresenter presenter = go.AddComponent<SanguoActorPresenter>();
+        presenter.Kernel = new SanguoFieldActor
+        {
+            Position = new Float2(2f, 3f),
+            Motor = new SanguoMotor { Facing = new Float2(1f, 0f) },
+        };
+
+        presenter.ApplyKernelPose();
+        ulong version = presenter.Transform.Version;
+        presenter.ApplyKernelPose();
+
+        Assert.Equal(version, presenter.Transform.Version);
     }
 
     // ---------------------------------------------------------------- level spawn plan

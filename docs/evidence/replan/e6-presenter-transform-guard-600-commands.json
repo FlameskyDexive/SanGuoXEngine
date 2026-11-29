@@ -1,0 +1,9 @@
+[
+  {"tool":"runtime_eval","args":{"code":"System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){manager=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");if(manager!=null)break;} return manager==null?\"manager-null\":manager.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"});"},"tag":"open","full":true},
+  {"delay":3},
+  {"tool":"runtime_playmode","args":{"action":"enter"},"tag":"play","full":true},
+  {"delay":28},
+  {"tool":"runtime_screenshot","tag":"shot","full":true},
+  {"tool":"runtime_stats","tag":"stats","full":true},
+  {"tool":"runtime_logs","args":{"minimumSeverity":"Normal"},"tag":"logs","full":true}
+]
