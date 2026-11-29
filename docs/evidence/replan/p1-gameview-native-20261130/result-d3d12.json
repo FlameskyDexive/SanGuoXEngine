@@ -1,0 +1,27 @@
+[
+  {
+    "tag": "open-and-resolution",
+    "ok": true,
+    "text": "{\"succeeded\":false,\"error\":\"TargetException: Non-static field requires a target.\"}"
+  },
+  {
+    "tag": "enter-play",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"play\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "steady",
+    "ok": true,
+    "text": "{\"frameTimeMs\":20.1852,\"colorPassMs\":0.3271,\"shadowPassMs\":0,\"postFxMs\":0.0005,\"gpuWaitMs\":5.794,\"drawCalls\":167,\"instancedDrawCalls\":88,\"batches\":165,\"triangles\":266124,\"vertices\":798372,\"renderablesCollected\":770,\"renderablesCulled\":548,\"renderablesDrawn\":222,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":13,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[19.3335,20.5012,20.9967,21.8764,19.257,20.1809,20.9762,21.0221,22.1154,22.0192,20.8309,20.0555,20.5537,21.6718,20.2024,21.1006,22.984,20.6578,20.4016,21.5372,20.6188,18.8904,19.0272,18.6803,19.0496,18.7394,19.2153,19.5493,19.1303,20.7496,18.676,18.51,18.6984,18.1148,19.0823,19.3539,19.3088,18.4869,20.615,19.7434,20.3253,19.7774,20.4532,18.9303,19.665,20.0299,19.0671,18.7644,18.4643,18.8948,19.0999,20.1531,20.8775,20.5935,23.7091,20.1744,19.8797,21.6746,22.4556,21.1827,20.7177,20.1096,20.1924,22.0136,20.4111,20.2412,20.0073,22.9197,20.9623,21.1402,22.0871,23.9187,22.4419,21.3805,20.2227,19.0369,19.6322,20.4109,22.5049,22.8821,22.5116,23.9787,20.4006,23.3221,24.1523,21.4122,23.201,21.1339,21.1377,20.3868,21.776,21.9121,22.391,24.6436,22.6174,20.6159,21.0498,21.4622,24.4369,19.9108,20.8885,20.1301,19.2829,19.3925,20.9808,20.7042,22.1957,20.442,19.7626,20.1429,20.6189,21.3493,21.6476,20.2272,20.2293,18.8711,19.8052,19.882,20.8956,20.1852],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":8.912917,\"gpuFrameId\":2134,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":108,\"uiRenderTargetBytes\":0,\"presentCount\":2135,\"presentWaitMs\":5.794,\"presentFps\":48,\"sustainedFps\":48.9410676880905,\"cpuFrameMs\":12.3254,\"managedMemoryBytes\":723140768,\"privateMemoryBytes\":2973294592,\"managedAllocatedBytes\":3213370152,\"cpuFrameTimeP50Ms\":20.441999435424805,\"cpuFrameTimeP95Ms\":23.322099685668945,\"lodRenderersHidden\":526,\"staticBatchGroups\":155,\"staticBatchInstances\":620,\"dynamicBatchGroups\":7,\"dynamicBatchInstances\":57,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":1,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":122112,\"dynamicCollectionCacheHits\":173,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":3.1565001010894775,\"staticRegistryMs\":0.023800000548362732,\"componentCollectMs\":2.5487000942230225,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.5315999984741211,\"skinnedCollectMs\":1.7145999670028687,\"particleCollectMs\":0.2500999867916107,\"skinningUpdateMs\":1.6205998659133911,\"boneTextureUploadMs\":0.009499999694526196,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false}"
+  },
+  {
+    "tag": "gameview",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261129-213912674.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exit\",\"resultType\":\"System.String\"}"
+  }
+]
