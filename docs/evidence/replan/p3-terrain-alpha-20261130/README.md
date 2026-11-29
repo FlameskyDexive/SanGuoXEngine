@@ -8,6 +8,8 @@ The imported terrain diffuse `Tex_HuangJin_ZhuoXian_Terrain_D.png` is RGBA 2048x
 
 The fix is in commit `f8a7109`. Non-alpha scene materials now write `_AlphaClip=0.0`. The two generated terrain materials were updated to the same value.
 
+A delayed runtime resource audit opened `TaoYuanBattle.scene`, waited 60 seconds, and found the three terrain renderers but no resident material resource in the isolated editor process. This is recorded in `runtime-material-audit-delayed.json` and remains an import/cache verification gap, not a visual pass.
+
 ## Tests
 
 - `py -3 -m pytest Tools -q` -> 121 passed.
