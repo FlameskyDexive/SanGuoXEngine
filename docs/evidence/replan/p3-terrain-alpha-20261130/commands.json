@@ -1,0 +1,7 @@
+[
+  {"tag":"configure","tool":"runtime_eval","full":true,"args":{"code":"System.Type t=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var x=a.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\"); if(x!=null){t=x;break;}} if(t==null)return \"type missing\"; var p=t.GetProperty(\"ActiveInstance\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Static)?.GetValue(null); if(p==null)return \"panel missing\"; var f=t.GetField(\"_resolutionIndex\",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance); if(f==null)return \"field missing\"; f.SetValue(p,7); t.GetMethod(\"RequestRender\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Instance)?.Invoke(p,null); return \"resolution=7 (1920x1080)\";"}},
+  {"delay":8},
+  {"tag":"stats","tool":"runtime_stats","full":true,"args":{}},
+  {"tag":"shot","tool":"runtime_screenshot","full":true,"args":{}},
+  {"tag":"exit","tool":"runtime_eval","full":true,"args":{"code":"XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exit\";"}}
+]
