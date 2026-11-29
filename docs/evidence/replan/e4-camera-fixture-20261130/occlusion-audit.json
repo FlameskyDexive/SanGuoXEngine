@@ -1,0 +1,249 @@
+{
+  "scene": "Assets/Scenes/GameScenes/C-ZhuoXian_TaoYuan.unity",
+  "fixture": "close-authored",
+  "camera": {
+    "position": [
+      38,
+      179,
+      470
+    ],
+    "rotation": [
+      0.0193731431,
+      0.111198388,
+      -0.00216812314,
+      0.993607044
+    ],
+    "target": [
+      55,
+      176,
+      545
+    ],
+    "fov": 50,
+    "width": 960,
+    "height": 540
+  },
+  "rayLength": 76.96102909914862,
+  "candidateOccluders": [
+    {
+      "path": "Root/StaticObject/Building/b_zx_fangzi03_01 (4)",
+      "mesh": null,
+      "depth": 82.805,
+      "lateralDistance": 2.385,
+      "position": [
+        57.6499634,
+        173.85,
+        550.309937
+      ]
+    },
+    {
+      "path": "Root/Hid_lod1/item/i_ly_mutong01_01 (4)",
+      "mesh": "i_ly_mutong01_01",
+      "depth": 85.358,
+      "lateralDistance": 2.86,
+      "position": [
+        59.01158,
+        173.88,
+        552.6225
+      ]
+    },
+    {
+      "path": "Root/Hid_lod0/item/i_zx_zhuxi02_01 (3)",
+      "mesh": "i_zx_zhuxi02_01",
+      "depth": 101.982,
+      "lateralDistance": 3.172,
+      "position": [
+        60.8399658,
+        171.874,
+        569.186035
+      ]
+    },
+    {
+      "path": "Root/StaticObject/Building/b_zx_mulangan01_01 (1)",
+      "mesh": "b_zx_mulangan01_01",
+      "depth": 66.937,
+      "lateralDistance": 3.378,
+      "position": [
+        55.10997,
+        174.02,
+        534.61
+      ]
+    },
+    {
+      "path": "Root/Hid_lod0/item/i_zx_zhuxi02_02 (4)",
+      "mesh": "i_zx_zhuxi02_02",
+      "depth": 98.468,
+      "lateralDistance": 3.457,
+      "position": [
+        60.234024,
+        171.747528,
+        565.712341
+      ]
+    },
+    {
+      "path": "Root/Hid_lod1/item/i_ly_mutong01_01 (3)",
+      "mesh": "i_ly_mutong01_01",
+      "depth": 83.922,
+      "lateralDistance": 3.562,
+      "position": [
+        59.489975,
+        173.88,
+        551.040039
+      ]
+    },
+    {
+      "path": "Root/StaticObject/Building/b_zx_mulangan01_01",
+      "mesh": "b_zx_mulangan01_01",
+      "depth": 68.552,
+      "lateralDistance": 3.711,
+      "position": [
+        50.2899628,
+        174.02,
+        537.36
+      ]
+    },
+    {
+      "path": "Root/Hid_lod0/item/i_xzcw_muban04_01 (7)",
+      "mesh": "i_xzcw_muban04_01",
+      "depth": 101.504,
+      "lateralDistance": 3.781,
+      "position": [
+        58.85797,
+        171.608,
+        569.135
+      ]
+    },
+    {
+      "path": "Root/wall/Cube (35)",
+      "mesh": "Cube",
+      "depth": 72.396,
+      "lateralDistance": 4.332,
+      "position": [
+        52.78,
+        172.02,
+        540.66
+      ]
+    },
+    {
+      "path": "Root/StaticObject/Building/b_zx_fangzi04_01 (4)",
+      "mesh": null,
+      "depth": 73.769,
+      "lateralDistance": 4.583,
+      "position": [
+        57.9554443,
+        173.530014,
+        540.955444
+      ]
+    },
+    {
+      "path": "Root/StaticObject/Building/b_zx_shitai02_01 (15)",
+      "mesh": "b_zx_shitai02_01",
+      "depth": 82.974,
+      "lateralDistance": 6.408,
+      "position": [
+        57.6499634,
+        169.52,
+        550.309937
+      ]
+    },
+    {
+      "path": "Root/Hid_lod0/item/i_zx_zhuxi02_01 (6)",
+      "mesh": "i_zx_zhuxi02_01",
+      "depth": 93.227,
+      "lateralDistance": 6.673,
+      "position": [
+        52.1049652,
+        175.834,
+        562.341064
+      ]
+    },
+    {
+      "path": "Root/Hid_lod1/plant/p_xz_guanmu01_01 (20)",
+      "mesh": null,
+      "depth": 64.929,
+      "lateralDistance": 6.748,
+      "position": [
+        49.5999756,
+        170.315,
+        533.65
+      ]
+    },
+    {
+      "path": "Root/StaticObject/Building/b_zx_mulangan01_01 (34)",
+      "mesh": "b_zx_mulangan01_01",
+      "depth": 70.558,
+      "lateralDistance": 6.914,
+      "position": [
+        50.1899719,
+        170.25,
+        539.290039
+      ]
+    },
+    {
+      "path": "Root/StaticObject/Building/b_zx_shitai03_01 (5)",
+      "mesh": "b_zx_shitai03_01",
+      "depth": 80.815,
+      "lateralDistance": 6.965,
+      "position": [
+        52.9099579,
+        169.55,
+        549.170044
+      ]
+    },
+    {
+      "path": "Root/StaticObject/Building/b_zx_shitai01_01 (17)",
+      "mesh": "b_zx_shitai01_01",
+      "depth": 73.294,
+      "lateralDistance": 7.302,
+      "position": [
+        57.6899719,
+        169.82,
+        540.38
+      ]
+    },
+    {
+      "path": "Root/Hid_lod1/plant/p_zx_grass01_03_Replaced_68",
+      "mesh": "p_xz_grass02_02",
+      "depth": 64.774,
+      "lateralDistance": 7.349,
+      "position": [
+        48.20996,
+        170.414017,
+        533.810059
+      ]
+    },
+    {
+      "path": "Root/Hid_lod1/plant/p_zx_grass01_03_Replaced_30",
+      "mesh": "p_xz_grass02_02",
+      "depth": 57.694,
+      "lateralDistance": 7.456,
+      "position": [
+        47.44792,
+        170.081,
+        526.704
+      ]
+    },
+    {
+      "path": "Root/wall/Cube (36)",
+      "mesh": "Cube",
+      "depth": 54.457,
+      "lateralDistance": 7.541,
+      "position": [
+        55.61,
+        172.02,
+        521.61
+      ]
+    },
+    {
+      "path": "Root/Hid_lod1/plant/p_zx_grass01_03_Replaced_81",
+      "mesh": "p_xz_grass02_02",
+      "depth": 61.125,
+      "lateralDistance": 7.937,
+      "position": [
+        46.92296,
+        170.182,
+        530.348
+      ]
+    }
+  ],
+  "hideObjects": []
+}
