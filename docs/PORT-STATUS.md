@@ -140,3 +140,9 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 
 | V7 编辑器 30 秒基线 | 完成长时间基线采样 | `evidence/replan/e7-editor-30s-20261130/`，D3D12 sustained FPS 40.003、CPU P95 27.283 ms、GPU 9.633 ms、present wait 8.267 ms | 60 FPS 门禁开放，继续处理 Editor Present/CPU 收集瓶颈 |
 
+
+## v9 新增清晰度节点（2026-11-30）
+
+| 节点 | 状态 | 证据 |
+|---|---|---|
+| P1 GameView 默认输出分辨率 | 完成首轮验收 | `evidence/replan/e8-gameview-hd-20261130/`，旧 Free Aspect 状态迁移到 HD 1280×720，真实 D3D12 GameView PNG 尺寸为 1280×720；60 FPS 和整体材质保真门禁仍开放 |
