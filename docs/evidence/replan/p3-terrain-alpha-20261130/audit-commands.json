@@ -1,0 +1,21 @@
+[
+  {
+    "tag": "open",
+    "args": {
+      "code": "System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");if(t!=null){manager=t;break;}} if(manager==null)return \"manager missing\"; manager.GetMethod(\"OpenScene\")?.Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"}); return \"opened\";"
+    },
+    "full": true,
+    "tool": "runtime_eval"
+  },
+  {
+    "delay": 60
+  },
+  {
+    "tag": "audit",
+    "args": {
+      "code": "System.Type manager = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies())\n{\n    var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");\n    if (type != null) { manager = type; break; }\n}\nif (manager == null) return \"manager missing\";\nmanager.GetMethod(\"OpenScene\")?.Invoke(null, new object[] { \"Scenes/TaoYuanBattle.scene\" });\nvar scene = XEngine.Runtime.Resources.Scene.Current;\nif (scene == null) return \"scene missing\";\nvar text = new System.Text.StringBuilder();\nforeach (var go in scene.AllObjects)\n{\n    if (go.Name != \"t_zxty_HeightPlane\" && go.Name != \"t_zxty_Terrain01\" && go.Name != \"t_zxty_Terrain02\") continue;\n    var renderer = go.GetComponent<XEngine.Runtime.MeshRenderer>();\n    text.Append(go.Name).Append(\" renderer=\").Append(renderer != null);\n    if (renderer != null)\n    {\n        foreach (var materialRef in renderer.Materials)\n        {\n            materialRef.EnsureLoaded();\n            var material = materialRef.Res;\n            text.Append(\" mat=\").Append(material?.Name);\n            if (material != null)\n            {\n                text.Append(\" alphaClip=\").Append(material._properties.GetFloat(\"_AlphaClip\"));\n            }\n        }\n    }\n    text.AppendLine();\n}\nreturn text.ToString();\n"
+    },
+    "full": true,
+    "tool": "runtime_eval"
+  }
+]
