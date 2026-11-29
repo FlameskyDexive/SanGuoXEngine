@@ -103,7 +103,7 @@
 
 按以下顺序排查并保留每一项的前后样本。
 
-1. GameView surface、相机 RT、最终 Blit、sRGB 转换、FlipY 和 PNG 回读尺寸一致。
+1. GameView surface、相机 RT、最终 Blit、sRGB 转换、FlipY 和 PNG 回读尺寸一致。默认编辑器基线固定为 1280×720，Full HD 只作为独立保真采样。
 2. `RenderScale`、动态分辨率、内部 RT 重建和窗口缩放没有二次降采样。
 3. 纹理实际导入尺寸、mip 数、mip bias、过滤、各向异性、法线格式和压缩可追溯。
 4. 角色与场景分别验证 mip 选择，近景不因为错误包围盒或错误 LOD 使用低级资源。
@@ -237,3 +237,4 @@ Set-Location D:\\Engine\\XEngine
 - 完整 42 个效果材质、音频事件、吕布胜负流程尚未完成。
 
 这些门禁保持开放，不能以“首个版本有截图”或“测试通过”代替完成定义。
+
