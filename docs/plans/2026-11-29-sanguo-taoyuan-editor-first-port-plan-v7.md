@@ -182,6 +182,12 @@
 - 默认战斗展示保留完整模拟，角色、阴影、HUD 和 VFX 的降级必须按距离和预算可解释。
 - 重复进入/退出 Play 后 private、managed live 和资源实例数不持续增长。
 
+**E6-A 当前状态（2026-11-30）**
+
+- 已收口动态 `MeshRenderer` 空材质缓存回归。场景中无材质槽的动态 MeshRenderer 不再每帧重复构建空代理，材质数量变化仍会通过签名使缓存失效。
+- Release `StaticBatchingTests` 12/12 通过。真实 D3D12 Play 样本中 `dynamicCollectionCacheBuilds=0`、`dynamicCollectionCacheHits=180`，静态批次和画面统计保持一致。证据在 `docs/evidence/replan/e6-dynamic-cache-empty-slots/`。
+- E6 的 60 FPS 门禁仍开放。下一项处理仅 Transform 变化时的动态代理更新和展示体/presenter 调度，不能把本节点的缓存收敛当作完整性能门禁通过。
+
 ### E7 战斗反馈、特效、音频和交互
 
 **工作**
