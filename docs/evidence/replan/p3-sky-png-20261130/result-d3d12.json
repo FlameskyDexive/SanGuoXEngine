@@ -1,0 +1,27 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"True\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "sky",
+    "ok": true,
+    "text": "{\"succeeded\":false,\"error\":\"(1,164): error CS1061: \\u0027PropertyState\\u0027 does not contain a definition for \\u0027Textures\\u0027 and no accessible extension method \\u0027Textures\\u0027 accepting a first argument of type \\u0027PropertyState\\u0027 could be found (are you missing a using directive or an assembly reference?)\"}"
+  },
+  {
+    "tag": "stats",
+    "ok": true,
+    "text": "{\"frameTimeMs\":21.7734,\"colorPassMs\":0.2682,\"shadowPassMs\":0,\"postFxMs\":0.00070000003,\"gpuWaitMs\":1.1651,\"drawCalls\":167,\"instancedDrawCalls\":88,\"batches\":165,\"triangles\":266124,\"vertices\":798372,\"renderablesCollected\":770,\"renderablesCulled\":548,\"renderablesDrawn\":222,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":13,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[20.5156,18.6135,22.6682,19.6296,19.2489,18.728,17.9621,19.3526,18.8348,18.6196,18.5829,18.8905,19.6185,21.4407,20.159,22.3456,18.9161,18.5364,19.5433,18.8082,18.1377,19.519,19.0659,19.3463,18.2977,21.078,22.5325,20.0598,19.1755,17.7537,18.1085,20.2094,21.0104,20.6824,21.4252,20.0702,20.9932,20.0196,21.9264,19.7956,23.875,22.3806,19.7979,19.8729,20.8838,21.3918,20.6523,20.2934,20.7383,21.5696,20.2933,24.474,24.2967,20.3106,20.8055,19.585,19.3796,20.0887,18.8873,19.0059,18.8319,19.8311,22.3661,24.6722,19.1159,18.1437,18.4915,18.9211,18.9018,19.489,17.9122,18.1237,18.1649,17.6902,18.0376,19.2332,20.454,18.4073,18.5597,17.8111,17.3898,18.0144,20.2272,19.4827,18.8977,17.7891,18.2538,18.7816,18.0878,20.1284,19.1023,18.9508,18.281,17.6305,21.7624,17.8786,17.4044,17.2123,19.7475,18.127,17.8909,18.2086,20.3522,19.0522,18.2312,17.6455,17.3678,18.7635,18.7137,19.9463,19.4122,20.2556,21.0039,20.9289,22.5152,210.1755,20.7652,20.3566,19.2567,21.7734],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":6.550104,\"gpuFrameId\":3190,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":108,\"uiRenderTargetBytes\":0,\"presentCount\":3191,\"presentWaitMs\":1.1651,\"presentFps\":42,\"sustainedFps\":30.8572009373875,\"cpuFrameMs\":29.092,\"managedMemoryBytes\":797047024,\"privateMemoryBytes\":3274637312,\"managedAllocatedBytes\":3015868424,\"cpuFrameTimeP50Ms\":19.35260009765625,\"cpuFrameTimeP95Ms\":22.532499313354492,\"lodRenderersHidden\":526,\"staticBatchGroups\":155,\"staticBatchInstances\":620,\"dynamicBatchGroups\":7,\"dynamicBatchInstances\":57,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":1,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":122112,\"dynamicCollectionCacheHits\":173,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":3.5741000175476074,\"staticRegistryMs\":0.03480000048875809,\"componentCollectMs\":2.8675999641418457,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.5906000137329102,\"skinnedCollectMs\":1.866300106048584,\"particleCollectMs\":0.24620001018047333,\"skinningUpdateMs\":1.752699851989746,\"boneTextureUploadMs\":0.010300000198185444,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false}"
+  },
+  {
+    "tag": "gameview",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261129-223143627.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exit\",\"resultType\":\"System.String\"}"
+  }
+]

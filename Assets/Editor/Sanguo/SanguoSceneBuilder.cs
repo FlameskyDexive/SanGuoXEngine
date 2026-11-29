@@ -39,6 +39,11 @@ public static class SanguoSceneBuilder
     private const string BuiltinQuad = "Environment/Builtin/Quad.mesh";
     private const string BuiltinCube = "Environment/Builtin/Cube.mesh";
     private const string BuiltinSphere = "Environment/Builtin/Sphere.mesh";
+    // The Unity scene uses the HDR asset as the custom reflection source, while the authored
+    // dusk panorama is the display sky. Keep those roles separate. Feeding the HDR reflection
+    // asset into the panorama shader flattens the GameView into a grey sky and loses the orange
+    // horizon even when the Cubemap/IBL path is valid.
+    private static readonly Guid SkyPanoramaTextureGuid = new("c6abe599-4cc5-4cd1-8b06-9d53dc4f679e");
     // The source panorama is linear HDR.  The editor Play path intentionally keeps the full
     // post stack optional for frame time, so the panorama needs its own low-cost display mapping.
     // This value is an authored scene setting, not a per-frame exposure adjustment.
@@ -69,7 +74,7 @@ public static class SanguoSceneBuilder
         List<string> warnings = new();
         Guid skyTextureGuid = Guid.Parse(manifest.GetProperty("sky")
             .GetProperty("customReflection").GetProperty("guid").GetString()!);
-        Guid skyMaterialGuid = WriteSkyMaterial(assetsPath, skyTextureGuid);
+        Guid skyMaterialGuid = WriteSkyMaterial(assetsPath, SkyPanoramaTextureGuid);
         Guid skyCubemapGuid = WriteSkyCubemap(assetsPath, skyTextureGuid);
         Dictionary<string, Guid> builtinMeshes = EnsureBuiltinMeshes(assetsPath, warnings);
         Scene nativeScene = BuildScene(scene, manifest, skyMaterialGuid, skyCubemapGuid, builtinMeshes, warnings);
@@ -108,7 +113,7 @@ public static class SanguoSceneBuilder
         List<string> warnings = new();
         Guid skyTextureGuid = Guid.Parse(manifest.GetProperty("sky")
             .GetProperty("customReflection").GetProperty("guid").GetString()!);
-        Guid skyMaterialGuid = WriteSkyMaterial(assetsPath, skyTextureGuid);
+        Guid skyMaterialGuid = WriteSkyMaterial(assetsPath, SkyPanoramaTextureGuid);
         Guid skyCubemapGuid = WriteSkyCubemap(assetsPath, skyTextureGuid);
 
         // Builtin Quad/Cube/Sphere meshes for the renderers whose Unity mesh lives in the engine's
