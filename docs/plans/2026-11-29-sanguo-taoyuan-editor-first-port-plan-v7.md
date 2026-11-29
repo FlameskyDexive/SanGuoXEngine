@@ -187,6 +187,7 @@
 - 已收口动态 `MeshRenderer` 空材质缓存回归。场景中无材质槽的动态 MeshRenderer 不再每帧重复构建空代理，材质数量变化仍会通过签名使缓存失效。
 - Release `StaticBatchingTests` 12/12 通过。真实 D3D12 Play 样本中 `dynamicCollectionCacheBuilds=0`、`dynamicCollectionCacheHits=180`，静态批次和画面统计保持一致。证据在 `docs/evidence/replan/e6-dynamic-cache-empty-slots/`。
 - E6 的 60 FPS 门禁仍开放。下一项处理仅 Transform 变化时的动态代理更新和展示体/presenter 调度，不能把本节点的缓存收敛当作完整性能门禁通过。
+- 已完成 presenter 姿态写入守门。位置和 yaw 不变时不再写根 Transform，600 帧 D3D12 探针记录 `dynamicCollectionCacheBuilds=0`、`dynamicCollectionCacheHits=180`，并保存了 `SanguoPerf` 分配与 Gen0 数据。证据在 `docs/evidence/replan/e6-presenter-transform-guard/`。本节点仍不关闭 60 FPS 门禁。
 
 ### E7 战斗反馈、特效、音频和交互
 
