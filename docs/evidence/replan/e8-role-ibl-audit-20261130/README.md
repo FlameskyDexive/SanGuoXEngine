@@ -28,3 +28,7 @@ Current D3D12 Play probe evidence reports `probe=True size=32`, `reflectionProbe
 - `gameview-role-showcase-ibl-d3d12.png` is a current 1280×720 D3D12 Play sample with `SANGUO_ROLE_SHOWCASE=1` and `SANGUO_EDITOR_POST=1`.
 - The same sample reports `reflectionProbeCount=1`, `ambientReflectionFallback=false`, 176 draw calls, 78 instanced draws, 25.25 ms GPU and 29.71 sustained FPS.
 - The cubemap path is active in the real GameView. Scene color grading and authored pose/camera composition still differ from the Unity reference and remain open under P3/P4.
+
+## Default quality role sample
+
+A second 1280×720 D3D12 sample without post FX keeps the authored dusk color closer to the existing scene baseline. It reports `ambientReflectionFallback=false`, 167 draws, 78 instanced draws, 8.95 ms GPU and 47.15 sustained FPS. The scene still has the known white-lightmap and camera-composition differences.
