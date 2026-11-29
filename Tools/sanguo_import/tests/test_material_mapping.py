@@ -61,6 +61,27 @@ def test_cubemap_binding_is_recorded_as_a_runtime_degradation():
         _Unity_SpecCube=texenv("cube-guid", texture_kind="Cubemap")))
 
     assert any("Cubemap GUID recorded" in note for note in mapped["notes"])
+    assert mapped["reflection"] == {
+        "source": "UnityMaterialCubemap",
+        "guid": "cube-guid",
+        "textureKind": "Cubemap",
+        "fallback": "SceneIBL",
+        "binding": "pending-engine-ibl",
+    }
+
+
+def test_reflection_metadata_is_explicit_for_non_cubemap_spec_cube():
+    mapped = material_mapping.map_material(material(
+        HERO, _MainTex=texenv("albedo"), _MetallicGlossMap=texenv("packed"),
+        _Unity_SpecCube=texenv("legacy-guid")))
+
+    assert mapped["reflection"] == {
+        "source": "UnityMaterialTexture",
+        "guid": None,
+        "textureKind": "Texture2D",
+        "fallback": "SceneIBL",
+        "binding": "pending-engine-ibl",
+    }
 
 
 def test_alpha_tested_material_keeps_unitys_cutoff():
