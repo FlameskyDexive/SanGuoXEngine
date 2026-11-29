@@ -1,0 +1,17 @@
+[
+  {
+    "tag": "open",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"True\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "probe",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"probe=False size=0; count=1 prepared=1 fallback=True\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "close",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"done\",\"resultType\":\"System.String\"}"
+  }
+]
