@@ -124,3 +124,14 @@
 
 | E2 角色清晰度与材质复验 | 完成首轮编辑器近景复验 | 五角色 D3D12 真实离屏捕获、Unity/XEngine 对照和像素指标见 `evidence/replan/e2-role-fidelity-20261129/`。资源绑定、蒙皮、mip/过滤无新错误；IBL、边缘光/假皮肤、头发多遍透明叠加仍是后续材质差异 |
 
+
+## v8 编辑器优先执行状态（2026-11-30）
+
+| 节点 | 状态 | 当前证据 | 开放门禁 |
+|---|---|---|---|
+| V2 角色 IBL 前置 | 完成元数据和引擎 fallback 首轮验收 | `evidence/replan/e2-cubemap-audit-20261130/`，实时 D3D12 `reflectionProbeCount=1`、`ambientReflectionFallback=true` | 26 个角色 Cubemap 的真实内容、头发多遍透明、假皮肤和边缘光仍需 Unity 对照 |
+| V4 桃园相机 fixture | 完成双后端首轮验收 | `evidence/replan/e4-camera-fixture-20261130/`，D3D12/Vulkan authored 与 open-road 四张 GameView 截图，`hideObjects=[]` | 角色、道路和门楼地标的 Unity 同帧像素对照仍开放 |
+| V5/V6 批次证据 | 完成统计校验工具 | `evidence/replan/batch-evidence-20261130/`，static/dynamic group、instance、cache 和 surface schema 已校验 | 引擎侧源 Renderer ID、局部 registry rebuild 和 Frame Debugger 追踪仍开放 |
+| V7 动画更新间隔守门 | 完成首个性能节点 | `evidence/replan/e6-animation-interval-guard/`，D3D12 实时 GameView，dynamic cache builds=0、hits=180 | CPU P95 31.541 ms，60 FPS 门禁仍开放 |
+
+V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9 终验。
