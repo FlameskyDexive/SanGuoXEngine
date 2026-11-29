@@ -1,6 +1,6 @@
 # SanGuoXEngine 移植进度
 
-- 计划：[`plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v7.md`](plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v7.md)（v7 编辑器 Play 优先；v6/v5 保留作历史索引）
+- 计划：[`plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v9.md`](plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v9.md)（v7 编辑器 Play 优先；v6/v5 保留作历史索引）
 - 纪律：一个节点 = 代码 + 测试 + Unity/XEngine 并排截图（`evidence/mN/`）→ commit（`[feat]sanguo port function + …`）→ push
 - 证据目录约定：`evidence/mN/<节点>.md` + 截图，分 `unity/` 与 `xengine/` 两侧
 - 仓库：私有的 `FlameskyDexive/SanGuoXEngine`，在 XEngine 仓库里登记为子模块 `SanGuoXEngine`
@@ -118,14 +118,14 @@
 
 | E4.1b 编辑器原生分辨率清晰度 | 完成 | evidence/replan/e4-editor-native-resolution-20261129，RenderScale 0.67→1.0，真实 GameView 角色区域梯度提升约 52%，捕获路径同步恢复原始分辨率 |
 
-| E4.3 清晰度根因调查 | HDR/EXR 浮点导入运行时验证完成，后处理和发布审计开放 | RenderScale 0.67 是场景和角色同时变糊的直接原因；EXR/HDR Q8/Color4b 量化造成光照图白化和细节损失。引擎 `443a85ed3` 已让两张桃园光照图走 Float4，真实 D3D12 证据见 `evidence/replan/e4.3-hdr-float-20261129/`。Tonemap 中间 RT/sRGB/Blit/FlipY 契约仍需引擎 main 单独修复。当前 Magick.NET-Q16-HDRI 14.13.0 仍有 NU1902/NU1903 审计告警，不能作为发布完成。详见 `plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v7.md` |
+| E4.3 清晰度根因调查 | HDR/EXR 浮点导入运行时验证完成，后处理和发布审计开放 | RenderScale 0.67 是场景和角色同时变糊的直接原因；EXR/HDR Q8/Color4b 量化造成光照图白化和细节损失。引擎 `443a85ed3` 已让两张桃园光照图走 Float4，真实 D3D12 证据见 `evidence/replan/e4.3-hdr-float-20261129/`。Tonemap 中间 RT/sRGB/Blit/FlipY 契约仍需引擎 main 单独修复。当前 Magick.NET-Q16-HDRI 14.13.0 仍有 NU1902/NU1903 审计告警，不能作为发布完成。详见 `plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v9.md` |
 
 | E3b 后处理输出契约 | 完成 | 引擎 `main` `807b9f3d4` 已收口 Tonemapper/Blit/sRGB/FlipY，D3D12 与 Vulkan 真实 GameView 证据见 `evidence/replan/e3b-tonemap-contract-20261129/`。颜色传输测试 5/5、行序测试 3/3、sRGB 采样测试 4/4。Magick.NET-Q16-HDRI 14.13.0 的 NU1902/NU1903 审计告警仍开放 |
 
 | E2 角色清晰度与材质复验 | 完成首轮编辑器近景复验 | 五角色 D3D12 真实离屏捕获、Unity/XEngine 对照和像素指标见 `evidence/replan/e2-role-fidelity-20261129/`。资源绑定、蒙皮、mip/过滤无新错误；IBL、边缘光/假皮肤、头发多遍透明叠加仍是后续材质差异 |
 
 
-## v8 编辑器优先执行状态（2026-11-30）
+## v9 编辑器优先执行状态（2026-11-30）
 
 | 节点 | 状态 | 当前证据 | 开放门禁 |
 |---|---|---|---|
@@ -139,3 +139,4 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | V5 static registry partial rebuild | 完成首个真实编辑器节点 | `evidence/replan/e5-static-partial-registry-20261130/`，D3D12 178 draw / 96 instanced，`staticRegistryFullRebuilds=1`、`staticRegistryPartialRebuilds=1`、`staticInstanceUploadBytes=122112`，Frame Debugger 已显示 StaticBatch 源 GUID 列表 | V6 动态合批跨 Mesh 兼容性和 60 FPS 总门禁仍开放 |
 
 | V7 编辑器 30 秒基线 | 完成长时间基线采样 | `evidence/replan/e7-editor-30s-20261130/`，D3D12 sustained FPS 40.003、CPU P95 27.283 ms、GPU 9.633 ms、present wait 8.267 ms | 60 FPS 门禁开放，继续处理 Editor Present/CPU 收集瓶颈 |
+
