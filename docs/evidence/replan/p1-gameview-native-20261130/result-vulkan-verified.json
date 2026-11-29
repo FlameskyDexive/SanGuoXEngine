@@ -1,0 +1,27 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"True\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "resolution",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"active=True index=9\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "steady",
+    "ok": true,
+    "text": "{\"frameTimeMs\":24.2025,\"colorPassMs\":0.2744,\"shadowPassMs\":0,\"postFxMs\":0.0005,\"gpuWaitMs\":11.1062,\"drawCalls\":167,\"instancedDrawCalls\":88,\"batches\":165,\"triangles\":266124,\"vertices\":798372,\"renderablesCollected\":770,\"renderablesCulled\":548,\"renderablesDrawn\":222,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":13,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[28.7058,29.469,26.0359,27.7372,29.9721,25.9853,28.7085,29.4828,30.487,28.6607,28.205,29.0854,25.7011,28.2522,29.5746,30.766,25.7205,27.9887,28.0652,26.6264,29.5353,33.4606,27.5255,26.0822,26.9442,26.1775,30.2358,27.8693,26.913,25.4055,29.6382,25.7954,29.1357,28.3381,24.4647,27.6888,26.8659,24.7695,27.6097,24.4717,27.8858,24.2537,26.7588,27.2706,24.4513,28.5998,24.8118,27.111,25.6566,26.3116,27.9108,24.8533,29.3642,29.3528,26.7547,29.4348,29.4893,28.162,29.0341,28.446,28.6996,25.1124,29.9764,30.7501,27.4038,28.4898,30.6417,30.8202,29.5802,25.9839,30.5464,27.2011,26.6483,26.6861,24.3786,24.78,24.7836,24.5172,22.4562,22.7075,23.6487,22.9637,25.1896,23.0817,24.4829,22.3244,23.1122,22.668,22.499,22.4849,24.92,24.4045,24.8946,22.5446,23.8638,25.0467,23.8825,22.5651,22.885,23.3945,22.8231,22.9354,24.3883,24.0166,23.6952,22.2769,23.9362,26.0431,22.2624,22.5814,24.7927,25.1289,25.1473,25.0223,24.255,24.9908,26.0361,205.1088,33.6224,24.2025],\"backendName\":\"Vulkan (Intel(R) Arc(TM) 140T GPU (32GB))\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":33.530884,\"gpuFrameId\":735,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":108,\"uiRenderTargetBytes\":0,\"presentCount\":736,\"presentWaitMs\":11.1062,\"presentFps\":34,\"sustainedFps\":26.050442755037484,\"cpuFrameMs\":12.4155,\"managedMemoryBytes\":731988704,\"privateMemoryBytes\":2068275200,\"managedAllocatedBytes\":2275128512,\"cpuFrameTimeP50Ms\":26.043100357055664,\"cpuFrameTimeP95Ms\":30.641700744628906,\"lodRenderersHidden\":526,\"staticBatchGroups\":155,\"staticBatchInstances\":620,\"dynamicBatchGroups\":7,\"dynamicBatchInstances\":57,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":1,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":122112,\"dynamicCollectionCacheHits\":173,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":3.6484999656677246,\"staticRegistryMs\":0.028200000524520874,\"componentCollectMs\":2.9402999877929688,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.6057000160217285,\"skinnedCollectMs\":1.953399896621704,\"particleCollectMs\":0.24230000376701355,\"skinningUpdateMs\":1.817699909210205,\"boneTextureUploadMs\":0.010400000028312206,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false}"
+  },
+  {
+    "tag": "gameview",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261129-214248000.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exit\",\"resultType\":\"System.String\"}"
+  }
+]
