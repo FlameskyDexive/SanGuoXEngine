@@ -1,0 +1,43 @@
+[
+  {
+    "waitCompile": 120
+  },
+  {
+    "tool": "runtime_eval",
+    "args": {
+      "code": "System.Type manager = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) { var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\"); if (type != null) { manager = type; break; } }\nif (manager == null) return \"EditorSceneManager not found.\";\nif (!(bool)manager.GetMethod(\"OpenScene\").Invoke(null, new object[] { \"Scenes/TaoYuanBattle.scene\" })) return \"OpenScene returned false.\";\nSystem.Type appType = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) { var type = assembly.GetType(\"XEngine.Editor.Core.EditorApplication\"); if (type != null) { appType = type; break; } }\nvar app = appType?.GetProperty(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\nif (app == null) return \"EditorApplication.Instance not found.\";\nappType.GetMethod(\"EnterPlayMode\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.Invoke(app, null);\nreturn \"entering play\";"
+    },
+    "tag": "enter"
+  },
+  {
+    "delay": 60
+  },
+  {
+    "tool": "runtime_eval",
+    "args": {
+      "code": "var scene = XEngine.Runtime.Resources.Scene.Current;\nif (scene == null) return \"scene=null\";\nXEngine.Runtime.Camera camera = null;\nforeach (var go in scene.AllObjects)\n    foreach (var component in go.GetComponents())\n        if (component is XEngine.Runtime.Camera c && go.Name == \"Battle Camera\") { camera = c; break; }\nif (camera == null) return \"camera missing\";\nstring root = XEngine.Editor.Projects.Project.Current.RootPath;\nstring output = System.IO.Path.Combine(root, \"docs/evidence/replan/v8-vfx-audit-20261130/capture-d3d12.png\");\nSystem.Type studio = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) { var t = assembly.GetType(\"SanGuoXEngine.Editor.SanguoCaptureStudio\"); if (t != null) { studio = t; break; } }\nif (studio == null) return \"studio missing\";\nvar method = studio.GetMethod(\"CaptureSceneFrame\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);\nmethod.Invoke(null, new object[] { camera, camera.Transform.Position, camera.Transform.Rotation, 960, 540, output });\nvar stats = XEngine.Runtime.Rendering.RenderStats.Last;\nreturn \"capture=\" + output + \" stats=\" + stats.DrawCalls + \"/\" + stats.Triangles + \" frame=\" + stats.FrameTimeMs;\n\n"
+    },
+    "tag": "capture",
+    "full": true
+  },
+  {
+    "tool": "runtime_stats",
+    "args": {},
+    "tag": "stats",
+    "full": true
+  },
+  {
+    "tool": "runtime_eval",
+    "args": {
+      "code": "var scene = XEngine.Runtime.Resources.Scene.Current;\nif (scene == null) return \"scene=null\";\nvar sb = new System.Text.StringBuilder();\nsb.Append(\"scene=\").Append(scene.Name).Append(\" playing=\").Append(XEngine.Runtime.Application.IsPlaying).Append('\\n');\nforeach (var go in scene.AllObjects)\n{\n    foreach (var component in go.GetComponents())\n    {\n        if (component is XEngine.Runtime.Camera camera && go.Name == \"Battle Camera\")\n        {\n            camera.UpdateRenderData();\n            sb.Append(\"camera=\").Append(go.Name)\n              .Append(\" renderScale=\").Append(camera.RenderScale)\n              .Append(\" pixel=\").Append(camera.PixelWidth).Append('x').Append(camera.PixelHeight)\n              .Append(\" rect=\").Append(camera.PixelRectWidth).Append('x').Append(camera.PixelRectHeight)\n              .Append(\" target=\").Append(camera.Target == null ? \"surface\" : camera.Target.Width + \"x\" + camera.Target.Height)\n              .Append(\" hdr=\").Append(camera.HDR).Append(\" effects=\").Append(camera.Effects.Count).Append('\\n');\n        }\n        if (component is XEngine.Runtime.SkinnedMeshRenderer skinned)\n        {\n            skinned.SharedMesh.EnsureLoaded();\n            sb.Append(\"skinned=\").Append(go.Name).Append(\" mesh=\").Append(skinned.SharedMesh.Res?.Name ?? \"null\").Append(\" verts=\").Append(skinned.SharedMesh.Res?.VertexCount ?? -1).Append('\\n');\n            for (int m = 0; m < skinned.Materials.Count; m++)\n            {\n                var mr = skinned.Materials[m]; mr.EnsureLoaded(); var mat = mr.Res;\n                sb.Append(\"  mat=\").Append(mat?.Name ?? \"null\");\n                if (mat != null)\n                {\n                    foreach (var name in mat._properties.EnumerateNames())\n                    {\n                        var tex = mat._properties.GetTextureRef(name);\n                        if (tex.IsExplicitNull) continue;\n                        tex.EnsureLoaded();\n                        sb.Append(' ').Append(name).Append('=').Append(tex.Res == null ? \"null\" : tex.Res.Width + \"x\" + tex.Res.Height + \"/\" + tex.Res.MinFilter + \"/\" + tex.Res.MagFilter + \"/mip=\" + tex.Res.IsMipmapped);\n                    }\n                }\n                sb.Append('\\n');\n            }\n        }\n    }\n}\nreturn sb.ToString();\n"
+    },
+    "tag": "dimensions",
+    "full": true
+  },
+  {
+    "tool": "runtime_logs",
+    "args": {},
+    "tag": "logs",
+    "full": true
+  }
+]
