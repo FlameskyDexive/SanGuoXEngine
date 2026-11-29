@@ -112,3 +112,5 @@
 | E8 出包 | 冻结 | `evidence/replan/v5/e8-packages/`
 
 
+
+| E7 editor budget4 | 完成首轮预算验证 | `evidence/replan/e7-editor-budget4/`，默认 Play 真实敌人 presenter 上限 8→4，保留 234 逻辑敌人；D3D12 p95 22.87 ms / sustained 54.78 FPS，60 FPS 门禁仍未通过 |

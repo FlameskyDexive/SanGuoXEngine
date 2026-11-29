@@ -192,7 +192,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     // useful initial views while the remaining actors stay fully simulated in the kernel. The
     // close role showcase opts into the larger budget while normal Play keeps the performance
     // budget small.
-    private const int DefaultMaxEnemyViewCount = 8;
+    private const int DefaultMaxEnemyViewCount = 4;
     private const int ShowcaseMaxEnemyViewCount = 20;
 
     private static readonly (string Name, Guid Prefab)[] HeroPrefabs =
