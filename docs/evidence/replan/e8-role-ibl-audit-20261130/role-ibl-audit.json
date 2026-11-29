@@ -1,0 +1,15 @@
+{
+  "node": "P2 role material IBL audit",
+  "sourceMaterialsWithUnitySpecCube": 26,
+  "materialImporterTextureKindPreserved": true,
+  "materialMappingTests": 20,
+  "engineStandardShaderReflectionSource": "global _SpecCube0/_SpecCube1",
+  "runtimeProbe": {
+    "reflectionProbeCount": 1,
+    "ambientReflectionFallback": true,
+    "effectiveCubemapBinding": false
+  },
+  "visualAcceptance": "unverified",
+  "blockingReason": "ReflectionProbe.RenderProbe allocates an empty cubemap and the engine does not capture the panorama or scene into a populated cubemap.",
+  "openParity": ["metallic IBL", "rim light", "fake skin", "hair multi-pass transparency"]
+}
