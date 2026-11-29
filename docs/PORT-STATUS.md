@@ -137,3 +137,5 @@
 V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9 终验。
 
 | V5 static registry partial rebuild | 完成首个真实编辑器节点 | `evidence/replan/e5-static-partial-registry-20261130/`，D3D12 178 draw / 96 instanced，`staticRegistryFullRebuilds=1`、`staticRegistryPartialRebuilds=1`、`staticInstanceUploadBytes=122112`，Frame Debugger 已显示 StaticBatch 源 GUID 列表 | V6 动态合批跨 Mesh 兼容性和 60 FPS 总门禁仍开放 |
+
+| V7 编辑器 30 秒基线 | 完成长时间基线采样 | `evidence/replan/e7-editor-30s-20261130/`，D3D12 sustained FPS 40.003、CPU P95 27.283 ms、GPU 9.633 ms、present wait 8.267 ms | 60 FPS 门禁开放，继续处理 Editor Present/CPU 收集瓶颈 |
