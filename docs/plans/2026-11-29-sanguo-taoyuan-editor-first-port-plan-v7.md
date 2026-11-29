@@ -120,6 +120,11 @@
 - 已完成五角色 D3D12 真实编辑器离屏近景复验，资源绑定、模型节点、蒙皮与 mip/过滤审计无新错误。证据在 `docs/evidence/replan/e2-role-fidelity-20261129/`。
 - 当前逐像素 MAE 为 0.023–0.045，XEngine 亮度比 Unity 低约 3%–15%。差异集中在 IBL、角色边缘光/假皮肤和头发多遍透明叠加，继续由后续角色材质节点处理。
 
+**E2-A 当前状态（2026-11-30）**
+
+- 已修复 Unity hero exporter 对 TexEnv 的 Cubemap 静默丢失。导出 JSON 记录 `textureKind=Cubemap`、Cubemap GUID 和独立 `cubemaps` 清单，mapper 对 `_Unity_SpecCube` 输出显式降级说明。Tools 测试 109/109、材质映射测试 12/12 通过。
+- 26/26 基础角色材质仍待引擎侧 IBL 绑定。当前 TaoYuanBattle 真实 D3D12 Play 没有 ReflectionProbe/Cubemap，角色反射、假皮肤、边缘光和头发多遍透明仍开放。证据在 `docs/evidence/replan/e2-cubemap-audit-20261130/`。
+
 ### E3 场景清晰度、光照图和环境材质
 
 **工作**
