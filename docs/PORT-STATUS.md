@@ -1,6 +1,6 @@
 # SanGuoXEngine 移植进度
 
-- 计划：[`plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan.md`](plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan.md)（v5 编辑器 Play 优先；旧计划保留作历史索引）
+- 计划：[`plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v6.md`](plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v6.md)（v6 编辑器 Play 优先；v5 保留作历史索引）
 - 纪律：一个节点 = 代码 + 测试 + Unity/XEngine 并排截图（`evidence/mN/`）→ commit（`[feat]sanguo port function + …`）→ push
 - 证据目录约定：`evidence/mN/<节点>.md` + 截图，分 `unity/` 与 `xengine/` 两侧
 - 仓库：私有的 `FlameskyDexive/SanGuoXEngine`，在 XEngine 仓库里登记为子模块 `SanGuoXEngine`
@@ -114,3 +114,4 @@
 
 
 | E7 editor budget4 | 完成首轮预算验证 | `evidence/replan/e7-editor-budget4/`，默认 Play 真实敌人 presenter 上限 8→4，保留 234 逻辑敌人；D3D12 p95 22.87 ms / sustained 54.78 FPS，60 FPS 门禁仍未通过 |
+
