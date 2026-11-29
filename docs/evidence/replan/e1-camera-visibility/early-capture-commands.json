@@ -1,0 +1,29 @@
+[
+  {
+    "tag": "enter",
+    "full": true,
+    "tool": "runtime_eval",
+    "args": {
+      "code": "System.Type manager = null; foreach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) { var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\"); if (type != null) { manager = type; break; } } if (manager == null) return \"manager missing\"; if (!(bool)manager.GetMethod(\"OpenScene\").Invoke(null, new object[] { \"Scenes/TaoYuanBattle.scene\" })) return \"open failed\"; System.Type gameViewPanel = null; foreach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) { var type = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\"); if (type != null) { gameViewPanel = type; break; } } gameViewPanel?.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.Invoke(null, null); var app = System.Type.GetType(\"XEngine.Editor.Core.EditorApplication, XEngine.Editor\"); var instance = app?.GetProperty(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null); app?.GetMethod(\"EnterPlayMode\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.Invoke(instance, null); return \"entered\";"
+    }
+  },
+  { "delay": 5 },
+  {
+    "tag": "stats",
+    "full": true,
+    "tool": "runtime_stats",
+    "args": {}
+  },
+  {
+    "tag": "screenshot",
+    "full": true,
+    "tool": "runtime_screenshot",
+    "args": { "path": "docs/evidence/replan/e1-camera-visibility/gameview-early-d3d12.png" }
+  },
+  {
+    "tag": "exit",
+    "full": true,
+    "tool": "runtime_eval",
+    "args": { "code": "XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exited\";" }
+  }
+]
