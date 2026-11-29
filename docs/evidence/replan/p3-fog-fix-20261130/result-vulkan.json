@@ -1,0 +1,27 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"True\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "fog",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"fogMode=Off fogLinear=False\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "steady",
+    "ok": true,
+    "text": "{\"frameTimeMs\":25.3394,\"colorPassMs\":0.2364,\"shadowPassMs\":0,\"postFxMs\":0.00040000002,\"gpuWaitMs\":12.177,\"drawCalls\":167,\"instancedDrawCalls\":88,\"batches\":165,\"triangles\":266124,\"vertices\":798372,\"renderablesCollected\":770,\"renderablesCulled\":548,\"renderablesDrawn\":222,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":13,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[23.6172,25.3994,24.7684,26.0674,27.1669,25.569,25.8404,23.6797,23.3102,25.5244,26.6923,25.2468,24.5025,23.9841,24.7063,26.7857,26.2709,27.6253,24.62,27.6129,25.8884,26.3483,25.6552,26.8446,27.7157,26.778,25.6526,25.4606,23.808,28.43,24.4308,25.1673,23.7124,25.497,23.3239,24.1189,23.8673,23.6597,24.5202,23.9272,23.9631,25.2036,23.6779,23.5175,23.9085,23.6125,23.7664,24.2373,23.0924,23.8031,23.1398,23.7716,24.1102,22.9257,25.3476,23.6191,23.2692,23.003,26.3693,24.0901,22.813,24.1158,23.4848,26.0799,25.9195,25.2264,24.5005,27.5722,26.4895,27.0695,25.7413,25.9224,26.8474,24.9273,25.4545,25.8995,25.2335,27.1588,26.571,29.2267,24.7905,27.5194,27.0169,28.6648,25.4139,28.4537,24.1688,23.5766,23.9412,23.6712,24.8856,24.3149,25.3785,23.7107,24.7139,23.9348,24.4563,23.9191,23.159,24.6625,22.7901,24.4026,23.4162,23.4537,24.1307,23.9529,23.7556,23.311,23.4146,24.1427,25.7086,23.7625,23.4767,23.675,24.4239,25.7576,24.6227,25.9797,23.5342,25.3394],\"backendName\":\"Vulkan (Intel(R) Arc(TM) 140T GPU (32GB))\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":22.676615,\"gpuFrameId\":975,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":108,\"uiRenderTargetBytes\":0,\"presentCount\":976,\"presentWaitMs\":12.177,\"presentFps\":35,\"sustainedFps\":23.78314349928815,\"cpuFrameMs\":12.1356,\"managedMemoryBytes\":657609336,\"privateMemoryBytes\":2070073344,\"managedAllocatedBytes\":2432246408,\"cpuFrameTimeP50Ms\":24.520200729370117,\"cpuFrameTimeP95Ms\":27.612899780273438,\"lodRenderersHidden\":526,\"staticBatchGroups\":155,\"staticBatchInstances\":620,\"dynamicBatchGroups\":7,\"dynamicBatchInstances\":57,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":1,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":122112,\"dynamicCollectionCacheHits\":173,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":3.3956000804901123,\"staticRegistryMs\":0.023499999195337296,\"componentCollectMs\":2.6038999557495117,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.7125999927520752,\"skinnedCollectMs\":1.7231998443603516,\"particleCollectMs\":0.23970000445842743,\"skinningUpdateMs\":1.6126999855041504,\"boneTextureUploadMs\":0.009999999776482582,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false}"
+  },
+  {
+    "tag": "gameview",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261129-220650815.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exit\",\"resultType\":\"System.String\"}"
+  }
+]
