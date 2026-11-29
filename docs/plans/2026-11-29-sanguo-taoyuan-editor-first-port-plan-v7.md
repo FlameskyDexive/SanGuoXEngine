@@ -124,6 +124,11 @@
 - 逐后端修复 Tonemapper 中间 RT、shader gamma、RT sRGB、最终 Blit 和 FlipY 的单一编码边界。Tonemapper、Bloom、LUT 和无后处理四种模式都要有截图。
 - 继续处理方向光照图、阴影遮罩、天空全景、SpeedTree 和环境材质。远景白化、绿偏、上下翻转必须有独立复现和关闭项。
 
+**E3b 当前状态（2026-11-29）**
+
+- 已完成并推送引擎节点 `807b9f3d4`。Tonemapper 使用硬件 sRGB LDR 中间目标，最终普通 UNORM GameView 目标由 Blit 显式编码一次，D3D12 HDR 行序和 Vulkan 回归已通过。
+- 真实证据：`docs/evidence/replan/e3b-tonemap-contract-20261129/`。D3D12/Vulkan 均为 `imageEffects=2`、`postFxSubmissions=2`，颜色传输、Paper、GameView capture 和行序测试全部通过。
+
 **门禁**
 
 - HDR/EXR 浮点数据单元测试验证高于 1.0 的值不被量化，普通颜色图仍保持旧格式和像素值。

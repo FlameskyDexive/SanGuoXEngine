@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "eval",
+    "ok": true,
+    "text": "{\"succeeded\":false,\"error\":\"(1,121): error CS0234: The type or namespace name \\u0027QualitySettings\\u0027 does not exist in the namespace \\u0027XEngine\\u0027 (are you missing an assembly reference?)\"}"
+  }
+]

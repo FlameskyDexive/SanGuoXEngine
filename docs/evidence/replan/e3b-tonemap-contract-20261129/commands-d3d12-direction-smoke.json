@@ -1,0 +1,23 @@
+[
+  {
+    "tool": "runtime_eval",
+    "tag": "enter",
+    "full": true,
+    "args": {
+      "code": "System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){manager=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\"); if(manager!=null) break;} if(manager==null) return \"manager missing\"; if(!(bool)manager.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"})) return \"open failed\"; System.Type panel=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){panel=a.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\"); if(panel!=null) break;} panel?.GetMethod(\"Open\",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)?.Invoke(null,null); var app=System.Type.GetType(\"XEngine.Editor.Core.EditorApplication, XEngine.Editor\"); var instance=app?.GetProperty(\"Instance\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)?.GetValue(null); app?.GetMethod(\"EnterPlayMode\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)?.Invoke(instance,null); return \"entered\";"
+    }
+  },
+  { "delay": 12 },
+  {
+    "tool": "runtime_screenshot",
+    "tag": "screenshot",
+    "full": true,
+    "args": { "path": "docs/evidence/replan/e3b-tonemap-contract-20261129/gameview-direction-smoke-d3d12.png" }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "exit",
+    "full": true,
+    "args": { "code": "XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exiting\";" }
+  }
+]

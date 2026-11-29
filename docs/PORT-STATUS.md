@@ -120,3 +120,5 @@
 
 | E4.3 清晰度根因调查 | HDR/EXR 浮点导入运行时验证完成，后处理和发布审计开放 | RenderScale 0.67 是场景和角色同时变糊的直接原因；EXR/HDR Q8/Color4b 量化造成光照图白化和细节损失。引擎 `443a85ed3` 已让两张桃园光照图走 Float4，真实 D3D12 证据见 `evidence/replan/e4.3-hdr-float-20261129/`。Tonemap 中间 RT/sRGB/Blit/FlipY 契约仍需引擎 main 单独修复。当前 Magick.NET-Q16-HDRI 14.13.0 仍有 NU1902/NU1903 审计告警，不能作为发布完成。详见 `plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v7.md` |
 
+| E3b 后处理输出契约 | 完成 | 引擎 `main` `807b9f3d4` 已收口 Tonemapper/Blit/sRGB/FlipY，D3D12 与 Vulkan 真实 GameView 证据见 `evidence/replan/e3b-tonemap-contract-20261129/`。颜色传输测试 5/5、行序测试 3/3、sRGB 采样测试 4/4。Magick.NET-Q16-HDRI 14.13.0 的 NU1902/NU1903 审计告警仍开放 |
+

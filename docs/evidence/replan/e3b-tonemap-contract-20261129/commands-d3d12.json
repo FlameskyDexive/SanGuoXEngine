@@ -1,0 +1,66 @@
+[
+  {
+    "args": {
+      "code": "XEngine.Runtime.Rendering.QualitySettings.ImageEffectsEnabled=true;// Opens TaoYuanBattle, makes GameView visible, and enters Play mode for baseline captures.\n\nSystem.Type manager = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");\n    if (type != null) { manager = type; break; }\n}\nif (manager == null) return \"EditorSceneManager not found.\";\nbool opened = (bool)manager.GetMethod(\"OpenScene\").Invoke(null, new object[] { \"Scenes/TaoYuanBattle.scene\" });\nif (!opened) return \"OpenScene returned false.\";\n\nSystem.Type gameViewPanel = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\");\n    if (type != null) { gameViewPanel = type; break; }\n}\nif (gameViewPanel == null) return \"GameViewPanel type not found.\";\nvar openMethod = gameViewPanel.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\nif (openMethod != null) openMethod.Invoke(null, null);\n\nSystem.Type app = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.Core.EditorApplication\");\n    if (type != null) { app = type; break; }\n}\nif (app == null) return \"EditorApplication not found.\";\nvar instance = app.GetProperty(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\nif (instance == null) return \"EditorApplication.Instance not found.\";\nXEngine.Runtime.Rendering.QualitySettings.ImageEffectsEnabled=true; var enter = app.GetMethod(\"EnterPlayMode\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);\nif (enter == null) return \"EnterPlayMode not found.\";\nenter.Invoke(instance, null);\nreturn \"entering TaoYuanBattle play mode\";\n"
+    },
+    "tag": "enter",
+    "full": true,
+    "tool": "runtime_eval"
+  },
+  {
+    "delay": 3
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "enable-effects",
+    "full": true,
+    "args": {
+      "code": "XEngine.Runtime.Rendering.QualitySettings.ImageEffectsEnabled=true; return XEngine.Runtime.Rendering.QualitySettings.ImageEffectsEnabled.ToString();"
+    }
+  },
+  {
+    "args": {
+      "code": "System.Type t=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){t=a.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\"); if(t!=null) break;} if(t==null) return \"GameViewPanel missing\"; var m=t.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static); m?.Invoke(null,null); return \"reopened\";"
+    },
+    "tag": "reopen",
+    "full": true,
+    "tool": "runtime_eval"
+  },
+  {
+    "delay": 12
+  },
+  {
+    "delay": 15
+  },
+  {
+    "args": {},
+    "tag": "stats_warm",
+    "full": true,
+    "tool": "runtime_stats"
+  },
+  {
+    "delay": 5
+  },
+  {
+    "args": {},
+    "tag": "stats_warm2",
+    "full": true,
+    "tool": "runtime_stats"
+  },
+  {
+    "args": {
+      "path": "docs/evidence/replan/e3b-tonemap-contract-20261129/gameview-tonemap-d3d12.png"
+    },
+    "tag": "screenshot",
+    "full": true,
+    "tool": "runtime_screenshot"
+  },
+  {
+    "args": {
+      "code": "XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exiting\";"
+    },
+    "tag": "exit",
+    "full": true,
+    "tool": "runtime_eval"
+  }
+]

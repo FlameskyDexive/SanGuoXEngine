@@ -1,0 +1,37 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"entering TaoYuanBattle play mode\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "enable-effects",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"True\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "reopen",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"reopened\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "stats_warm",
+    "ok": true,
+    "text": "{\"frameTimeMs\":32.4884,\"colorPassMs\":0.3363,\"shadowPassMs\":0,\"postFxMs\":0.0717,\"gpuWaitMs\":10.2736,\"drawCalls\":187,\"instancedDrawCalls\":96,\"batches\":176,\"triangles\":288466,\"vertices\":865398,\"renderablesCollected\":777,\"renderablesCulled\":539,\"renderablesDrawn\":238,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":2,\"imageEffectPasses\":2,\"commandBufferSubmissions\":34,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":2,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":2,\"blitPixels\":1197918,\"transientRenderTargetBytes\":13564412,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[32.7378,32.6467,31.6451,33.4372,34.4887,32.2878,34.5761,31.578102,33.2304,33.1908,34.6798,32.4715,33.1109,34.6467,37.3096,28.3756,33.3116,33.2321,33.9858,35.0292,31.6681,33.2054,33.8107,32.9995,38.1001,30.0324,31.9854,33.9881,32.7565,35.0561,31.205,35.0836,31.6635,34.3802,32.0325,34.5823,32.3573,33.8979,33.8002,32.4104,32.9967,33.2912,37.0459,29.9473,35.1306,31.0114,34.1698,33.0568,33.9933,32.9948,33.4877,33.2082,34.3023,36.555,35.7683,32.1817,35.4044,31.729702,32.8155,32.5522,31.2415,32.9573,32.6757,33.796,32.7558,34.8658,31.493702,32.6204,33.7356,35.1751,31.5772,32.8255,33.8638,33.639,32.6417,34.668,32.3943,35.4405,31.954002,33.3124,34.0956,35.6653,32.2417,36.035,33.443,34.9978,31.6596,34.0756,30.0214,32.0073,34.9461,34.5756,31.0779,34.9139,32.1946,33.26,33.2123,32.8915,33.6172,32.9119,33.0329,33.9585,32.7729,34.5398,33.1467,31.572302,35.0337,32.5697,33.3345,32.866,34.4738,32.5489,34.9255,36.7672,35.2813,31.838902,33.3988,32.7036,34.1761,32.4884],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":25.63349,\"gpuFrameId\":930,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":103,\"uiRenderTargetBytes\":0,\"presentCount\":931,\"presentWaitMs\":10.2736,\"presentFps\":30,\"sustainedFps\":29.78846033848898,\"cpuFrameMs\":21.749,\"managedMemoryBytes\":632525568,\"privateMemoryBytes\":3186688000,\"managedAllocatedBytes\":2389081528,\"cpuFrameTimeP50Ms\":33.21229934692383,\"cpuFrameTimeP95Ms\":35.7682991027832,\"lodRenderersHidden\":526,\"staticBatchGroups\":168,\"staticBatchInstances\":674,\"dynamicBatchGroups\":8,\"dynamicBatchInstances\":62,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"dynamicCollectionCacheHits\":66,\"dynamicCollectionCacheBuilds\":114,\"renderCollectMs\":3.884500026702881,\"staticRegistryMs\":0.025699999183416367,\"componentCollectMs\":3.2070999145507812,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.5771999955177307,\"skinnedCollectMs\":2.234999656677246,\"particleCollectMs\":0.2708999812602997,\"skinningUpdateMs\":2.0445001125335693,\"boneTextureUploadMs\":0.014800000004470348,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1}"
+  },
+  {
+    "tag": "stats_warm2",
+    "ok": true,
+    "text": "{\"frameTimeMs\":33.8062,\"colorPassMs\":0.2572,\"shadowPassMs\":0,\"postFxMs\":0.0572,\"gpuWaitMs\":6.1975,\"drawCalls\":187,\"instancedDrawCalls\":96,\"batches\":176,\"triangles\":288466,\"vertices\":865398,\"renderablesCollected\":777,\"renderablesCulled\":539,\"renderablesDrawn\":238,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":2,\"imageEffectPasses\":2,\"commandBufferSubmissions\":34,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":2,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":2,\"blitPixels\":1197918,\"transientRenderTargetBytes\":13564412,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[33.0026,33.125,33.0505,34.1232,33.1422,33.2786,33.6306,33.7673,32.5335,33.0851,33.3045,34.207,32.2978,33.5944,33.3742,35.1671,32.7264,31.8111,33.6303,33.6806,37.7882,33.397,34.211,32.392,32.4971,35.0539,31.0332,31.927898,31.332602,33.0643,33.4117,34.6218,32.4662,33.599,33.9241,32.2337,32.9564,35.6384,32.3959,32.4109,34.3102,32.534,33.5659,33.9561,32.7861,33.7964,33.1454,32.612,34.179,34.6564,38.1789,34.5145,29.8022,31.1584,33.2766,31.3651,34.5229,31.4903,34.7653,32.7843,33.5086,33.8875,32.3525,34.9108,32.4347,35.1321,31.817898,33.2669,33.5338,34.0119,31.868402,33.5201,33.4929,33.9935,32.2842,34.592,31.322502,37.826,32.0347,35.622,36.5239,31.2061,33.2115,35.0893,31.437597,35.243,29.1811,38.0242,33.7585,30.9099,31.6295,30.0466,33.7224,33.3066,32.5515,32.8878,33.4994,34.1994,32.6526,35.2316,32.762,33.0772,35.1801,31.3026,32.8859,33.5097,33.275,33.4267,34.0585,32.0926,37.088,36.2273,27.2748,33.0722,34.8878,32.4939,33.4134,32.7942,33.042,33.8062],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":20.934324,\"gpuFrameId\":1083,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":103,\"uiRenderTargetBytes\":0,\"presentCount\":1084,\"presentWaitMs\":6.1975,\"presentFps\":31,\"sustainedFps\":29.94785244907106,\"cpuFrameMs\":26.6681,\"managedMemoryBytes\":636393792,\"privateMemoryBytes\":3186794496,\"managedAllocatedBytes\":2487349224,\"cpuFrameTimeP50Ms\":33.27859878540039,\"cpuFrameTimeP95Ms\":36.227298736572266,\"lodRenderersHidden\":526,\"staticBatchGroups\":168,\"staticBatchInstances\":674,\"dynamicBatchGroups\":8,\"dynamicBatchInstances\":62,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"dynamicCollectionCacheHits\":66,\"dynamicCollectionCacheBuilds\":114,\"renderCollectMs\":3.408099889755249,\"staticRegistryMs\":0.026100000366568565,\"componentCollectMs\":2.603300094604492,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.7286999821662903,\"skinnedCollectMs\":1.6913000345230103,\"particleCollectMs\":0.2533000111579895,\"skinningUpdateMs\":1.5932000875473022,\"boneTextureUploadMs\":0.012600000016391277,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1}"
+  },
+  {
+    "tag": "screenshot",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261129-111522377.png\",\"width\":1091,\"height\":549}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exiting\",\"resultType\":\"System.String\"}"
+  }
+]
