@@ -1,6 +1,6 @@
 # SanGuoXEngine 移植进度
 
-- 计划：[`plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v6.md`](plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v6.md)（v6 编辑器 Play 优先；v5 保留作历史索引）
+- 计划：[`plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v7.md`](plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v7.md)（v7 编辑器 Play 优先；v6/v5 保留作历史索引）
 - 纪律：一个节点 = 代码 + 测试 + Unity/XEngine 并排截图（`evidence/mN/`）→ commit（`[feat]sanguo port function + …`）→ push
 - 证据目录约定：`evidence/mN/<节点>.md` + 截图，分 `unity/` 与 `xengine/` 两侧
 - 仓库：私有的 `FlameskyDexive/SanGuoXEngine`，在 XEngine 仓库里登记为子模块 `SanGuoXEngine`
@@ -117,4 +117,6 @@
 
 
 | E4.1b 编辑器原生分辨率清晰度 | 完成 | evidence/replan/e4-editor-native-resolution-20261129，RenderScale 0.67→1.0，真实 GameView 角色区域梯度提升约 52%，捕获路径同步恢复原始分辨率 |
+
+| E4.3 清晰度根因调查 | 已闭合根因，修复分两条引擎节点 | RenderScale 0.67 是场景和角色同时变糊的直接原因；EXR/HDR Q8/Color4b 量化造成光照图白化和细节损失；Tonemap 中间 RT/sRGB/Blit/FlipY 契约仍需引擎 main 单独修复。详见 `plans/2026-11-29-sanguo-taoyuan-editor-first-port-plan-v7.md` |
 
