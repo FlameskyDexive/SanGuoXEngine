@@ -22,8 +22,11 @@ def material(shader, **values):
     }
 
 
-def texenv(guid, scale=(1.0, 1.0), offset=(0.0, 0.0)):
-    return {"texture": guid, "scale": list(scale), "offset": list(offset)}
+def texenv(guid, scale=(1.0, 1.0), offset=(0.0, 0.0), texture_kind=None):
+    value = {"texture": guid, "scale": list(scale), "offset": list(offset)}
+    if texture_kind is not None:
+        value["textureKind"] = texture_kind
+    return value
 
 
 HERO = "Standards/S_Standard_Hero"
@@ -47,7 +50,17 @@ def test_body_material_maps_the_three_textures_and_disables_alpha_clipping():
     assert "_MainColor" not in mapped["properties"]      # a white _Color is the default
     assert mapped["properties"]["_Cull"] == 2
     assert mapped["emission"] is None
-    assert mapped["notes"] == ["per-material reflection cubemap replaced by the scene's image-based lighting"]
+    assert mapped["notes"] == [
+        "per-material reflection cubemap replaced by the scene's image-based lighting"
+    ]
+
+
+def test_cubemap_binding_is_recorded_as_a_runtime_degradation():
+    mapped = material_mapping.map_material(material(
+        HERO, _MainTex=texenv("albedo"), _MetallicGlossMap=texenv("packed"),
+        _Unity_SpecCube=texenv("cube-guid", texture_kind="Cubemap")))
+
+    assert any("Cubemap GUID recorded" in note for note in mapped["notes"])
 
 
 def test_alpha_tested_material_keeps_unitys_cutoff():

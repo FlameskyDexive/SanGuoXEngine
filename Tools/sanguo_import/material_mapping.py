@@ -132,8 +132,13 @@ def map_material(material):
         notes.append("flow-light layer is not reproduced")
     if float(props.get("_PassColor", 0.0) or 0.0) != 0.0:
         notes.append("dye recolouring is not reproduced")
+    spec_cube = props.get("_Unity_SpecCube")
     if _texture_guid(props, "_Unity_SpecCube"):
-        notes.append("per-material reflection cubemap replaced by the scene's image-based lighting")
+        if spec_cube.get("textureKind") == "Cubemap":
+            notes.append("per-material reflection cubemap replaced by the scene's image-based lighting "
+                         "(Unity Cubemap GUID recorded; runtime binding is not reproduced)")
+        else:
+            notes.append("per-material reflection cubemap replaced by the scene's image-based lighting")
 
     return {"shader": engine_shader, "properties": properties, "emission": emission, "notes": notes}
 

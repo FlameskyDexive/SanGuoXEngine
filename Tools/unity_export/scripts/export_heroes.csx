@@ -43,6 +43,8 @@ System.Collections.Generic.Dictionary<string, UnityEngine.Material> materials =
     new System.Collections.Generic.Dictionary<string, UnityEngine.Material>(System.StringComparer.OrdinalIgnoreCase);
 System.Collections.Generic.Dictionary<string, UnityEngine.Texture2D> textures =
     new System.Collections.Generic.Dictionary<string, UnityEngine.Texture2D>(System.StringComparer.Ordinal);
+System.Collections.Generic.Dictionary<string, UnityEngine.Cubemap> cubemaps =
+    new System.Collections.Generic.Dictionary<string, UnityEngine.Cubemap>(System.StringComparer.Ordinal);
 System.Collections.Generic.Dictionary<string, UnityEngine.Mesh> meshes =
     new System.Collections.Generic.Dictionary<string, UnityEngine.Mesh>(System.StringComparer.OrdinalIgnoreCase);
 
@@ -55,10 +57,12 @@ void CollectMaterial(UnityEngine.Material material) {
     int count = shader != null ? UnityEditor.ShaderUtil.GetPropertyCount(shader) : 0;
     for (int i = 0; i < count; i++) {
         if (UnityEditor.ShaderUtil.GetPropertyType(shader, i) != UnityEditor.ShaderUtil.ShaderPropertyType.TexEnv) continue;
-        UnityEngine.Texture2D texture = material.GetTexture(UnityEditor.ShaderUtil.GetPropertyName(shader, i)) as UnityEngine.Texture2D;
+        UnityEngine.Texture texture = material.GetTexture(UnityEditor.ShaderUtil.GetPropertyName(shader, i));
         if (texture == null) continue;
         string guid = UnityEditor.AssetDatabase.AssetPathToGUID(UnityEditor.AssetDatabase.GetAssetPath(texture));
-        if (guid.Length > 0) textures[guid] = texture;
+        if (guid.Length == 0) continue;
+        if (texture is UnityEngine.Texture2D texture2D) textures[guid] = texture2D;
+        else if (texture is UnityEngine.Cubemap cubemap) cubemaps[guid] = cubemap;
     }
 }
 void CollectMesh(UnityEngine.Mesh mesh) {
@@ -281,9 +285,10 @@ System.Func<UnityEngine.Material, object> MaterialJson = delegate(UnityEngine.Ma
                 case UnityEditor.ShaderUtil.ShaderPropertyType.Range: { value = material.GetFloat(name); break; }
                 case UnityEditor.ShaderUtil.ShaderPropertyType.Int: { value = material.GetInt(name); break; }
                 case UnityEditor.ShaderUtil.ShaderPropertyType.TexEnv: {
-                    UnityEngine.Texture2D texture = material.GetTexture(name) as UnityEngine.Texture2D;
+                    UnityEngine.Texture texture = material.GetTexture(name);
                     System.Collections.Generic.Dictionary<string, object> texEnv = new System.Collections.Generic.Dictionary<string, object>();
                     texEnv["texture"] = texture != null ? UnityEditor.AssetDatabase.AssetPathToGUID(UnityEditor.AssetDatabase.GetAssetPath(texture)) : null;
+                    texEnv["textureKind"] = texture == null ? null : texture is UnityEngine.Cubemap ? "Cubemap" : "Texture2D";
                     texEnv["scale"] = V2(material.GetTextureScale(name));
                     texEnv["offset"] = V2(material.GetTextureOffset(name));
                     value = texEnv;
@@ -350,6 +355,19 @@ document["heroes"] = heroList;
 document["models"] = modelDocs;
 document["materials"] = materialDocs;
 document["textures"] = textureDocs;
+System.Collections.Generic.Dictionary<string, object> cubemapDocs =
+    new System.Collections.Generic.Dictionary<string, object>();
+foreach (System.Collections.Generic.KeyValuePair<string, UnityEngine.Cubemap> pair in cubemaps) {
+    UnityEngine.Cubemap cubemap = pair.Value;
+    cubemapDocs[pair.Key] =
+        new System.Collections.Generic.Dictionary<string, object> {
+            { "name", cubemap.name },
+            { "path", UnityEditor.AssetDatabase.GetAssetPath(cubemap) },
+            { "width", cubemap.width },
+            { "format", cubemap.format.ToString() },
+        };
+}
+document["cubemaps"] = cubemapDocs;
 string exportDir = "__OUT_DIR__";
 System.IO.Directory.CreateDirectory(exportDir);
 System.IO.File.WriteAllText(System.IO.Path.Combine(exportDir, "heroes.json"), __J(document));
