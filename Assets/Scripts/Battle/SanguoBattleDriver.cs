@@ -49,6 +49,7 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     private Float3 _lastAppliedPosition;
     private bool _hasAppliedYaw;
     private float _lastAppliedYawDegrees;
+    private int _lastAnimationFrameInterval;
 
     public override void OnAddedToScene()
     {
@@ -109,7 +110,13 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     public void SetAnimationFrameInterval(int interval)
     {
         if (_animator == null || _animatorBroken) return;
-        try { _animator.Animator.UpdateFrameInterval = Math.Max(1, interval); }
+        int normalized = Math.Max(1, interval);
+        if (_lastAnimationFrameInterval == normalized) return;
+        try
+        {
+            _animator.Animator.UpdateFrameInterval = normalized;
+            _lastAnimationFrameInterval = normalized;
+        }
         catch (Exception) { _animatorBroken = true; }
     }
 
