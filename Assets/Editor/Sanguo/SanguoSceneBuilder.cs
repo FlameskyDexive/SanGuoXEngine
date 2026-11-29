@@ -147,6 +147,12 @@ public static class SanguoSceneBuilder
         nativeScene.Ambient.SkyColor = ReadColor(ambient);
         nativeScene.Ambient.GroundColor = ReadColor(ground);
 
+        // Unity's exported桃园 scene explicitly disables fog. XEngine's Scene default is
+        // ExponentialSquared, so leaving this field untouched makes the first 100 metres of
+        // the battle view wash out the rocks, bridge and skinned actors even though the source
+        // scene has no fog component enabled.
+        nativeScene.Fog.Mode = Scene.FogParams.FogMode.Off;
+
         // A real panorama-derived cubemap lets Standard consume the same dusk environment as
         // the sky instead of falling back to a flat ambient gradient for metallic characters.
         if (skyCubemapGuid != Guid.Empty)
