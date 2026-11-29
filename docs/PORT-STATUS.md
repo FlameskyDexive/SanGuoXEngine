@@ -163,5 +163,5 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P3 桃园雾设置迁移修复 | 完成当前源码双后端验收 | `evidence/replan/p3-fog-fix-20261130/`，D3D12/Vulkan 真实 GameView 均返回 `fogMode=Off`，PNG 1280×720；同步修正 Builder 与两份场景数据，提交 `fc107e5` | 光照图方向/阴影遮罩、材质高光、天空颜色、黑色缺失材质和 P7 60 FPS 仍开放 |
 | P3 天空显示纹理与 Cubemap 分离 | 完成当前源码 D3D12 验收 | `evidence/replan/p3-sky-png-20261130/`，显示天空切换到 `Tex_taoyuan_sky.png`，HDR 继续用于 Cubemap/IBL，`materialLoaded=true`、`ambientReflectionFallback=false`，提交 `8a1db27` | 黑色块状几何、光照图方向/阴影遮罩、材质高光和 P7 60 FPS 仍开放 |
 | P7 去雾后的编辑器 30 秒性能基线 | 完成基线采样，性能门禁未通过 | `evidence/replan/p7-perf-fogfix-20261130/`，D3D12 sustained 49.51 FPS、CPU P95 21.42 ms、GPU 6.97 ms、Present wait 7.52 ms | CPU P95 ≤16.6 ms、稳态 ≥60 FPS 仍开放，继续处理编辑器收集与 Present |
-| P8 战斗音频与 VFX 反馈闭环 | 完成当前源码编辑器验收 | `evidence/replan/p8-feedback-current-20261130/`，音频 `BattleLoopStarted=true`、命中 144、技能 cue 2；受击粒子 96、技能粒子 10；真实 GameView 与 runtime_stats 齐全，提交 `7bde67a` | Wwise bank 转码、完整 42 个效果材质、胜负/重新开始交互和 P7 60 FPS 仍开放 |
+| P8 战斗音频与 VFX 反馈闭环 | 音频/VFX 首轮完成，胜负/重开已实现待可见 GameView 复验 | `evidence/replan/p8-feedback-current-20261130/` 已验收音频与粒子；`evidence/replan/p8-outcome-restart-20261130/` 已实现 GameCanvas、胜负提示和 R 重开，编译与 52/52 C#、121 Python 通过 | Wwise bank 转码、完整 42 个效果材质、胜负/重新开始真实 GameView 截图和 P7 60 FPS 仍开放 |
 

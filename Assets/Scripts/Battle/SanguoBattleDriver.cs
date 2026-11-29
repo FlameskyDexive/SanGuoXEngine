@@ -12,6 +12,8 @@ using XEngine.Runtime;
 using XEngine.Runtime.ParticleSystem;
 using XEngine.Runtime.ParticleSystem.Modules;
 using XEngine.Runtime.Resources;
+using XEngine.Runtime.UI;
+using XEngine.Scribe;
 using XEngine.Vector;
 
 namespace SanGuoXEngine.Battle;
@@ -266,6 +268,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private ParticleSystemComponent? _hitParticles;
     private ParticleSystemComponent? _skillParticles;
     private SanguoAudioDirector? _audioDirector;
+    private readonly List<GameObject> _runtimeRoots = new();
+    private GameObject? _outcomeCanvas;
+    private Text? _outcomeText;
     private long _nextHudId;
     private int _enemyViewCount;
 
@@ -307,6 +312,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private bool _started;
     private bool _over;
     private bool _outcomeLogged;
+
+    private void TrackRuntimeRoot(GameObject root)
+    {
+        if (!_runtimeRoots.Contains(root)) _runtimeRoots.Add(root);
+    }
 
     public override void OnEnable()
     {
@@ -379,12 +389,15 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _hudManager.ChangeConfig(hudConfig);
         if (_hudManager.GameObject.Scene == null)
             Scene.Current!.Add(_hudManager.GameObject);
+        TrackRuntimeRoot(_hudManager.GameObject);
         CreateHitParticles();
         CreateSkillParticles();
         GameObject audioObject = new("Sanguo Audio");
         Scene.Current!.Add(audioObject);
+        TrackRuntimeRoot(audioObject);
         _audioDirector = audioObject.AddComponent<SanguoAudioDirector>();
         _audioDirector.StartBattleLoop();
+        CreateOutcomeUi();
 
         // the four playable heroes enter at the spawn marker
         List<SanguoMonsterValue> heroValues = [];
@@ -406,6 +419,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 continue;
             }
             Scene.Current!.Add(instance);
+            TrackRuntimeRoot(instance);
             instance.Transform.Position = new Float3(heroes[i].Position.X, 180f, heroes[i].Position.Y);
             BindPresenter(heroes[i], instance);
         }
@@ -426,6 +440,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         // keeps the display upright for the engine's +Z battle-forward convention.
         GameObject cameraGo = new("Battle Camera");
         Scene.Current!.Add(cameraGo);
+        TrackRuntimeRoot(cameraGo);
         cameraGo.Transform.Position = _hasPresentationFrame
             ? _presentationCameraPosition
             : new Float3(100f, 204f, 642f);
@@ -509,6 +524,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             int z = i / side;
             GameObject staticObject = new($"BatchProbe.Static.{i}") { IsStatic = true };
             scene.Add(staticObject);
+            TrackRuntimeRoot(staticObject);
             staticObject.Transform.Position = probeOrigin
                 + _presentationRight * (x * spacing)
                 + _presentationForward * (z * spacing);
@@ -526,6 +542,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             int z = i / side;
             GameObject dynamicObject = new($"BatchProbe.Dynamic.{i}");
             scene.Add(dynamicObject);
+            TrackRuntimeRoot(dynamicObject);
             dynamicObject.Transform.Position = probeOrigin + _presentationRight * (40f + x * spacing)
                 + _presentationForward * (z * spacing);
             dynamicObject.Transform.LocalScale = new Float3(2.5f, 2.5f, 2.5f);
@@ -567,6 +584,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         if (viewPrefab?.Instantiate() is GameObject enemyInstance)
         {
             Scene.Current!.Add(enemyInstance);
+            TrackRuntimeRoot(enemyInstance);
             enemyInstance.Name = actor.Name;
             enemyInstance.Transform.Position = new Float3(position.X, 180f, position.Y);
             ApplyEnemyModelVariant(enemyInstance, actor.ModelID);
@@ -595,6 +613,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
         go = new GameObject(actor.Name);
         Scene.Current!.Add(go);
+        TrackRuntimeRoot(go);
         MeshRenderer renderer = go.AddComponent<MeshRenderer>();
         // the monsters' real model prefabs are M7 scope; the battle cube asset (the scene
         // builder's builtin) stands in, tinted by camp
@@ -716,6 +735,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     {
         GameObject vfxObject = new("Battle Hit Particles");
         Scene.Current!.Add(vfxObject);
+        TrackRuntimeRoot(vfxObject);
         ParticleSystemComponent particles = vfxObject.AddComponent<ParticleSystemComponent>();
         particles.PlayOnEnable = false;
         particles.Looping = false;
@@ -737,6 +757,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     {
         GameObject vfxObject = new("Battle Skill Particles");
         Scene.Current!.Add(vfxObject);
+        TrackRuntimeRoot(vfxObject);
         ParticleSystemComponent particles = vfxObject.AddComponent<ParticleSystemComponent>();
         particles.PlayOnEnable = false;
         particles.Looping = false;
@@ -752,6 +773,103 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         particles.Emission.Radius = 0.12f;
         particles.Play();
         _skillParticles = particles;
+    }
+
+    private void CreateOutcomeUi()
+    {
+        GameObject canvasObject = new("Sanguo Outcome Canvas");
+        GameCanvas canvas = canvasObject.AddComponent<GameCanvas>();
+        canvas.UIScaleMode = ScaleMode.ScaleWithScreenSize;
+        canvas.ReferenceResolution = new XEngine.Vector.Float2(1280f, 720f);
+        canvas.MatchWidthOrHeight = 1f;
+
+        GameObject textObject = new("Sanguo Outcome Text");
+        textObject.SetParent(canvasObject, worldPositionStays: false);
+        RectTransform rect = textObject.EnsureRectTransform();
+        rect.AnchorMin = new XEngine.Vector.Float2(0.12f, 0.76f);
+        rect.AnchorMax = new XEngine.Vector.Float2(0.88f, 0.96f);
+        rect.SizeDelta = new XEngine.Vector.Float2(0f, 0f);
+        rect.AnchoredPosition = new XEngine.Vector.Float2(0f, 0f);
+        Text text = textObject.AddComponent<Text>();
+        text.TextValue = "战斗进行中  ·  J 攻击  K 闪避  R 重新开始";
+        text.TextColor = Color.White;
+        text.Quality = FontQuality.High;
+
+        Scene.Current!.Add(canvasObject);
+        TrackRuntimeRoot(canvasObject);
+        _outcomeCanvas = canvasObject;
+        _outcomeText = text;
+    }
+
+    private void ShowOutcome()
+    {
+        if (_outcomeText == null || _stage == null) return;
+        _outcomeText.TextValue = _stage.Won
+            ? "胜利  ·  按 R 重新开始"
+            : "战败  ·  按 R 重新开始";
+        _outcomeText.TextColor = _stage.Won
+            ? new Color(1f, 0.85f, 0.24f, 1f)
+            : new Color(1f, 0.35f, 0.3f, 1f);
+    }
+
+    private void RestartBattle()
+    {
+        Debug.Log("[SanguoBattle] restart requested");
+        Scene? scene = Scene.Current;
+        for (int i = _runtimeRoots.Count - 1; i >= 0; i--)
+        {
+            GameObject root = _runtimeRoots[i];
+            if (root.IsDisposed) continue;
+            if (root.Scene == scene) scene?.Remove(root);
+            root.Dispose();
+        }
+        _runtimeRoots.Clear();
+
+        foreach (Material variant in _enemyVariantMaterials.Values)
+            if (!variant.IsDisposed) variant.Dispose();
+        _enemyVariantMaterials.Clear();
+        _skills.Clear();
+        _callBullets.Clear();
+        _missiles.Clear();
+        _casts.Clear();
+        _presenters.Clear();
+        _presenterList.Clear();
+        _huds.Clear();
+        _hudBloodPercents.Clear();
+        _monsterModelsById.Clear();
+        _monsterModelScales.Clear();
+        _monsterDamageHeights.Clear();
+        _aiCooldowns.Clear();
+        _hitByBullet.Clear();
+        _liveBullets.Clear();
+        _finishedCasts.Clear();
+        _hitSetPool.Clear();
+
+        _stage = null;
+        _battleCamera = null;
+        _leader = null;
+        _audioDirector = null;
+        _hudManager = null;
+        _hitParticles = null;
+        _skillParticles = null;
+        _outcomeCanvas = null;
+        _outcomeText = null;
+        _nextHudId = 0;
+        _enemyViewCount = 0;
+        _hasPresentationFrame = false;
+        _battleTimeMs = 0f;
+        _fixedAccumulator = 0f;
+        _shakeRemaining = 0f;
+        _shakeDuration = 0f;
+        _shakeAmplitude = 0f;
+        _over = false;
+        _outcomeLogged = false;
+        _performanceProbeReported = false;
+        _performanceProbeWarmupFrames = 0;
+        _performanceProbeFrames = 0;
+        _performanceProbeFrameActive = false;
+        _hudUpdateStep = 0;
+        StartBattle();
     }
 
     private void EmitHitParticles(SanguoFieldActor actor)
@@ -808,6 +926,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 + ", heroes=" + (_stage?.Heroes.Count ?? -1));
         }
         _updateCount += 1;
+        if (_over && Input.Current.GetKeyDown(KeyCode.R))
+        {
+            RestartBattle();
+            return;
+        }
         if (_stage == null || _over) return;
         bool probeFrame = BeginPerformanceProbeFrame();
         if (probeFrame)
@@ -917,6 +1040,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             {
                 _outcomeLogged = true;
                 Debug.Log("[SanguoBattle] " + (_stage.Won ? "WIN" : "LOSE") + " at " + (_battleTimeMs / 1000f) + "s");
+                ShowOutcome();
             }
             return;
         }
