@@ -309,9 +309,11 @@ public sealed class SanguoBattleStage
                 SanguoFieldActor a = all[i];
                 SanguoFieldActor b = all[j];
                 Float2 offset = b.Position - a.Position;
-                float distance = Float2.Length(offset);
                 float minDistance = a.ShoveRadius + b.ShoveRadius;
-                if (distance >= minDistance) continue;
+                float minDistanceSquared = minDistance * minDistance;
+                float distanceSquared = Float2.LengthSquared(offset);
+                if (distanceSquared >= minDistanceSquared) continue;
+                float distance = MathF.Sqrt(distanceSquared);
                 if (distance < 1e-4f)
                 {
                     // exactly stacked: nudge along a stable pseudo-random direction
