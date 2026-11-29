@@ -20,3 +20,7 @@
 ## 未关闭门禁
 
 场景远景白化、角色近景材质和有效 IBL、编辑器 CPU/Present 瓶颈仍按 v9 P2、P3、P7 继续处理。本节点只关闭 GameView 的默认低尺寸输出问题。
+
+## Post-processing visual sample
+
+With `SANGUO_EDITOR_POST=1`, the same GameView fixture uses the HDR/Volume path. The PNG remains 1280×720 and the sample reports two image-effect passes, 28.07 ms GPU and 29.18 sustained FPS. This mode improves exposure separation but is a visual reference, not the editor performance baseline. The default editor path keeps post FX off until the CPU and Present budget closes.
