@@ -1,0 +1,19 @@
+[
+  {"tool":"runtime_eval","tag":"enter","full":true,"args":{"code":"System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");if(t!=null){manager=t;break;}} bool opened=(bool)manager.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"}); System.Type gv=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\");if(t!=null){gv=t;break;}} gv?.GetMethod(\"Open\",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)?.Invoke(null,null); System.Type app=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.Core.EditorApplication\");if(t!=null){app=t;break;}} var inst=app.GetProperty(\"Instance\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)?.GetValue(null); app.GetMethod(\"EnterPlayMode\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)?.Invoke(inst,null); return opened.ToString();"}},
+  {"delay":20},
+  {"tool":"runtime_stats","tag":"baseline","full":true,"args":{}},
+  {"tool":"runtime_eval","tag":"objects-baseline","full":true,"args":{"code":"var s=XEngine.Runtime.Resources.Scene.Current; int stat=0,dyn=0; foreach(var go in s.AllObjects){if(go.Name.StartsWith(\"BatchProbe.Static.\"))stat++; if(go.Name.StartsWith(\"BatchProbe.Dynamic.\"))dyn++;} return \"structure=\"+s.StructureVersion+\" static=\"+stat+\" dynamic=\"+dyn;"}},
+  {"tool":"runtime_eval","tag":"move-dynamic","full":true,"args":{"code":"var s=XEngine.Runtime.Resources.Scene.Current; foreach(var go in s.AllObjects) if(go.Name==\"BatchProbe.Dynamic.0\"){var p=go.Transform.Position; go.Transform.Position=p+new XEngine.Vector.Float3(3f,0f,0f); return \"dynamicMoved structure=\"+s.StructureVersion;} return \"dynamicMissing\";"}},
+  {"delay":3},
+  {"tool":"runtime_stats","tag":"dynamic-after","full":true,"args":{}},
+  {"tool":"runtime_eval","tag":"move-static","full":true,"args":{"code":"var s=XEngine.Runtime.Resources.Scene.Current; long before=s.StructureVersion; foreach(var go in s.AllObjects) if(go.Name==\"BatchProbe.Static.0\"){var p=go.Transform.Position; go.Transform.Position=p+new XEngine.Vector.Float3(3f,0f,0f); return \"staticMoved structure=\"+before+\"->\"+s.StructureVersion;} return \"staticMissing\";"}},
+  {"delay":3},
+  {"tool":"runtime_stats","tag":"static-after","full":true,"args":{}},
+  {"tool":"runtime_frame_debug","tag":"frame-debug-enable","full":true,"args":{"action":"enable"}},
+  {"delay":2},
+  {"tool":"runtime_frame_debug","tag":"frame-debug-status","full":true,"args":{"action":"status"}},
+  {"tool":"runtime_frame_debug","tag":"frame-debug-disable","full":true,"args":{"action":"disable"}},
+  {"tool":"runtime_eval","tag":"resume","full":true,"args":{"code":"XEngine.Runtime.Application.IsPaused=false; return \"resumed\";"}},
+  {"tool":"runtime_screenshot","tag":"gameview","full":true,"args":{"path":"docs/evidence/replan/p6-batching-verified-20261130/gameview-d3d12.png"}},
+  {"tool":"runtime_eval","tag":"exit","full":true,"args":{"code":"XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exit\";"}}
+]
