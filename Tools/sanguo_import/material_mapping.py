@@ -232,6 +232,12 @@ def map_scene_material(material):
     if alpha_test:
         properties["_AlphaClip"] = 1.0
         properties["_AlphaCutoff"] = float(props.get(cutoff_name, props.get("_Cutoff", 0.5)))
+    else:
+        # XEngine Standard enables alpha clipping by default for legacy material compatibility.
+        # Unity scene/terrain shaders leave clipping disabled on opaque surfaces, and terrain
+        # diffuse pages commonly carry a non-opaque alpha channel for authoring data.  Preserve
+        # the opaque contract explicitly or the renderer discards most of the terrain.
+        properties["_AlphaClip"] = 0.0
 
     main = _texture_guid(props, "_MainTex")
     if main:

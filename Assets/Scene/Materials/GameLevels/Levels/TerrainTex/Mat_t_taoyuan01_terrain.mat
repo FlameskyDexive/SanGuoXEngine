@@ -37,6 +37,10 @@
           "key": "_Cull",
           "value": 0F
         },
+        {
+          "key": "_AlphaClip",
+          "value": 0F
+        },
       ]
     },
     "_ints": {
