@@ -39,6 +39,10 @@ public static class SanguoSceneBuilder
     private const string BuiltinQuad = "Environment/Builtin/Quad.mesh";
     private const string BuiltinCube = "Environment/Builtin/Cube.mesh";
     private const string BuiltinSphere = "Environment/Builtin/Sphere.mesh";
+    // The source panorama is linear HDR.  The editor Play path intentionally keeps the full
+    // post stack optional for frame time, so the panorama needs its own low-cost display mapping.
+    // This value is an authored scene setting, not a per-frame exposure adjustment.
+    private const float SkyExposure = -1.25f;
 
     [MenuItem("Sanguo/Import/5 Generate Scene")]
     private static void MenuScene() => Debug.Log("[Sanguo] " + GenerateScene());
@@ -330,6 +334,8 @@ public static class SanguoSceneBuilder
             : throw new InvalidOperationException($"the sky shader is missing: {SkyShaderRelativePath}");
         Material material = new(shader) { Name = "SkyDusk" };
         material.SetTexture("_MainTex", new AssetRef<Texture2D>(skyTextureGuid));
+        material.SetColor("_Tint", Color.White);
+        material.SetFloat("_Exposure", SkyExposure);
 
         // WriteNative records the guid in the .meta, not on the asset object — the scene must
         // reference the same guid explicitly.
