@@ -150,4 +150,5 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P8 Wwise 事件表报告 | 完成解析节点，转码未完成 | `evidence/replan/e8-audio-report-20261130/`，真实 SoundbanksInfo.xml 解析 17,341 事件；解码器和 Vorbis 编码器未验证，不能宣称完整音频资产完成 |
 | P7 Shove/HUD 热路径优化 | 完成实现和真实 integration 复测，性能门禁未通过 | `evidence/replan/e9-perf-shove-hud-20261130/`，推挤先平方距离过滤，HUD 按 30Hz 更新，真实 D3D12 1280×720 37.73 FPS / GPU 6.64 ms；CPU P95 80.55 ms，60 FPS 门禁继续开放 |
 
-| P2 角色有效 IBL | 完成运行时 Cubemap 接入首轮验收 | `evidence/replan/e8-role-ibl-audit-20261130/`，天空全景生成 32px mipmapped Cubemap，运行时 `probe=True size=32`、`ambientReflectionFallback=false`；Unity/XEngine 同帧材质截图仍开放 |
+| P2 角色有效 IBL | 完成运行时 Cubemap 和 GameView 首轮验收 | `evidence/replan/e8-role-ibl-audit-20261130/`，天空全景生成 32px mipmapped Cubemap，真实角色展示图与运行时 `ambientReflectionFallback=false` 已验证；Unity/XEngine 同帧材质和色彩对照仍开放 |
+
