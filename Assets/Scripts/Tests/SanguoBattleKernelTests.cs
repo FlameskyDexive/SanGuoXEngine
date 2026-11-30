@@ -166,6 +166,19 @@ public sealed class SanguoBattleKernelTests
         Assert.Equal(version, presenter.Transform.Version);
     }
 
+    [Fact]
+    public void Presenter_ReducesFarPresentationCadence_WithoutChangingKernel()
+    {
+        using var go = new GameObject("presenter-cadence-cache");
+        SanguoActorPresenter presenter = go.AddComponent<SanguoActorPresenter>();
+
+        Assert.True(presenter.ShouldApplyPresentation(2));
+        Assert.False(presenter.ShouldApplyPresentation(2));
+        Assert.True(presenter.ShouldApplyPresentation(2));
+        Assert.True(presenter.ShouldApplyPresentation(1));
+        Assert.True(presenter.ShouldApplyPresentation(1));
+    }
+
     // ---------------------------------------------------------------- level spawn plan
 
     [Fact]
