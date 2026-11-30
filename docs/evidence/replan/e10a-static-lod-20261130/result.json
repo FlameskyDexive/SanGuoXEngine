@@ -1,0 +1,42 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"entering play mode\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "baseline",
+    "ok": true,
+    "text": "{\"frameTimeMs\":0,\"colorPassMs\":0,\"shadowPassMs\":0,\"postFxMs\":0,\"gpuWaitMs\":23.4292,\"drawCalls\":0,\"instancedDrawCalls\":0,\"batches\":0,\"triangles\":0,\"vertices\":0,\"renderablesCollected\":0,\"renderablesCulled\":0,\"renderablesDrawn\":0,\"cameras\":0,\"lights\":0,\"directionalLights\":0,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":0,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":0,\"colorPassSubmissions\":0,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":0,\"uiSubmissions\":0,\"clearOperations\":0,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":0,\"recentFrameTimesMs\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":95.18708,\"gpuFrameId\":419,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":85,\"uiRenderTargetBytes\":0,\"presentCount\":420,\"presentWaitMs\":23.4292,\"presentFps\":10,\"sustainedFps\":9.31630967255132,\"cpuFrameMs\":74.2277,\"managedMemoryBytes\":678230008,\"privateMemoryBytes\":2797735936,\"managedAllocatedBytes\":1706756552,\"cpuFrameTimeP50Ms\":0,\"cpuFrameTimeP95Ms\":0,\"lodRenderersHidden\":0,\"staticBatchGroups\":0,\"staticBatchInstances\":0,\"dynamicBatchGroups\":0,\"dynamicBatchInstances\":0,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":118,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":8205984,\"dynamicCollectionCacheHits\":0,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":0,\"staticRegistryMs\":0,\"componentCollectMs\":0,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0,\"skinnedCollectMs\":0,\"particleCollectMs\":0,\"skinningUpdateMs\":0,\"boneTextureUploadMs\":0,\"skinnedPaletteRows\":0,\"skinnedPaletteUploads\":0,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false}"
+  },
+  {
+    "tag": "force-lod0",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"i_ly_mutong01_01 (3) levels=2 forced=0\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "lod0",
+    "ok": true,
+    "text": "{\"frameTimeMs\":0,\"colorPassMs\":0,\"shadowPassMs\":0,\"postFxMs\":0,\"gpuWaitMs\":0.8976,\"drawCalls\":0,\"instancedDrawCalls\":0,\"batches\":0,\"triangles\":0,\"vertices\":0,\"renderablesCollected\":0,\"renderablesCulled\":0,\"renderablesDrawn\":0,\"cameras\":0,\"lights\":0,\"directionalLights\":0,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":0,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":0,\"colorPassSubmissions\":0,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":0,\"uiSubmissions\":0,\"clearOperations\":0,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":0,\"recentFrameTimesMs\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":78.267136,\"gpuFrameId\":444,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":85,\"uiRenderTargetBytes\":0,\"presentCount\":445,\"presentWaitMs\":0.8976,\"presentFps\":12,\"sustainedFps\":11.262449333378807,\"cpuFrameMs\":90.6496,\"managedMemoryBytes\":805734952,\"privateMemoryBytes\":2997825536,\"managedAllocatedBytes\":1839319336,\"cpuFrameTimeP50Ms\":0,\"cpuFrameTimeP95Ms\":0,\"lodRenderersHidden\":0,\"staticBatchGroups\":0,\"staticBatchInstances\":0,\"dynamicBatchGroups\":0,\"dynamicBatchInstances\":0,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":168,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":14443392,\"dynamicCollectionCacheHits\":0,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":0,\"staticRegistryMs\":0,\"componentCollectMs\":0,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0,\"skinnedCollectMs\":0,\"particleCollectMs\":0,\"skinningUpdateMs\":0,\"boneTextureUploadMs\":0,\"skinnedPaletteRows\":0,\"skinnedPaletteUploads\":0,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false}"
+  },
+  {
+    "tag": "force-lod1",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"i_ly_mutong01_01 (3) levels=2 forced=1\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "gameview",
+    "ok": true,
+    "text": "{\"width\":0,\"height\":0,\"error\":\"No active GameView panel or render target. Open a visible GameView panel first.\"}"
+  },
+  {
+    "tag": "lod1",
+    "ok": true,
+    "text": "{\"frameTimeMs\":0,\"colorPassMs\":0,\"shadowPassMs\":0,\"postFxMs\":0,\"gpuWaitMs\":18.0897,\"drawCalls\":0,\"instancedDrawCalls\":0,\"batches\":0,\"triangles\":0,\"vertices\":0,\"renderablesCollected\":0,\"renderablesCulled\":0,\"renderablesDrawn\":0,\"cameras\":0,\"lights\":0,\"directionalLights\":0,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":0,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":0,\"colorPassSubmissions\":0,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":0,\"uiSubmissions\":0,\"clearOperations\":0,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":0,\"recentFrameTimesMs\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":72.95396,\"gpuFrameId\":472,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":85,\"uiRenderTargetBytes\":0,\"presentCount\":473,\"presentWaitMs\":18.0897,\"presentFps\":13,\"sustainedFps\":12.344984788551626,\"cpuFrameMs\":59.2167,\"managedMemoryBytes\":808839504,\"privateMemoryBytes\":3061452800,\"managedAllocatedBytes\":1984453080,\"cpuFrameTimeP50Ms\":0,\"cpuFrameTimeP95Ms\":0,\"lodRenderersHidden\":0,\"staticBatchGroups\":0,\"staticBatchInstances\":0,\"dynamicBatchGroups\":0,\"dynamicBatchInstances\":0,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":224,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":21429504,\"dynamicCollectionCacheHits\":0,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":0,\"staticRegistryMs\":0,\"componentCollectMs\":0,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0,\"skinnedCollectMs\":0,\"particleCollectMs\":0,\"skinningUpdateMs\":0,\"boneTextureUploadMs\":0,\"skinnedPaletteRows\":0,\"skinnedPaletteUploads\":0,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exiting\",\"resultType\":\"System.String\"}"
+  }
+]

@@ -176,11 +176,9 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P2 GameView 输出和清晰度链 | 首轮通过，复验开放 | `evidence/replan/p1-gameview-native-20261130/` 与 `p1-gameview-display-chain-20261130/` | 需用当前源码复验 Mesh 修复后的四机位，并保留 native/整数 Point/auto-fit |
 | P3 角色模型、材质和 IBL | 首轮展示完成，材质对齐开放 | `evidence/replan/p2-role-showcase-current-20261130/` 与 `evidence/replan/e8-role-ibl-audit-20261130/` | Unity/XEngine 同帧材质、头发多遍透明、边缘光、假皮肤和 P7 性能 |
 | P4 桃园场景和颜色保真 | 进行中 | `evidence/replan/p3-sky-png-20261130/`、`p3-terrain-alpha-20261130/` | 光照图方向/阴影遮罩、岩体几何、LOD2、远景白化和地标 ROI |
-| P5 Static 运行时动态合批 | 行为契约通过，完整 Pass 等价性开放 | `evidence/replan/p6-batching-verified-20261130/`、`evidence/replan/e5-static-partial-registry-20261130/`、`evidence/replan/batch-contract-audit/` | Vulkan 同机位、阴影/深度/透明/拾取、源 Renderer 追踪和局部失效 |
+| P5 Static 运行时动态合批 | 行为契约通过，LOD 局部失效已由引擎节点验证，完整 Pass 等价性开放 | `evidence/replan/p6-batching-verified-20261130/`、`evidence/replan/e5-static-partial-registry-20261130/`、`evidence/replan/batch-contract-audit/`、`evidence/replan/e10a-static-lod-20261130/`；引擎 `e59863ddd` | Vulkan 同机位、阴影/深度/透明/拾取、源 Renderer 追踪和空间块缓存 |
 | P6 GPU Instancing 和动态合批 | 行为契约通过，跨后端回归开放 | `evidence/replan/p6-batching-verified-20261130/`、`evidence/replan/batch-contract-audit/report-p6-runtime.json` | InstanceCount、上传命令顺序、fallback、资源生命周期和 Vulkan |
-| P7 编辑器高帧率、战斗 CPU 和内存 | 未通过，瓶颈审计完成 | `evidence/replan/p7-perf-fogfix-20261130/`、`evidence/replan/e9-perf-shove-hud-20261130-stable/`、`evidence/replan/e10-editor-perf-audit-20261130/` | CPU P95 <= 16.6 ms、GPU <= 16.6 ms、稳态 FPS >= 60；下一节点为引擎 StaticBatchRegistry 提交短路 |
+| P7 编辑器高帧率、战斗 CPU 和内存 | 未通过，E10a 完成，瓶颈审计仍开放 | `evidence/replan/p7-perf-fogfix-20261130/`、`evidence/replan/e9-perf-shove-hud-20261130-stable/`、`evidence/replan/e10-editor-perf-audit-20261130/`、`evidence/replan/e10a-static-lod-20261130/` | CPU P95 <= 16.6 ms、GPU <= 16.6 ms、稳态 FPS >= 60；下一节点为 E10b 静态空间块/LOD 缓存与 E10c Present 采样 |
 | P8 战斗反馈、特效、音频和交互 | 首轮完成，终验开放 | `evidence/replan/p8-feedback-current-20261130/` 与 `p8-outcome-restart-20261130/` | 完整效果材质、Wwise 转码、胜负/重开真实 GameView |
 | P9 编辑器终验 | 未开始 | — | P1-P8 证据和三后端回归齐全 |
 | P10 出包解冻 | 冻结 | — | P9 完成后另立包体计划 |
-
-
