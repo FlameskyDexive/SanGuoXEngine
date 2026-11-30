@@ -32,10 +32,13 @@ if (camera == null || firstRole == null) return "Battle Camera or role presenter
 var cameraPosition = camera.Transform.Position;
 var rolePosition = firstRole.Transform.Position;
 float distance = XEngine.Vector.Float3.Distance(cameraPosition, rolePosition);
-int skinned = firstRole.GetComponentsInChildren<XEngine.Runtime.SkinnedMeshRenderer>(includeInactive: true).Count;
+int skinned = 0;
 int meshes = 0;
 foreach (var renderer in firstRole.GetComponentsInChildren<XEngine.Runtime.SkinnedMeshRenderer>(includeInactive: true))
+{
+    skinned++;
     if (renderer.Mesh.Res != null) meshes++;
+}
 
 var stats = XEngine.Runtime.Rendering.RenderStats.Last;
 return "fixture=" + (System.Environment.GetEnvironmentVariable("SANGUO_ROLE_FIXTURE") ?? "none")
