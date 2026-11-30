@@ -331,7 +331,8 @@ public static class SanguoSceneBuilder
                 continue;
             if (sub.Guid == derivedGuid
                 || string.Equals(sub.StableSourceId, meshName, StringComparison.Ordinal)
-                || string.Equals(sub.Name, meshName, StringComparison.Ordinal))
+                || string.Equals(sub.Name, meshName, StringComparison.Ordinal)
+                || sub.StableSourceId.StartsWith(meshName + "/", StringComparison.Ordinal))
                 return sub.Guid;
             meshSubAssets.Add(sub);
         }
