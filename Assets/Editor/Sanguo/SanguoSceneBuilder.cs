@@ -283,7 +283,8 @@ public static class SanguoSceneBuilder
                 warnings.Add($"mesh '{key}' has no manifest entry (SpeedTree .asset?) — renderer skipped: {path}");
                 return;
             }
-            meshGuid = AssetEntry.DeriveSubAssetGuid(Guid.Parse(fbxGuid), entry.GetProperty("meshName").GetString()!);
+            meshGuid = ResolveMeshGuid(entry.GetProperty("fbx").GetString()!, entry.GetProperty("meshName").GetString()!,
+                Guid.Parse(fbxGuid), path, warnings);
         }
 
         MeshRenderer renderer = go.AddComponent<MeshRenderer>();
@@ -309,6 +310,45 @@ public static class SanguoSceneBuilder
                     scaleOffset[2].GetSingle(), scaleOffset[3].GetSingle());
         }
         rendererByPath[path] = renderer;
+    }
+
+    private static Guid ResolveMeshGuid(string meshPath, string meshName, Guid fbxGuid,
+        string rendererPath, List<string> warnings)
+    {
+        Guid derivedGuid = AssetEntry.DeriveSubAssetGuid(fbxGuid, meshName);
+        EditorAssetBackend? backend = EditorAssetBackend.Instance;
+        string projectRelativePath = meshPath.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase)
+            ? meshPath["Assets/".Length..]
+            : meshPath;
+        AssetEntry? model = backend?.GetEntry(projectRelativePath);
+        if (model == null)
+            return derivedGuid;
+
+        List<SubAssetEntry> meshSubAssets = new();
+        foreach (SubAssetEntry sub in backend!.GetSubAssets(model.Guid))
+        {
+            if (sub.Type != typeof(Mesh))
+                continue;
+            if (sub.Guid == derivedGuid
+                || string.Equals(sub.StableSourceId, meshName, StringComparison.Ordinal)
+                || string.Equals(sub.Name, meshName, StringComparison.Ordinal))
+                return sub.Guid;
+            meshSubAssets.Add(sub);
+        }
+
+        // Older FBX imports can expose a single mesh with a binary-prefixed source id such as
+        // "S\x18...Geometry/slot0". There is no ambiguity when the parent contains one mesh, so
+        // use that actual imported GUID instead of leaving every scene renderer unresolved.
+        if (meshSubAssets.Count == 1)
+        {
+            SubAssetEntry sub = meshSubAssets[0];
+            warnings.Add($"mesh '{meshName}' resolved to sole imported sub-asset '{sub.Name}' for {rendererPath}");
+            return sub.Guid;
+        }
+
+        if (meshSubAssets.Count > 1)
+            warnings.Add($"mesh '{meshName}' has {meshSubAssets.Count} imported mesh sub-assets but no stable-name match: {rendererPath}");
+        return derivedGuid;
     }
 
     private static void CreateLight(JsonElement light, Dictionary<string, GameObject> nodeByPath)
