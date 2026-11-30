@@ -27,3 +27,18 @@ dotnet build SanGuoXEngine.Editor.csproj --nologo -v:minimal
 ```
 
 实时探针结果见 `probe-reimport.json`。该证据来自 D3D12 编辑器、当前源码分支和显式 `ReimportWithResult`。
+
+## 整合分支最终复验
+
+在 `sub/sanguo-demo-rebuild` 整合分支重新生成 TaoYuan 和 TaoYuanBattle 后，实时资源审计得到 `Mesh.Res=3256/3256`、`meshMissing=0`、`materialMissing=0`。岩体 83 个实例使用 `t_shanshi04_01/slot0` 的实际 GUID `3a1f01c3-403d-7e32-1eb2-8dc8c9a9f2c0`。
+
+- Python：109 passed
+- C#：52 passed
+- GameView：1280×720
+- 同次采样：441 draws、375 instanced draws、990 collected、204 culled、786 drawn
+- 性能仍未通过 P7，CPU P95 75.668 ms，GPU 56.48625 ms，Present wait 25.3342 ms
+- 截图：`gameview-after.png`
+- 命令：`gameview-commands.json`
+- 结果：`gameview-result.json`
+
+SpeedTree 资产仍有 16 个 manifest 缺失警告，作为独立场景保真节点处理。

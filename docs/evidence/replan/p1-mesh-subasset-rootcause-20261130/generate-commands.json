@@ -1,0 +1,21 @@
+[
+  {
+    "tool": "runtime_eval",
+    "args": {
+      "code": "// Runs SanguoSceneBuilder.GenerateScene inside the live editor (reflection: project types are not\n// referenceable by name from runtime_eval) and returns its summary.\n//\n//     py -3 Tools/xengine_live/mcp_live.py --wait-compile 300 --eval-file Tools/xengine_live/evals/generate_scene.cs\n//     XEngine.Editor --refresh-assets --project <root>      (imports the generated .scene / .mat / .mesh files)\n\nSystem.Type builder = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"SanGuoXEngine.Editor.SanguoSceneBuilder\");\n    if (type != null) { builder = type; break; }\n}\nif (builder == null) return \"SanguoSceneBuilder is not loaded: the Editor assembly did not compile.\";\nobject[] noArguments = new object[0];\ntry {\n    object result = builder.GetMethod(\"GenerateScene\").Invoke(null, noArguments);\n    return result == null ? \"(null)\" : result.ToString();\n} catch (System.Reflection.TargetInvocationException error) {\n    return \"FAILED: \" + (error.InnerException != null ? error.InnerException.ToString() : error.ToString());\n}\n"
+    },
+    "full": true,
+    "tag": "generate-scene"
+  },
+  {
+    "delay": 3
+  },
+  {
+    "tool": "runtime_eval",
+    "args": {
+      "code": "// Builds the battle scene variant (TaoYuan + SanguoBattleDriver) via reflection.\n\nSystem.Type builder = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"SanGuoXEngine.Editor.SanguoSceneBuilder\");\n    if (type != null) { builder = type; break; }\n}\nif (builder == null) return \"SanguoSceneBuilder is not loaded.\";\ntry {\n    object result = builder.GetMethod(\"GenerateBattleScene\").Invoke(null, null);\n    return result == null ? \"(null)\" : result.ToString();\n} catch (System.Reflection.TargetInvocationException error) {\n    return \"FAILED: \" + (error.InnerException != null ? error.InnerException.ToString() : error.ToString());\n}\n"
+    },
+    "full": true,
+    "tag": "generate-battle"
+  }
+]
