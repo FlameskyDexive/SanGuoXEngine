@@ -1,0 +1,11 @@
+{
+  "command": "py -3 Tools/sanguo_import/batch_contract.py docs/evidence/replan/p6-batching-verified-20261130/result-d3d12.json --out docs/evidence/replan/batch-contract-audit/report-p6.json",
+  "sourceCommit": "origin/sub/sanguo-demo-rebuild",
+  "sampleTags": ["baseline", "dynamic-after", "static-after"],
+  "result": "passed",
+  "notes": [
+    "dynamic-after kept draw and batch counters stable",
+    "static-after increased only staticRegistryPartialRebuilds",
+    "Frame Debugger reported StaticBatch source renderer IDs"
+  ]
+}
