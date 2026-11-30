@@ -286,6 +286,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private Float3 _presentationCameraPosition;
     private Quaternion _presentationCameraRotation = Quaternion.Identity;
     private bool _roleShowcase;
+    // Editor-only role inspection fixture.  The normal battle camera remains authored and is
+    // selected when this is empty; close/mid are deterministic camera distances around the first
+    // hero so texture sharpness and material lighting can be judged independently of the wide
+    // scene composition.
+    private RoleFixtureMode _roleFixture;
     private int MaxEnemyViewCount => _roleShowcase ? ShowcaseMaxEnemyViewCount : DefaultMaxEnemyViewCount;
     private float EnemyAnimationNearDistance => _roleShowcase ? 45f : 28f;
     private float _battleTimeMs;
@@ -318,6 +323,13 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         if (!_runtimeRoots.Contains(root)) _runtimeRoots.Add(root);
     }
 
+    private enum RoleFixtureMode
+    {
+        None,
+        Close,
+        Mid,
+    }
+
     public override void OnEnable()
     {
         if (_started) return;
@@ -329,6 +341,10 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     {
         _roleShowcase = Application.IsEditor
             && string.Equals(Environment.GetEnvironmentVariable("SANGUO_ROLE_SHOWCASE"), "1", StringComparison.Ordinal);
+        _roleFixture = Application.IsEditor
+            ? ParseRoleFixture(Environment.GetEnvironmentVariable("SANGUO_ROLE_FIXTURE"))
+            : RoleFixtureMode.None;
+        if (_roleFixture != RoleFixtureMode.None) _roleShowcase = true;
         _performanceProbe = Application.IsEditor
             && string.Equals(Environment.GetEnvironmentVariable("SANGUO_PERF_PROBE"), "1", StringComparison.Ordinal);
         SanguoSkillTable skills = Load<SanguoSkillTable>(SkillsGuid);
@@ -491,7 +507,27 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         while (_stage.SpawnNextGroup() != null) spawned++;
         Debug.Log("[SanguoBattle] stage ready: heroes " + heroes.Count + ", spawn groups " + spawned
             + ", enemies " + _stage.Enemies.Count);
+        if (_roleFixture != RoleFixtureMode.None)
+        {
+            Debug.Log("[SanguoRoleFixture] mode=" + RoleFixtureName(_roleFixture)
+                + " target=hero0 distance=" + RoleFixtureDistance(_roleFixture)
+                + " renderScale=" + _battleCamera?.RenderScale);
+        }
     }
+
+    private static RoleFixtureMode ParseRoleFixture(string? value)
+        => value?.Trim().ToLowerInvariant() switch
+        {
+            "close" => RoleFixtureMode.Close,
+            "mid" => RoleFixtureMode.Mid,
+            _ => RoleFixtureMode.None,
+        };
+
+    private static string RoleFixtureName(RoleFixtureMode mode)
+        => mode == RoleFixtureMode.Close ? "close" : mode == RoleFixtureMode.Mid ? "mid" : "none";
+
+    private static float RoleFixtureDistance(RoleFixtureMode mode)
+        => mode == RoleFixtureMode.Close ? 5.5f : 11f;
 
     /// <summary>
     /// Optional editor-only batching fixture. It deliberately uses one readable mesh and one
@@ -1343,6 +1379,29 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             ? _presentationRight * (MathF.Sin(_battleTimeMs * 0.19f) * _shakeAmplitude * shakeEnvelope)
                 + Float3.UnitY * (MathF.Cos(_battleTimeMs * 0.23f) * _shakeAmplitude * 0.55f * shakeEnvelope)
             : Float3.Zero;
+        if (_roleFixture != RoleFixtureMode.None && _hasPresentationFrame)
+        {
+            // Keep the fixture centered on the first hero in presentation space. The kernel still
+            // simulates the complete battle, but this opt-in camera removes the authored 75 m
+            // scene framing from role texture/material inspection. A close fixture puts a roughly
+            // two-metre role across most of a 720 px GameView; mid keeps the full silhouette and
+            // nearby lighting landmarks. Both paths use native render scale and place the actor
+            // inside the near LOD range; no global quality setting is changed by this fixture.
+            Float3 target = PresentationPosition(_leader.Position) + new Float3(0f, 1.05f, 0f);
+            float distance = RoleFixtureDistance(_roleFixture);
+            Float3 desiredPosition = target - _presentationForward * distance
+                + new Float3(0f, _roleFixture == RoleFixtureMode.Close ? 0.25f : 0.7f, 0f)
+                + shakeOffset;
+            Float3 position = _battleCamera.Transform.Position;
+            float blend = Math.Clamp(deltaTime * 12f, 0f, 1f);
+            _battleCamera.Transform.Position = position + (desiredPosition - position) * blend;
+            _battleCamera.Transform.LookAt(target, Float3.UnitY);
+            // XEngine's presentation image is vertically inverted relative to the authoring
+            // camera. Preserve the same roll correction used by the authored battle fixture.
+            _battleCamera.Transform.LocalRotation =
+                Quaternion.FromEuler(0f, 0f, 180f) * _battleCamera.Transform.LocalRotation;
+            return;
+        }
         if (_hasPresentationFrame)
         {
             Float3 target = PresentationPosition(_leader.Position);
