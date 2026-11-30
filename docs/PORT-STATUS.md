@@ -171,8 +171,8 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 
 | 节点 | 状态 | 当前证据 | 开放门禁 |
 |---|---|---|---|
-| P0 计划与资源完整性 | 进行中 | v11 计划已保存，待提交推送。首要审计为约 96 个 MeshRenderer 的 Mesh=null | 需完成资产刷新、FBX 子资产/GUID 链审计和四机位资源完整性表 |
-| P1 Mesh 子资产和模型清晰度 | 未开始 | 根因候选集中在 `t_shanshi04_01` 与少量 LOD2 | Mesh null 必须清零，岩体和 LOD2 真实 GameView 对照通过 |
+| P0 计划与资源完整性 | 完成 | `evidence/replan/p0-plan-baseline-20261130/`，真实 D3D12 Editor 资源审计与 1280×720 截图；修复前 Mesh.Res 成功 3160/3256 | 后续节点继续复用同一资源完整性审计 |
+| P1 Mesh 子资产和模型清晰度 | 完成 | `evidence/replan/p1-mesh-subasset-20261130/`、`p1-mesh-subasset-rootcause-20261130/`；SceneBuilder 与 legacy FBX 转换器已修复，Mesh.Res 3256/3256 | SpeedTree 16 个 manifest 缺失警告、其他 malformed LOD FBX 作为独立场景资产节点 |
 | P2 GameView 输出和清晰度链 | 首轮通过，复验开放 | `evidence/replan/p1-gameview-native-20261130/` 与 `p1-gameview-display-chain-20261130/` | 需用当前源码复验 Mesh 修复后的四机位，并保留 native/整数 Point/auto-fit |
 | P3 角色模型、材质和 IBL | 首轮展示完成，材质对齐开放 | `evidence/replan/p2-role-showcase-current-20261130/` 与 `evidence/replan/e8-role-ibl-audit-20261130/` | Unity/XEngine 同帧材质、头发多遍透明、边缘光、假皮肤和 P7 性能 |
 | P4 桃园场景和颜色保真 | 进行中 | `evidence/replan/p3-sky-png-20261130/`、`p3-terrain-alpha-20261130/` | 光照图方向/阴影遮罩、岩体几何、LOD2、远景白化和地标 ROI |
@@ -182,3 +182,4 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P8 战斗反馈、特效、音频和交互 | 首轮完成，终验开放 | `evidence/replan/p8-feedback-current-20261130/` 与 `p8-outcome-restart-20261130/` | 完整效果材质、Wwise 转码、胜负/重开真实 GameView |
 | P9 编辑器终验 | 未开始 | — | P1-P8 证据和三后端回归齐全 |
 | P10 出包解冻 | 冻结 | — | P9 完成后另立包体计划 |
+
