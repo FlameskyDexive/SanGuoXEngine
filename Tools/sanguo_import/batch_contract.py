@@ -31,6 +31,13 @@ STABLE_FIELDS = (
     "dynamicBatchInstances",
 )
 
+COUNTER_FIELDS = STABLE_FIELDS + (
+    "staticCollectionCacheHits",
+    "staticCollectionCacheBuilds",
+    "dynamicCollectionCacheHits",
+    "dynamicCollectionCacheBuilds",
+)
+
 
 def _number(sample: dict[str, Any], field: str) -> float | None:
     value = sample.get(_key(field))
@@ -57,6 +64,22 @@ def _stats_from_payload(payload: Any) -> dict[str, Any] | None:
     if mapping is None or "drawcalls" not in mapping or "surfacewidth" not in mapping:
         return None
     return mapping
+
+
+def _source_ids(event: dict[str, Any]) -> list[str]:
+    """Read source renderer IDs from structured fields or the legacy label."""
+
+    event = _mapping(event) or {}
+    for field in ("sourceIds", "sourceRendererIds", "sources"):
+        value = event.get(_key(field))
+        if isinstance(value, list):
+            return [str(item).strip() for item in value if str(item).strip()]
+        if isinstance(value, str):
+            return [item.strip() for item in value.split(",") if item.strip()]
+    label = str(event.get("label", ""))
+    if "sources=" not in label:
+        return []
+    return [item.strip() for item in label.split("sources=", 1)[1].split("]", 1)[0].split(",") if item.strip()]
 
 
 def load_contract(path: Path) -> dict[str, Any]:
@@ -144,6 +167,8 @@ def validate_contract(contract: dict[str, Any], require_frame_debug: bool = True
 
     frame_debug = contract.get("frameDebug", [])
     valid_frame_debug = False
+    tracked_events = 0
+    instanced_static_events = 0
     if isinstance(frame_debug, list):
         for capture in frame_debug:
             if capture.get("capturestale") is True:
@@ -156,10 +181,88 @@ def validate_contract(contract: dict[str, Any], require_frame_debug: bool = True
                     continue
                 label = str(event.get("label", ""))
                 if "DrawInstanced" in str(event.get("kind", "")) and "StaticBatch[" in label:
-                    valid_frame_debug = "sources=" in label and len(label.split("sources=", 1)[1]) > 0
+                    instanced_static_events += 1
+                    ids = _source_ids(event)
+                    if ids:
+                        tracked_events += 1
+                    else:
+                        errors.append("frame debugger StaticBatch event has no source renderer IDs")
+                    valid_frame_debug = bool(ids)
     if require_frame_debug and not valid_frame_debug:
         errors.append("frame debugger has no DrawInstanced StaticBatch event with source renderer IDs")
 
+    return errors
+
+
+def _backend_names(contract: dict[str, Any]) -> dict[str, str]:
+    names: dict[str, str] = {}
+    for tag, sample in contract.get("samples", {}).items():
+        value = sample.get(_key("backendName"))
+        if isinstance(value, str) and value.strip():
+            names[tag] = value.strip()
+    return names
+
+
+def _source_id_set(contract: dict[str, Any]) -> set[str]:
+    result: set[str] = set()
+    for capture in contract.get("frameDebug", []):
+        for event in capture.get("events", []):
+            if not isinstance(event, dict):
+                continue
+            if "StaticBatch[" not in str(event.get("label", "")):
+                continue
+            result.update(_source_ids(event))
+    return result
+
+
+def validate_cross_backend(contracts: dict[str, dict[str, Any]]) -> list[str]:
+    """Validate that D3D12/Vulkan reports expose the same contract semantics."""
+
+    errors: list[str] = []
+    if len(contracts) < 2:
+        return ["cross-backend validation needs at least two reports"]
+    backend_by_report: dict[str, str] = {}
+    for name, contract in contracts.items():
+        names = _backend_names(contract)
+        if not names:
+            errors.append(f"{name}: runtime_stats has no backendName")
+            continue
+        unique = sorted(set(names.values()))
+        if len(unique) != 1:
+            errors.append(f"{name}: runtime_stats mixes backends: {', '.join(unique)}")
+        backend_by_report[name] = unique[0]
+        errors.extend(f"{name}: {item}" for item in validate_contract(contract))
+    if len(set(backend_by_report.values())) < 2:
+        errors.append("cross-backend reports do not contain two distinct backendName values")
+
+    baseline_sizes: dict[str, tuple[int, int]] = {}
+    for name, contract in contracts.items():
+        sample = contract.get("samples", {}).get("baseline")
+        if not isinstance(sample, dict):
+            errors.append(f"{name}: missing baseline sample for cross-backend comparison")
+            continue
+        width = _number(sample, "surfaceWidth")
+        height = _number(sample, "surfaceHeight")
+        if width is None or height is None:
+            errors.append(f"{name}: baseline has no surface dimensions")
+            continue
+        baseline_sizes[name] = (int(width), int(height))
+    if baseline_sizes and len(set(baseline_sizes.values())) != 1:
+        errors.append("cross-backend baseline surface dimensions differ")
+
+    tags = set.intersection(*(set(contract.get("samples", {})) for contract in contracts.values()))
+    for tag in sorted(tags):
+        for name, contract in contracts.items():
+            sample = contract["samples"][tag]
+            missing = [field for field in COUNTER_FIELDS if _key(field) not in sample]
+            if missing:
+                errors.append(f"{name}/{tag}: missing counters: {', '.join(missing)}")
+    source_sets = {name: _source_id_set(contract) for name, contract in contracts.items()}
+    populated = [ids for ids in source_sets.values() if ids]
+    if len(populated) >= 2 and any(ids != populated[0] for ids in populated[1:]):
+        errors.append("cross-backend StaticBatch source renderer ID sets differ")
+    elif len(populated) < 2:
+        errors.append("cross-backend reports do not both contain StaticBatch source renderer IDs")
     return errors
 
 
@@ -179,14 +282,30 @@ def summarize_contract(path: Path, require_frame_debug: bool = True) -> dict[str
     }
 
 
+def summarize_cross_backend(paths: list[Path]) -> dict[str, Any]:
+    contracts = {path.stem: load_contract(path) for path in paths}
+    errors = validate_cross_backend(contracts)
+    return {
+        "schemaVersion": 2,
+        "reports": [str(path) for path in paths],
+        "backends": {name: _backend_names(contract) for name, contract in contracts.items()},
+        "sourceRendererIds": {name: sorted(_source_id_set(contract)) for name, contract in contracts.items()},
+        "crossBackendAcceptance": "passed" if not errors else "failed",
+        "errors": errors,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, help="mcp_live result JSON")
+    parser.add_argument("input", type=Path, nargs="+", help="mcp_live result JSON")
     parser.add_argument("--out", type=Path, help="write the contract report")
     parser.add_argument("--allow-missing-frame-debug", action="store_true")
     args = parser.parse_args(argv)
     try:
-        report = summarize_contract(args.input, require_frame_debug=not args.allow_missing_frame_debug)
+        if len(args.input) > 1:
+            report = summarize_cross_backend(args.input)
+        else:
+            report = summarize_contract(args.input[0], require_frame_debug=not args.allow_missing_frame_debug)
     except (OSError, json.JSONDecodeError, TypeError) as error:
         print(f"batch contract error: {error}", file=sys.stderr)
         return 2

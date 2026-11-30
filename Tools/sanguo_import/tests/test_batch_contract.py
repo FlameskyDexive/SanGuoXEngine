@@ -3,7 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from Tools.sanguo_import.batch_contract import load_contract, summarize_contract, validate_contract
+from Tools.sanguo_import.batch_contract import (
+    load_contract,
+    summarize_contract,
+    summarize_cross_backend,
+    validate_contract,
+)
 
 
 def stats(**overrides):
@@ -27,6 +32,7 @@ def stats(**overrides):
         "gpuFrameTimeMs": 9.0,
         "presentWaitMs": 3.9,
         "sustainedFps": 44.8,
+        "backendName": "Direct3D 12",
     }
     value.update(overrides)
     return value
@@ -82,3 +88,44 @@ def test_contract_rejects_missing_source_ids(tmp_path: Path):
     report = summarize_contract(source)
     assert report["contractAcceptance"] == "failed"
     assert any("source renderer IDs" in error for error in report["errors"])
+
+
+def test_cross_backend_requires_matching_surface_and_source_ids(tmp_path: Path):
+    d3d = tmp_path / "result-d3d12.json"
+    vulkan = tmp_path / "result-vulkan.json"
+    write_result(d3d)
+    write_result(vulkan)
+    payload = json.loads(vulkan.read_text(encoding="utf-8"))
+    for item in payload[:2]:
+        item["text"] = json.dumps(stats(backendName="Vulkan"))
+    payload[2]["text"] = json.dumps(stats(
+        backendName="Vulkan", staticRegistryPartialRebuilds=1,
+        staticInstanceUploadBytes=131520,
+    ))
+    vulkan.write_text(json.dumps(payload), encoding="utf-8")
+
+    report = summarize_cross_backend([d3d, vulkan])
+    assert report["crossBackendAcceptance"] == "passed"
+    assert report["backends"]["result-d3d12"]["baseline"] == "Direct3D 12"
+    assert report["backends"]["result-vulkan"]["baseline"] == "Vulkan"
+
+
+def test_cross_backend_rejects_surface_mismatch(tmp_path: Path):
+    d3d = tmp_path / "result-d3d12.json"
+    vulkan = tmp_path / "result-vulkan.json"
+    write_result(d3d)
+    write_result(vulkan)
+    payload = json.loads(vulkan.read_text(encoding="utf-8"))
+    for item in payload[:2]:
+        item["text"] = json.dumps(stats(
+            backendName="Vulkan", surfaceWidth=1280, surfaceHeight=720
+        ))
+    payload[2]["text"] = json.dumps(stats(
+        backendName="Vulkan", surfaceWidth=1280, surfaceHeight=720,
+        staticRegistryPartialRebuilds=1, staticInstanceUploadBytes=131520,
+    ))
+    vulkan.write_text(json.dumps(payload), encoding="utf-8")
+
+    report = summarize_cross_backend([d3d, vulkan])
+    assert report["crossBackendAcceptance"] == "failed"
+    assert any("surface dimensions differ" in error for error in report["errors"])
