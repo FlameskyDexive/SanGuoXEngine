@@ -16,7 +16,13 @@
 `role_fixture_state.cs`。必须在资源导入完成后再保存 PNG 和统计；导入风暴期间的截图只能作为
 诊断，不能关闭清晰度门禁。
 
-## 当前状态
+## 运行时证据
 
-源码和项目构建已验证；真实 GameView close/mid 截图、同帧 Unity 对照和角色纹理/过滤结论仍待
-运行时验收。现有 `SANGUO_ROLE_SHOWCASE=1` 的远景截图不能替代这个 fixture。
+当前源码在 D3D12 Editor Play 中完成了 close 和 mid 两次独立采样。两次采样均来自
+`TaoYuanBattle.scene` 的活动 GameView，内部 RT 为 1280×720，`RenderScale=1`，角色 Cubemap
+有效，`skinnedPaletteRows=46`。原始结果和 PNG 保存在本目录。
+
+- [close.png](close.png) 与 [close.json](close.json) 记录 5.5m 机位。首个英雄进入近景，角色贴图和金属高光可辨认。
+- [mid.png](mid.png) 与 [mid.json](mid.json) 记录 11m 机位。首个英雄保持完整轮廓并包含附近环境光照。
+
+这两个样本仍显示桃园场景的岩体面片、黑色背面和遮挡错误。该问题属于 P4 场景几何/材质保真门禁，角色 fixture 本身已经可重复运行。Unity 同帧材质像素对照、头发多遍透明和边缘光仍待后续材质节点。
