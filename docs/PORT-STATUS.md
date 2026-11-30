@@ -1,6 +1,6 @@
 # SanGuoXEngine 移植进度
 
-- 计划：[`plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v10.md`](plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v10.md)（当前执行基线；v9/v8/v7/v6/v5 保留作历史索引）
+- 计划：[`plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v11.md`](plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v11.md)（当前执行基线；v10/v9/v8/v7/v6/v5 保留作历史索引）
 - 纪律：一个节点 = 代码 + 测试 + Unity/XEngine 并排截图（`evidence/mN/`）→ commit（`[feat]sanguo port function + …`）→ push
 - 证据目录约定：`evidence/mN/<节点>.md` + 截图，分 `unity/` 与 `xengine/` 两侧
 - 仓库：私有的 `FlameskyDexive/SanGuoXEngine`，在 XEngine 仓库里登记为子模块 `SanGuoXEngine`
@@ -166,3 +166,19 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P7 去雾后的编辑器 30 秒性能基线 | 完成基线采样，性能门禁未通过 | `evidence/replan/p7-perf-fogfix-20261130/` 与 `evidence/replan/e9-perf-shove-hud-20261130-stable/`，D3D12 sustained 49.51 / 35.11 FPS、稳定采样 CPU P95 21.42 / 30.08 ms、GPU 6.97 / 6.92 ms | CPU P95 ≤16.6 ms、稳态 ≥60 FPS 仍开放，动态渲染收集和蒙皮仍是主瓶颈 |
 | P8 战斗音频与 VFX 反馈闭环 | 音频/VFX 首轮完成，胜负/重开已实现待可见 GameView 复验 | `evidence/replan/p8-feedback-current-20261130/` 已验收音频与粒子；`evidence/replan/p8-outcome-restart-20261130/` 已实现 GameCanvas、胜负提示和 R 重开，编译与 52/52 C#、121 Python 通过 | Wwise bank 转码、完整 42 个效果材质、胜负/重新开始真实 GameView 截图和 P7 60 FPS 仍开放 |
 
+
+## v11 当前执行状态（2026-11-30）
+
+| 节点 | 状态 | 当前证据 | 开放门禁 |
+|---|---|---|---|
+| P0 计划与资源完整性 | 进行中 | v11 计划已保存，待提交推送。首要审计为约 96 个 MeshRenderer 的 Mesh=null | 需完成资产刷新、FBX 子资产/GUID 链审计和四机位资源完整性表 |
+| P1 Mesh 子资产和模型清晰度 | 未开始 | 根因候选集中在 `t_shanshi04_01` 与少量 LOD2 | Mesh null 必须清零，岩体和 LOD2 真实 GameView 对照通过 |
+| P2 GameView 输出和清晰度链 | 首轮通过，复验开放 | `evidence/replan/p1-gameview-native-20261130/` 与 `p1-gameview-display-chain-20261130/` | 需用当前源码复验 Mesh 修复后的四机位，并保留 native/整数 Point/auto-fit |
+| P3 角色模型、材质和 IBL | 首轮展示完成，材质对齐开放 | `evidence/replan/p2-role-showcase-current-20261130/` 与 `evidence/replan/e8-role-ibl-audit-20261130/` | Unity/XEngine 同帧材质、头发多遍透明、边缘光、假皮肤和 P7 性能 |
+| P4 桃园场景和颜色保真 | 进行中 | `evidence/replan/p3-sky-png-20261130/`、`p3-terrain-alpha-20261130/` | 光照图方向/阴影遮罩、岩体几何、LOD2、远景白化和地标 ROI |
+| P5 Static 运行时动态合批 | 首轮通过，完整 Pass 等价性开放 | `evidence/replan/p6-batching-verified-20261130/` 与 `evidence/replan/e5-static-partial-registry-20261130/` | 跨后端、阴影/深度/透明/拾取、源 Renderer 追踪和局部失效 |
+| P6 GPU Instancing 和动态合批 | 首轮通过，跨后端回归开放 | `evidence/replan/p6-batching-verified-20261130/` | InstanceCount、上传命令顺序、fallback、资源生命周期和 Vulkan |
+| P7 编辑器高帧率、战斗 CPU 和内存 | 未通过 | `evidence/replan/p7-perf-fogfix-20261130/`、`evidence/replan/e9-perf-shove-hud-20261130-stable/` | CPU P95 <= 16.6 ms、GPU <= 16.6 ms、稳态 FPS >= 60、长时间无增长 |
+| P8 战斗反馈、特效、音频和交互 | 首轮完成，终验开放 | `evidence/replan/p8-feedback-current-20261130/` 与 `p8-outcome-restart-20261130/` | 完整效果材质、Wwise 转码、胜负/重开真实 GameView |
+| P9 编辑器终验 | 未开始 | — | P1-P8 证据和三后端回归齐全 |
+| P10 出包解冻 | 冻结 | — | P9 完成后另立包体计划 |
