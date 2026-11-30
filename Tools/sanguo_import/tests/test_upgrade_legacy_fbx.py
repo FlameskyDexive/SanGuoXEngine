@@ -180,6 +180,10 @@ def test_upgrade_writes_parseable_7400(tmp_path):
     assert model[1][2] in ("Mesh", b"Mesh")
     assert model[1][1].endswith(b"\x00\x01Model")
     assert geometry[1][1].endswith(b"\x00\x01Geometry")
+    # The Geometry name is serialized exactly once.  A nested S-property here
+    # makes the XEngine importer expose a malformed sub-asset name and breaks
+    # scene references derived from the FBX GUID plus mesh name.
+    assert geometry[1][1] == b"b_test\x00\x01Geometry"
 
     members = {child[0]: child for child in geometry[2]}
     assert members["Vertices"][1][0] == VERTICES         # decoded by the binary reader

@@ -509,6 +509,14 @@ def _geometry_node(object_id, mesh, geometry_name):
             *( [("UVIndex", [_int_array_property(mesh.triangle_uv_indices)], ())]
                if mesh.uv_indices is not None else [] ),           # absent = Direct mapping
         ]),
+        # The legacy source has one material slot. Emitting this layer keeps
+        # Clay's submesh identity equal to the authored mesh name instead of
+        # inventing a `/slot0` suffix for an unassigned geometry.
+        ("LayerElementMaterial", (), [
+            ("MappingInformationType", [_string_property("AllSame")], ()),
+            ("ReferenceInformationType", [_string_property("IndexToDirect")], ()),
+            ("Materials", [_int_array_property([0])], ()),
+        ]),
         ("Layer", (), [
             ("LayerElement", [_int_array_property([0]), _int_array_property([2])], ()),
             ("LayerElement", [_int_array_property([1]), _int_array_property([6])], ()),
@@ -524,7 +532,12 @@ def write_7400(path, mesh):
     file stays free of raw null bytes."""
     name_sep = bytes([0, 1])
     model_name = _string_property(mesh.name.encode("latin1") + name_sep + b"Model")
-    geometry_name = _string_property(mesh.name.encode("latin1") + name_sep + b"Geometry")
+    # Keep the Geometry name as raw bytes here.  _geometry_node serializes the
+    # name property itself.  Passing an already serialized S-property caused
+    # the legacy rock FBX to contain a nested `S<length>` prefix, so the model
+    # importer exposed a malformed sub-asset name and the scene's derived
+    # mesh GUID could not resolve at runtime.
+    geometry_name = mesh.name.encode("latin1") + name_sep + b"Geometry"
     out = bytearray(HEADER)
     _append_node(out, "FBXHeaderExtension", (), [
         ("FBXHeaderVersion", [_int_array_property([1003])], ()),

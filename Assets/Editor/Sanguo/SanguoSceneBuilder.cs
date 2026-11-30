@@ -256,6 +256,13 @@ public static class SanguoSceneBuilder
                 return;
             }
             meshGuid = AssetEntry.DeriveSubAssetGuid(Guid.Parse(fbxGuid), entry.GetProperty("meshName").GetString()!);
+            // Some legacy FBX files are upgraded to a single material slot by
+            // the offline converter. Clay preserves that slot in the imported
+            // stable source id (for example `t_shanshi04_01/slot0`) while the
+            // Unity export only contains the authored mesh name. Resolve the
+            // actual imported Mesh sub-asset when it is available so scene
+            // references do not silently point at an unloaded GUID.
+            meshGuid = ResolveImportedMeshGuid(meshPath, entry.GetProperty("meshName").GetString()!, meshGuid);
         }
 
         MeshRenderer renderer = go.AddComponent<MeshRenderer>();
@@ -281,6 +288,24 @@ public static class SanguoSceneBuilder
                     scaleOffset[2].GetSingle(), scaleOffset[3].GetSingle());
         }
         rendererByPath[path] = renderer;
+    }
+
+    private static Guid ResolveImportedMeshGuid(string meshPath, string meshName, Guid fallback)
+    {
+        EditorAssetBackend? backend = EditorAssetBackend.Instance;
+        AssetEntry? entry = backend?.GetEntry(meshPath);
+        if (entry == null) return fallback;
+        SubAssetEntry[] subAssets = backend!.GetSubAssets(entry.Guid);
+        for (int i = 0; i < subAssets.Length; i++)
+        {
+            SubAssetEntry sub = subAssets[i];
+            if (sub.Type != typeof(Mesh)) continue;
+            if (string.Equals(sub.StableSourceId, meshName, StringComparison.Ordinal)
+                || string.Equals(sub.Name, meshName, StringComparison.Ordinal)
+                || sub.StableSourceId.StartsWith(meshName + "/", StringComparison.Ordinal))
+                return sub.Guid;
+        }
+        return fallback;
     }
 
     private static void CreateLight(JsonElement light, Dictionary<string, GameObject> nodeByPath)
