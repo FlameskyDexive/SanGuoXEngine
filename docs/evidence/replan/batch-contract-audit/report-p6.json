@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "source": "docs/evidence/replan/p6-batching-verified-20261130/result-d3d12.json",
+  "sampleTags": ["baseline", "dynamic-after", "static-after"],
+  "sampleCount": 3,
+  "screenshots": ["D:/Engine/XEngine/SanGuoXEngine/.xengine/screenshots/gameview-20261129-214732187.png"],
+  "frameDebuggerVerified": true,
+  "contractAcceptance": "passed",
+  "errors": []
+}
