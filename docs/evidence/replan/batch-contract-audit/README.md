@@ -43,3 +43,5 @@ runtime_stats.backendName 单一且不同，surface 尺寸相同，三组标签�
 当前仓库还没有同一机位、同一批次探针的 Vulkan 原始结果，因此跨后端报告保持未完成，
 不能用 D3D12 单后端结果关闭 V6 门禁。
 
+
+Vulkan 采集诊断：2026-12-01 的真实 Editor 尝试已保存为 commands-vulkan2.json 和 result-vulkan2.json。启动成功但 runtime_menu 没有创建 GameView panel，故 drawCalls=0、cameras=0、Frame Debugger events 为空。这是初始化阻塞记录，不是 Vulkan 通过结果。

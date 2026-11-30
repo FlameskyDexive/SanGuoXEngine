@@ -1,0 +1,52 @@
+[
+  {
+    "tag": "open-scene",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"True\",\"resultType\":\"System.Boolean\"}"
+  },
+  {
+    "tag": "open-gameview",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"paths\":[]}"
+  },
+  {
+    "tag": "play",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"isPlayingNow\":true}"
+  },
+  {
+    "tag": "open-gameview-again",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"paths\":[]}"
+  },
+  {
+    "tag": "baseline",
+    "ok": true,
+    "text": "{\"frameTimeMs\":0,\"colorPassMs\":0,\"shadowPassMs\":0,\"postFxMs\":0,\"gpuWaitMs\":0.1927,\"drawCalls\":0,\"instancedDrawCalls\":0,\"batches\":0,\"triangles\":0,\"vertices\":0,\"renderablesCollected\":0,\"renderablesCulled\":0,\"renderablesDrawn\":0,\"cameras\":0,\"lights\":0,\"directionalLights\":0,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":0,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":0,\"colorPassSubmissions\":0,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":0,\"uiSubmissions\":0,\"clearOperations\":0,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":0,\"recentFrameTimesMs\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"backendName\":\"Vulkan (Intel(R) Arc(TM) 140T GPU (32GB))\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":0.4217708,\"gpuFrameId\":970,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":1,\"uiRenderTargetBytes\":0,\"presentCount\":971,\"presentWaitMs\":0.1927,\"presentFps\":33,\"sustainedFps\":29.14522047743661,\"cpuFrameMs\":0.4923,\"managedMemoryBytes\":930282560,\"privateMemoryBytes\":4166230016,\"managedAllocatedBytes\":5044146432,\"cpuFrameTimeP50Ms\":0,\"cpuFrameTimeP95Ms\":0,\"lodRenderersHidden\":0,\"staticBatchGroups\":0,\"staticBatchInstances\":0,\"dynamicBatchGroups\":0,\"dynamicBatchInstances\":0,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":10,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":0,\"dynamicCollectionCacheHits\":0,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":0,\"staticRegistryMs\":0,\"componentCollectMs\":0,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0,\"skinnedCollectMs\":0,\"particleCollectMs\":0,\"skinningUpdateMs\":0,\"boneTextureUploadMs\":0,\"skinnedPaletteRows\":0,\"skinnedPaletteUploads\":0,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":true,\"gameViewHasRenderTarget\":false,\"gameViewRenderTargetWidth\":0,\"gameViewRenderTargetHeight\":0,\"gameViewDisplayWidth\":0,\"gameViewDisplayHeight\":0,\"gameViewDisplayScale\":0}"
+  },
+  {
+    "tag": "frame-enable",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"enabled\":true,\"capturing\":false,\"selectedEventIndex\":0,\"leafEventCount\":0,\"drawCount\":0,\"events\":[],\"captureScope\":\"GameRendering\",\"captureStale\":false,\"indexMappingReliable\":true}"
+  },
+  {
+    "tag": "frame-status",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"enabled\":true,\"capturing\":false,\"selectedEventIndex\":0,\"leafEventCount\":0,\"drawCount\":0,\"capturedAt\":\"2026-11-30T19:04:23.4204454Z\",\"events\":[],\"captureScope\":\"GameRendering\",\"captureStale\":false,\"indexMappingReliable\":true,\"renderTargets\":[]}"
+  },
+  {
+    "tag": "gameview",
+    "ok": true,
+    "text": "{\"width\":0,\"height\":0,\"error\":\"No active GameView panel or render target. Open a visible GameView panel first.\"}"
+  },
+  {
+    "tag": "frame-disable",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"enabled\":false,\"capturing\":false,\"selectedEventIndex\":0,\"leafEventCount\":0,\"drawCount\":0,\"events\":[],\"captureScope\":\"GameRendering\",\"captureStale\":false,\"indexMappingReliable\":true}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"isPlayingNow\":false}"
+  }
+]
