@@ -1,0 +1,22 @@
+[
+  {
+    "tag": "ensure",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"ensured\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "panel",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"XEngine.Editor.GUI.Panels.GameViewPanel\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "menu",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"paths\":[]}"
+  },
+  {
+    "tag": "panel2",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"XEngine.Editor.GUI.Panels.GameViewPanel\",\"resultType\":\"System.String\"}"
+  }
+]

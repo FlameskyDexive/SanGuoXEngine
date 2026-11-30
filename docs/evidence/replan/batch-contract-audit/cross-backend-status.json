@@ -17,5 +17,11 @@
     "commands": "docs/evidence/replan/batch-contract-audit/commands-vulkan2.json",
     "resultFile": "docs/evidence/replan/batch-contract-audit/result-vulkan2.json"
   },
+  "panelDiagnostic": {
+    "result": "blocked",
+    "commands": "docs/evidence/replan/batch-contract-audit/commands-panel-vulkan.json",
+    "resultFile": "docs/evidence/replan/batch-contract-audit/result-panel-vulkan.json",
+    "finding": "EnsurePanelOpenForCapture 找到 GameViewPanel，但渲染目标仍未创建"
+  },
   "note": "本状态文件防止把 D3D12 单后端结果误报为跨后端通过"
 }

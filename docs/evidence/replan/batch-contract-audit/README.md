@@ -45,3 +45,9 @@ runtime_stats.backendName 单一且不同，surface 尺寸相同，三组标签�
 
 
 Vulkan 采集诊断：2026-12-01 的真实 Editor 尝试已保存为 commands-vulkan2.json 和 result-vulkan2.json。启动成功但 runtime_menu 没有创建 GameView panel，故 drawCalls=0、cameras=0、Frame Debugger events 为空。这是初始化阻塞记录，不是 Vulkan 通过结果。
+
+
+补充诊断：EnsurePanelOpenForCapture 可以找到 GameViewPanel 实例，但 Vulkan 会话仍没有创建
+render target。该结果保存在 commands-panel-vulkan.json 和 result-panel-vulkan.json，问题位于
+真实窗口/场景相机初始化链路，不能由批次统计工具绕过。
+

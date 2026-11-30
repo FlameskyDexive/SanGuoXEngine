@@ -1,0 +1,8 @@
+[
+ {"tool":"runtime_eval","tag":"ensure","full":true,"args":{"code":"System.Type tools=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.Core.EditorRuntimeTools\"); if(t!=null){tools=t;break;}} if(tools==null)return \"tools-null\"; tools.GetMethod(\"EnsurePanelOpenForCapture\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)?.Invoke(null,new object[]{\"XEngine.Editor.GUI.Panels.GameViewPanel\"}); return \"ensured\";"}},
+ {"delay":5},
+ {"tool":"runtime_eval","tag":"panel","full":true,"args":{"code":"var app=XEngine.Editor.Core.EditorApplication.Instance; var t=System.Type.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel, XEngine.Editor\"); var p=app?.FindOpenPanel(t); return p==null?\"none\":p.GetType().FullName;"}},
+ {"tool":"runtime_menu","tag":"menu","full":true,"args":{"action":"invoke","path":"Window/General/Game"}},
+ {"delay":5},
+ {"tool":"runtime_eval","tag":"panel2","full":true,"args":{"code":"var app=XEngine.Editor.Core.EditorApplication.Instance; var t=System.Type.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel, XEngine.Editor\"); var p=app?.FindOpenPanel(t); return p==null?\"none\":p.GetType().FullName;"}}
+]
