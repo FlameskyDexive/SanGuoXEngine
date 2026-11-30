@@ -1,0 +1,35 @@
+[
+  {
+    "tool": "runtime_eval",
+    "full": true,
+    "args": {
+      "code": "// Enters play mode with TaoYuan open so the live GameView renders the scene camera every frame.\n\nSystem.Type manager = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");\n    if (type != null) { manager = type; break; }\n}\nif (manager == null) return \"EditorSceneManager not found.\";\nbool opened = (bool)manager.GetMethod(\"OpenScene\").Invoke(null, new object[] { \"Scenes/TaoYuan.scene\" });\nif (!opened) return \"OpenScene returned false.\";\n\nSystem.Type app = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.Core.EditorApplication\");\n    if (type != null) { app = type; break; }\n}\nif (app == null) return \"EditorApplication not found.\";\n// EnterPlayMode is an INSTANCE method on the EditorApplication singleton.\nvar enter = app.GetMethod(\"EnterPlayMode\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);\nif (enter == null) return \"EnterPlayMode not found.\";\n\n// Open the GameView first: without it the editor keeps its idle throttle (no render -> the play\n// loop barely ticks) and runtime_screenshot has no capture target.\nSystem.Type gameViewPanel = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var t = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\");\n    if (t != null) { gameViewPanel = t; break; }\n}\nif (gameViewPanel == null) return \"GameViewPanel type not found.\";\nvar openMethod = gameViewPanel.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\nif (openMethod != null) openMethod.Invoke(null, null);\nobject? instance = app.GetProperty(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\nif (instance == null) {\n    var instanceField = app.GetField(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\n    instance = instanceField != null ? instanceField.GetValue(null) : null;\n}\nif (instance == null) return \"EditorApplication.Instance not found.\";\nenter.Invoke(instance, null);\nreturn \"entering play mode\";\n"
+    },
+    "tag": "enter"
+  },
+  {
+    "delay": 5
+  },
+  {
+    "tool": "runtime_eval",
+    "full": true,
+    "args": {
+      "code": "var scene = XEngine.Runtime.Resources.Scene.Current;\nif (scene == null) return \"scene=null\";\nvar sb = new System.Text.StringBuilder();\nvar missing = new System.Collections.Generic.List<string>();\nvar loaded = new System.Collections.Generic.Dictionary<string, int>(System.StringComparer.Ordinal);\nint total = 0, idBound = 0, resolved = 0, materialMissing = 0;\nSystem.Func<XEngine.Runtime.GameObject, string> pathOf = delegate(XEngine.Runtime.GameObject go) {\n    var parts = new System.Collections.Generic.List<string>();\n    var current = go;\n    while (current != null) { parts.Add(current.Name); current = current.Transform.Parent == null ? null : current.Transform.Parent.GameObject; }\n    parts.Reverse();\n    return string.Join(\"/\", parts);\n};\nforeach (var go in scene.AllObjects)\n{\n    var renderer = go.GetComponent<XEngine.Runtime.MeshRenderer>();\n    if (renderer == null) continue;\n    total++;\n    var id = renderer.Mesh.AssetID;\n    if (id != System.Guid.Empty) idBound++;\n    try { renderer.Mesh.EnsureLoaded(); } catch (System.Exception e) { missing.Add(pathOf(go) + \"|asset=\" + id + \"|ensure=\" + e.GetType().Name); continue; }\n    var mesh = renderer.Mesh.Res;\n    if (mesh == null) { missing.Add(pathOf(go) + \"|asset=\" + id + \"|mesh=null\"); continue; }\n    resolved++;\n    var key = mesh.Name + \"|\" + id;\n    loaded[key] = loaded.TryGetValue(key, out var n) ? n + 1 : 1;\n    for (int i = 0; i < renderer.Materials.Count; i++)\n    {\n        var material = renderer.Materials[i];\n        material.EnsureLoaded();\n        if (material.Res == null) materialMissing++;\n    }\n}\nsb.Append(\"scene=\").Append(scene.Name).Append(\" total=\").Append(total).Append(\" idBound=\").Append(idBound).Append(\" resolved=\").Append(resolved).Append(\" meshMissing=\").Append(missing.Count).Append(\" materialMissing=\").Append(materialMissing).Append('\\n');\nsb.Append(\"meshKinds=\").Append(loaded.Count).Append('\\n');\nforeach (var pair in loaded) sb.Append(\"mesh=\").Append(pair.Key).Append(\" count=\").Append(pair.Value).Append('\\n');\nsb.Append(\"missingRows=\").Append(missing.Count).Append('\\n');\nfor (int i = 0; i < missing.Count; i++) sb.Append(missing[i]).Append('\\n');\nreturn sb.ToString();\r\n"
+    },
+    "tag": "mesh-audit"
+  },
+  {
+    "tool": "runtime_screenshot",
+    "full": true,
+    "args": {
+      "path": "docs/evidence/replan/p0-plan-baseline-20261130/mesh-audit-before-gameview.png"
+    },
+    "tag": "gameview-before"
+  },
+  {
+    "tool": "runtime_stats",
+    "full": true,
+    "args": {},
+    "tag": "stats-before"
+  }
+]

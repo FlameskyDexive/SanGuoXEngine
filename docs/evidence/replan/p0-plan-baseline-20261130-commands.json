@@ -1,0 +1,28 @@
+[
+  {
+    "tag": "open-scene",
+    "tool": "runtime_eval",
+    "full": true,
+    "args": {
+      "code": "// Opens the generated TaoYuan scene in the live editor and reports what loaded: object counts,\n// LODGroups, lightmap pages, skybox mode, and how many renderers carry a mesh + material binding.\n//\n//     py -3 Tools/xengine_live/mcp_live.py --wait-compile 120 --eval-file Tools/xengine_live/evals/open_scene.cs\n\nSystem.Type manager = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");\n    if (type != null) { manager = type; break; }\n}\nif (manager == null) return \"EditorSceneManager not found.\";\nvar openMethod = manager.GetMethod(\"OpenScene\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);\nif (openMethod == null) return \"OpenScene method not found.\";\nbool opened = (bool)openMethod.Invoke(null, new object[] { \"Scenes/TaoYuan.scene\" });\nif (!opened) return \"OpenScene returned false.\";\n\nvar sb = new System.Text.StringBuilder();\nsb.Append(\"opened: \").Append(opened).Append('\\n');\nvar scene = XEngine.Runtime.Resources.Scene.Current;\nsb.Append(\"scene: \").Append(scene != null ? scene.Name : \"(null)\").Append('\\n');\nif (scene != null) {\n    int total = 0, roots = 0, renderers = 0, withMesh = 0, withMaterial = 0, lightmapped = 0, lods = 0, lights = 0, cameras = 0;\n    foreach (var go in scene.AllObjects) {\n        total++;\n        if (go.Transform.Parent == null) roots++;\n        foreach (var component in go.GetComponents()) {\n            switch (component) {\n                case XEngine.Runtime.MeshRenderer r:\n                    renderers++;\n                    if (r.Mesh.AssetID != System.Guid.Empty) withMesh++;\n                    if (r.Materials.Count > 0) withMaterial++;\n                    if (r.LightmapIndex >= 0) lightmapped++;\n                    break;\n                case XEngine.Runtime.LODGroup: lods++; break;\n                case XEngine.Runtime.DirectionalLight: lights++; break;\n                case XEngine.Runtime.Camera: cameras++; break;\n            }\n        }\n    }\n    sb.Append(\"roots: \").Append(roots).Append(\", objects: \").Append(total).Append('\\n');\n    sb.Append(\"renderers: \").Append(renderers).Append(\" (mesh \").Append(withMesh)\n       .Append(\", materials \").Append(withMaterial).Append(\", lightmapped \").Append(lightmapped).Append(\")\\n\");\n    sb.Append(\"lodGroups: \").Append(lods).Append(\", lights: \").Append(lights).Append(\", cameras: \").Append(cameras).Append('\\n');\n    sb.Append(\"skybox mode: \").Append(scene.Skybox.Mode).Append('\\n');\n    sb.Append(\"lightmap pages: \").Append(scene.BakedLighting.Lightmaps.Count).Append('\\n');\n    sb.Append(\"ambient: \").Append(scene.Ambient.Mode).Append('\\n');\n}\nreturn sb.ToString();\n"
+    }
+  },
+  {
+    "delay": 3
+  },
+  {
+    "tag": "mesh-audit",
+    "tool": "runtime_eval",
+    "full": true,
+    "args": {
+      "code": "var scene = XEngine.Runtime.Resources.Scene.Current;\nif (scene == null) return \"scene=null\";\nvar sb = new System.Text.StringBuilder();\nvar missing = new System.Collections.Generic.List<string>();\nvar loaded = new System.Collections.Generic.Dictionary<string, int>(System.StringComparer.Ordinal);\nint total = 0, idBound = 0, resolved = 0, materialMissing = 0;\nSystem.Func<XEngine.Runtime.GameObject, string> pathOf = delegate(XEngine.Runtime.GameObject go) {\n    var parts = new System.Collections.Generic.List<string>();\n    var current = go;\n    while (current != null) { parts.Add(current.Name); current = current.Transform.Parent == null ? null : current.Transform.Parent.GameObject; }\n    parts.Reverse();\n    return string.Join(\"/\", parts);\n};\nforeach (var go in scene.AllObjects)\n{\n    var renderer = go.GetComponent<XEngine.Runtime.MeshRenderer>();\n    if (renderer == null) continue;\n    total++;\n    var id = renderer.Mesh.AssetID;\n    if (id != System.Guid.Empty) idBound++;\n    try { renderer.Mesh.EnsureLoaded(); } catch (System.Exception e) { missing.Add(pathOf(go) + \"|asset=\" + id + \"|ensure=\" + e.GetType().Name); continue; }\n    var mesh = renderer.Mesh.Res;\n    if (mesh == null) { missing.Add(pathOf(go) + \"|asset=\" + id + \"|mesh=null\"); continue; }\n    resolved++;\n    var key = mesh.Name + \"|\" + id;\n    loaded[key] = loaded.TryGetValue(key, out var n) ? n + 1 : 1;\n    for (int i = 0; i < renderer.Materials.Count; i++)\n    {\n        var material = renderer.Materials[i];\n        material.EnsureLoaded();\n        if (material.Res == null) materialMissing++;\n    }\n}\nsb.Append(\"scene=\").Append(scene.Name).Append(\" total=\").Append(total).Append(\" idBound=\").Append(idBound).Append(\" resolved=\").Append(resolved).Append(\" meshMissing=\").Append(missing.Count).Append(\" materialMissing=\").Append(materialMissing).Append('\\n');\nsb.Append(\"meshKinds=\").Append(loaded.Count).Append('\\n');\nforeach (var pair in loaded) sb.Append(\"mesh=\").Append(pair.Key).Append(\" count=\").Append(pair.Value).Append('\\n');\nsb.Append(\"missingRows=\").Append(missing.Count).Append('\\n');\nfor (int i = 0; i < missing.Count; i++) sb.Append(missing[i]).Append('\\n');\nreturn sb.ToString();\r\n"
+    }
+  },
+  {
+    "tag": "mesh-audit-before",
+    "tool": "runtime_screenshot",
+    "args": {
+      "path": "docs/evidence/replan/p0-plan-baseline-20261130/mesh-audit-before.png"
+    }
+  }
+]

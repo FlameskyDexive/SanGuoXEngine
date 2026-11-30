@@ -1,0 +1,21 @@
+[
+  {
+    "full": true,
+    "tool": "runtime_eval",
+    "args": {
+      "code": "// Enters play mode with TaoYuan open so the live GameView renders the scene camera every frame.\n\nSystem.Type manager = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");\n    if (type != null) { manager = type; break; }\n}\nif (manager == null) return \"EditorSceneManager not found.\";\nbool opened = (bool)manager.GetMethod(\"OpenScene\").Invoke(null, new object[] { \"Scenes/TaoYuan.scene\" });\nif (!opened) return \"OpenScene returned false.\";\n\nSystem.Type app = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.Core.EditorApplication\");\n    if (type != null) { app = type; break; }\n}\nif (app == null) return \"EditorApplication not found.\";\n// EnterPlayMode is an INSTANCE method on the EditorApplication singleton.\nvar enter = app.GetMethod(\"EnterPlayMode\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);\nif (enter == null) return \"EnterPlayMode not found.\";\n\n// Open the GameView first: without it the editor keeps its idle throttle (no render -> the play\n// loop barely ticks) and runtime_screenshot has no capture target.\nSystem.Type gameViewPanel = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var t = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\");\n    if (t != null) { gameViewPanel = t; break; }\n}\nif (gameViewPanel == null) return \"GameViewPanel type not found.\";\nvar openMethod = gameViewPanel.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\nif (openMethod != null) openMethod.Invoke(null, null);\nobject? instance = app.GetProperty(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\nif (instance == null) {\n    var instanceField = app.GetField(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\n    instance = instanceField != null ? instanceField.GetValue(null) : null;\n}\nif (instance == null) return \"EditorApplication.Instance not found.\";\nenter.Invoke(instance, null);\nreturn \"entering play mode\";\n"
+    },
+    "tag": "enter"
+  },
+  {
+    "delay": 3
+  },
+  {
+    "full": true,
+    "tool": "runtime_eval",
+    "args": {
+      "code": "XEngine.Editor.EditorRegistries.Initialize();\nvar backend = XEngine.Editor.EditorAssetBackend.Instance;\nvar sb = new System.Text.StringBuilder();\nstring[] paths = {\n    \"Scene/Fbx/GameLevels/Raw/Fbx/t_shanshi04_01.FBX\",\n    \"Scene/Fbx/GameLevels/Raw/Fbx/t_shanshi04_01_lod1.FBX\",\n    \"Scene/Fbx/GameLevels/Raw/Fbx/i_zx_xiaodiaodeng01.FBX\",\n    \"Scene/Fbx/GameLevels/Raw/Fbx/i_zx_xiaodiaodeng01_lod1.FBX\",\n    \"Scene/Fbx/GameLevels/Raw/Fbx/i_zx_xiaodiaodeng01_lod2.FBX\",\n    \"Scene/Fbx/GameLevels/Raw/Fbx/i_ly_muche01_01.FBX\",\n    \"Scene/Fbx/GameLevels/Raw/Fbx/i_ly_muche01_01_lod1.FBX\",\n    \"Scene/Fbx/GameLevels/Raw/Fbx/i_ly_muche01_01_lod2.FBX\"\n};\nforeach (var path in paths)\n{\n    var entry = backend.GetEntry(path);\n    sb.Append(\"## \").Append(path).Append(\" entry=\").Append(entry != null).Append(entry == null ? \"\" : \" guid=\" + entry.Guid).Append('\\n');\n    if (entry == null) continue;\n    foreach (var sub in backend.GetSubAssets(entry.Guid))\n    {\n        var asset = XEngine.Runtime.AssetDatabase.Get(sub.Guid);\n        var mesh = asset as XEngine.Runtime.Resources.Mesh;\n        sb.Append(\"sub=\").Append(sub.Name).Append(\" type=\").Append(sub.Type == null ? \"?\" : sub.Type.Name).Append(\" guid=\").Append(sub.Guid);\n        if (mesh != null) sb.Append(\" verts=\").Append(mesh.VertexCount).Append(\" indices=\").Append(mesh.IndexCount).Append(\" subMeshes=\").Append(mesh.SubMeshCount);\n        sb.Append('\\n');\n    }\n}\nreturn sb.ToString();"
+    },
+    "tag": "fbx-subassets"
+  }
+]

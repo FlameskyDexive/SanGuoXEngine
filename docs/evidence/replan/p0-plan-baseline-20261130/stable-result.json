@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"entering play mode\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "stable-ids",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"## Scene/Fbx/GameLevels/Raw/Fbx/t_shanshi04_01.FBX\\nname=S\\u0018\\u0000\\u0000\\u0000t_shanshi04_01\\u0000\\u0001Geometry/slot0 stable=S\\u0018\\u0000\\u0000\\u0000t_shanshi04_01\\u0000\\u0001Geometry/slot0 type=Mesh guid=be9b7f3d-e48f-f444-2994-6aaf056e018b\\n## Scene/Fbx/GameLevels/Raw/Fbx/i_zx_xiaodiaodeng01_lod1.FBX\\nname=S\\u0022\\u0000\\u0000\\u0000i_zx_xiaodiaodeng01_lod1\\u0000\\u0001Geometry/slot0 stable=S\\u0022\\u0000\\u0000\\u0000i_zx_xiaodiaodeng01_lod1\\u0000\\u0001Geometry/slot0 type=Mesh guid=19eb090a-548b-ccab-179d-37d89664f1a0\\n## Scene/Fbx/GameLevels/Raw/Fbx/i_zx_xiaodiaodeng01_lod2.FBX\\nname=S\\u0022\\u0000\\u0000\\u0000i_zx_xiaodiaodeng01_lod2\\u0000\\u0001Geometry/slot0 stable=S\\u0022\\u0000\\u0000\\u0000i_zx_xiaodiaodeng01_lod2\\u0000\\u0001Geometry/slot0 type=Mesh guid=068beddd-8ae9-523d-f9ca-93386a893200\\n## Scene/Fbx/GameLevels/Raw/Fbx/i_ly_muche01_01_lod2.FBX\\nname=S\\u001E\\u0000\\u0000\\u0000i_ly_muche01_01_lod2\\u0000\\u0001Geometry/slot0 stable=S\\u001E\\u0000\\u0000\\u0000i_ly_muche01_01_lod2\\u0000\\u0001Geometry/slot0 type=Mesh guid=0e0be516-cee2-19cc-d0d4-14aaa1080a55\\n\",\"resultType\":\"System.String\"}"
+  }
+]
