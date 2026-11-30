@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "scene": "TaoYuanBattle",
+  "purpose": "Deterministic editor-only role sharpness and material inspection cameras",
+  "environment": {
+    "SANGUO_ROLE_FIXTURE": "close|mid",
+    "SANGUO_ROLE_SHOWCASE": "1",
+    "SANGUO_EDITOR_POST": "0",
+    "renderScale": 1.0,
+    "target": "hero0"
+  },
+  "fixtures": [
+    {
+      "name": "close",
+      "distance": 5.5,
+      "targetHeight": 1.05,
+      "cameraHeightOffset": 0.25,
+      "expected": "one hero fills most of a native 1280x720 GameView"
+    },
+    {
+      "name": "mid",
+      "distance": 11.0,
+      "targetHeight": 1.05,
+      "cameraHeightOffset": 0.7,
+      "expected": "full hero silhouette plus nearby IBL/scene context"
+    }
+  ]
+}
