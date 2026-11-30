@@ -177,11 +177,15 @@ D3D12 进行三次重复采样，Vulkan 做同机位回归，OpenGL 做启动烟
 
 P9 通过后另立 PC、Android、iOS、HarmonyOS 包体计划，分别定义启动、内存、FPS、资源收集和回退策略。任何平台差异影响编辑器实现时重新触发对应 P1–P9 门禁。
 
+## 6.1 已执行引擎节点（2026-11-30）
+
+- **E10a StaticBatchRegistry LOD 局部失效：已完成并推送。** XEngine `main` 提交 `e59863ddd`，13 项 `StaticBatchingTests` 与 Debug Editor 构建通过；真实 D3D12 `TaoYuanBattle` GameView 证据在 `docs/evidence/replan/e10a-static-lod-20261130/`。同一 Play 会话中静态 registry 首次全量重建为 1，LOD 0→1 切换累计局部重建为 2，累计全量重建保持 1。该节点只关闭 LOD 变化导致的全量失效，不关闭 P7 60 FPS 门禁。
+- **下一执行节点：** E10b 静态空间块与 LOD 缓存，随后 E10c 编辑器 Present/Surface 采样；P2 清晰度、P3 角色材质、P4 场景保真仍并行保持开放。
 ## 7. 当前执行队列
 
-1. 在整合分支提交并推送本 v11 计划，更新 `PORT-STATUS.md` 指针。
-2. 先完成 P0 和 P1，优先清零 Mesh null，重新采集四机位真实 GameView。
-3. 并行审计 P2、P3、P4、P5、P6 和 P7。每个分支完成一个节点后先测试、截图、写 README，再 commit 和 push。
+1. v11 计划、P0/P1 与 E10a 已提交并推送；继续让 `PORT-STATUS.md` 与证据目录保持一致。
+2. 先完成 E10b/E10c 与 P2 当前源码清晰度复验，再推进 P3/P4。
+3. 并行审计 P2、P3、P4、P5、P6 和 P7；每个分支完成一个节点后先测试、截图、写 README，再 commit 和 push。
 4. 按 P1 → P2 → P3/P4 → P5/P6 → P7 → P8 → P9 的依赖顺序合入整合分支。引擎缺口另在 XEngine `main` 完成。
 5. 每合入一个节点都重新执行整合分支的 Python、C# 和真实编辑器验收，并更新 `PORT-STATUS.md`。
 6. P9 通过前不制作任何出包产物。

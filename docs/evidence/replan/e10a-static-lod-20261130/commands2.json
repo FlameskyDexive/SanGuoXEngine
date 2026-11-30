@@ -1,0 +1,80 @@
+[
+  {
+    "tool": "runtime_eval",
+    "tag": "enter",
+    "full": true,
+    "args": {
+      "code": "// Opens TaoYuanBattle, makes GameView visible, and enters Play mode for baseline captures.\n\nSystem.Type manager = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");\n    if (type != null) { manager = type; break; }\n}\nif (manager == null) return \"EditorSceneManager not found.\";\nbool opened = (bool)manager.GetMethod(\"OpenScene\").Invoke(null, new object[] { \"Scenes/TaoYuanBattle.scene\" });\nif (!opened) return \"OpenScene returned false.\";\n\nSystem.Type gameViewPanel = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\");\n    if (type != null) { gameViewPanel = type; break; }\n}\nif (gameViewPanel == null) return \"GameViewPanel type not found.\";\nvar openMethod = gameViewPanel.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\nif (openMethod != null) openMethod.Invoke(null, null);\n\nSystem.Type app = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\n    var type = assembly.GetType(\"XEngine.Editor.Core.EditorApplication\");\n    if (type != null) { app = type; break; }\n}\nif (app == null) return \"EditorApplication not found.\";\nvar instance = app.GetProperty(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\nif (instance == null) return \"EditorApplication.Instance not found.\";\nvar enter = app.GetMethod(\"EnterPlayMode\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);\nif (enter == null) return \"EnterPlayMode not found.\";\nenter.Invoke(instance, null);\nreturn \"entering TaoYuanBattle play mode\";\n"
+    }
+  },
+  {
+    "delay": 10
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "reopen-gameview",
+    "full": true,
+    "args": {
+      "code": "System.Type gameViewPanel = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) { var t = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\"); if (t != null) { gameViewPanel = t; break; } }\nif (gameViewPanel == null) return \"GameViewPanel type not found\";\nvar open = gameViewPanel.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\nopen?.Invoke(null, null);\nvar active = gameViewPanel.GetProperty(\"ActiveInstance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\nreturn \"active=\" + (active != null) + \" type=\" + (active?.GetType().FullName ?? \"null\");\r\n"
+    }
+  },
+  {
+    "delay": 3
+  },
+  {
+    "tool": "runtime_stats",
+    "tag": "baseline",
+    "full": true,
+    "args": {}
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "force-lod0",
+    "full": true,
+    "args": {
+      "code": "var s=XEngine.Runtime.Resources.Scene.Current; foreach(var go in s.AllObjects){ foreach(var c in go.GetComponents<XEngine.Runtime.LODGroup>()){ if(c.Levels.Count>1){ c.ForceLevel(0); return go.Name+\" levels=\"+c.Levels.Count+\" forced=0\"; } } } return \"no-multi-level-group\";"
+    }
+  },
+  {
+    "delay": 2
+  },
+  {
+    "tool": "runtime_stats",
+    "tag": "lod0",
+    "full": true,
+    "args": {}
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "force-lod1",
+    "full": true,
+    "args": {
+      "code": "var s=XEngine.Runtime.Resources.Scene.Current; foreach(var go in s.AllObjects){ foreach(var c in go.GetComponents<XEngine.Runtime.LODGroup>()){ if(c.Levels.Count>1){ c.ForceLevel(1); return go.Name+\" levels=\"+c.Levels.Count+\" forced=1\"; } } } return \"no-multi-level-group\";"
+    }
+  },
+  {
+    "delay": 2
+  },
+  {
+    "tool": "runtime_screenshot",
+    "tag": "gameview",
+    "full": true,
+    "args": {
+      "path": "docs/evidence/replan/e10a-static-lod-20261130/gameview-d3d12.png"
+    }
+  },
+  {
+    "tool": "runtime_stats",
+    "tag": "lod1",
+    "full": true,
+    "args": {}
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "exit",
+    "full": true,
+    "args": {
+      "code": "XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exiting\";"
+    }
+  }
+]
