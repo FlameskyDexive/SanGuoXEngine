@@ -181,7 +181,9 @@ P9 通过后另立 PC、Android、iOS、HarmonyOS 包体计划，分别定义启
 
 - **E10a StaticBatchRegistry LOD 局部失效：已完成并推送。** XEngine `main` 提交 `e59863ddd`，13 项 `StaticBatchingTests` 与 Debug Editor 构建通过；真实 D3D12 `TaoYuanBattle` GameView 证据在 `docs/evidence/replan/e10a-static-lod-20261130/`。同一 Play 会话中静态 registry 首次全量重建为 1，LOD 0→1 切换累计局部重建为 2，累计全量重建保持 1。该节点只关闭 LOD 变化导致的全量失效，不关闭 P7 60 FPS 门禁。
 - **E10b 静态注册异步空结果缓存：已完成并推送。** XEngine `main` 的 `MeshRenderer` 现在按 Mesh 资源身份和材质可用性签名缓存未解析结果；14 项 `StaticBatchingTests` 与 Debug Editor 构建通过。真实可见 D3D12 GameView 证据在 `docs/evidence/replan/e10b-static-registry-probe-20261130/`：2167 个静态 Renderer、1831 个 Mesh 已加载、1707 个进入 registry；CPU P95 25.38 ms、GPU 9.60 ms、稳态 27.62 FPS。该节点关闭异步空缓存重复构建，不关闭 P7 60 FPS 门禁。
-- **下一执行节点：** E10c 编辑器 Present/Surface 采样；P2 清晰度、P3 角色材质、P4 场景保真仍并行保持开放。
+- **E10c 编辑器 Present/Surface 采样：诊断节点完成并推送。** XEngine `main` 提交 `49f9f2d15` 增加 GameView RT、面板显示矩形、缩放和过滤器诊断；5 项 `GameViewDisplayTextureFilterTests` 与 Editor Debug 构建通过。真实 D3D12 GameView 三组样本在 `docs/evidence/replan/e10c-gameview-diagnostics-20261201/`，确认 1280×720 RT 在 auto-fit 0.76268x 线性缩放时产生面板软化，native/整数 Point 1.0x 使用 Nearest。该节点关闭显示链诊断缺口，不关闭 P2/P4 几何保真和 P7 60 FPS 门禁。
+- **P2 角色近景 fixture：首轮真实 GameView 验收完成并推送。** 子模块提交 `2faf2d5` 保存 close 5.5m 与 mid 11m 的 D3D12 PNG、runtime_stats 和 fixture 状态，GameView RT 1280×720、`RenderScale=1`、`skinnedPaletteRows=46`、`ambientReflectionFallback=false`。场景岩体倒置和遮挡异常仍由 P4 处理，Unity 同帧材质对照仍开放。
+- **下一执行节点：** P4 场景几何/材质保真；P5/P6 批次跨后端与源追踪、P7 编辑器高帧率继续并行保持开放。
 ## 7. 当前执行队列
 
 1. v11 计划、P0/P1 与 E10a 已提交并推送；继续让 `PORT-STATUS.md` 与证据目录保持一致。
