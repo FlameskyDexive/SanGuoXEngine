@@ -53,6 +53,7 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     private bool _hasAppliedYaw;
     private float _lastAppliedYawDegrees;
     private int _lastAnimationFrameInterval;
+    private int _presentationFrame;
 
     public override void OnAddedToScene()
     {
@@ -121,6 +122,24 @@ public sealed class SanguoActorPresenter : MonoBehaviour
             _lastAnimationFrameInterval = normalized;
         }
         catch (Exception) { _animatorBroken = true; }
+    }
+
+    /// <summary>Returns whether this presenter should apply its render pose this frame.</summary>
+    /// <remarks>The fixed-step kernel keeps running every frame. Only the render-side pose and
+    /// animation sampling are cadence-reduced for far enemies.</remarks>
+    public bool ShouldApplyPresentation(int interval)
+    {
+        int normalized = Math.Max(1, interval);
+        if (normalized == 1)
+        {
+            _presentationFrame = 0;
+            return true;
+        }
+
+        bool apply = _presentationFrame == 0;
+        _presentationFrame++;
+        if (_presentationFrame >= normalized) _presentationFrame = 0;
+        return apply;
     }
 
     /// <summary>Plays the skill's animation by name (the controller's states are the skills'
@@ -1044,6 +1063,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                     > EnemyAnimationNearDistance * EnemyAnimationNearDistance ? 2 : 1;
             }
             presenter.SetAnimationFrameInterval(interval);
+            if (!presenter.ShouldApplyPresentation(interval)) continue;
             presenter.ApplyKernelPose();
         }
         FinishPerformanceProbeFrame();
