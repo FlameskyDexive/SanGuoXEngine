@@ -1,0 +1,36 @@
+[
+  {
+    "tag": "waitCompile",
+    "ok": true
+  },
+  {
+    "tag": "open",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"opened\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"isPlayingNow\":true}"
+  },
+  {
+    "tag": "zoom-one",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"zoom=1 fixed\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "diag",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"scene=TaoYuanBattle playing=True\\ncamera scale=1 pixel=1920x1080 rect=1920x1080 hdr=False effects=0\\nalphaClipRendererCount=1032 uniqueMaterials=i_zx_menbu01 cutoff=0.5,p_xz_guanmu01_01_d cutoff=0.5,p_xz_guanmu02_01_d cutoff=0.5,p_zx_grass01_02 cutoff=0.25,p_zx_grass01_03 cutoff=0.3,p_jz_hua01 cutoff=0.3,p_zx_taohuaban01 cutoff=0.5,p_com_zhuzi01 cutoff=0.5,b_zx_louti01 cutoff=0.5,b_zx_louti01_lod1 cutoff=0.5,b_hl_chengqiang01_02 cutoff=0.5,b_hl_chengqiang01_02_lod1 cutoff=0.5,i_ly_muche01_01_c cutoff=0.5,i_hl_majiu01 cutoff=0.5,i_hl_majiu01_lod1 cutoff=0.5,i_hl_gaoshaota01 cutoff=0.5,i_hl_gaoshaota01_lod1 cutoff=0.5,i_hl_gaoshaota01_lod2 cutoff=0.5,p_com_zhuzi01_BillBoardMat cutoff=0.5,p_com_zhuzi02_BillBoardMat cutoff=0.5,p_com_tree04_02_BillBoardMat cutoff=0.5,p_com_taoshuye01_01 cutoff=0.5,p_com_taoshu01_BillBoardMat cutoff=0.5,i_luoyang_xiaobingyuanjing_2 cutoff=0.5,i_luoyang_xiaobingyuanjing_1 cutoff=0.5,i_qy_huangjinjunqi01 cutoff=0.5\\ngameview zoom=1 effective=1 displayRect=(271.94995,10.564972)..(1551.95,730.56494) rt=1280x720 min=Nearest mag=Nearest\\n\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "shot",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261130-001331890.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"isPlayingNow\":false}"
+  }
+]

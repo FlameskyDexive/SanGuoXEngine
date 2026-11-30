@@ -1,0 +1,10 @@
+[
+  {"waitCompile":60},
+  {"tool":"runtime_eval","args":{"code":"var app = XEngine.Editor.Core.EditorApplication.Instance; app.OpenPanel(typeof(XEngine.Editor.GUI.Panels.GameViewPanel)); return \"opened\";"},"tag":"open"},
+  {"delay":3},
+  {"tool":"runtime_playmode","args":{"action":"enter"},"tag":"enter"},
+  {"delay":15},
+  {"tool":"runtime_stats","args":{},"tag":"stats"},
+  {"tool":"runtime_screenshot","args":{"path":"Build/Worktrees/sanguo-live-probe-20261130/role-showcase.png"},"tag":"shot"},
+  {"tool":"runtime_playmode","args":{"action":"exit"},"tag":"exit"}
+]

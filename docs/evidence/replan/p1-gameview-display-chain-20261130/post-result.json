@@ -1,0 +1,36 @@
+[
+  {
+    "tag": "waitCompile",
+    "ok": true
+  },
+  {
+    "tag": "open",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"opened\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"isPlayingNow\":true}"
+  },
+  {
+    "tag": "diag",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"scene=TaoYuanBattle playing=True\\ncamera scale=1 pixel=1920x1080 rect=1920x1080 hdr=True effects=0\\nalphaClipRendererCount=1032 uniqueMaterials=i_zx_menbu01 cutoff=0.5,p_xz_guanmu01_01_d cutoff=0.5,p_xz_guanmu02_01_d cutoff=0.5,p_zx_grass01_02 cutoff=0.25,p_zx_grass01_03 cutoff=0.3,p_jz_hua01 cutoff=0.3,p_zx_taohuaban01 cutoff=0.5,p_com_zhuzi01 cutoff=0.5,b_zx_louti01 cutoff=0.5,b_zx_louti01_lod1 cutoff=0.5,b_hl_chengqiang01_02 cutoff=0.5,b_hl_chengqiang01_02_lod1 cutoff=0.5,i_ly_muche01_01_c cutoff=0.5,i_hl_majiu01 cutoff=0.5,i_hl_majiu01_lod1 cutoff=0.5,i_hl_gaoshaota01 cutoff=0.5,i_hl_gaoshaota01_lod1 cutoff=0.5,i_hl_gaoshaota01_lod2 cutoff=0.5,p_com_zhuzi01_BillBoardMat cutoff=0.5,p_com_zhuzi02_BillBoardMat cutoff=0.5,p_com_tree04_02_BillBoardMat cutoff=0.5,p_com_taoshuye01_01 cutoff=0.5,p_com_taoshu01_BillBoardMat cutoff=0.5,i_luoyang_xiaobingyuanjing_2 cutoff=0.5,i_luoyang_xiaobingyuanjing_1 cutoff=0.5,i_qy_huangjinjunqi01 cutoff=0.5\\ngameview zoom=0.7626805 effective=0.7626805 displayRect=(423.83444,96)..(1400.0654,645.12994) rt=1280x720 min=Linear mag=Linear\\n\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "stats",
+    "ok": true,
+    "text": "{\"frameTimeMs\":453.8026,\"colorPassMs\":0.3058,\"shadowPassMs\":0,\"postFxMs\":0.0652,\"gpuWaitMs\":7.7529,\"drawCalls\":177,\"instancedDrawCalls\":88,\"batches\":165,\"triangles\":266176,\"vertices\":798528,\"renderablesCollected\":770,\"renderablesCulled\":548,\"renderablesDrawn\":222,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":2,\"imageEffectPasses\":2,\"commandBufferSubmissions\":35,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":2,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":2,\"blitPixels\":1843200,\"transientRenderTargetBytes\":20880000,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[33.8614,32.8305,35.2811,31.1582,33.385,34.1733,32.8636,33.2941,33.3082,33.1976,34.5205,32.0797,32.3307,34.4628,33.7826,33.5873,32.9423,34.9857,32.451,32.7821,37.2427,29.9612,32.6531,33.6615,33.5792,32.7833,33.1126,33.615,35.2029,31.599,35.8822,30.4469,34.0166,33.3997,33.5582,32.9489,32.58,32.3649,33.94,34.8032,36.3512,30.0924,33.2261,32.1583,37.6006,36.714,43.86,33.102,34.5935,32.4232,34.1929,32.0874,34.207,34.4721,32.8229,32.2873,33.5209,31.768103,33.6877,33.6209,33.6235,32.9037,32.6347,36.0454,30.7674,35.5266,31.691801,32.8764,33.7723,32.811,33.3723,33.4986,33.7734,33.4961,34.3571,31.696598,35.3371,34.3455,31.4673,33.2891,33.7067,32.9028,32.3971,51.8277,34.3473,33.1461,33.2135,31.610102,35.2955,32.543,34.9569,32.5257,32.6199,33.307,34.1462,32.4558,33.3901,33.24,33.6829,32.6508,32.8919,32.9228,36.0038,32.1057,33.6437,32.5449,36.1346,31.2351,33.1133,33.5852,33.3334,32.8583,33.3496,36.0734,31.753403,33.3641,31.575598,33.6489,46.2808,453.8026],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":28.70375,\"gpuFrameId\":647,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":121,\"uiRenderTargetBytes\":0,\"presentCount\":648,\"presentWaitMs\":7.7529,\"presentFps\":17,\"sustainedFps\":2.426352439144169,\"cpuFrameMs\":25.4715,\"managedMemoryBytes\":742673064,\"privateMemoryBytes\":3155521536,\"managedAllocatedBytes\":1997355992,\"cpuFrameTimeP50Ms\":33.33340072631836,\"cpuFrameTimeP95Ms\":36.7140007019043,\"lodRenderersHidden\":526,\"staticBatchGroups\":155,\"staticBatchInstances\":620,\"dynamicBatchGroups\":7,\"dynamicBatchInstances\":57,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":1,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":122112,\"dynamicCollectionCacheHits\":173,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":3.1429998874664307,\"staticRegistryMs\":0.023099999874830246,\"componentCollectMs\":2.581399917602539,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.47380000352859497,\"skinnedCollectMs\":1.7338001728057861,\"particleCollectMs\":0.22779999673366547,\"skinningUpdateMs\":1.6212999820709229,\"boneTextureUploadMs\":0.014600000344216824,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false}"
+  },
+  {
+    "tag": "shot",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261129-235803244.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"isPlayingNow\":false}"
+  }
+]
