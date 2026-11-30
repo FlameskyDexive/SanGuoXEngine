@@ -180,7 +180,8 @@ P9 通过后另立 PC、Android、iOS、HarmonyOS 包体计划，分别定义启
 ## 6.1 已执行引擎节点（2026-11-30）
 
 - **E10a StaticBatchRegistry LOD 局部失效：已完成并推送。** XEngine `main` 提交 `e59863ddd`，13 项 `StaticBatchingTests` 与 Debug Editor 构建通过；真实 D3D12 `TaoYuanBattle` GameView 证据在 `docs/evidence/replan/e10a-static-lod-20261130/`。同一 Play 会话中静态 registry 首次全量重建为 1，LOD 0→1 切换累计局部重建为 2，累计全量重建保持 1。该节点只关闭 LOD 变化导致的全量失效，不关闭 P7 60 FPS 门禁。
-- **下一执行节点：** E10b 静态空间块与 LOD 缓存，随后 E10c 编辑器 Present/Surface 采样；P2 清晰度、P3 角色材质、P4 场景保真仍并行保持开放。
+- **E10b 静态注册异步空结果缓存：已完成并推送。** XEngine `main` 的 `MeshRenderer` 现在按 Mesh 资源身份和材质可用性签名缓存未解析结果；14 项 `StaticBatchingTests` 与 Debug Editor 构建通过。真实可见 D3D12 GameView 证据在 `docs/evidence/replan/e10b-static-registry-probe-20261130/`：2167 个静态 Renderer、1831 个 Mesh 已加载、1707 个进入 registry；CPU P95 25.38 ms、GPU 9.60 ms、稳态 27.62 FPS。该节点关闭异步空缓存重复构建，不关闭 P7 60 FPS 门禁。
+- **下一执行节点：** E10c 编辑器 Present/Surface 采样；P2 清晰度、P3 角色材质、P4 场景保真仍并行保持开放。
 ## 7. 当前执行队列
 
 1. v11 计划、P0/P1 与 E10a 已提交并推送；继续让 `PORT-STATUS.md` 与证据目录保持一致。
