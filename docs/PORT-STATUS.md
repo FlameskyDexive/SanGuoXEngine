@@ -176,10 +176,11 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P2 GameView 输出和清晰度链 | 首轮通过，复验开放 | `evidence/replan/p1-gameview-native-20261130/` 与 `p1-gameview-display-chain-20261130/` | 需用当前源码复验 Mesh 修复后的四机位，并保留 native/整数 Point/auto-fit |
 | P2 GameView 输出和清晰度链 | 诊断节点完成，场景保真开放 | `evidence/replan/e10c-gameview-diagnostics-20261201/` | auto-fit 约 0.76268x 线性采样会软化面板显示；native/整数 Point 1.0x 使用 Nearest。岩体倒置和遮挡继续归入 P4 |
 | P3 角色模型、材质和 IBL | 近景 fixture 已完成真实 GameView 首轮验收，材质对齐开放 | `evidence/replan/p2-role-fixture-20261201/`、`evidence/replan/p2-role-showcase-current-20261130/` 与 `evidence/replan/e8-role-ibl-audit-20261130/` | Unity/XEngine 同帧材质、头发多遍透明、边缘光、假皮肤和 P7 性能 |
-| P4 桃园场景和颜色保真 | 进行中 | `evidence/replan/p3-sky-png-20261130/`、`p3-terrain-alpha-20261130/` | 光照图方向/阴影遮罩、岩体几何、LOD2、远景白化和地标 ROI |
+| P4 桃园场景和颜色保真 | 上下方向与相机镜像已修复，材质/几何保真进行中 | `evidence/replan/p4-scene-fidelity-20261201/`、`p3-sky-png-20261130/`、`p3-terrain-alpha-20261130/` | 当前仍有岩体黑色缺失面、遮挡、光照图方向/阴影遮罩、LOD2、远景白化和地标 ROI |
 | P5 Static 运行时动态合批 | 行为契约通过，LOD 局部失效已由引擎节点验证，完整 Pass 等价性开放 | `evidence/replan/p6-batching-verified-20261130/`、`evidence/replan/e5-static-partial-registry-20261130/`、`evidence/replan/batch-contract-audit/`、`evidence/replan/e10a-static-lod-20261130/`；引擎 `e59863ddd` | Vulkan 同机位、阴影/深度/透明/拾取、源 Renderer 追踪和空间块缓存 |
 | P6 GPU Instancing 和动态合批 | 行为契约通过，跨后端回归开放 | `evidence/replan/p6-batching-verified-20261130/`、`evidence/replan/batch-contract-audit/report-p6-runtime.json` | InstanceCount、上传命令顺序、fallback、资源生命周期和 Vulkan |
 | P7 编辑器高帧率、战斗 CPU 和内存 | 未通过，E10a/E10b 完成，瓶颈审计仍开放 | `evidence/replan/p7-perf-fogfix-20261130/`、`evidence/replan/e9-perf-shove-hud-20261130-stable/`、`evidence/replan/e10-editor-perf-audit-20261130/`、`evidence/replan/e10a-static-lod-20261130/`、`evidence/replan/e10b-static-registry-probe-20261130/` | CPU P95 <= 16.6 ms、GPU <= 16.6 ms、稳态 FPS >= 60；下一节点为 E10c Present/Surface 采样 |
+| P7 远景展示更新间隔 | 完成实现与真实 D3D12 复测，性能门禁未通过 | `evidence/replan/e6-far-presentation-cadence-20261201/` | 53/53 C#、125 Python；CPU P95 21.55 ms、稳态 48.91 FPS。继续处理引擎侧 render/component collect、蒙皮和 Present wait |
 
 | P1 Mesh 子资产失配复验 | 已修复 166 个主岩体引用并推送 | `evidence/replan/p2-blur-rootcause-20261130/` | 仍需当前源码四机位视觉复验；截图显示的整体几何/材质失真继续归入 P2/P4 |
 | P2 全局模糊根因审计 | 根因已定位，修复与可见 GameView 复验分开 | `evidence/replan/e10c-gameview-blur-20261130/`、`evidence/replan/e10b-static-registry-probe-20261130/` | auto-fit 约 0.85x 线性采样会软化面板显示；需引擎 main 的可见 native/整数 Point 门禁与当前源码四机位复验 |
