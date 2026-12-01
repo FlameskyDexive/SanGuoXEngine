@@ -1372,8 +1372,12 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 - _presentationRight * (editorCloseFrame ? 2f : 9f)
                 + _presentationForward * (editorCloseFrame ? 18f : 30f)
                 - new Float3(0f, editorCloseFrame ? 2.5f : 4.5f, 0f);
-            _presentationCameraRotation =
-                Quaternion.AxisAngle(_presentationForward, MathF.PI) * reference.Rotation;
+            // Keep the authored Unity camera roll.  The scene fixture already uses the same
+            // +Z-forward frame as XEngine; adding a half-turn around forward mirrors the whole
+            // composition in GameView (rocks and trees swap sides) while leaving the mapped
+            // actors in the opposite visual frame.  The earlier roll only compensated for the
+            // old offscreen readback row order, which is handled by CaptureSceneFrame now.
+            _presentationCameraRotation = reference.Rotation;
             _hasPresentationFrame = true;
             return;
         }
