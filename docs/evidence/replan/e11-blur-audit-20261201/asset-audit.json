@@ -1,0 +1,115 @@
+{
+  "readOnly": true,
+  "pillowAvailable": true,
+  "heroes": {
+    "count": 109,
+    "dimensions": {
+      "512x512": 92,
+      "256x256": 14,
+      "1024x1024": 3
+    }
+  },
+  "scene": {
+    "count": 227,
+    "dimensions": {
+      "256x256": 74,
+      "512x512": 109,
+      "256x512": 8,
+      "512x1024": 8,
+      "2048x2048": 2,
+      "2048x256": 3,
+      "1024x128": 1,
+      "1024x1024": 14,
+      "128x256": 1,
+      "128x128": 5,
+      "102x102": 2
+    }
+  },
+  "rockTextures": [
+    {
+      "path": "Assets/Scene/Textures/GameLevels/Raw/Textures/t_shanshi04_01_d.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "alphaNotOpaque": 0,
+      "guid": "b71bfe2a-1ba8-bf14-5a84-ebae7377bc0c",
+      "generateMipmaps": true,
+      "minFilter": 3,
+      "magFilter": 1,
+      "maxTextureSize": 512,
+      "textureType": 0
+    },
+    {
+      "path": "Assets/Scene/Textures/GameLevels/Raw/Textures/t_shanshi04_01_m.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "alphaMin": 0,
+      "alphaMax": 190,
+      "alphaNotOpaque": 262144,
+      "guid": "d6abd27e-08f3-8082-165e-59cfacfc0e1b",
+      "generateMipmaps": true,
+      "minFilter": 3,
+      "magFilter": 1,
+      "maxTextureSize": 512,
+      "textureType": 0
+    },
+    {
+      "path": "Assets/Scene/Textures/GameLevels/Raw/Textures/t_shanshi04_01_n.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "alphaNotOpaque": 0,
+      "guid": "b23fd31e-d881-371b-dd08-0f775ba13aed",
+      "generateMipmaps": true,
+      "minFilter": 3,
+      "magFilter": 1,
+      "maxTextureSize": 1024,
+      "textureType": 1
+    },
+    {
+      "path": "Assets/Scene/Textures/t_shanshi04_01_m_SFX.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "alphaNotOpaque": 0,
+      "guid": "2297740e-f4b2-12d6-ecb9-108e848ee3a5",
+      "generateMipmaps": true,
+      "minFilter": 5,
+      "magFilter": 1,
+      "maxTextureSize": 512,
+      "textureType": 0
+    }
+  ],
+  "rockMaterial": {
+    "shaderAssetId": "87bedf66-4e8b-0056-bc2e-4f8c7fc22a5a",
+    "cull": 0.0,
+    "textureAssetIds": {}
+  },
+  "rockMeshReferences": {
+    "legacyGuidCount": 0,
+    "mainGuidCount": 166,
+    "lod1GuidCount": 170
+  },
+  "knownLiveEvidence": {
+    "d3d12GameViewHd": "docs/evidence/replan/e8-gameview-hd-20261130/result-d3d12-v2.json",
+    "gameViewDisplayChain": "docs/evidence/replan/e10c-gameview-diagnostics-20261201/auto-fit.json",
+    "gameViewNative1x": "docs/evidence/replan/e10c-gameview-diagnostics-20261201/native-1x.json",
+    "renderScaleAb": "docs/evidence/replan/e4-editor-native-resolution-20261129/runtime-result.json",
+    "rockMeshAudit": "docs/evidence/replan/p1-mesh-subasset-20261130/README.md"
+  }
+}
