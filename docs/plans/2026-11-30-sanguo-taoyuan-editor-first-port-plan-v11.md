@@ -119,9 +119,9 @@
 
 ### P4 桃园场景和颜色保真
 
-修复光照图 Float4、线性采样、方向图和阴影遮罩消费边界，核对天空、SpeedTree、地面、岩体、桥面、粒子、雾和后处理。固定四机位记录地标屏幕坐标、深度、遮挡比例和远景 ROI。
+先修复 authored Scene Camera 的重复 forward 半转和 GameView raw RT 的后端行序判断，再核对光照图 Float4、线性采样、方向图和阴影遮罩消费边界，以及天空、SpeedTree、地面、岩体、桥面、粒子、雾和后处理。固定四机位记录地标屏幕坐标、深度、遮挡比例和远景 ROI。
 
-门禁是近景、中景和全景都能与 Unity 对照，远景白化有可复现根因。关闭某个后处理或光照输入只能作为诊断样本，不能作为最终画质方案。
+门禁是近景、中景和全景都能与 Unity 对照，画面上下方向正确，远景白化有可复现根因。关闭某个后处理或光照输入只能作为诊断样本，不能作为最终画质方案。
 
 产物放在 `docs/evidence/replan/p4-scene-fidelity-20261130/`。
 
@@ -183,6 +183,7 @@ P9 通过后另立 PC、Android、iOS、HarmonyOS 包体计划，分别定义启
 - **E10b 静态注册异步空结果缓存：已完成并推送。** XEngine `main` 的 `MeshRenderer` 现在按 Mesh 资源身份和材质可用性签名缓存未解析结果；14 项 `StaticBatchingTests` 与 Debug Editor 构建通过。真实可见 D3D12 GameView 证据在 `docs/evidence/replan/e10b-static-registry-probe-20261130/`：2167 个静态 Renderer、1831 个 Mesh 已加载、1707 个进入 registry；CPU P95 25.38 ms、GPU 9.60 ms、稳态 27.62 FPS。该节点关闭异步空缓存重复构建，不关闭 P7 60 FPS 门禁。
 - **E10c 编辑器 Present/Surface 采样：诊断节点完成并推送。** XEngine `main` 提交 `49f9f2d15` 增加 GameView RT、面板显示矩形、缩放和过滤器诊断；5 项 `GameViewDisplayTextureFilterTests` 与 Editor Debug 构建通过。真实 D3D12 GameView 三组样本在 `docs/evidence/replan/e10c-gameview-diagnostics-20261201/`，确认 1280×720 RT 在 auto-fit 0.76268x 线性缩放时产生面板软化，native/整数 Point 1.0x 使用 Nearest。该节点关闭显示链诊断缺口，不关闭 P2/P4 几何保真和 P7 60 FPS 门禁。
 - **P2 角色近景 fixture：首轮真实 GameView 验收完成并推送。** 子模块提交 `2faf2d5` 保存 close 5.5m 与 mid 11m 的 D3D12 PNG、runtime_stats 和 fixture 状态，GameView RT 1280×720、`RenderScale=1`、`skinnedPaletteRows=46`、`ambientReflectionFallback=false`。场景岩体倒置和遮挡异常仍由 P4 处理，Unity 同帧材质对照仍开放。
+- **P4 场景上下方向与相机镜像：真实 D3D12 GameView 验收完成。** 子模块提交 `a1a3f21` 移除 authored Scene Camera 上的重复 forward 半转，XEngine `main` 提交 `0beff18a0` 修正 D3D12 GameView raw RT 的 Y 翻转判断；真实 1280×720 PNG 在 `docs/evidence/replan/p4-scene-fidelity-20261201/` 已正向显示桥、岩体、树木和角色。岩体黑面、遮挡和材质差异仍开放。
 - **下一执行节点：** P4 场景几何/材质保真；P5/P6 批次跨后端与源追踪、P7 编辑器高帧率继续并行保持开放。
 ## 7. 当前执行队列
 
