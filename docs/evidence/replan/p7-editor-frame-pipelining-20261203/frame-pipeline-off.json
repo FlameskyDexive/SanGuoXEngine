@@ -1,0 +1,27 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"entering\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "probe",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"regComplete=True staticMeshRenderers=2167 meshLoaded=1831 batched=1707 structure=6231\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "stats",
+    "ok": true,
+    "text": "{\"frameTimeMs\":22.1319,\"colorPassMs\":0.4031,\"shadowPassMs\":0,\"postFxMs\":0.00049999997,\"gpuWaitMs\":0.8443,\"drawCalls\":170,\"instancedDrawCalls\":90,\"batches\":167,\"triangles\":272714,\"vertices\":818142,\"renderablesCollected\":784,\"renderablesCulled\":566,\"renderablesDrawn\":218,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":14,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[21.8645,21.6347,21.7952,19.7065,20.8207,20.3489,23.999,20.8265,20.6893,22.2084,22.4784,20.6745,19.6681,21.076,20.6329,21.5393,20.306,22.1548,20.9252,21.0478,19.4562,23.5049,21.6873,20.2727,22.6759,19.6493,23.653,34.4488,26.4406,21.6865,21.8487,24.0714,21.5833,20.0977,21.8536,22.4292,20.7215,22.7202,20.9087,20.9881,19.7422,24.2545,23.1908,19.7152,22.9206,21.0142,22.2223,25.93,20.3288,19.5511,22.7852,20.958,21.1054,33.3157,22.2981,22.9346,21.1897,20.549,21.7412,20.0145,22.5786,22.5001,20.7396,21.1816,19.5662,22.4769,20.4855,21.9106,20.8576,23.3545,20.459,19.6804,22.8752,23.1778,20.7115,23.2088,20.3421,20.4795,19.6168,22.9507,20.6634,21.8036,22.5394,21.0599,20.3333,22.4096,22.7464,20.9439,21.5053,22.0274,20.4765,21.4811,23.1773,22.7348,20.5872,19.9154,24.1019,21.6409,21.8739,24.2033,21.813,20.8195,23.7831,23.2881,23.0722,21.0994,22.4799,23.2827,21.3851,21.0291,21.2534,23.6815,21.0134,19.7786,24.0757,22.195,20.5471,22.1162,21.6508,22.1319],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":8.899948,\"gpuFrameId\":664,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":121,\"uiRenderTargetBytes\":0,\"presentCount\":665,\"presentWaitMs\":0.8443,\"presentFps\":36,\"sustainedFps\":23.33560448584532,\"cpuFrameMs\":29.9862,\"managedMemoryBytes\":954120880,\"privateMemoryBytes\":2840870912,\"managedAllocatedBytes\":2201980824,\"cpuFrameTimeP50Ms\":21.634700775146484,\"cpuFrameTimeP95Ms\":24.101900100708008,\"lodRenderersHidden\":526,\"staticBatchGroups\":161,\"staticBatchInstances\":638,\"dynamicBatchGroups\":6,\"dynamicBatchInstances\":50,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":1,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":129504,\"dynamicCollectionCacheHits\":166,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":3.0072999000549316,\"staticRegistryMs\":0.030799999833106995,\"componentCollectMs\":2.3701000213623047,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.5497000217437744,\"skinnedCollectMs\":1.6848000288009644,\"particleCollectMs\":0.08259999752044678,\"skinningUpdateMs\":1.601199984550476,\"boneTextureUploadMs\":0.00930000003427267,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false,\"gameViewHasRenderTarget\":true,\"gameViewRenderTargetWidth\":1280,\"gameViewRenderTargetHeight\":720,\"gameViewDisplayWidth\":976.23096,\"gameViewDisplayHeight\":549.12994,\"gameViewDisplayScale\":0.7626805,\"gameViewMinFilter\":\"Linear\",\"gameViewMagFilter\":\"Linear\"}"
+  },
+  {
+    "tag": "screenshot",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261202-173047214.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exiting\",\"resultType\":\"System.String\"}"
+  }
+]
