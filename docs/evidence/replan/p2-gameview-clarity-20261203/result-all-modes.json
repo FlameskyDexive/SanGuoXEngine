@@ -1,0 +1,72 @@
+[
+  {
+    "tag": "open-scene-panel",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"opened=True openErr=\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "enter-play",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"play\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "diagnostics-auto-fit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"camera scale=1 pixel=1920x1080 rect=1920x1080\\ngameview=null\\n\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "stats-auto-fit",
+    "ok": true,
+    "text": "{\"frameTimeMs\":0,\"colorPassMs\":0,\"shadowPassMs\":0,\"postFxMs\":0,\"gpuWaitMs\":0.0003,\"drawCalls\":0,\"instancedDrawCalls\":0,\"batches\":0,\"triangles\":0,\"vertices\":0,\"renderablesCollected\":0,\"renderablesCulled\":0,\"renderablesDrawn\":0,\"cameras\":0,\"lights\":0,\"directionalLights\":0,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":0,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":0,\"colorPassSubmissions\":0,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":0,\"uiSubmissions\":0,\"clearOperations\":0,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":0,\"recentFrameTimesMs\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":35.069324,\"gpuFrameId\":2135,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":139,\"uiRenderTargetBytes\":0,\"presentCount\":2137,\"presentWaitMs\":0.0003,\"presentFps\":16,\"sustainedFps\":3.3675022562265116,\"cpuFrameMs\":49.6384,\"managedMemoryBytes\":1985613720,\"privateMemoryBytes\":3980730368,\"managedAllocatedBytes\":14320161520,\"cpuFrameTimeP50Ms\":0,\"cpuFrameTimeP95Ms\":0,\"lodRenderersHidden\":0,\"staticBatchGroups\":0,\"staticBatchInstances\":0,\"dynamicBatchGroups\":0,\"dynamicBatchInstances\":0,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":3826,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":228372192,\"dynamicCollectionCacheHits\":0,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":0,\"staticRegistryMs\":0,\"componentCollectMs\":0,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0,\"skinnedCollectMs\":0,\"particleCollectMs\":0,\"skinningUpdateMs\":0,\"boneTextureUploadMs\":0,\"skinnedPaletteRows\":0,\"skinnedPaletteUploads\":0,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false,\"gameViewHasRenderTarget\":false,\"gameViewRenderTargetWidth\":0,\"gameViewRenderTargetHeight\":0,\"gameViewDisplayWidth\":0,\"gameViewDisplayHeight\":0,\"gameViewDisplayScale\":0}"
+  },
+  {
+    "tag": "capture-auto-fit",
+    "ok": true,
+    "text": "{\"width\":0,\"height\":0,\"error\":\"No active GameView panel or render target. Open a visible GameView panel first.\"}"
+  },
+  {
+    "tag": "set-native",
+    "ok": true,
+    "text": "{\"succeeded\":false,\"error\":\"TargetException: Non-static field requires a target.\"}"
+  },
+  {
+    "tag": "diagnostics-native",
+    "ok": true,
+    "text": "{\"succeeded\":false,\"error\":\"TargetException: Non-static field requires a target.\"}"
+  },
+  {
+    "tag": "stats-native",
+    "ok": true,
+    "text": "{\"frameTimeMs\":0,\"colorPassMs\":0,\"shadowPassMs\":0,\"postFxMs\":0,\"gpuWaitMs\":0.0003,\"drawCalls\":0,\"instancedDrawCalls\":0,\"batches\":0,\"triangles\":0,\"vertices\":0,\"renderablesCollected\":0,\"renderablesCulled\":0,\"renderablesDrawn\":0,\"cameras\":0,\"lights\":0,\"directionalLights\":0,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":0,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":0,\"colorPassSubmissions\":0,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":0,\"uiSubmissions\":0,\"clearOperations\":0,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":0,\"recentFrameTimesMs\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":32.34547,\"gpuFrameId\":2234,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":139,\"uiRenderTargetBytes\":0,\"presentCount\":2236,\"presentWaitMs\":0.0003,\"presentFps\":20,\"sustainedFps\":18.288138191268082,\"cpuFrameMs\":42.9676,\"managedMemoryBytes\":2057759848,\"privateMemoryBytes\":4220678144,\"managedAllocatedBytes\":15005345736,\"cpuFrameTimeP50Ms\":0,\"cpuFrameTimeP95Ms\":0,\"lodRenderersHidden\":0,\"staticBatchGroups\":0,\"staticBatchInstances\":0,\"dynamicBatchGroups\":0,\"dynamicBatchInstances\":0,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":4024,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":240195168,\"dynamicCollectionCacheHits\":0,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":0,\"staticRegistryMs\":0,\"componentCollectMs\":0,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0,\"skinnedCollectMs\":0,\"particleCollectMs\":0,\"skinningUpdateMs\":0,\"boneTextureUploadMs\":0,\"skinnedPaletteRows\":0,\"skinnedPaletteUploads\":0,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false,\"gameViewHasRenderTarget\":false,\"gameViewRenderTargetWidth\":0,\"gameViewRenderTargetHeight\":0,\"gameViewDisplayWidth\":0,\"gameViewDisplayHeight\":0,\"gameViewDisplayScale\":0}"
+  },
+  {
+    "tag": "capture-native",
+    "ok": true,
+    "text": "{\"width\":0,\"height\":0,\"error\":\"No active GameView panel or render target. Open a visible GameView panel first.\"}"
+  },
+  {
+    "tag": "set-point",
+    "ok": true,
+    "text": "{\"succeeded\":false,\"error\":\"TargetException: Non-static field requires a target.\"}"
+  },
+  {
+    "tag": "diagnostics-point",
+    "ok": true,
+    "text": "{\"succeeded\":false,\"error\":\"TargetException: Non-static field requires a target.\"}"
+  },
+  {
+    "tag": "stats-point",
+    "ok": true,
+    "text": "{\"frameTimeMs\":0,\"colorPassMs\":0,\"shadowPassMs\":0,\"postFxMs\":0,\"gpuWaitMs\":0.0003,\"drawCalls\":0,\"instancedDrawCalls\":0,\"batches\":0,\"triangles\":0,\"vertices\":0,\"renderablesCollected\":0,\"renderablesCulled\":0,\"renderablesDrawn\":0,\"cameras\":0,\"lights\":0,\"directionalLights\":0,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":0,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":0,\"colorPassSubmissions\":0,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":0,\"uiSubmissions\":0,\"clearOperations\":0,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":0,\"recentFrameTimesMs\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":28.591564,\"gpuFrameId\":2328,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":139,\"uiRenderTargetBytes\":0,\"presentCount\":2330,\"presentWaitMs\":0.0003,\"presentFps\":21,\"sustainedFps\":19.45842855474032,\"cpuFrameMs\":36.6345,\"managedMemoryBytes\":2130692680,\"privateMemoryBytes\":4456919040,\"managedAllocatedBytes\":15657014592,\"cpuFrameTimeP50Ms\":0,\"cpuFrameTimeP95Ms\":0,\"lodRenderersHidden\":0,\"staticBatchGroups\":0,\"staticBatchInstances\":0,\"dynamicBatchGroups\":0,\"dynamicBatchInstances\":0,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":4212,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":251421024,\"dynamicCollectionCacheHits\":0,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":0,\"staticRegistryMs\":0,\"componentCollectMs\":0,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0,\"skinnedCollectMs\":0,\"particleCollectMs\":0,\"skinningUpdateMs\":0,\"boneTextureUploadMs\":0,\"skinnedPaletteRows\":0,\"skinnedPaletteUploads\":0,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false,\"gameViewHasRenderTarget\":false,\"gameViewRenderTargetWidth\":0,\"gameViewRenderTargetHeight\":0,\"gameViewDisplayWidth\":0,\"gameViewDisplayHeight\":0,\"gameViewDisplayScale\":0}"
+  },
+  {
+    "tag": "capture-point",
+    "ok": true,
+    "text": "{\"width\":0,\"height\":0,\"error\":\"No active GameView panel or render target. Open a visible GameView panel first.\"}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"isPlayingNow\":false}"
+  }
+]
