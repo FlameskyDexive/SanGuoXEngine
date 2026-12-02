@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "fixture-capture",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"captured=close,mid,panorama 960x540 loadedMaterials=3140\",\"resultType\":\"System.String\"}"
+  }
+]

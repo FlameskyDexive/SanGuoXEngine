@@ -1,0 +1,7 @@
+[
+  {
+    "tag": "lod-audit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"lodGroups=1378 first=t_shanshi04_01 (29) size=11.1692 levels=2\\nlevel=0 threshold=0.34869027 renderers=1\\n  mesh=t_shanshi04_01/slot0 asset=3a1f01c3-403d-7e32-1eb2-8dc8c9a9f2c0\\\\nlevel=1 threshold=0.109612286 renderers=0\\nclose distance=95.0822 share=0.18400393 chosen=1 current=-1\\nmid distance=169.99442 share=0.102808 chosen=1 current=-1\\npanorama distance=385.44122 share=0.04528357 chosen=1 current=-1\\n\",\"resultType\":\"System.String\"}"
+  }
+]
