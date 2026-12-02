@@ -1,0 +1,47 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"entering play mode\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "open-gameview",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"GameView open methods invoked=5\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "configure-native",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"GameView active native requested=True\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "role-state",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"fixture=close camera=42.807873,177.62979,473.5506 fov=38 renderScale=1 role=Hero_GuanYu rolePos=44.05976,176.10869,478.91113 distance=5.711069 skinnedRenderers=5 meshesLoaded=5\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "texture-state",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"scene=TaoYuanBattle playing=True\\nrole=Hero_GuanYu_Body mesh=Hero_GuanYu_Body verts=5016\\n  material=Hero_GuanYu_Body _MainTex=512x512/min=LinearMipmapNearest/mag=Linear/mip=True _NormalTex=512x512/min=LinearMipmapNearest/mag=Linear/mip=True _SurfaceTex=512x512/min=LinearMipmapLinear/mag=Linear/mip=True\\ncamera renderScale=1 pixel=1920x1080 fov=38\\n\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "panel-screenshot",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\Build\\\\Worktrees\\\\sanguo-role-sharpness\\\\.xengine\\\\screenshots\\\\GameViewPanel-20261202-173925818.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "stats",
+    "ok": true,
+    "text": "{\"frameTimeMs\":481.8486,\"colorPassMs\":0.0708,\"shadowPassMs\":0,\"postFxMs\":0.00040000002,\"gpuWaitMs\":0.8605,\"drawCalls\":52,\"instancedDrawCalls\":2,\"batches\":49,\"triangles\":118952,\"vertices\":356856,\"renderablesCollected\":53,\"renderablesCulled\":1,\"renderablesDrawn\":52,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":14,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,539.7665,481.8486,481.8486,481.8486],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":0.21161458,\"gpuFrameId\":1105,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":1,\"uiRenderTargetBytes\":0,\"presentCount\":782,\"presentWaitMs\":0.8605,\"presentFps\":1,\"sustainedFps\":0.7595389932508125,\"cpuFrameMs\":0.5056,\"managedMemoryBytes\":1172474744,\"privateMemoryBytes\":7306264576,\"managedAllocatedBytes\":5953805848,\"cpuFrameTimeP50Ms\":0,\"cpuFrameTimeP95Ms\":0,\"lodRenderersHidden\":487,\"staticBatchGroups\":0,\"staticBatchInstances\":0,\"dynamicBatchGroups\":2,\"dynamicBatchInstances\":5,\"staticCollectionCacheHits\":1745,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":4,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":0,\"dynamicCollectionCacheHits\":112,\"dynamicCollectionCacheBuilds\":744,\"renderCollectMs\":7.463600158691406,\"staticRegistryMs\":0.00039999998989515007,\"componentCollectMs\":6.9039998054504395,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.5045999884605408,\"skinnedCollectMs\":4.664699077606201,\"particleCollectMs\":0.14510001242160797,\"skinningUpdateMs\":4.5485992431640625,\"boneTextureUploadMs\":0.013299999758601189,\"skinnedPaletteRows\":44,\"skinnedPaletteUploads\":1,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false,\"gameViewHasRenderTarget\":true,\"gameViewRenderTargetWidth\":1280,\"gameViewRenderTargetHeight\":720,\"gameViewDisplayWidth\":1242.6667,\"gameViewDisplayHeight\":699,\"gameViewDisplayScale\":0.97083336,\"gameViewMinFilter\":\"Linear\",\"gameViewMagFilter\":\"Linear\"}"
+  },
+  {
+    "tag": "screenshot",
+    "ok": true,
+    "text": "{\"width\":0,\"height\":0,\"error\":\"Timed out waiting for the next complete GameView frame. Make sure the GameView panel is visible.\"}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exiting\",\"resultType\":\"System.String\"}"
+  }
+]

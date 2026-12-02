@@ -1,0 +1,60 @@
+{
+  "node": "P3-role-sharpness-followup-20261203",
+  "dateUtc": "2026-12-02",
+  "branch": "sub/sanguo-role-sharpness",
+  "editor": {
+    "binary": "D:/Engine/XEngine/Build/Editor/Debug/net10.0/XEngine.Editor.exe",
+    "backend": "Direct3D 12",
+    "project": "D:/Engine/XEngine/Build/Worktrees/sanguo-role-sharpness",
+    "scene": "Scenes/TaoYuanBattle.scene",
+    "fixture": "SANGUO_ROLE_FIXTURE=close",
+    "showcase": true
+  },
+  "roleRuntime": {
+    "role": "Hero_GuanYu",
+    "distanceMeters": 5.711069,
+    "fieldOfViewDegrees": 38,
+    "renderScale": 1,
+    "pixelSize": [1920, 1080],
+    "skinnedRenderers": 5,
+    "meshesLoaded": 5,
+    "mesh": "Hero_GuanYu_Body",
+    "vertexCount": 5016
+  },
+  "textureRuntime": {
+    "main": {"size": [512, 512], "minFilter": "LinearMipmapNearest", "magFilter": "Linear", "mipmapped": true},
+    "normal": {"size": [512, 512], "minFilter": "LinearMipmapNearest", "magFilter": "Linear", "mipmapped": true},
+    "surface": {"size": [512, 512], "minFilter": "LinearMipmapLinear", "magFilter": "Linear", "mipmapped": true}
+  },
+  "gameView": {
+    "renderTarget": [1280, 720],
+    "display": [1242.6667, 699],
+    "scale": 0.97083336,
+    "minFilter": "Linear",
+    "magFilter": "Linear",
+    "visibleRuntimeScreenshot": false,
+    "runtimeScreenshotFailure": "Timed out waiting for the next complete GameView frame",
+    "offscreenPanelScreenshot": "gameview-panel-d3d12.png",
+    "offscreenPanelOrientation": "vertical flip visible in panel capture, do not treat as camera transform evidence"
+  },
+  "unityReference": {
+    "sourceTexture": "Tex_LvBu_Body_D.tga",
+    "sourceSize": [512, 512],
+    "enableMipMap": true,
+    "filterMode": "Bilinear",
+    "aniso": 1,
+    "mipBias": -0.3
+  },
+  "rootCause": [
+    "Role source textures are not downscaled at import. The live Hero_GuanYu body material resolves 512x512 textures with mipmaps and linear filtering.",
+    "The editor display path still presents the 1280x720 GameView target at 0.97083336x with linear filtering. This can soften the visible panel even when the camera renders at RenderScale=1.",
+    "Unity mipBias=-0.3 has no representation in the submodule texture metadata. Implementing its sampler behavior belongs to the XEngine engine contract.",
+    "The offscreen GameViewPanel screenshot is vertically flipped. It is retained as a screenshot-evidence artifact and is not used to change the role camera transform."
+  ],
+  "openGates": [
+    "Desktop-visible GameView native 1.0x Nearest and auto-fit Point comparison",
+    "Engine sampler contract for mipBias",
+    "Unity/XEngine material and shader parity for hair, edge light and fake skin",
+    "A stable warm-frame performance sample after the screenshot path is idle"
+  ]
+}
