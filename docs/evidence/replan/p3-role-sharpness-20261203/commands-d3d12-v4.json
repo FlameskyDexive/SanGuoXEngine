@@ -1,0 +1,83 @@
+[
+  {
+    "full": true,
+    "tag": "enter",
+    "args": {
+      "code": "// Enters play mode with TaoYuan open so the live GameView renders the scene camera every frame.\r\n\r\nSystem.Type manager = null;\r\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\r\n    var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");\r\n    if (type != null) { manager = type; break; }\r\n}\r\nif (manager == null) return \"EditorSceneManager not found.\";\r\nbool opened = (bool)manager.GetMethod(\"OpenScene\").Invoke(null, new object[] { \"Scenes/TaoYuanBattle.scene\" });\r\nif (!opened) return \"OpenScene returned false.\";\r\n\r\nSystem.Type app = null;\r\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\r\n    var type = assembly.GetType(\"XEngine.Editor.Core.EditorApplication\");\r\n    if (type != null) { app = type; break; }\r\n}\r\nif (app == null) return \"EditorApplication not found.\";\r\n// EnterPlayMode is an INSTANCE method on the EditorApplication singleton.\r\nvar enter = app.GetMethod(\"EnterPlayMode\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);\r\nif (enter == null) return \"EnterPlayMode not found.\";\r\n\r\n// Open the GameView first: without it the editor keeps its idle throttle (no render -> the play\r\n// loop barely ticks) and runtime_screenshot has no capture target.\r\nSystem.Type gameViewPanel = null;\r\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\r\n    var t = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\");\r\n    if (t != null) { gameViewPanel = t; break; }\r\n}\r\nif (gameViewPanel == null) return \"GameViewPanel type not found.\";\r\nvar openMethod = gameViewPanel.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\r\nif (openMethod != null) openMethod.Invoke(null, null);\r\nobject? instance = app.GetProperty(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\r\nif (instance == null) {\r\n    var instanceField = app.GetField(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\r\n    instance = instanceField != null ? instanceField.GetValue(null) : null;\r\n}\r\nif (instance == null) return \"EditorApplication.Instance not found.\";\r\nenter.Invoke(instance, null);\r\nreturn \"entering play mode\";\r\n"
+    },
+    "tool": "runtime_eval"
+  },
+  {
+    "delay": 30
+  },
+  {
+    "full": true,
+    "tag": "open-gameview",
+    "args": {
+      "code": "System.Type panelType = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) { var type = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\"); if (type != null) { panelType = type; break; } }\nif (panelType == null) return \"GameViewPanel missing\";\nint invoked = 0;\nforeach (var method in panelType.GetMethods(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static))\n{\n    if (!method.Name.Contains(\"Open\") || method.GetParameters().Length != 0) continue;\n    try { method.Invoke(null, null); invoked++; } catch { }\n}\nreturn \"GameView open methods invoked=\" + invoked;"
+    },
+    "tool": "runtime_eval"
+  },
+  {
+    "delay": 15
+  },
+  {
+    "full": true,
+    "tag": "configure-native",
+    "args": {
+      "code": "System.Type panelType = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) { var type = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\"); if (type != null) { panelType = type; break; } }\nif (panelType == null) return \"GameViewPanel missing\";\nvar active = panelType.GetProperty(\"ActiveInstance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\nif (active == null) return \"GameView inactive\";\nvar resolution = panelType.GetField(\"_resolutionIndex\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);\nif (resolution != null) resolution.SetValue(active, 7);\npanelType.GetMethod(\"RequestRender\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)?.Invoke(active, null);\nreturn \"GameView active native requested=\" + (active != null);"
+    },
+    "tool": "runtime_eval"
+  },
+  {
+    "delay": 8
+  },
+  {
+    "full": true,
+    "tag": "role-state",
+    "args": {
+      "code": "var scene = XEngine.Runtime.Resources.Scene.Current;\nif (scene == null || !XEngine.Runtime.Application.IsPlaying) return \"TaoYuanBattle must be open in Play mode.\";\nXEngine.Runtime.Camera camera = null; XEngine.Runtime.GameObject firstRole = null;\nSystem.Type presenterType = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) { presenterType = assembly.GetType(\"SanGuoXEngine.Battle.SanguoActorPresenter\"); if (presenterType != null) break; }\nforeach (var go in scene.AllObjects)\n{\n    foreach (var component in go.GetComponents())\n    {\n        if (component is XEngine.Runtime.Camera c && go.Name == \"Battle Camera\") camera = c;\n        if (presenterType != null && presenterType.IsInstanceOfType(component) && firstRole == null) firstRole = go;\n    }\n}\nif (camera == null || firstRole == null) return \"Battle Camera or role presenter not found.\";\nvar cameraPosition = camera.Transform.Position; var rolePosition = firstRole.Transform.Position;\nfloat distance = XEngine.Vector.Float3.Distance(cameraPosition, rolePosition); int skinned = 0; int meshes = 0;\nforeach (var renderer in firstRole.GetComponentsInChildren<XEngine.Runtime.SkinnedMeshRenderer>(includeInactive: true))\n{\n    skinned++; renderer.SharedMesh.EnsureLoaded(); if (renderer.SharedMesh.Res != null) meshes++;\n}\nreturn \"fixture=\" + (System.Environment.GetEnvironmentVariable(\"SANGUO_ROLE_FIXTURE\") ?? \"none\") + \" camera=\" + cameraPosition.X + \",\" + cameraPosition.Y + \",\" + cameraPosition.Z + \" fov=\" + camera.FieldOfView + \" renderScale=\" + camera.RenderScale + \" role=\" + firstRole.Name + \" rolePos=\" + rolePosition.X + \",\" + rolePosition.Y + \",\" + rolePosition.Z + \" distance=\" + distance + \" skinnedRenderers=\" + skinned + \" meshesLoaded=\" + meshes;"
+    },
+    "tool": "runtime_eval"
+  },
+  {
+    "full": true,
+    "tag": "texture-state",
+    "args": {
+      "code": "var scene = XEngine.Runtime.Resources.Scene.Current;\nif (scene == null) return \"scene=null\";\nvar sb = new System.Text.StringBuilder();\nsb.Append(\"scene=\").Append(scene.Name).Append(\" playing=\").Append(XEngine.Runtime.Application.IsPlaying).Append('\\n');\nforeach (var go in scene.AllObjects)\n{\n    if (!go.Name.Contains(\"Hero_\")) continue;\n    var skinned = go.GetComponent<XEngine.Runtime.SkinnedMeshRenderer>();\n    if (skinned == null) continue;\n    skinned.SharedMesh.EnsureLoaded();\n    sb.Append(\"role=\").Append(go.Name).Append(\" mesh=\").Append(skinned.SharedMesh.Res?.Name ?? \"null\").Append(\" verts=\").Append(skinned.SharedMesh.Res?.VertexCount ?? -1).Append('\\n');\n    for (int i = 0; i < skinned.Materials.Count; i++)\n    {\n        var mr = skinned.Materials[i]; mr.EnsureLoaded(); var mat = mr.Res;\n        sb.Append(\"  material=\").Append(mat?.Name ?? \"null\");\n        if (mat != null)\n        {\n            foreach (var name in mat._properties.EnumerateNames())\n            {\n                var tex = mat._properties.GetTextureRef(name);\n                if (tex.IsExplicitNull) continue;\n                tex.EnsureLoaded();\n                sb.Append(' ').Append(name).Append('=');\n                if (tex.Res == null) sb.Append(\"null\");\n                else sb.Append(tex.Res.Width).Append('x').Append(tex.Res.Height).Append(\"/min=\").Append(tex.Res.MinFilter).Append(\"/mag=\").Append(tex.Res.MagFilter).Append(\"/mip=\").Append(tex.Res.IsMipmapped);\n            }\n        }\n        sb.Append('\\n');\n    }\n    break;\n}\nforeach (var go in scene.AllObjects)\nforeach (var c in go.GetComponents())\nif (c is XEngine.Runtime.Camera cam && go.Name == \"Battle Camera\")\n{\n    cam.UpdateRenderData();\n    sb.Append(\"camera renderScale=\").Append(cam.RenderScale).Append(\" pixel=\").Append(cam.PixelWidth).Append('x').Append(cam.PixelHeight).Append(\" fov=\").Append(cam.FieldOfView).Append('\\n');\n}\nreturn sb.ToString();"
+    },
+    "tool": "runtime_eval"
+  },
+  {
+    "tag": "panel-screenshot",
+    "tool": "runtime_panel_screenshot",
+    "args": {
+      "height": 720,
+      "panelType": "XEngine.Editor.GUI.Panels.GameViewPanel",
+      "width": 1280
+    },
+    "full": true
+  },
+  {
+    "full": true,
+    "tag": "stats",
+    "args": {},
+    "tool": "runtime_stats"
+  },
+  {
+    "full": true,
+    "tag": "screenshot",
+    "args": {
+      "path": "docs/evidence/replan/p3-role-sharpness-20261203/role-close-native-d3d12-v3.png"
+    },
+    "tool": "runtime_screenshot"
+  },
+  {
+    "full": true,
+    "tag": "exit",
+    "args": {
+      "code": "XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exiting\";"
+    },
+    "tool": "runtime_eval"
+  }
+]
