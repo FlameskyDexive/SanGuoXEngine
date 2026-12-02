@@ -1,0 +1,10 @@
+[
+  {
+    "args": {
+      "code": "System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\"); if(t!=null){manager=t;break;}}\nif(manager==null)return \"manager missing\"; if(!(bool)manager.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuan.scene\"}))return \"open failed\";\nSystem.Type studio=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"SanGuoXEngine.Editor.SanguoCaptureStudio\"); if(t!=null){studio=t;break;}}\nif(studio==null)return \"studio missing\";\nvar scene=XEngine.Runtime.Resources.Scene.Current; XEngine.Runtime.Camera cam=null; int loaded=0;\nforeach(var go in scene.AllObjects) foreach(var c in go.GetComponents()) if(c is XEngine.Runtime.Camera cc && cam==null)cam=cc; else if(c is XEngine.Runtime.MeshRenderer mr){mr.Mesh.EnsureLoaded(); foreach(var m in mr.Materials){m.EnsureLoaded();loaded++;}}\nif(cam==null)return \"camera missing\"; foreach(var page in scene.BakedLighting.Lightmaps) page.EnsureLoaded(); scene.Skybox.CustomMaterial.EnsureLoaded();\nvar root=XEngine.Editor.Projects.Project.Current.RootPath; var outDir=System.IO.Path.Combine(root,\"docs/evidence/replan/p4-scene-sharpness-20261203\"); System.IO.Directory.CreateDirectory(outDir); var capture=studio.GetMethod(\"CaptureSceneFrame\");\nvar poses=new[]{new XEngine.Vector.Float3(38f,179f,470f),new XEngine.Vector.Float3(95f,196f,415f),new XEngine.Vector.Float3(300f,280f,330f)}; var rots=new[]{new XEngine.Vector.Quaternion(0.0193731431f,0.111198388f,-0.00216812314f,0.993607044f),new XEngine.Vector.Quaternion(0.0505950972f,-0.0797684342f,0.004054053f,0.995520353f),new XEngine.Vector.Quaternion(0.168648154f,-0.305407f,0.055054605f,0.9355498f)}; var labels=new[]{\"close\",\"mid\",\"panorama\"};\nfor(int i=0;i<poses.Length;i++) capture.Invoke(null,new object[]{cam,poses[i],rots[i],960,540,System.IO.Path.Combine(outDir,labels[i]+\"-xengine.png\")});\nreturn \"captured=close,mid,panorama 960x540 loadedMaterials=\"+loaded;\r\n"
+    },
+    "full": true,
+    "tool": "runtime_eval",
+    "tag": "fixture-capture"
+  }
+]
