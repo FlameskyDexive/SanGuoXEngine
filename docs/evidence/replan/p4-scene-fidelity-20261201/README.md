@@ -1,4 +1,4 @@
-# P4 桃园场景上下方向修复
+# P4 桃园场景方向与碰撞体渲染修复
 
 场景上下倒置由两个独立问题叠加造成。移植侧 `PreparePresentationFrame` 在已经与 Unity 同向的
 authored `Scene Camera` 上额外绕 forward 旋转 180°，造成场景构图镜像。引擎侧
@@ -16,4 +16,13 @@ authored `Scene Camera` 上额外绕 forward 旋转 180°，造成场景构图�
 - `dotnet test XEngine.Editor.Test/XEngine.Editor.Test.csproj --no-build --no-restore --nologo -v q --filter "FullyQualifiedName~RenderTargetPreviewOrientationTests"` 3/3。
 - XEngine Editor Debug 构建 0 errors。
 
-当前画面仍有岩体黑色缺失面和部分遮挡，归入后续材质/几何保真节点。上下方向和 authored camera 镜像问题已关闭。
+同一场景复验还发现 65 个 Unity 原场景中的 `Cube` 仅承担碰撞用途，Unity 的
+`MeshRenderer.m_Enabled=0`，而移植场景把这些 Renderer 全部打开。它们使用内置 Cube
+网格和岩体材质，造成大块黑色或岩石纹理矩形。`TaoYuan.scene` 与
+`TaoYuanBattle.scene` 现在保留 Cube GameObject 和碰撞组件，只关闭对应 MeshRenderer，
+与 Unity 的 authored 状态一致。修复后的 [fixed-close.png](fixed-close.png) 已重新显示桥、
+道路、树、岩体和角色，黑色矩形消失。
+
+当前仍开放 GameView auto-fit 软化、光照图方向图/ShadowMask、LOD2 和其他材质差异。
+这些问题继续归入后续清晰度、材质和几何保真节点。上下方向、 authored camera 镜像以及
+误开启碰撞体 Renderer 已关闭。
