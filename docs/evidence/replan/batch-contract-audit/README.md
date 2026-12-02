@@ -51,3 +51,7 @@ Vulkan 采集诊断：2026-12-01 的真实 Editor 尝试已保存为 commands-vu
 render target。该结果保存在 commands-panel-vulkan.json 和 result-panel-vulkan.json，问题位于
 真实窗口/场景相机初始化链路，不能由批次统计工具绕过。
 
+2026-12-02 回归执行 `py -3 -m pytest Tools/sanguo_import/tests/test_batch_contract.py
+Tools/sanguo_import/tests/test_batch_evidence.py -q`，结果为 9 passed。该回归只验证
+证据解析器和契约规则，不能替代 D3D12/Vulkan 同机位 GameView 截图或逐 Pass 像素验收。
+
