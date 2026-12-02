@@ -184,6 +184,7 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P6 GPU Instancing 和动态合批 | D3D12 行为契约通过，契约/证据测试 9 passed，跨后端回归开放 | `evidence/replan/p6-batching-verified-20261130/`、`evidence/replan/batch-contract-audit/report-p6-runtime.json`、`evidence/replan/batch-contract-audit/README.md` | Vulkan GameView target 初始化、InstanceCount/上传命令顺序、fallback、资源生命周期和全 Pass 等价性 |
 | P7 编辑器高帧率、战斗 CPU 和内存 | 未通过，E10a/E10b 完成，编辑器默认帧管线已切到一帧，瓶颈审计仍开放 | `evidence/replan/p7-perf-fogfix-20261130/`、`evidence/replan/e9-perf-shove-hud-20261130-stable/`、`evidence/replan/e10-editor-perf-audit-20261130/`、`evidence/replan/e10a-static-lod-20261130/`、`evidence/replan/e10b-static-registry-probe-20261130/`、`evidence/replan/p7-editor-frame-pipelining-20261203/`；引擎 `c852424b4` | CPU P95 <= 16.6 ms、GPU <= 16.6 ms、稳态 FPS >= 60；帧管线已关闭 Present wait 主线程阻塞，仍需继续收敛 render/component collect、蒙皮和整体稳态 FPS |
 | P7 远景展示更新间隔 | 完成实现与真实 D3D12 复测，性能门禁未通过 | `evidence/replan/e6-far-presentation-cadence-20261201/` | 53/53 C#、125 Python；CPU P95 21.55 ms、稳态 48.91 FPS。继续处理引擎侧 render/component collect、蒙皮和 Present wait |
+| P7 远景展示节拍复验 | 完成当前整合源码真实 D3D12 证据 | `evidence/replan/p7-far-cadence-20261203/` | 234 个逻辑敌人保持完整，远景姿态更新按动画 LOD 间隔降频；draw/instanced=178/96，CPU P95=22.8728 ms，GPU=6.2339 ms，稳态=54.78 FPS；60 FPS 和 CPU P95 门禁仍开放 |
 
 | P7 编辑器默认帧管线 | 完成实现与真实 D3D12 复验，P7 总门禁未通过 | `evidence/replan/p7-editor-frame-pipelining-20261203/`；`XENGINE_FRAME_PIPELINING=off` 的 `presentWaitMs=0.8443`、CPU P50=21.6347，默认一帧管线预热后 `presentWaitMs=0.0002`、CPU P50=16.6658、draw/instanced=170/90 | 该节点只关闭主线程等待，不代表整体 60 FPS 已通过；继续处理 P7 的 CPU P95、GPU 和 10 分钟稳定性 |
 
