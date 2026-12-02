@@ -1,0 +1,11 @@
+{
+  "node": "P3-role-material-clarity-audit",
+  "date": "2026-12-02",
+  "unitySource": {"texture": "Tex_LvBu_Body_D.tga", "size": [512,512], "maxTextureSize": 2048, "mipmaps": true, "filterMode": "Bilinear", "aniso": 1, "mipBias": -0.3},
+  "xengineImport": {"texture": "Tex_LvBu_Body_D.png", "size": [512,512], "maxTextureSize": 512, "generateMipmaps": true, "minFilter": 3, "magFilter": 1},
+  "materialBindings": ["_MainTex", "_NormalTex", "_SurfaceTex", "_EmissionTex"],
+  "rootCause": "GameView display scaling/history RenderScale, not role source texture downscale",
+  "status": "audit-only",
+  "engineGap": "Unity mipBias -0.3 is not represented by XEngine texture metadata",
+  "visualGaps": ["cape/ribbon dynamic attachments", "shader/edge-light differences"]
+}
