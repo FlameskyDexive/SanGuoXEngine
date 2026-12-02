@@ -1,0 +1,42 @@
+[
+  {
+    "waitCompile": 60
+  },
+  {
+    "args": {
+      "code": "// Opens TaoYuanBattle, makes GameView visible, and enters Play mode for baseline captures.\r\n\r\nSystem.Type manager = null;\r\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\r\n    var type = assembly.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");\r\n    if (type != null) { manager = type; break; }\r\n}\r\nif (manager == null) return \"EditorSceneManager not found.\";\r\nbool opened = (bool)manager.GetMethod(\"OpenScene\").Invoke(null, new object[] { \"Scenes/TaoYuanBattle.scene\" });\r\nif (!opened) return \"OpenScene returned false.\";\r\n\r\nSystem.Type gameViewPanel = null;\r\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\r\n    var type = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\");\r\n    if (type != null) { gameViewPanel = type; break; }\r\n}\r\nif (gameViewPanel == null) return \"GameViewPanel type not found.\";\r\nvar openMethod = gameViewPanel.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\r\nif (openMethod != null) openMethod.Invoke(null, null);\r\n\r\nSystem.Type app = null;\r\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) {\r\n    var type = assembly.GetType(\"XEngine.Editor.Core.EditorApplication\");\r\n    if (type != null) { app = type; break; }\r\n}\r\nif (app == null) return \"EditorApplication not found.\";\r\nvar instance = app.GetProperty(\"Instance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\r\nif (instance == null) return \"EditorApplication.Instance not found.\";\r\nvar enter = app.GetMethod(\"EnterPlayMode\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);\r\nif (enter == null) return \"EnterPlayMode not found.\";\r\nenter.Invoke(instance, null);\r\nreturn \"entering TaoYuanBattle play mode\";\r\n"
+    },
+    "tag": "enter",
+    "tool": "runtime_eval"
+  },
+  {
+    "delay": 8
+  },
+  {
+    "args": {
+      "code": "System.Type gameViewPanel = null;\r\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies()) { var t = assembly.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\"); if (t != null) { gameViewPanel = t; break; } }\r\nif (gameViewPanel == null) return \"GameViewPanel type not found\";\r\nvar open = gameViewPanel.GetMethod(\"Open\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);\r\nopen?.Invoke(null, null);\r\nvar active = gameViewPanel.GetProperty(\"ActiveInstance\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.GetValue(null);\r\nreturn \"active=\" + (active != null) + \" type=\" + (active?.GetType().FullName ?? \"null\");\r\n"
+    },
+    "tag": "reopen",
+    "tool": "runtime_eval"
+  },
+  {
+    "delay": 5
+  },
+  {
+    "args": {
+      "code": "var scene = XEngine.Runtime.Resources.Scene.Current;\r\nif (scene == null) return \"scene=null\";\r\nvar sb = new System.Text.StringBuilder();\r\nvar missing = new System.Collections.Generic.List<string>();\r\nvar loaded = new System.Collections.Generic.Dictionary<string, int>(System.StringComparer.Ordinal);\r\nint total = 0, idBound = 0, resolved = 0, materialMissing = 0;\r\nSystem.Func<XEngine.Runtime.GameObject, string> pathOf = delegate(XEngine.Runtime.GameObject go) {\r\n    var parts = new System.Collections.Generic.List<string>();\r\n    var current = go;\r\n    while (current != null) { parts.Add(current.Name); current = current.Transform.Parent == null ? null : current.Transform.Parent.GameObject; }\r\n    parts.Reverse();\r\n    return string.Join(\"/\", parts);\r\n};\r\nforeach (var go in scene.AllObjects)\r\n{\r\n    var renderer = go.GetComponent<XEngine.Runtime.MeshRenderer>();\r\n    if (renderer == null) continue;\r\n    total++;\r\n    var id = renderer.Mesh.AssetID;\r\n    if (id != System.Guid.Empty) idBound++;\r\n    try { renderer.Mesh.EnsureLoaded(); } catch (System.Exception e) { missing.Add(pathOf(go) + \"|asset=\" + id + \"|ensure=\" + e.GetType().Name); continue; }\r\n    var mesh = renderer.Mesh.Res;\r\n    if (mesh == null) { missing.Add(pathOf(go) + \"|asset=\" + id + \"|mesh=null\"); continue; }\r\n    resolved++;\r\n    var key = mesh.Name + \"|\" + id;\r\n    loaded[key] = loaded.TryGetValue(key, out var n) ? n + 1 : 1;\r\n    for (int i = 0; i < renderer.Materials.Count; i++)\r\n    {\r\n        var material = renderer.Materials[i];\r\n        material.EnsureLoaded();\r\n        if (material.Res == null) materialMissing++;\r\n    }\r\n}\r\nsb.Append(\"scene=\").Append(scene.Name).Append(\" total=\").Append(total).Append(\" idBound=\").Append(idBound).Append(\" resolved=\").Append(resolved).Append(\" meshMissing=\").Append(missing.Count).Append(\" materialMissing=\").Append(materialMissing).Append('\\n');\r\nsb.Append(\"meshKinds=\").Append(loaded.Count).Append('\\n');\r\nforeach (var pair in loaded) sb.Append(\"mesh=\").Append(pair.Key).Append(\" count=\").Append(pair.Value).Append('\\n');\r\nsb.Append(\"missingRows=\").Append(missing.Count).Append('\\n');\r\nfor (int i = 0; i < missing.Count; i++) sb.Append(missing[i]).Append('\\n');\r\nreturn sb.ToString();\r\n"
+    },
+    "tag": "audit",
+    "tool": "runtime_eval"
+  },
+  {
+    "args": {},
+    "tag": "screenshot",
+    "tool": "runtime_screenshot"
+  },
+  {
+    "args": {},
+    "tag": "stats",
+    "tool": "runtime_stats"
+  }
+]
