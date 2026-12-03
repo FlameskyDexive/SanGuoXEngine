@@ -11,4 +11,3 @@
   {"tool":"runtime_screenshot","tag":"gameview-after","full":true,"args":{"path":"docs/evidence/replan/p8-outcome-restart-20261203/gameview-after-d3d12.png"}},
   {"tool":"runtime_eval","tag":"exit","full":true,"args":{"code":"XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exit\";"}}
 ]
-
