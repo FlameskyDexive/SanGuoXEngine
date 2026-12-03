@@ -1,0 +1,16 @@
+[
+  {"tool":"runtime_eval","tag":"enter","full":true,"args":{"code":"System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");if(t!=null){manager=t;break;}} bool opened=(bool)manager.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"}); System.Type tools=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.Core.EditorRuntimeTools\");if(t!=null){tools=t;break;}} tools?.GetMethod(\"EnsurePanelOpenForCapture\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Static)?.Invoke(null,new object[]{\"XEngine.Editor.GUI.Panels.GameViewPanel\"}); XEngine.Editor.Core.EditorApplication.Instance.EnterPlayMode(); return opened.ToString();"}},
+  {"delay":35},
+  {"tool":"runtime_stats","tag":"baseline","full":true,"args":{}},
+  {"tool":"runtime_eval","tag":"restart-1","full":true,"args":{"code":"var scene=XEngine.Runtime.Resources.Scene.Current; foreach(var go in scene.AllObjects) foreach(var c in go.GetComponents()) if(c.GetType().FullName==\"SanGuoXEngine.Battle.SanguoBattleDriver\") { c.GetType().GetMethod(\"RestartBattle\",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)?.Invoke(c,null); return \"restart-1\";} return \"driver-missing\";"}},
+  {"delay":12},
+  {"tool":"runtime_stats","tag":"after-1","full":true,"args":{}},
+  {"tool":"runtime_eval","tag":"restart-2","full":true,"args":{"code":"var scene=XEngine.Runtime.Resources.Scene.Current; foreach(var go in scene.AllObjects) foreach(var c in go.GetComponents()) if(c.GetType().FullName==\"SanGuoXEngine.Battle.SanguoBattleDriver\") { c.GetType().GetMethod(\"RestartBattle\",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)?.Invoke(c,null); return \"restart-2\";} return \"driver-missing\";"}},
+  {"delay":12},
+  {"tool":"runtime_stats","tag":"after-2","full":true,"args":{}},
+  {"tool":"runtime_eval","tag":"restart-3","full":true,"args":{"code":"var scene=XEngine.Runtime.Resources.Scene.Current; foreach(var go in scene.AllObjects) foreach(var c in go.GetComponents()) if(c.GetType().FullName==\"SanGuoXEngine.Battle.SanguoBattleDriver\") { c.GetType().GetMethod(\"RestartBattle\",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)?.Invoke(c,null); return \"restart-3\";} return \"driver-missing\";"}},
+  {"delay":12},
+  {"tool":"runtime_stats","tag":"after-3","full":true,"args":{}},
+  {"tool":"runtime_screenshot","tag":"final-screenshot","full":true,"args":{"path":"docs/evidence/replan/p7-restart-stability-20261204/gameview-d3d12.png"}},
+  {"tool":"runtime_eval","tag":"exit","full":true,"args":{"code":"XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exit\";"}}
+]
