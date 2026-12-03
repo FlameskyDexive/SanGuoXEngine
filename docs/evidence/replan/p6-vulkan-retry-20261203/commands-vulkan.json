@@ -1,0 +1,18 @@
+[
+  {"waitCompile":120},
+  {"tool":"runtime_eval","tag":"open-scene","full":true,"args":{"code":"System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\"); if(t!=null){manager=t;break;}} if(manager==null)return \"manager-null\"; return manager.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"});"}},
+  {"tool":"runtime_menu","tag":"open-gameview","full":true,"args":{"action":"invoke","path":"Window/General/Game"}},
+  {"delay":5},
+  {"tool":"runtime_playmode","tag":"play","full":true,"args":{"action":"enter"}},
+  {"delay":25},
+  {"tool":"runtime_menu","tag":"open-gameview-again","full":true,"args":{"action":"invoke","path":"Window/General/Game"}},
+  {"delay":5},
+  {"tool":"runtime_stats","tag":"baseline","full":true,"args":{}},
+  {"tool":"runtime_frame_debug","tag":"frame-enable","full":true,"args":{"action":"enable"}},
+  {"delay":3},
+  {"tool":"runtime_frame_debug","tag":"frame-status","full":true,"args":{"action":"status"}},
+  {"tool":"runtime_screenshot","tag":"gameview","full":true,"args":{}},
+  {"tool":"runtime_logs","tag":"warnings","full":true,"args":{"minimumSeverity":"Warning"}},
+  {"tool":"runtime_frame_debug","tag":"frame-disable","full":true,"args":{"action":"disable"}},
+  {"tool":"runtime_playmode","tag":"exit","full":true,"args":{"action":"exit"}}
+]
