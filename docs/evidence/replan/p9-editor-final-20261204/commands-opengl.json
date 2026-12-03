@@ -1,0 +1,9 @@
+[
+  {"tool":"runtime_eval","tag":"open","full":true,"args":{"code":"System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");if(t!=null){manager=t;break;}} bool opened=(bool)manager.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"}); System.Type tools=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.Core.EditorRuntimeTools\");if(t!=null){tools=t;break;}} tools?.GetMethod(\"EnsurePanelOpenForCapture\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Static)?.Invoke(null,new object[]{\"XEngine.Editor.GUI.Panels.GameViewPanel\"}); return opened.ToString();"}},
+  {"delay":20},
+  {"tool":"runtime_eval","tag":"enter","full":true,"args":{"code":"XEngine.Editor.Core.EditorApplication.Instance.EnterPlayMode(); return \"enter\";"}},
+  {"delay":20},
+  {"tool":"runtime_stats","tag":"stats","full":true,"args":{}},
+  {"tool":"runtime_screenshot","tag":"screenshot","full":true,"args":{"path":"docs/evidence/replan/p9-editor-final-20261204/gameview-opengl.png"}},
+  {"tool":"runtime_eval","tag":"exit","full":true,"args":{"code":"XEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode(); return \"exit\";"}}
+]
