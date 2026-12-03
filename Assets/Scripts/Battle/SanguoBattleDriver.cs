@@ -265,7 +265,6 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private readonly Dictionary<(int modelId, Material source), Material> _enemyVariantMaterials = new();
     private readonly Dictionary<int, float> _monsterModelScales = new();
     private readonly Dictionary<int, float> _monsterDamageHeights = new();
-    private readonly Dictionary<SanguoFieldActor, float> _aiCooldowns = new();
     private readonly Dictionary<SanguoFieldActor, HashSet<int>> _hitByBullet = new();
     private readonly List<(SanguoCallBullet bullet, SanguoMissile missile, SanguoFieldActor owner, float elapsedMs, HashSet<int> hit)> _liveBullets = [];
     private readonly List<SanguoFieldActor> _finishedCasts = new(32);
@@ -894,7 +893,6 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _monsterModelsById.Clear();
         _monsterModelScales.Clear();
         _monsterDamageHeights.Clear();
-        _aiCooldowns.Clear();
         _hitByBullet.Clear();
         _liveBullets.Clear();
         _finishedCasts.Clear();
@@ -1210,8 +1208,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         foreach (SanguoFieldActor enemy in _stage.Enemies)
         {
             if (enemy.Dead) continue;
-            float cooldown = _aiCooldowns.TryGetValue(enemy, out float c) ? c : 0f;
-            _aiCooldowns[enemy] = MathF.Max(0f, cooldown - deltaTime);
+            float cooldown = enemy.AiCooldown;
+            enemy.AiCooldown = MathF.Max(0f, cooldown - deltaTime);
             if (enemy.StateMachine.Busy) continue;
 
             SanguoFieldActor? target = FindNearestHero(enemy);
@@ -1227,7 +1225,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 enemy.Motor.FaceTowards(target.Position);
                 enemy.Motor.Stop();
                 enemy.StateMachine.TryStartAttack(0.6f);
-                _aiCooldowns[enemy] = 1.5f;
+                enemy.AiCooldown = 1.5f;
                 // a plain melee hit: circle 2.2 m in front
                 int attackerAtk = MonsterAttackOf(enemy);
                 SanguoSkillRules.ResolveHits(_meleeSwing, enemy.Position, enemy.Facing,

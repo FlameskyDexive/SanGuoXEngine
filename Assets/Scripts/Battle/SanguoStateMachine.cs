@@ -248,6 +248,8 @@ public sealed class SanguoFieldActor
     }
     public Float2 Facing => Motor.Facing;
     public float ShoveRadius = 0.5f;
+    /// <summary>Editor battle AI cooldown kept on the actor to avoid a per-step dictionary lookup.</summary>
+    public float AiCooldown;
     public bool Dead => Health.Dead || StateMachine.Dead;
 
     /// <summary>The current attack's hit landing time (skill timeline in M4-3); 0 while idle.</summary>
