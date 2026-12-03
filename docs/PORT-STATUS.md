@@ -191,5 +191,6 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P1 Mesh 子资产失配复验 | 已修复 166 个主岩体引用并推送 | `evidence/replan/p2-blur-rootcause-20261130/` | 仍需当前源码四机位视觉复验；截图显示的整体几何/材质失真继续归入 P2/P4 |
 | P2 全局模糊根因审计 | 根因已定位，修复与可见 GameView 复验分开 | `evidence/replan/e10c-gameview-blur-20261130/`、`evidence/replan/e10b-static-registry-probe-20261130/` | auto-fit 约 0.85x 线性采样会软化面板显示；需引擎 main 的可见 native/整数 Point 门禁与当前源码四机位复验 |
 | P8 战斗反馈、特效、音频和交互 | 首轮完成，终验开放 | `evidence/replan/p8-feedback-current-20261130/` 与 `p8-outcome-restart-20261130/` | 完整效果材质、Wwise 转码、胜负/重开真实 GameView |
+| P8 音频运行时复验 | 完成当前整合源码真实 D3D12 音频事件采样 | `evidence/replan/p8-audio-runtime-20261203/` | `SanguoAudioDirector loop=True`，skill=1、hit=145，RT=1280×720，draw/instanced=42/7，GPU=4.661875 ms，CPU P95=17.4121 ms；Wwise 转码、设备响度和胜负/重开闭环仍开放 |
 | P9 编辑器终验 | 未开始 | — | P1-P8 证据和三后端回归齐全 |
 | P10 出包解冻 | 冻结 | — | P9 完成后另立包体计划 |
