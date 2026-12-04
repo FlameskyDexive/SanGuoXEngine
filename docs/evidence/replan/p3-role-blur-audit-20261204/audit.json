@@ -1,0 +1,14 @@
+{
+  "node": "P3-role-blur-audit-20261204",
+  "branch": "sub/sanguo-role-blur-audit",
+  "baseline": "126b3b0",
+  "confirmed": {
+    "camera": {"renderScale": 1, "pixel": [1920,1080], "fov": 38, "distanceMeters": 5.711069},
+    "gameView": {"target": [1280,720], "display": [1242.6667,699], "scale": 0.97083336, "minFilter": "Linear", "magFilter": "Linear"},
+    "role": {"name": "Hero_GuanYu", "skinnedRenderers": 5, "meshesLoaded": 5, "bodyVertexCount": 5016},
+    "textures": {"body": [512,512], "hairTypical": [256,256], "legMax": [1024,1024], "mipmaps": true},
+    "unityImportGap": ["mipBias=-0.3 is not represented or consumed by XEngine metadata/samplers", "hair/skin/rim/multi-pass shader features are degraded"]
+  },
+  "rootCausePriority": ["non-integer linear GameView resample", "missing mip bias sampler contract", "256px hair source detail", "shader feature degradation"],
+  "status": "audit-only; no runtime source changed"
+}
