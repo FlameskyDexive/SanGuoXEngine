@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04",
+  "scope": "TaoYuanBattle scene blur / editor display chain",
+  "display_chain": {
+    "native_1x": {"rt": [1280,720], "display": [1280,720], "scale": 1.0, "min": "Nearest", "mag": "Nearest"},
+    "integer_point": {"rt": [1280,720], "display": [1280,720], "scale": 1.0, "min": "Nearest", "mag": "Nearest"},
+    "auto_fit": {"rt": [1280,720], "display": [976.23096,549.12994], "scale": 0.7626805, "min": "Linear", "mag": "Linear"}
+  },
+  "camera": {"name": "Scene Camera", "projection": "Perspective", "fov": 50.0, "near": 0.1, "far": 4000.0, "renderScale": 1.0, "aspect": 1.7777778},
+  "scene_inventory": {"objects": 4049, "renderers": 3256, "lodGroups": 1378, "lightmapPages": 2, "runtimeResolved": 3256, "runtimeMissing": 0},
+  "open_root_causes": [
+    "auto-fit linear second scale softens visible GameView",
+    "t_shanshi04_01 main LOD has uv2=false while LOD1 has uv2=true",
+    "directional lightmap and ShadowMask files exist but active consumption is unproven",
+    "rock black faces and far white-out require material/lightmap A/B",
+    "global Volume profile requires explicit post-processing audit"
+  ],
+  "status": "audit-only; no engine-core change"
+}
