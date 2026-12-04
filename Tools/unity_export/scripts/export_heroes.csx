@@ -328,6 +328,10 @@ foreach (System.Collections.Generic.KeyValuePair<string, UnityEngine.Texture2D> 
         settings["mipmaps"] = importer.mipmapEnabled;
         settings["filterMode"] = importer.filterMode.ToString();
         settings["wrapMode"] = importer.wrapMode.ToString();
+        // Keep the sampler inputs Unity applies after mip selection. XEngine records these values
+        // in imported meta for diagnostics; the runtime sampler contract is a separate engine node.
+        settings["anisoLevel"] = importer.anisoLevel;
+        settings["mipBias"] = importer.mipMapBias;
         settings["maxTextureSize"] = importer.maxTextureSize;
         settings["npotScale"] = importer.npotScale.ToString();
         settings["compression"] = importer.textureCompression.ToString();

@@ -102,6 +102,21 @@ def texture_settings(unity_importer, max_size):
             raise ValueError(f"texture importer setting {name}={value!r} has no engine value")
 
     mipmaps = bool(unity_importer.get("mipmaps", True))
+    # Unity stores these values beside filterMode in every TextureImporter. Keep them in source
+    # meta even while the engine-side sampler contract is being completed; dropping them at export
+    # time makes a later runtime fix impossible to validate against the authored data.
+    try:
+        aniso_level = int(unity_importer.get("anisoLevel", 1))
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"texture importer setting anisoLevel={unity_importer.get('anisoLevel')!r} is invalid") from exc
+    if not 0 <= aniso_level <= 16:
+        raise ValueError(f"texture importer setting anisoLevel={aniso_level!r} is outside Unity's [0,16] range")
+    try:
+        mip_bias = float(unity_importer.get("mipBias", unity_importer.get("mipMapBias", 0.0)))
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"texture importer setting mipBias={unity_importer.get('mipBias')!r} is invalid") from exc
+    if not -16.0 <= mip_bias <= 16.0:
+        raise ValueError(f"texture importer setting mipBias={mip_bias!r} is outside the supported diagnostic range")
     return {
         "textureType": TEXTURE_TYPE[texture_type],
         "maxTextureSize": int(max_size),
@@ -113,6 +128,8 @@ def texture_settings(unity_importer, max_size):
         "magFilter": MAG_FILTER[filter_mode],
         "wrapMode": WRAP_MODE[wrap_mode],
         "npotScale": 0,
+        "anisoLevel": aniso_level,
+        "mipBias": mip_bias,
     }
 
 
