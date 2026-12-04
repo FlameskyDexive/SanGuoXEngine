@@ -1,0 +1,22 @@
+[
+  {
+    "tag": "enter",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"True\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "stats",
+    "ok": true,
+    "text": "{\"frameTimeMs\":15.824001,\"colorPassMs\":0.0943,\"shadowPassMs\":0,\"postFxMs\":0.00029999999,\"gpuWaitMs\":6.5396,\"drawCalls\":42,\"instancedDrawCalls\":7,\"batches\":39,\"triangles\":136390,\"vertices\":409170,\"renderablesCollected\":87,\"renderablesCulled\":4,\"renderablesDrawn\":83,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":14,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[16.9487,17.7306,15.5413,17.2261,16.2919,17.8589,16.2452,15.663899,16.3717,16.6842,17.0545,16.2133,16.7653,16.9154,17.0036,16.8426,16.9556,16.7711,17.0477,15.8695,17.7674,15.711499,16.5046,17.2451,16.6189,15.635301,16.7077,15.9906,17.247,16.4509,18.1586,15.900901,17.1191,16.0665,17.0281,16.9247,17.0765,16.446,17.2888,17.9251,14.6248,16.8545,16.9395,15.625899,17.3537,17.7548,16.5373,17.9957,16.8116,17.4433,16.955,16.0821,14.0853,16.3009,15.5643,16.2456,17.3143,16.0155,17.4856,16.4734,16.9353,16.4468,17.355,16.4718,16.601,17.2622,16.1922,15.9909,17.1692,16.333,17.2723,16.0952,17.0794,16.0262,17.291,16.1905,18.0006,16.8629,19.3731,13.9656,15.357,16.5958,17.3633,16.1738,17.2887,16.1153,16.7415,15.910499,17.9868,15.947299,16.4506,16.7631,17.2746,16.1027,16.947,15.9993,17.6268,16.2505,16.8565,17.1601,17.8511,14.702,17.8692,16.223,16.9792,15.759401,17.197,16.368,17.153,15.898099,17.0287,16.3901,17.2202,15.8683,16.7089,17.014,17.4737,16.1014,17.1308,15.824001],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":5.1284375,\"gpuFrameId\":6100,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":121,\"uiRenderTargetBytes\":0,\"presentCount\":6102,\"presentWaitMs\":6.5396,\"presentFps\":60,\"sustainedFps\":59.65624414802277,\"cpuFrameMs\":9.7799,\"managedMemoryBytes\":808713744,\"privateMemoryBytes\":2094100480,\"managedAllocatedBytes\":2507301288,\"cpuFrameTimeP50Ms\":16.763099670410156,\"cpuFrameTimeP95Ms\":17.869199752807617,\"lodRenderersHidden\":526,\"staticBatchGroups\":2,\"staticBatchInstances\":4,\"dynamicBatchGroups\":6,\"dynamicBatchInstances\":50,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":1,\"staticRegistryPartialRebuilds\":0,\"staticInstanceUploadBytes\":192,\"dynamicCollectionCacheHits\":166,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":2.970099925994873,\"staticRegistryMs\":0.0010999999940395355,\"componentCollectMs\":2.4137001037597656,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.5210999846458435,\"skinnedCollectMs\":1.6576999425888062,\"particleCollectMs\":0.22419999539852142,\"skinningUpdateMs\":1.5918998718261719,\"boneTextureUploadMs\":0.008500000461935997,\"skinnedPaletteRows\":30,\"skinnedPaletteUploads\":1,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false,\"gameViewHasRenderTarget\":true,\"gameViewRenderTargetWidth\":1280,\"gameViewRenderTargetHeight\":720,\"gameViewDisplayWidth\":976.23096,\"gameViewDisplayHeight\":549.12994,\"gameViewDisplayScale\":0.7626805,\"gameViewMinFilter\":\"Linear\",\"gameViewMagFilter\":\"Linear\"}"
+  },
+  {
+    "tag": "screenshot",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\SanGuoXEngine\\\\.xengine\\\\screenshots\\\\gameview-20261204-001559902.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"exit\",\"resultType\":\"System.String\"}"
+  }
+]
