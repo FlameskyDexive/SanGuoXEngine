@@ -1,0 +1,36 @@
+{
+  "node": "P3-texture-sampler-audit-20261204",
+  "branch": "sub/sanguo-blur-texture",
+  "baseline": "b405bca",
+  "unitySource": "F:\\jws2\\client",
+  "unityBattleMatHeroMeta": {
+    "heroFolders": ["Hero_GuanYu", "Hero_LiuBei", "Hero_ZhangFei", "Hero_ZhaoYun", "Hero_DiaoChan"],
+    "textureCount": 105,
+    "groups": [
+      {"filterMode": 1, "anisoLevel": 1, "mipBias": -0.3, "count": 83},
+      {"filterMode": 1, "anisoLevel": 1, "mipBias": 0.0, "count": 16},
+      {"filterMode": 1, "anisoLevel": 2, "mipBias": -0.3, "count": 6}
+    ],
+    "examples": {
+      "Tex_GuanYu_Body_D": {"filterMode": 1, "anisoLevel": 1, "mipBias": -0.3},
+      "Tex_GuanYu_Skin_N_NRM": {"filterMode": 1, "anisoLevel": 2, "mipBias": -0.3},
+      "Tex_GuanYu_Body_Mask": {"filterMode": 1, "anisoLevel": 1, "mipBias": 0.0}
+    }
+  },
+  "xengineTextures": {
+    "count": 109,
+    "dimensions": {"512x512": 92, "256x256": 14, "1024x1024": 3},
+    "metaMissingSamplerFields": 109,
+    "minFilterGroups": {"3": 78, "5": 31}
+  },
+  "changes": [
+    "Tools/unity_export/_prelude.csx captures anisoLevel and mipBias",
+    "Tools/unity_export/scripts/export_heroes.csx captures anisoLevel and mipBias",
+    "Tools/unity_export/scripts/export_scene_assets.csx captures anisoLevel and mipBias",
+    "Tools/sanguo_import/engine_meta.py preserves and validates both fields"
+  ],
+  "tests": {"command": "py -3 -m pytest Tools -q", "passed": 113},
+  "runtimeGap": "XEngine TextureImporter and backend samplers still do not consume mipBias/anisoLevel; engine-main node required",
+  "companionGameViewEvidence": "../b7-editor-acceptance/editor-render-scale/battle-gameview-d3d12-1280x720.png",
+  "status": "source-metadata-preserved; runtime-contract-open"
+}

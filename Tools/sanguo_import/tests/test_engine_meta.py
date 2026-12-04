@@ -25,7 +25,22 @@ def test_texture_settings_translate_unity_names_to_engine_values():
     assert settings == {
         "textureType": 0, "maxTextureSize": 512, "generateMipmaps": True, "sRGB": True, "sRGBSampling": False,
         "alphaSource": 1, "minFilter": 3, "magFilter": 1, "wrapMode": 0, "npotScale": 0,
+        "anisoLevel": 1, "mipBias": 0.0,
     }
+
+
+def test_texture_settings_preserve_unity_anisotropy_and_mip_bias_for_runtime_contract():
+    settings = engine_meta.texture_settings(
+        {"filterMode": "Bilinear", "mipmaps": True, "anisoLevel": 2, "mipBias": -0.3}, 512)
+
+    assert settings["anisoLevel"] == 2
+    assert settings["mipBias"] == pytest.approx(-0.3)
+
+
+@pytest.mark.parametrize("field, value", [("anisoLevel", -1), ("anisoLevel", 17), ("mipBias", -17.0), ("mipBias", 17.0)])
+def test_texture_sampler_inputs_outside_unity_range_are_rejected(field, value):
+    with pytest.raises(ValueError):
+        engine_meta.texture_settings({field: value}, 64)
 
 
 @pytest.mark.parametrize("filter_mode, mipmaps, expected_min", [

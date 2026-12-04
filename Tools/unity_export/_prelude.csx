@@ -112,6 +112,7 @@ string __T(UnityEngine.Texture t) {
             info += ",\"sRGB\":" + __B(imp.sRGBTexture) + ",\"type\":" + __S(imp.textureType.ToString())
                 + ",\"alphaIsTransparency\":" + __B(imp.alphaIsTransparency) + ",\"mipmaps\":" + __B(imp.mipmapEnabled)
                 + ",\"wrapU\":" + __S(imp.wrapMode.ToString()) + ",\"filter\":" + __S(imp.filterMode.ToString())
+                + ",\"anisoLevel\":" + imp.anisoLevel + ",\"mipBias\":" + __F(imp.mipMapBias)
                 + ",\"maxSize\":" + imp.maxTextureSize + ",\"npot\":" + __S(imp.npotScale.ToString())
                 + ",\"compression\":" + __S(imp.textureCompression.ToString()) + ",\"readable\":" + __B(imp.isReadable);
         }

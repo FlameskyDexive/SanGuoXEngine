@@ -214,6 +214,8 @@ try {
                 .Append(",\"mipmaps\":").Append(__B(importer.mipmapEnabled))
                 .Append(",\"filterMode\":").Append(__S(importer.filterMode.ToString()))
                 .Append(",\"wrapMode\":").Append(__S(importer.wrapMode.ToString()))
+                .Append(",\"anisoLevel\":").Append(importer.anisoLevel)
+                .Append(",\"mipBias\":").Append(__F(importer.mipMapBias))
                 .Append(",\"maxTextureSize\":").Append(importer.maxTextureSize)
                 .Append(",\"npotScale\":").Append(__S(importer.npotScale.ToString()))
                 .Append(",\"compression\":").Append(__S(importer.textureCompression.ToString()))
