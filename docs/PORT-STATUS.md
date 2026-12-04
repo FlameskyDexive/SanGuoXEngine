@@ -187,6 +187,7 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P7 远景展示更新间隔 | 完成实现与真实 D3D12 复测，性能门禁未通过 | `evidence/replan/e6-far-presentation-cadence-20261201/` | 53/53 C#、125 Python；CPU P95 21.55 ms、稳态 48.91 FPS。继续处理引擎侧 render/component collect、蒙皮和 Present wait |
 | P7 远景展示节拍复验 | 完成当前整合源码真实 D3D12 证据 | `evidence/replan/p7-far-cadence-20261203/` | 234 个逻辑敌人保持完整，远景姿态更新按动画 LOD 间隔降频；draw/instanced=178/96，CPU P95=22.8728 ms，GPU=6.2339 ms，稳态=54.78 FPS；60 FPS 和 CPU P95 门禁仍开放 |
 | P7 三次重开稳定性 | 完成连续三次 RestartBattle 的真实 D3D12 采样 | `evidence/replan/p7-restart-stability-20261204/` | 三次重开后 GameView 仍为 1280×720，稳态约 59.48–60.64 FPS，dynamicCollectionCacheBuilds=0；managed/private memory 首次增长后趋稳，CPU P95=19.01–19.34 ms，16.6 ms 门禁和长时间内存回归仍开放 |
+| P7 敌人 AI 冷却热路径 | 完成 Actor 字段缓存和真实 D3D12 复验 | `evidence/replan/p7-ai-cooldown-20261204/` | 234 逻辑敌人和 60 Hz 固定步进保持，RT=1280×720，稳态 59.66 FPS，CPU P95=17.87 ms，GPU=5.13 ms；收益处于噪声范围，16.6 ms 门禁仍开放 |
 
 | P7 编辑器默认帧管线 | 完成实现与真实 D3D12 复验，P7 总门禁未通过 | `evidence/replan/p7-editor-frame-pipelining-20261203/`；`XENGINE_FRAME_PIPELINING=off` 的 `presentWaitMs=0.8443`、CPU P50=21.6347，默认一帧管线预热后 `presentWaitMs=0.0002`、CPU P50=16.6658、draw/instanced=170/90 | 该节点只关闭主线程等待，不代表整体 60 FPS 已通过；继续处理 P7 的 CPU P95、GPU 和 10 分钟稳定性 |
 
