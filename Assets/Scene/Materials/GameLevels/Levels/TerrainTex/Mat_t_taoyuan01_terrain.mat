@@ -2,7 +2,7 @@
   "$id": 1,
   "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
   "_shader": {
-    "AssetID": "87bedf66-4e8b-0056-bc2e-4f8c7fc22a5a"
+    "AssetID": "52e7d27c-cf8e-e9e5-7a63-8d58ec849b45"
   },
   "_properties": {
     "$id": 2,
@@ -75,6 +75,18 @@
           "value": {
             "AssetID": "1929be8c-b9c7-efe6-8ab5-18cce48c9dcf"
           }
+        },
+        {
+          "key": "_IndexTex",
+          "value": {
+            "AssetID": "fccf6fa5-bfd4-479d-8f72-01cd84cc4a7a"
+          }
+        },
+        {
+          "key": "_BlendTex",
+          "value": {
+            "AssetID": "5fae1ce3-7500-e20e-9fe8-9f73e42c3dd4"
+          }
         }
       ]
     },
@@ -113,7 +125,9 @@
     "$id": 17,
     "$values": [
       "_MainTex",
-      "_NormalTex"
+      "_NormalTex",
+      "_IndexTex",
+      "_BlendTex"
     ]
   },
   "AssetPath": "",

@@ -1,0 +1,243 @@
+[
+  {
+    "waitCompile": 300
+  },
+  {
+    "tag": "project-ready",
+    "timeout": 900,
+    "until": {
+      "tool": "runtime_eval",
+      "args": {
+        "code": "\nvar app = XEngine.Editor.Core.EditorApplication.Instance;\nvar progress = app.GetType().Assembly.GetType(\"XEngine.Editor.GUI.ProjectOpenProgress\");\nvar fields = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;\nbool opening = (bool)progress.GetProperty(\"IsActive\").GetValue(null);\nbool intro = (bool)app.GetType().GetField(\"_introClosing\", fields).GetValue(app);\nreturn !opening && !intro && XEngine.Editor.Projects.Project.Current != null ? \"project-ready\" : \"project-opening\";\n"
+      },
+      "contains": "project-ready",
+      "every": 5
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "open-TaoYuan",
+    "args": {
+      "code": "\nvar manager = System.Type.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager, XEngine.Editor\", true);\nvar open = manager.GetMethod(\"OpenScene\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);\nif (!(bool)open.Invoke(null, new object[] { \"Scenes/TaoYuan.scene\" })) throw new System.Exception(\"Could not open scene\");\nreturn XEngine.Runtime.Resources.Scene.Current.Name;\n"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "enter-TaoYuan",
+    "args": {
+      "code": "\nvar app = XEngine.Editor.Core.EditorApplication.Instance;\napp.OpenPanel(typeof(XEngine.Editor.GUI.Panels.GameViewPanel));\napp.EnterPlayMode();\nreturn \"entered Play\";\n"
+    }
+  },
+  {
+    "delay": 15
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "native-gameview",
+    "args": {
+      "code": "\nvar panel = XEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance ?? throw new System.Exception(\"GameView is not open\");\nvar type = panel.GetType();\nvar fields = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;\ntype.GetField(\"_resolutionIndex\", fields).SetValue(panel, 9);\ntype.GetField(\"_zoom\", fields).SetValue(panel, 1f);\ntype.GetField(\"_scaleFollowsDefault\", fields).SetValue(panel, false);\ntype.GetField(\"_scaleRangeInitialized\", fields).SetValue(panel, true);\npanel.RequestRender();\nreturn \"GameView HD 1280x720, scale 1.0\";\n"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "terrain-bindings-TaoYuan",
+    "args": {
+      "code": "\nvar scene = XEngine.Runtime.Resources.Scene.Current;\nvar result = new System.Collections.Generic.List<object>();\nforeach (var go in scene.AllObjects)\n{\n    if (go.Name != \"t_zxty_Terrain01\" && go.Name != \"t_zxty_Terrain02\") continue;\n    foreach (var component in go.GetComponents())\n    {\n        if (component is not XEngine.Runtime.MeshRenderer r) continue;\n        var mesh = r.Mesh;\n        mesh.EnsureLoaded();\n        var materialRef = r.Materials[0];\n        materialRef.EnsureLoaded();\n        var material = materialRef.Res;\n        if (mesh.Res == null || material == null) throw new System.Exception(\"Terrain renderer unresolved: \" + go.Name);\n        var shaderRef = material.ShaderRef;\n        shaderRef.EnsureLoaded();\n        if (shaderRef.Res == null) throw new System.Exception(\"Terrain shader unresolved: \" + go.Name);\n        var bindings = new System.Collections.Generic.List<object>();\n        foreach (var slot in new[] {\"_MainTex\", \"_NormalTex\", \"_IndexTex\", \"_BlendTex\"})\n        {\n            var binding = material._properties.GetTextureRef(slot);\n            binding.EnsureLoaded();\n            var texture = binding.Res;\n            bindings.Add(new { slot, guid = binding.AssetID, width = texture?.Width, height = texture?.Height,\n                min = texture?.MinFilter.ToString(), mag = texture?.MagFilter.ToString(), srgb = texture?.Srgb,\n                format = texture?.ImageFormat.ToString(), mipBias = texture?.MipBias, aniso = texture?.AnisoLevel });\n        }\n        result.Add(new { name = go.Name, mesh = mesh.Res.Name, mesh.Res.HasUV2, r.LightmapIndex,\n            lightmapScaleOffset = r.LightmapScaleOffset.ToString(), material = material.Name,\n            shader = shaderRef.Res.Name, shaderId = shaderRef.AssetID, bindings });\n    }\n}\nif (result.Count != 2) throw new System.Exception(\"Expected two terrain renderers, found \" + result.Count);\nreturn System.Text.Json.JsonSerializer.Serialize(result);\n"
+    }
+  },
+  {
+    "tool": "runtime_state",
+    "tag": "live-state-TaoYuan"
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "close-pose",
+    "args": {
+      "code": "\nif (!XEngine.Runtime.Application.IsPlaying) throw new System.Exception(\"Play mode is not active\");\nvar scene = XEngine.Runtime.Resources.Scene.Current;\nXEngine.Runtime.Camera camera = null;\nforeach (var go in scene.AllObjects)\n    if (go.Name == \"Scene Camera\")\n        foreach (var component in go.GetComponents())\n            if (component is XEngine.Runtime.Camera match) camera = match;\nif (camera == null) throw new System.Exception(\"Authored camera is missing\");\ncamera.Transform.Position = new XEngine.Vector.Float3(38.0f, 179.0f, 470.0f);\ncamera.Transform.Rotation = new XEngine.Vector.Quaternion(0.0193731431f, 0.111198388f, -0.00216812314f, 0.993607044f);\ncamera.NearClipPlane = 0.3f;\ncamera.FarClipPlane = 4000f;\ncamera.FieldOfView = 50.0f;\ncamera.RenderScale = 1f;\nXEngine.Runtime.Rendering.QualitySettings.LodBias = 0.4f;\nXEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance.RequestRender();\nreturn new { position = camera.Transform.Position.ToString(), rotation = camera.Transform.Rotation.ToString(),\n    camera.FieldOfView, camera.NearClipPlane, camera.FarClipPlane, camera.RenderScale, lodBias = 0.4f };\n"
+    }
+  },
+  {
+    "delay": 4
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "close-display",
+    "args": {
+      "code": "\nvar d = XEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance.GetDisplayDiagnostics();\nif (!XEngine.Runtime.Application.IsPlaying || !d.HasRenderTarget || d.RenderTargetWidth != 1280 ||\n    d.RenderTargetHeight != 720 || System.Math.Abs(d.Scale - 1f) > 0.0001f)\n    throw new System.Exception(\"Expected live native 1280x720 GameView. Got \" + d.ToString());\nreturn System.Text.Json.JsonSerializer.Serialize(d);\n"
+    }
+  },
+  {
+    "tool": "runtime_stats",
+    "tag": "close-stats"
+  },
+  {
+    "tool": "runtime_screenshot",
+    "tag": "close-png"
+  },
+  {
+    "tool": "runtime_frame_debug",
+    "tag": "enable-frame-debugger",
+    "args": {
+      "action": "enable"
+    }
+  },
+  {
+    "delay": 4
+  },
+  {
+    "tool": "runtime_frame_debug",
+    "tag": "frame-tree",
+    "args": {
+      "action": "status"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "terrain-draws",
+    "args": {
+      "code": "\nvar capture = XEngine.Runtime.Rendering.FrameDebugger.LastCapture;\nif (capture == null) throw new System.Exception(\"Terrain frame capture missing\");\nvar result = new System.Collections.Generic.List<object>();\nforeach (var leaf in capture.LeafEvents)\n{\n    var draw = leaf.Annotation;\n    if (draw == null || (!draw.MeshName.Contains(\"t_zxty_Terrain\") && !draw.MaterialName.Contains(\"taoyuan01_terrain\") &&\n        !draw.MaterialName.Contains(\"taoyuan01_01_terrain\"))) continue;\n    var state = XEngine.Runtime.Rendering.GpuStateRebuilder.Rebuild(capture, leaf.Index);\n    result.Add(new { leaf.Index, draw.MeshName, draw.MaterialName, draw.ShaderName, draw.PassName, draw.ObjectName,\n        state.IndexCount, state.InstanceCount, state.UniformTextures, state.UniformInts, state.UniformVec4 });\n}\nreturn System.Text.Json.JsonSerializer.Serialize(result);\n"
+    }
+  },
+  {
+    "tool": "runtime_frame_debug",
+    "tag": "disable-frame-debugger",
+    "args": {
+      "action": "disable"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "resume-scene",
+    "args": {
+      "code": "XEngine.Runtime.Application.IsPaused = false; return true;"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "mid-pose",
+    "args": {
+      "code": "\nif (!XEngine.Runtime.Application.IsPlaying) throw new System.Exception(\"Play mode is not active\");\nvar scene = XEngine.Runtime.Resources.Scene.Current;\nXEngine.Runtime.Camera camera = null;\nforeach (var go in scene.AllObjects)\n    if (go.Name == \"Scene Camera\")\n        foreach (var component in go.GetComponents())\n            if (component is XEngine.Runtime.Camera match) camera = match;\nif (camera == null) throw new System.Exception(\"Authored camera is missing\");\ncamera.Transform.Position = new XEngine.Vector.Float3(95.0f, 196.0f, 415.0f);\ncamera.Transform.Rotation = new XEngine.Vector.Quaternion(0.0505950972f, -0.0797684342f, 0.004054053f, 0.995520353f);\ncamera.NearClipPlane = 0.3f;\ncamera.FarClipPlane = 4000f;\ncamera.FieldOfView = 50.0f;\ncamera.RenderScale = 1f;\nXEngine.Runtime.Rendering.QualitySettings.LodBias = 0.4f;\nXEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance.RequestRender();\nreturn new { position = camera.Transform.Position.ToString(), rotation = camera.Transform.Rotation.ToString(),\n    camera.FieldOfView, camera.NearClipPlane, camera.FarClipPlane, camera.RenderScale, lodBias = 0.4f };\n"
+    }
+  },
+  {
+    "delay": 4
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "mid-display",
+    "args": {
+      "code": "\nvar d = XEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance.GetDisplayDiagnostics();\nif (!XEngine.Runtime.Application.IsPlaying || !d.HasRenderTarget || d.RenderTargetWidth != 1280 ||\n    d.RenderTargetHeight != 720 || System.Math.Abs(d.Scale - 1f) > 0.0001f)\n    throw new System.Exception(\"Expected live native 1280x720 GameView. Got \" + d.ToString());\nreturn System.Text.Json.JsonSerializer.Serialize(d);\n"
+    }
+  },
+  {
+    "tool": "runtime_stats",
+    "tag": "mid-stats"
+  },
+  {
+    "tool": "runtime_screenshot",
+    "tag": "mid-png"
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "panorama-pose",
+    "args": {
+      "code": "\nif (!XEngine.Runtime.Application.IsPlaying) throw new System.Exception(\"Play mode is not active\");\nvar scene = XEngine.Runtime.Resources.Scene.Current;\nXEngine.Runtime.Camera camera = null;\nforeach (var go in scene.AllObjects)\n    if (go.Name == \"Scene Camera\")\n        foreach (var component in go.GetComponents())\n            if (component is XEngine.Runtime.Camera match) camera = match;\nif (camera == null) throw new System.Exception(\"Authored camera is missing\");\ncamera.Transform.Position = new XEngine.Vector.Float3(300.0f, 280.0f, 330.0f);\ncamera.Transform.Rotation = new XEngine.Vector.Quaternion(0.168648154f, -0.305407f, 0.055054605f, 0.9355498f);\ncamera.NearClipPlane = 0.3f;\ncamera.FarClipPlane = 4000f;\ncamera.FieldOfView = 50.0f;\ncamera.RenderScale = 1f;\nXEngine.Runtime.Rendering.QualitySettings.LodBias = 0.4f;\nXEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance.RequestRender();\nreturn new { position = camera.Transform.Position.ToString(), rotation = camera.Transform.Rotation.ToString(),\n    camera.FieldOfView, camera.NearClipPlane, camera.FarClipPlane, camera.RenderScale, lodBias = 0.4f };\n"
+    }
+  },
+  {
+    "delay": 4
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "panorama-display",
+    "args": {
+      "code": "\nvar d = XEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance.GetDisplayDiagnostics();\nif (!XEngine.Runtime.Application.IsPlaying || !d.HasRenderTarget || d.RenderTargetWidth != 1280 ||\n    d.RenderTargetHeight != 720 || System.Math.Abs(d.Scale - 1f) > 0.0001f)\n    throw new System.Exception(\"Expected live native 1280x720 GameView. Got \" + d.ToString());\nreturn System.Text.Json.JsonSerializer.Serialize(d);\n"
+    }
+  },
+  {
+    "tool": "runtime_stats",
+    "tag": "panorama-stats"
+  },
+  {
+    "tool": "runtime_screenshot",
+    "tag": "panorama-png"
+  },
+  {
+    "tool": "runtime_playmode",
+    "tag": "exit-taoyuan",
+    "args": {
+      "action": "exit"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "open-TaoYuanBattle",
+    "args": {
+      "code": "\nvar manager = System.Type.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager, XEngine.Editor\", true);\nvar open = manager.GetMethod(\"OpenScene\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);\nif (!(bool)open.Invoke(null, new object[] { \"Scenes/TaoYuanBattle.scene\" })) throw new System.Exception(\"Could not open scene\");\nreturn XEngine.Runtime.Resources.Scene.Current.Name;\n"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "enter-TaoYuanBattle",
+    "args": {
+      "code": "\nvar app = XEngine.Editor.Core.EditorApplication.Instance;\napp.OpenPanel(typeof(XEngine.Editor.GUI.Panels.GameViewPanel));\napp.EnterPlayMode();\nreturn \"entered Play\";\n"
+    }
+  },
+  {
+    "delay": 15
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "native-gameview",
+    "args": {
+      "code": "\nvar panel = XEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance ?? throw new System.Exception(\"GameView is not open\");\nvar type = panel.GetType();\nvar fields = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;\ntype.GetField(\"_resolutionIndex\", fields).SetValue(panel, 9);\ntype.GetField(\"_zoom\", fields).SetValue(panel, 1f);\ntype.GetField(\"_scaleFollowsDefault\", fields).SetValue(panel, false);\ntype.GetField(\"_scaleRangeInitialized\", fields).SetValue(panel, true);\npanel.RequestRender();\nreturn \"GameView HD 1280x720, scale 1.0\";\n"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "terrain-bindings-TaoYuanBattle",
+    "args": {
+      "code": "\nvar scene = XEngine.Runtime.Resources.Scene.Current;\nvar result = new System.Collections.Generic.List<object>();\nforeach (var go in scene.AllObjects)\n{\n    if (go.Name != \"t_zxty_Terrain01\" && go.Name != \"t_zxty_Terrain02\") continue;\n    foreach (var component in go.GetComponents())\n    {\n        if (component is not XEngine.Runtime.MeshRenderer r) continue;\n        var mesh = r.Mesh;\n        mesh.EnsureLoaded();\n        var materialRef = r.Materials[0];\n        materialRef.EnsureLoaded();\n        var material = materialRef.Res;\n        if (mesh.Res == null || material == null) throw new System.Exception(\"Terrain renderer unresolved: \" + go.Name);\n        var shaderRef = material.ShaderRef;\n        shaderRef.EnsureLoaded();\n        if (shaderRef.Res == null) throw new System.Exception(\"Terrain shader unresolved: \" + go.Name);\n        var bindings = new System.Collections.Generic.List<object>();\n        foreach (var slot in new[] {\"_MainTex\", \"_NormalTex\", \"_IndexTex\", \"_BlendTex\"})\n        {\n            var binding = material._properties.GetTextureRef(slot);\n            binding.EnsureLoaded();\n            var texture = binding.Res;\n            bindings.Add(new { slot, guid = binding.AssetID, width = texture?.Width, height = texture?.Height,\n                min = texture?.MinFilter.ToString(), mag = texture?.MagFilter.ToString(), srgb = texture?.Srgb,\n                format = texture?.ImageFormat.ToString(), mipBias = texture?.MipBias, aniso = texture?.AnisoLevel });\n        }\n        result.Add(new { name = go.Name, mesh = mesh.Res.Name, mesh.Res.HasUV2, r.LightmapIndex,\n            lightmapScaleOffset = r.LightmapScaleOffset.ToString(), material = material.Name,\n            shader = shaderRef.Res.Name, shaderId = shaderRef.AssetID, bindings });\n    }\n}\nif (result.Count != 2) throw new System.Exception(\"Expected two terrain renderers, found \" + result.Count);\nreturn System.Text.Json.JsonSerializer.Serialize(result);\n"
+    }
+  },
+  {
+    "tool": "runtime_state",
+    "tag": "live-state-TaoYuanBattle"
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "battle-display",
+    "args": {
+      "code": "\nvar d = XEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance.GetDisplayDiagnostics();\nif (!XEngine.Runtime.Application.IsPlaying || !d.HasRenderTarget || d.RenderTargetWidth != 1280 ||\n    d.RenderTargetHeight != 720 || System.Math.Abs(d.Scale - 1f) > 0.0001f)\n    throw new System.Exception(\"Expected live native 1280x720 GameView. Got \" + d.ToString());\nreturn System.Text.Json.JsonSerializer.Serialize(d);\n"
+    }
+  },
+  {
+    "tool": "runtime_stats",
+    "tag": "battle-stats"
+  },
+  {
+    "tool": "runtime_screenshot",
+    "tag": "battle-png"
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "resume",
+    "args": {
+      "code": "XEngine.Runtime.Application.IsPaused = false; return true;"
+    }
+  },
+  {
+    "tool": "runtime_logs",
+    "tag": "warnings",
+    "args": {
+      "minimumSeverity": "Warning"
+    }
+  },
+  {
+    "tool": "runtime_playmode",
+    "tag": "exit-battle",
+    "args": {
+      "action": "exit"
+    }
+  }
+]

@@ -1,0 +1,5 @@
+D:\Engine\XEngine\Build\Worktrees\sanguo-terrain-atlas\Assets\Scripts\Tests\SanguoClipBuilderTests.cs(120,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [D:\Engine\XEngine\Build\Worktrees\sanguo-terrain-atlas\SanGuoXEngine.Tests.csproj]
+Test run for D:\Engine\XEngine\Build\Worktrees\sanguo-terrain-atlas\Library\ScriptAssemblies\SanGuoXEngine.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    53, Skipped:     0, Total:    53, Duration: 603 ms - SanGuoXEngine.Tests.dll (net10.0)

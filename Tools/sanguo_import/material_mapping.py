@@ -169,6 +169,11 @@ def map_material(material):
 # jws2 桃园 scene shader -> XEngine built-in shader that stands in for it. The Scene family shares
 # the hero shaders' texture slots (_MainTex / _BumpMap / _MetallicGlossMap / _EmissionMap), so the
 # same property mapping applies; wind, wetness and snow layers are recorded as degraded.
+TAOYUAN_TERRAIN_ATLAS_MATERIALS = frozenset({
+    "00b613fd23e652e4891c0abcd344614f",
+    "32234366d1c2f5f45a6812e017440b05",
+})
+
 SCENE_SHADER_MAP = {
     "Standards/S_Standard_Scene": "Standard",
     "Standards/S_Standard_Scene_Lod1": "Standard",
@@ -179,7 +184,6 @@ SCENE_SHADER_MAP = {
     "Standards/S_Standard_Scene_Grass": "Standard",
     "Standards/S_Standard_Scene_Plant": "Standard",
     "Standards/S_Standard_Scene_PBR_Plant": "Standard",
-    # The terrain splat atlas (index + blend textures) degrades to its composited diffuse.
     "Standards/S_Standard_TerrainAtla": "Standard",
     # Billboard cards keep their alpha clip but stand still (no RuntimeBillBoardItem rotation).
     "Unlit/BillBoard": "Standard",
@@ -191,9 +195,8 @@ SCENE_SHADER_MAP = {
 def map_scene_material(material):
     """Maps one 桃园 scene material (as export_scene_assets.csx writes it) to engine properties.
 
-    Returns {"shader", "properties", "emission", "notes", "sequence"} where `shader` is "Standard"
-    or "Skybox" (the builder treats the sky node specially) and `sequence` describes the flipbook
-    frame crop for the two Sequence materials (None otherwise).
+    Returns {"shader", "properties", "emission", "notes", "sequence"}. The builder treats
+    "Skybox" specially and `sequence` describes the optional flipbook frame crop.
     """
     shader_name = material.get("shader")
     engine_shader = SCENE_SHADER_MAP.get(shader_name)
@@ -271,8 +274,18 @@ def map_scene_material(material):
                        "Standards/S_Standard_Scene_PBR_Plant"):
         notes.append("wind animation (_Speed/_Rigidness/_SwayMax) is not reproduced")
     if shader_name == "Standards/S_Standard_TerrainAtla":
-        notes.append("terrain splat (_IndexTex/_BlendTex) degrades to the composited diffuse map; "
-                     "wetness and ripple layers are not reproduced")
+        # The shader's tile dimensions and block scales are specific to these two authored
+        # TaoYuan MeshPainter components. Other TerrainAtla materials keep the old fallback.
+        if material.get("guid") in TAOYUAN_TERRAIN_ATLAS_MATERIALS:
+            engine_shader = "Sanguo/TerrainAtlas"
+            for key in ("_IndexTex", "_BlendTex"):
+                texture = _texture_guid(props, key)
+                if texture is None:
+                    raise ValueError(f"terrain atlas material {material['name']!r} binds no {key}")
+                properties[key] = texture
+            notes.append("terrain atlas follows the TaoYuan MeshPainter layout; wetness and ripple layers are not reproduced")
+        else:
+            notes.append("this terrain material uses a different MeshPainter layout; atlas layers are not reproduced")
     if shader_name == "Standards/S_Standard_Scene":
         notes.append("wetness / snow / ripple layers are not reproduced")
     if shader_name == "Unlit/BillBoard":
@@ -282,7 +295,7 @@ def map_scene_material(material):
         notes.append("the water shader degrades to a static wave texture "
                      "(no refraction, foam, SSR or flow)")
 
-    return {"shader": "Standard", "properties": properties, "emission": emission,
+    return {"shader": engine_shader, "properties": properties, "emission": emission,
             "notes": notes, "sequence": sequence}
 
 

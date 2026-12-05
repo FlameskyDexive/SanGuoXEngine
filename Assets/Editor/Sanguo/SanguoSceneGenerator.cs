@@ -61,7 +61,10 @@ public static class SanguoSceneGenerator
     {
         string enginePath = material.GetProperty("enginePath").GetString()
             ?? throw new InvalidDataException($"material {unityPath} carries no enginePath.");
-        Material native = new(Shader.LoadDefault(DefaultShader.Standard));
+        Shader shader = material.GetProperty("shader").GetString() == "Sanguo/TerrainAtlas"
+            ? LoadTerrainAtlasShader()
+            : Shader.LoadDefault(DefaultShader.Standard);
+        Material native = new(shader);
         native.Name = material.GetProperty("name").GetString() ?? "Material";
 
         foreach (JsonProperty property in material.GetProperty("properties").EnumerateObject())
@@ -96,6 +99,14 @@ public static class SanguoSceneGenerator
         Guid guid = Guid.TryParse(material.GetProperty("guid").GetString(), out Guid parsed)
             ? parsed : throw new InvalidDataException($"material {unityPath} carries no valid guid.");
         SanguoHeroGenerator.WriteNative(native, enginePath, guid, "MaterialImporter");
+    }
+
+    private static Shader LoadTerrainAtlasShader()
+    {
+        AssetEntry entry = RequireEntry("Scene/Shaders/SanguoTerrainAtlas.shader", "terrain atlas shader");
+        var shader = new AssetRef<Shader>(entry.Guid);
+        shader.EnsureLoaded();
+        return shader.Res ?? throw new InvalidOperationException("The terrain atlas shader failed to load.");
     }
 
     /// <summary>The asset entry of a project-relative path (without the Assets/ prefix).</summary>

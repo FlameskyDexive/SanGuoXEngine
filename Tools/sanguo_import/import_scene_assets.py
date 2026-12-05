@@ -135,7 +135,7 @@ class SceneAssetImport:
         guids = set()
         for _, material in self.used_materials():
             mapped = material_mapping.map_scene_material(material)
-            for key in ("_MainTex", "_NormalTex", "_SurfaceTex"):
+            for key in ("_MainTex", "_NormalTex", "_SurfaceTex", "_IndexTex", "_BlendTex"):
                 if mapped["properties"].get(key):
                     guids.add(mapped["properties"][key])
             if mapped["emission"] and mapped["emission"]["maskTexture"]:
@@ -263,7 +263,7 @@ class SceneAssetImport:
 
         properties = {}
         for key, value in mapped["properties"].items():
-            if key in ("_MainTex", "_NormalTex"):
+            if key in ("_MainTex", "_NormalTex", "_IndexTex", "_BlendTex"):
                 properties[key] = engine_path(value)
             elif key == "_SurfaceTex":
                 properties[key] = self.surface_map(value)

@@ -1,0 +1,3347 @@
+{
+  "succeeded": true,
+  "enabled": true,
+  "capturing": false,
+  "selectedEventIndex": 0,
+  "leafEventCount": 472,
+  "drawCount": 448,
+  "capturedAt": "2026-12-05T02:26:57.7291485Z",
+  "events": [
+    {
+      "index": 0,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTargets FBO 4096x4096",
+      "commandBufferName": "ShadowStaticCacheRestore",
+      "scope": "GameView"
+    },
+    {
+      "index": 1,
+      "kind": "Blit",
+      "label": "BlitFramebuffer 4096x4096",
+      "commandBufferName": "ShadowStaticCacheRestore",
+      "scope": "GameView"
+    },
+    {
+      "index": 2,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget FBO 4096x4096",
+      "commandBufferName": "DirectionalLightCascade0",
+      "scope": "GameView"
+    },
+    {
+      "index": 3,
+      "kind": "Draw",
+      "label": "Draw Mesh t_zxty_HeightPlane",
+      "commandBufferName": "DirectionalLightCascade0",
+      "scope": "GameView"
+    },
+    {
+      "index": 4,
+      "kind": "Draw",
+      "label": "Draw Mesh t_zxty_Terrain01",
+      "commandBufferName": "DirectionalLightCascade0",
+      "scope": "GameView"
+    },
+    {
+      "index": 5,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget FBO 4096x4096",
+      "commandBufferName": "DirectionalLightCascade1",
+      "scope": "GameView"
+    },
+    {
+      "index": 6,
+      "kind": "Draw",
+      "label": "Draw Mesh t_zxty_HeightPlane",
+      "commandBufferName": "DirectionalLightCascade1",
+      "scope": "GameView"
+    },
+    {
+      "index": 7,
+      "kind": "Draw",
+      "label": "Draw Mesh t_zxty_Terrain01",
+      "commandBufferName": "DirectionalLightCascade1",
+      "scope": "GameView"
+    },
+    {
+      "index": 8,
+      "kind": "Draw",
+      "label": "Draw Mesh p_xz_grass02_02",
+      "commandBufferName": "DirectionalLightCascade1",
+      "scope": "GameView"
+    },
+    {
+      "index": 9,
+      "kind": "Draw",
+      "label": "Draw Mesh Quad",
+      "commandBufferName": "DirectionalLightCascade1",
+      "scope": "GameView"
+    },
+    {
+      "index": 10,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget _CameraColorTexture",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 11,
+      "kind": "Clear",
+      "label": "Clear Color, Depth",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 12,
+      "kind": "Draw",
+      "label": "Draw Mesh Sphere_Sphere.002/default",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 13,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget _CameraColorTexture",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 14,
+      "kind": "Draw",
+      "label": "Draw Mesh t_zxty_HeightPlane",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 15,
+      "kind": "Draw",
+      "label": "Draw Mesh t_zx_shashidi01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 16,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod1 (instanced) [StaticBatch[5] sources=6cef8f20cb834dc69e499c8955ef6a93,014a7410b5d347d9acd05870cc5d8e11,f1970c5a13f24c3793a05016a8f701d6,85e47d623ffd4ca8a33fdcba5543967e,74238a8f5ed34762ac34c637400f3bb1]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 17,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod2 (instanced) [StaticBatch[5] sources=3b9f2fb9bc464587a5586dfac0453896,e4f2969b43a94d84b5fbf981df78f12b,e3b4490290084da7a76d1548468a14bb,376472649c3c49a480912f0351597ae7,28f9ac51ef6340ebbacbad96fed74737]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 18,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_yuanshan01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 19,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced) [StaticBatch[3] sources=c6c5fd5e232a48baa54063bcdf36c5d9,9ccdc218b6e44d538f4327adb1cce0c6,8500fa6e5f9b45a5bc49e9446395e818]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 20,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 21,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh Quad (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 22,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[5] sources=76a452b9104a43fc81b2de3a59157b3c,f5062c65fb494399a9487c17b660c1d3,a013dc4ef736498f9dffa51396b23e95,de7f5f95c3574fb398b4410544ac37b6,14a103f3f68d4728934b6d2e1344c28c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 23,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_guanmu01_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 24,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_grass02_02 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 25,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 26,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi06_01_lod2 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 27,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi06_03_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 28,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_grass02_02 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 29,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_grass02_02 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 30,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod2 (instanced) [StaticBatch[3] sources=ebe62c93f0094e63bad97658bcc7d960,d44db7c09153490c8014256adfe5a596,ebe12dd3e7f64518912651457390240c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 31,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01 (instanced) [StaticBatch[2] sources=904dbf52dffc4ee49f3cc5dca41c2983,181211ac92f64eb0bdf46a09e3a05f75]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 32,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01 (instanced) [StaticBatch[2] sources=87d46fdb36114865967ef92ea9efdff5,e34119bb2ab244309222e657fdfe4181]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 33,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01/slot0 (instanced) [StaticBatch[4] sources=83fd18c30b8a4fcd9ea6f543163016d8,5f27ed68d4964554b275bd53ddfb4560,3d595c16a0c74f1db05e9009345b952f,7d4f5b8f35bf40d397c7d81c5047158c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 34,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_juma01_lod1 (instanced) [StaticBatch[4] sources=fa718f8505e94e158f85fa2f7d418159,1c4adcea0a104ae9bb29a1e723e04fb2,54e4a415f0ee456ab2979a7f3439063c,e5236fb3ab9b45f5b8f51f404b8f804c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 35,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod1 (instanced) [StaticBatch[2] sources=3811a51f64e54227bfb908124cdcc714,bb04eaf3bf854574aeabc34c1906206f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 36,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod2 (instanced) [StaticBatch[2] sources=c726bef8c8e04bcabf8a9ff164c99d1a,3decc830bb684db49deff86f775fecd1]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 37,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_grass02_02 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 38,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_poqiang01_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 39,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_poqiang01_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 40,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshuye01_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 41,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh Quad (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 42,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_juma03_lod1 (instanced) [StaticBatch[2] sources=16692e5b5e9e41898283c1f84e94db21,3f9f41469ddd4cffb72a7cbf25446d74]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 43,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod1 (instanced) [StaticBatch[4] sources=1e8b0b13d5434a2ba3be6028dc0337b6,9eb6c6d3e8454c76990778709436f791,43e3e839162c43f181db0297283d9e6b,837cce9824b54e10b9d1ec16ab2df2c7]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 44,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced) [StaticBatch[7] sources=259d8cac30ec4e47a0feef82922d2d49,723329ae42604cb289c5b8a07759b050,7ea878d5be9e480cb256a9adbd2f83b0,3a58da16a9e34c1dbc7e9311f202f426,d998837f78e4482c919388f5127b3596,931731434c1b424089b30ae372148f26,ec02544eaf3b4671a6d3e1788217b5e2]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 45,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_muban05_01_lod1 (instanced) [StaticBatch[4] sources=7c0f16e4de6345708589b803358b7da0,b5006d30d5944e8abff4ac3a8da79d52,0db342e1a9c6445d9dd23ed79a8bd012,523f302445b24475abcb6aa6955e0548]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 46,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_mulangan01_01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 47,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi07_01_lod1 (instanced) [StaticBatch[2] sources=a8a97bf447d04dbab9e9b565656d06f1,84e816c264014275895198d76ca66526]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 48,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi07_01_lod2 (instanced) [StaticBatch[2] sources=395089b2be804ef2b14ee8effca0c78e,d382fce27c9c49b2aaabc31192122c9f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 49,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_muxiangzi01_01 (instanced) [StaticBatch[3] sources=93ee5cf98a304c0e82fb86cf0a8839a0,4304ea3d73d24e519786f3406b3383e0,102bdde223324bb09efead2b82433a2e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 50,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod2 (instanced) [StaticBatch[2] sources=a1bdc68193ee449fa214d7d2e2b2309f,49fb34731d8f4f76b3e6d48e8ed78f02]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 51,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_hn_zhangpeng03_lod1 (instanced) [StaticBatch[2] sources=af4dcc6b23034025b17faa2367e9cf76,2dad4d5fffe44c9ca46a5fffaa738cfd]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 52,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_hn_zhangpeng03_lod2 (instanced) [StaticBatch[2] sources=47761e316d6442e2a7f527d7cd2595d5,cf40ce8808564c97b69f907fd3713a59]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 53,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai03 (instanced) [StaticBatch[5] sources=6ba75b737dfa4c7292d20d14c33ef961,0944b6d105a0486f8e22d8cdb3356689,4a286dec3d9e44ba9c4ee55d4ab193dd,eedbaee3a72b4d048d5c6c15cdccaf4a,0f62e7455c51403c9223a12e45385776]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 54,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi04_03 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 55,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi04_03_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 56,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi04_02_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 57,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi04_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 58,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi04_02 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 59,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi04_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 60,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi04_01_lod2 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 61,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xz_posun02_03_lod1 (instanced) [StaticBatch[2] sources=f4b799ebc6d6423f8625e51802389bc4,fcff5684590e43ee9bf84014a31bfdd7]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 62,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[3] sources=967bad5467204d08ab3ff84179e52432,a6f36e2b75c94d2a969b50363254f664,b3bc902e07b54d588e11fb9539485601]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 63,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced) [StaticBatch[7] sources=8164345ee6be4f2a83ace8ad705701c1,95b29800113247c88c3e9d38a18a7f20,71b008d5435a47e6a5063ec5191a5a48,0c7e5a23eb044e7190eef67f60c52237,2e73163193334c49aeea4a75b3b76c67,b73f11054826467e98e7025b635824d8,10b5b9aeabf84e36acd52ffa3006c6b0]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 64,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh S\u001e\u0000\u0000\u0000i_ly_muche01_01_lod2\u0000\u0001Geometry/slot0 (instanced) [StaticBatch[2] sources=9df971774c1e4a749ab444f676c71535,b880e837f89c4942a3ce35da7d173834]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 65,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_muche01_01_lod1 (instanced) [StaticBatch[2] sources=85cdf95d038240daaa4eda6f67f47637,cf6cb1da95674b3d9a8f92eab66d5ea3]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 66,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_muban01_01_lod1 (instanced) [StaticBatch[3] sources=da1fdd75f1954409ba34db989282835b,e888ccd4b49542f0a2c4989728ce16f7,30d32c7d0c7a4721ab9545e6dbe0942f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 67,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai03_01_lod1 (instanced) [StaticBatch[3] sources=2b491fdb06cc4c6498a0bed5988c2d5b,f55346dc824c4b6c8054a021792e4c5c,3a433f02d6ab4e5b9d8d036f550098c8]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 68,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai03_01_lod2 (instanced) [StaticBatch[3] sources=50298c9c74bd447993bc8808552774ef,b0ba9ae3786c459aa6aaf518a6e9f3d6,659a341794334930a9b34a296931f583]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 69,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_guanmu01_01 (instanced) [StaticBatch[10] sources=eee07765c88442d899ebdcb7c8dc691f,ae63035911894f6880a8f4c3c06727e5,da76c34093034248af162d0419a7ba65,752d9c93c99e4a09841e4edff5d6ac0c,f0a517d60ebf4166bd7fe0ee324f8737,09250714cd014af28e34c703562f8a49,7b0ec6ab26fa41cab780b6735eb47870,259849f5a007433b8b610388c360e288,1a894596e6414c808ad28cb327449e2f,435a916a5f57405695bab30e47718bf9]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 70,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_mutong01_01_lod1 (instanced) [StaticBatch[4] sources=6b72942f1e784eab9db5068752e30793,e1f80cc67fa6489aad1c1517bbf2fb33,a9a012d0f50641a7a015c3e3dc2f1fe1,564a642aac43450688c28fe85d19df8e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 71,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 72,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod2 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 73,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01_lod2 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 74,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 75,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 76,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 77,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 78,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 79,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 80,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan03_01 (instanced) [StaticBatch[4] sources=0db6e6d3ccff417b9828e2bf8346633d,3205c59c2d704aafb96f8e99e56ce5c3,d9104af088fe4e84b94988dd97c7e10d,c0b140bc26da4be7992a6c4087464b26]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 81,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[12] sources=af2ef9d0c11441e38d22397cf75ce3f8,f4f2d283f17d4948b945832b2412233f,631d0ec3d1964d108aeaaa8fb9edf533,e36aba0c870f4e9aa72bd1cfd227bd1d,559c6792f3d44da8a112fbcfde12608c,cc542183a5f5462ea06d7f21fa2f632f,f325cf36058445528785b62d25226c95,16b465ca50ef4c46aa86039aca9cb8f0,47bdbf57034a47c7b54ed419066e6508,e0dd60d820834d9387d7d02799d0ed85,7318e4c7eae741ca98fe9fab41778bc1,a3f59b4f6d74443fb81be1de1190dcfa]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 82,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai03 (instanced) [StaticBatch[51] sources=a9fe647ae9264b7d8a5b32befdefb469,e5eb3df2ffbf4bbda2bc4b3bd3eab9e2,66b0cd8dfaa849c5a771c42ae144a693,471908cfc718438285a71cbdf770cf84,f1f39b322ec44287bbf0a5a1c1e5841a,71c4a9008d31452e9cdb42bcf4792f43,32b8c2c7e57f4685918ee2f2e0c8f9c1,d33b633cb2394497bcc909377ba77299,40fba2d927854e0f842cbbe2c2230478,2c0dc84cdaa74d8a96edfc67351667bc,97c186a4bef44cc5b8bcb637e5a3330c,a62c5639776147aabad9fd7153651bd1,49604b336db74a97bce812ab249b3243,1bf98556fbdd467a972b05a9029bfa09,5c0e25605aee4eafbc866e4ac66b6a9d,d54565c919a74453b2b22ee3b484fdda,dc202e76be0049099ccfb8ce5ca0d29c,6b96f47e7cf84a0fa912bc8d5ea1d0c8,495468719a0b4de99435c655aa0b01e0,93552b78af154b2bb6eea171bafa62b4,a6a8caa38d35448bb786daa4b773a461,d6da5a9d18ce4097806709240808a73e,8143f7267ad248fcbfc944e32661fb83,f2bc123dfc8e4d9085389f0636709c3b,d2ecdbed07bf4ceb85f965f9a01186f4,f5cb770fc21947858353ec837f7c18e6,93ea34daca7840e4b8731e394916cba2,c955b2e2e9a640bb8e3616bd0df73261,ca8b73e6e83b49e9ba60a45f3695328c,662d8d0731f94cf5bf7702be2e38119d,b895ca2a14084fe2812a6c11f7b5e4a2,fa4aab0d15474780ab5a12acc8733b4a,3c3a0beb78994eb1948588234bc04c03,340c1e15c40d421c9dff00e06b86dad3,d0f53266addc45c78a20852bda2bd63c,b5cd035977894330b53f55778fa6d6fd,9984f0acfd384d2eb0c7af119028cd58,51e3b5a250b949bd8af1f4d85d89691a,764c7778bdc7481db4df65ba022979a1,b6dbd1c099534fb6868367b2b936fd6f,44162e33119545deb6ce07c9ac945db6,2c6b0967eb6b4a9a96f22d67c4d85b55,acc094e30ee34b5286e4a347001e5174,a37740122fd64924b84472edd735e5b6,5044d70bb4e544a296de7d63aee83973,24320de2f8ec4e6dbcc8006cde86dd3b,136e2ea7cd7d453aa926edd967542fc1,25124b5a9a3749498df75a15c8b0091e,358e36fe3ea4465bbc9d916b7404c19a,d821ca0a632b40029341e46f02061372,80526cb28529407bb3acfcb98f798434]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 83,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_mutong01_01_lod1 (instanced) [StaticBatch[11] sources=214c7d5de1db4b4e808f6a167ad427ee,8f2f2931f82742f986a1826dba877d6f,c7194e33ab1149e699ad442911340224,229b79ab2af44b9bab0687012ad02fb8,49232fb3834848ccaefe424abca3dd15,0e6efa741e22408c94145f320f6f6580,4c9ac5d974f046118b261467dd6727b3,d4b457632d3b45938a4e4e0621c78bd8,d5013a8e1b7447b9a0056326c81e9fa1,e819770b14324883b874bfb2d3ad51ac,3305f4a0d22749eb9684e397b66af8d5]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 84,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xz_posun02_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 85,
+      "kind": "Draw",
+      "label": "Draw Mesh i_Ly_xiaohuodui01_01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 86,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan01_01_lod1 (instanced) [StaticBatch[6] sources=425dda566fff4553a6234fc96301baef,33038131ec79482eb04b3a5a57696f08,72a11dfcda374d6ca86ac2e5453dfca1,ef3ab6e379e243b095aa63603e7948aa,3cb841db58444dfabba9880183a1d388,453a0549753345dfa97d2796046d4a45]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 87,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_menbu01 (instanced) [StaticBatch[2] sources=9278d81e97554aaabb24210bb8a4fcfc,d40fc7b1825b4212aa9a9e5289847d7a]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 88,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_muxiangzi01_01 (instanced) [StaticBatch[5] sources=39fe099022634264894ca5554d8ed802,01240dd7ab02451da343199757826e01,3530e4fb3213402f83e7fa8fdb79f163,64bfe18e8d9f4858ac090a0cdd3a1a73,7530d63abf974f789b30f42a3b9043cb]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 89,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xc_luojian01_01 (instanced) [StaticBatch[5] sources=23659834dd844bc19a22ee76e2f18be6,e5df9c977ad5416e924b315c578513e7,d95bf88abd1840ab895635a8ce6dbc83,0a39db3e403444aeaaf297c65c9def07,ba2a1d3c678943f6aa0578abb2960167]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 90,
+      "kind": "Draw",
+      "label": "Draw Mesh i_hl_gaojiazi01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 91,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod1 (instanced) [StaticBatch[2] sources=0cd17e9ff96d4aa0ae66728c15553e6b,35d5180c5d4f4d07b3cb738c5dfbcbce]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 92,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod2 (instanced) [StaticBatch[2] sources=0198c69d7f6943b3a88d24740b0fc68c,1ef7b31729d145279164ab3d68c48ff6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 93,
+      "kind": "Draw",
+      "label": "Draw Mesh i_gd_majiu01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 94,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_muban04_01_lod1 (instanced) [StaticBatch[7] sources=0247513db2de47589b8517d85cb13949,0acbb0a6862547f3a0bab1967e9c2eaf,e0638baff450421099a067a94227ac6b,2c96a0a2abc5480293b544cfa91019a3,081a7d6ca6934fd3ab75082ae84afb57,cb251c6a621449e9998e266a2278cb77,eeac5226f624463ca49c7b16a54ef654]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 95,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod2 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 96,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 97,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 98,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_zhuxi01_04 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 99,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xz_posun02_04 (instanced) [StaticBatch[2] sources=bd029e4906d04edfb8b2eb377136ed9e,427ed0c91e424f0080bf89d5f9101b3f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 100,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_zhuxi02_02 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 101,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_zhuxi02_01 (instanced) [StaticBatch[2] sources=fa29025c17d84c87a7bc53f35e115a83,8e03914ff29d4f3aa61a719e4772bc9a]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 102,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 103,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 104,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_02_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 105,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_03_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 106,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01_lod2 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 107,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_03 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 108,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_02 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 109,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 110,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_guanmu02_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 111,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_muzhandao02",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 112,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xz_posun01_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 113,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_louti03 (instanced) [StaticBatch[2] sources=01080beb5f854d36b33ccd8d08274d04,86caef54c87f4263b8f7b49b99186847]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 114,
+      "kind": "Draw",
+      "label": "Draw Mesh i_xzcw_muban05_01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 115,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai03 (instanced) [StaticBatch[4] sources=fc43286f09ca46fbb60c70e5142542ab,ddbf295550f243cf8ad1725f9d67ca5b,310f7e969f1f48d692e4e33035868703,6388cc1612ac42ca87138ed72456cda4]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 116,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan03_01 (instanced) [StaticBatch[2] sources=6ed6ab5fc39a4d8488b0ae6c1e6c7444,beae7bfb598c4e4d8b45eea7f5a4faf1]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 117,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_guanmu01_01 (instanced) [StaticBatch[2] sources=48a0078c18c44b6780979d963f3e7945,83970cf3bc044906ad2ed80744e02d9e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 118,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_muban04_01_lod1 (instanced) [StaticBatch[2] sources=8d8e3d937118459baf902b89cb4fbc2f,f0aeaa17424245039f93746bdf005f0d]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 119,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xc_luojian01_01 (instanced) [StaticBatch[2] sources=800211404ce6408c93115aeac04fdab9,225700b28bd34cab99bf922ab4c831f6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 120,
+      "kind": "Draw",
+      "label": "Draw Mesh i_xzcw_muban01_01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 121,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_shuigang01 (instanced) [StaticBatch[4] sources=e6aaafbfea5b4571ae4e00f970fc3397,7c67e802388d418bb5c7c4a920138645,71880dd51673422ea0ff9290807a8ce0,1acdcc6c6a134bae8aa3573b309d71cf]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 122,
+      "kind": "Draw",
+      "label": "Draw Mesh i_zx_jiuzhuozi01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 123,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan01_01_lod1 (instanced) [StaticBatch[4] sources=122ae9312c7e4138a9af00ed5c02bc7f,b93687cf0ba34bceb4b02d68e4af26f5,1b26ad80431d436e84c6921971698fcc,e8197191befe4df2b1e979147b5e4170]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 124,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_mutong01_01_lod1 (instanced) [StaticBatch[2] sources=53af67081fae47538f3b8e4af2052f8b,704c993075a246a18da48a3d04b998f1]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 125,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 126,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_menbu01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 127,
+      "kind": "Draw",
+      "label": "Draw Mesh b_hn_zhangpeng03_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 128,
+      "kind": "Draw",
+      "label": "Draw Mesh b_hn_zhangpeng03_lod2",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 129,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_01_lod2 (instanced) [StaticBatch[2] sources=3074dec14e154055bad1e43472163de0,4833e0e0375a4052bed1890b5d65bfac]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 130,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_02_lod1 (instanced) [StaticBatch[2] sources=d47c1fe8060c4901b92bfde98d06623a,878a8eaa3f4c4aa188fe6eb41b266bec]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 131,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_03_lod1 (instanced) [StaticBatch[2] sources=d78fe2d4971444218bb0c1a162cbf445,0cefe71d146d462581939a2b4a888766]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 132,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_03 (instanced) [StaticBatch[2] sources=dd68b7a838ec4e0f9ed42fa6a4d9f300,ece26ac53f6343b18cef02f2711e0be6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 133,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_02 (instanced) [StaticBatch[2] sources=43cc2a1b3fae4cffa85f3b524bc045a6,4867a8aabc694e8fb5aa79a25f0e3de5]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 134,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_01_lod1 (instanced) [StaticBatch[2] sources=064c74ab6962455ea486f440c6fe5f99,48fd636df66b41babab2de95a7e734f3]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 135,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_01 (instanced) [StaticBatch[2] sources=5de3907bd4da43d993680c0cac9e7f0b,77c7f713b4af4c609d477676bc0bb979]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 136,
+      "kind": "Draw",
+      "label": "Draw Mesh i_hl_gaoshaota01_lod2",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 137,
+      "kind": "Draw",
+      "label": "Draw Mesh i_hl_gaoshaota01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 138,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh Quad (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 139,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_mulangan01_01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 140,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod2 (instanced) [StaticBatch[4] sources=6cacac6bb21c4d72a6f6948b23e9baa1,e098246a370245ffbcac0a248338d6ff,2bc1fcb83d3046b38e40d54b8ac7a6ca,8477edd30f584e3999c3be3f58eabd8a]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 141,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01_lod1 (instanced) [StaticBatch[3] sources=c5e3aff8cc874ababf68650a0fd4f701,6d6bf2e036c1495fb41dc2d442d11024,c47025dba0fb45c8880917dda1083215]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 142,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02_lod1 (instanced) [StaticBatch[3] sources=e1e6af0ee9294637baf71f6117953ede,8ed13cb15900462bb3b04c13f65dc85b,ef694b906abb4e9599689454f3fc264e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 143,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03_lod1 (instanced) [StaticBatch[3] sources=a89639a1af424eaba937db8e0b43054a,081545824f0d4cb1840860df690a192c,3440039feae349c8a91ed3ef6a277200]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 144,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01_lod2 (instanced) [StaticBatch[3] sources=9e55e34aeb844bf982436d177fb59b49,56a69c676f8645509ddbe8cc1ac3de3b,968a4abba84545ecbf15d5ec177ac099]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 145,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02 (instanced) [StaticBatch[3] sources=77e9804c496e48bda7df53938c77acec,d80e039c4da647f59ef45c55a588fbfa,94cbfdb70afb4091a36bb4df5bb53b05]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 146,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01 (instanced) [StaticBatch[3] sources=4f7586918452406d83f0646185d93338,e3597265396546ac9cf74efa7f9db083,afffcbd707154405834c78e599a38e94]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 147,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03 (instanced) [StaticBatch[3] sources=16637b5d59aa45ceb8bb91d0be534ac5,56e5443d6665499bb943046b315e07d9,d5fed1f72d514979ab58f6ebb32afa4f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 148,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced) [StaticBatch[8] sources=d52c17c584f141688fa59ba81cfce1dd,4f94aeadf33a47c8a8539edddf7c6c35,bd6bc5eee8384fe39738d9bcfe7e503c,1dc11dc8bc614bc7b870622a38e990a3,b0cb6a4802104f8d90fae16b9f1fd795,11f57e9d3c5f4ba5a932456975651eec,4a2bd368865f4ee1bae987a2e6bd84b7,6fa84aeeb730463e93c9808eaec0f945]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 149,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_01_lod2 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 150,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_03_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 151,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_03 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 152,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_02_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 153,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_02 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 154,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 155,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi01_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 156,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai03_01_lod1 (instanced) [StaticBatch[3] sources=79e4262042b84a3da98f309178dadafd,fdfabacca90c4380a79fa6357d5ecf7e,9c87759d62524fe1844974ffdf12d53d]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 157,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai03_01_lod2 (instanced) [StaticBatch[3] sources=14ba866f4c424a2090b71748c4c2617b,24830849945f4c98be444feb618b0573,ce0ab615bd9245bca28f398740e45f0c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 158,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod1 (instanced) [StaticBatch[3] sources=40b35f6d19804c0698ddecb70ac235d5,ed39c9f573164939ab2ddd378665acc0,a10bae2147624b469e6083f06a2ebed6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 159,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01/slot0 (instanced) [StaticBatch[6] sources=2101f70bb2f44ca4b84d6ee6ff0a636e,4fe84ab797324f6ab3f605c9181dcaca,fa9749999d6240eca1106b0a5e2f1e1f,e44c082a96444fa68f6af75d76b67bd0,a81d77ce10e440b3bacb6e11585b876f,ee6c4619b92d4deaa321b488f5aca15d]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 160,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod2 (instanced) [StaticBatch[5] sources=6888ab5a94494424aa76bb004c7aeb3e,e45ee9e5a2824f8081b1076b8606dd65,c24bf7f622314686bfcaa6d83f139918,f9b96e7d5110420d815899493c0ac2a7,e38898a84d964df388ce6b87be97e618]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 161,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod1 (instanced) [StaticBatch[5] sources=9a10fe8706104f82b02a5ff6fe0f59bb,e766a79f69134c04a799a2b2042fcfb7,635b10804a4d43a6acd72b1a8153e6df,c01c024b234d46f892340b83cd5a1b1d,c889671839a143689209d300e4a21e8d]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 162,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[3] sources=f306f69bbb294121a5d9eaea77f60182,eec9aaeaa9ac42e2affdfbd7e1b1ac4b,69b63d34c74f4dc083187dce5343ea15]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 163,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh Quad (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 164,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01_lod2 (instanced) [StaticBatch[2] sources=0ad84e618b264c3ba33facb37351ddfd,f74660d4c0854cfdbdc13c501fce1e7a]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 165,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_03_lod1 (instanced) [StaticBatch[2] sources=fcd97a5b21ff4c4e96b37ddc77b19f44,3b91f65f03d2416cb2154d11299c9fd5]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 166,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_02_lod1 (instanced) [StaticBatch[2] sources=6b658ad4e58141dea87b1dc757c341a4,1f016876088d48b3bedc3c7f2b090815]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 167,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01_lod1 (instanced) [StaticBatch[2] sources=10a51c7c065d47d3a4976aaf5b0a5566,fedd6b6b4c894001b2864bb589055d45]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 168,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_03 (instanced) [StaticBatch[2] sources=55eb012648e24b1b8d404c7dd0967271,8ee87387906c49bd8001e24652d8837c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 169,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_02 (instanced) [StaticBatch[2] sources=1972eca3a9d2462b953814698425ffca,866546407adc4d40b05c82b5d6019c43]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 170,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01 (instanced) [StaticBatch[2] sources=5dc5bbb79329439292641fc1ee0af9a4,9f5dd7b68148411a9bbb99ed2deff76f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 171,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01 (instanced) [StaticBatch[2] sources=197a32a9f6c647fbad4f02e23b2989d6,89ab18563b854ee082a889e4a4c04550]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 172,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[13] sources=e2f15d2233494cf88de9a112f2d6990d,349ecf7050b34917bf3b70921e555f02,091a4e5bb72946a28e2abcad9aeea6bf,6b77047b575e4bbb830e10116d6a75af,a38884242ff54d148aa0bedd659e23a6,7aedc0f5fb22497cb4294a14ce29125e,a773ad375b3547be9db0631b9ce75382,0db460917ace4da3bb6efe2819a04256,802e385aca3c492f91ba07f3487a0666,24b5330d370d4d099bf182a98f0610af,f129c832ee794e8a9f2a62b103a3014f,62ace365dd294013a358b978416f57e1,3a7965b36bee4cd5a8a4f96c07de683d]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 173,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai03_01_lod1 (instanced) [StaticBatch[4] sources=40e7dbdf1afc41e889d2eef86cacdf30,0f70cbe5937448a4b82ca72d6ed3fabb,4c096411498343ad94b65d410398f2b7,05c5640b50484f1694fa787535c9bf35]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 174,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai03_01_lod2 (instanced) [StaticBatch[4] sources=f3597b83a58342bca240b1ed74e1e6dc,430dca47942f43f499cb04393ec854da,31f23ce1ee524ca1a76776d49f2433d7,fbc465ebf1d6467da2076af54e059844]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 175,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01/slot0 (instanced) [StaticBatch[2] sources=67f9a132f2384ca381fa246c478e7a03,4e792900913a447ca4389e5a236de16c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 176,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01 (instanced) [StaticBatch[2] sources=83d4850d9d6a4a91a58a9c0a7a40533c,ddcd8ba3714b44eaa1fe8e652474a111]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 177,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshuye01_01 (instanced) [StaticBatch[2] sources=2e75db921357472798127aed8993a77d,c2bfc36e6b5f4e6791199ebebd41818e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 178,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod2 (instanced) [StaticBatch[3] sources=c07b004b8742483690765d807aa5494e,48966cfb13f04c529cec668aaeb880c1,06b12831b7bc4c72a21defc1d813b4a7]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 179,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod1 (instanced) [StaticBatch[3] sources=d2c17e2e84954383b6f067f8ef44934e,15adfde78cef4f83b43453b82491d81d,229892611a4844cd8d5c8c4053a78d32]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 180,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_youzhideng01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 181,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 182,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 183,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02_lod2 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 184,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 185,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan03_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 186,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 187,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod1 (instanced) [StaticBatch[2] sources=9de1452feafd4048998f270bd0a9e402,eadc9159b3744f8a82252b820a7af4e5]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 188,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod2 (instanced) [StaticBatch[2] sources=dcdf2ca5fb0b421588ca5588c4da9d98,602187a29aa7459181d552418281205f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 189,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshuye01_01 (instanced) [StaticBatch[5] sources=cdf5f61542814f52be696566a681d8a5,e1e427b9a16a4735b3f14484742a7c72,6dea18fca79d430383280d8898399e6a,498418cba2814d6291f8d50edd23d1a3,ac8eaaceee394b699413c55d7a2d990b]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 190,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced) [StaticBatch[3] sources=4948e365043f40f8905b88ab8fbfc35e,345e1e0d93d94224b75a53d2c3167612,1a6ff002b53d487c97da0b7c2a1b7b4b]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 191,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi07_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 192,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi07_01_lod2 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 193,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01 (instanced) [StaticBatch[3] sources=f14ddcfbfb4c4dab9d53753783d717ce,45a90d8afca8423482502e3bd14a3ed3,88bc36c2212941679f8ae66a21e1aafc]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 194,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod2 (instanced) [StaticBatch[4] sources=2747eeec43e748579c9de868a4fd9e49,338b6c3638a74b299d378a6d3e2b7864,ad03e82bb5b646958380d54a4c4c4719,c723988a334345c99b5b3fabcf2cbb4b]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 195,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01_lod2 (instanced) [StaticBatch[2] sources=88902f5d2af842198d02dc6d452ad91f,3b068b2c25cd49e191ad5208fa89df64]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 196,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_03_lod1 (instanced) [StaticBatch[2] sources=fdd0c84664e34ef78e232013aa8225b1,378b86284147445eafffe648b628d27c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 197,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_02_lod1 (instanced) [StaticBatch[2] sources=9c7c8b5bca2340b4baa6743e5ce8efd9,dedc5362b78d40d7a78c2ced4fe2970e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 198,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01 (instanced) [StaticBatch[2] sources=cfcf1122921340a3b3a866adb2c5bdd9,9ea98c2af8e143adaa757b6fc0560f0f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 199,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_03 (instanced) [StaticBatch[2] sources=abd850d28e8a4b22bb9617906c9663cf,260b73eb653f4faeb47068a315b410cb]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 200,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_02 (instanced) [StaticBatch[2] sources=1fe1604b8fee47b38d71c7e760aefef1,41cda1fb81274dc0b03869d18018d88c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 201,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01_lod1 (instanced) [StaticBatch[2] sources=4f22bd64d8884ff7a169142106207c04,1e618eb621fe451cb352a20be84373af]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 202,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod1 (instanced) [StaticBatch[3] sources=bae260e5d9294c298fcba7948a1cb8d4,a99e6087339b4197bfff75e3aeecee7e,9ab0a316dc8e41e1813b4960a22e1e32]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 203,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan02_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 204,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[6] sources=11e9efdfc99941328f952cadcc86b769,ed4df395b3da40bbb2287de51433f582,7f5af8a4b327417a9514131c70331002,653f98dfdabc487cb4c855b926f7682e,2a9f9dbd66f34f3eb4c8b55d75bd11a6,6de91c39e8e045d2bae7f4c994e43075]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 205,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_shuigang01 (instanced) [StaticBatch[7] sources=0eb620842bb74e79b0acf61a859d5d95,36d22bdf6a834da7af7f9dfed92a265b,94705dc202a84631a8576b35e73c77b8,dacff3c15924416da4aac2d9fcdb1a17,5617ecc6cbbd4849bee2c5345ba8b502,b481df3523894c79837c9a3ef05892f6,bfc63e13969e41179fa34247ec45158b]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 206,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan01_01_lod1 (instanced) [StaticBatch[2] sources=f69e0b3dfcac456aaa4332053caead3d,b6b1b8fbc80c4adba283b96ea9de36c6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 207,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01/slot0 (instanced) [StaticBatch[7] sources=bd8e69f64f7246909e903a566f99130d,31b4a01561cd4d0ea4f9db90c5ff6130,240f9e74ff464343aff9be3eb043cd5a,4875f49832c3493cace6180a75005021,cf8049dce8454e9a9fc60281330823bd,7fcd82d058804205ac85dc5c7c11d878,d7deba9a26c34c9280872233095ee920]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 208,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangziduanqiang01_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 209,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai03 (instanced) [StaticBatch[2] sources=3c7817de7efd4356bb87494ae04465ce,d46dca6f92a543e28f78804dd8b885ab]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 210,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced) [StaticBatch[8] sources=6b131d800e0c46ad82752ee2f674b095,e052f350846d466b9164bb34c9967955,34a22887d7444bf6bbc5e2333975b926,4f5e3e78aa0c4c5a86fb2cd8f8754c30,6de4dce6db984d2f8747543d44d51191,b9e9716989f9414cb0937462a4951c01,e2c69fda9e43411cb7e9917eb14163ef,99c2a14907ef4325b47cb3ad38ddf273]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 211,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzisuiwa01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 212,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_shuigang01 (instanced) [StaticBatch[2] sources=6de994bf0376468687f80d6a3a30d130,213006d8e6414ecfb8d654ec00e57a6e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 213,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02_lod1 (instanced) [StaticBatch[3] sources=dbaaa034a2e44c51b154b6e6ea41b1c8,a53f7757fc39419da53af589f1d397fc,b3663214b4564f618f8616ba18bb18a3]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 214,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03_lod1 (instanced) [StaticBatch[3] sources=68687a34d30b41f5adf2beb57f621740,d9282fa58388479c8a9d5c340846a698,d133ead5f84b48648b469484051ca08c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 215,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01_lod2 (instanced) [StaticBatch[3] sources=686a242c8efd4979af73cf12078b7480,8724903098ab4f2783a72bc21bcd17fe,261a66b630ff452bbdbac5fa51d9ba71]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 216,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01 (instanced) [StaticBatch[3] sources=916de0ca1bac40158ab72f583c5088bf,340551dd9c514e10951907f2b8e7df7b,d8a0e72e11b84114a817b09b1509639a]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 217,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03 (instanced) [StaticBatch[3] sources=61c5cfc9512643acb3ee5fb37c6572e1,e94a0530a0da444a80b73e432203698d,626c3ff1a6c44e5d88ff81c03056c6ab]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 218,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02 (instanced) [StaticBatch[3] sources=69ba83679e2f46d2b903a71e211e7dd2,437ed80d83744411b9681e99e2b41b93,a4287aac42af4f1ab6d2bbb7435c5480]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 219,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01_lod1 (instanced) [StaticBatch[3] sources=4ae57c6f82454947b759627746468f16,bdb5f68d102d4bd08af370f7d7f76eb7,f0e62a4b25c84c988e70a8c3d5f9bd65]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 220,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod2 (instanced) [StaticBatch[3] sources=63df79c76e604c33bf72b96ed81d11b3,68ec2e81678d462ba306c9e88fe8eee0,e7b64e0160e34cb290ae704492675888]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 221,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod1 (instanced) [StaticBatch[3] sources=e76c09bfc718447282b112719cd3986e,540ba69ad58c46989572bd35e7520c28,21698ec37b6b48e083b5daf91ef4f3dc]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 222,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01 (instanced) [StaticBatch[2] sources=b4327ed12e9a4da2b5377918364d4d09,a618719b697940d9ac160f80c30201d1]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 223,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_muban04_01_lod1 (instanced) [StaticBatch[7] sources=3f8c7660292b4b0c8a40329386993497,286501fc4bbf41f88248cd2202fda2ef,f76b55e3ec9340959896144076ee01e2,38cf78e4bce9477e94fa1bfcbbd14652,e067b07da4d54e2babdfba3781e85975,02e31f16c31448debd4558970ded4f3d,229c072bc8e4458c9084712d2b663265]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 224,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzisuiwa01 (instanced) [StaticBatch[2] sources=6cc2f929d7964b5a87073aab7c29b8ed,ca7693610268446dbf7cb6461213caa0]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 225,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01 (instanced) [StaticBatch[3] sources=2da6d5ce536c4597a9e58304a30f4f30,81c27820c17c4a60a4d6ead3b117492e,c2a74bd533d2456e8f1c13a8a1b663e3]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 226,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshuye01_01 (instanced) [StaticBatch[3] sources=6c6ab3aa8d3747f19ad24498349b4f4b,14dc67643a6042e88d25fb8cab4e4e85,b9a2b2330d8c4b45bca9b9c1c3e8f217]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 227,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[8] sources=2ca9ac1bb20a43f6b1e993bcf62fba74,46b99d7c88c14d0ea745f030fa4fdea5,6a3c6ddc4e2a4d73b73d55d4ffe22621,9ea20147c24f451691e16b71c9572fec,eb19d6eea3f4416fa6673cc37cb29df0,55c937c14d934339bb2d35a4516021e4,0aeac4e3669c41f481cabea30ebb0a2f,88e7d034ce1f4372a38a80e807f35367]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 228,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod2 (instanced) [StaticBatch[3] sources=b89a8ab11acb4065906334a9863869d3,1758b9e4e8034006a90be5565d5b4fb0,9c4d1982c60446968e48804aeaad52ef]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 229,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod1 (instanced) [StaticBatch[3] sources=5b3579ae204c42bb87d279d3fc0033c7,d46bd94b759c46d2b944fcf02437243c,900d3390609c4442be8f9ebbd6196358]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 230,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xz_posun02_02_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 231,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod2 (instanced) [StaticBatch[2] sources=1ab89870c608445ea9e3c29a5ef811d0,9546245a4368493dbec727d6221e4af9]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 232,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod1 (instanced) [StaticBatch[2] sources=db6f3f798a0d4f97822803462abd21e5,e20f2e8ec1444e55902d63d7b4a1b4c9]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 233,
+      "kind": "Draw",
+      "label": "Draw Mesh i_ly_mutong01_01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 234,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai03_01 (instanced) [StaticBatch[9] sources=fb3909ed234f4fb9bd9dc9fb89c7540a,18d96f729cdb43da9d6d26d7a6d025a3,993c1e9aaaa74d82881531bca66f707d,2b3ead7223f844b19ed51ec33383064e,ad8cff510ef34b34a6c1a9cbe84974e1,9ae08be38daf4065b49e3a2058ebc42d,24b336d3a2164ce3ac0b7733c59c67c9,2b9f7c1afc7c44e298f039eec3a17973,6aaa2fc02ddb4963851b033f11596ca4]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 235,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai05_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 236,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai03 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 237,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan01_01_lod1 (instanced) [StaticBatch[3] sources=c96a6b66f6e84d82973f8a7491899ed8,d35cdac24b5441569f8e47a30b29391b,8029bb9d9ff04e3f89c36be60e1790ab]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 238,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xc_luojian01_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 239,
+      "kind": "Draw",
+      "label": "Draw Mesh S\u001e\u0000\u0000\u0000i_ly_muche01_01_lod2\u0000\u0001Geometry/slot0",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 240,
+      "kind": "Draw",
+      "label": "Draw Mesh i_ly_muche01_01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 241,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai03_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 242,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai03_01_lod2 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 243,
+      "kind": "Draw",
+      "label": "Draw Mesh t_shanshi04_01/slot0",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 244,
+      "kind": "Draw",
+      "label": "Draw Mesh i_Lyzc_yaojia04",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 245,
+      "kind": "Draw",
+      "label": "Draw Mesh i_Lyzc_yaojia03",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 246,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_guanmu01_01 (instanced) [StaticBatch[3] sources=a0a1d3046f0c411695a68ba0fc55f3fd,856f17993dc74f7bb64885d691ef50c2,486f99941b094ea1941e07c3f5a87076]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 247,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai03_01 (instanced) [StaticBatch[3] sources=f512d31bcffb495a83215b33a8c8c164,ac33c5d8474449ba978141f42efbe339,834834ef0076452f9c081da018e650b7]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 248,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_Lyzc_yaojia02 (instanced) [StaticBatch[2] sources=02bada8914d648a6a9ed750bc7ecfa63,c888f27c8a4f46a2a5ec52cfcd152cd2]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 249,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshuye01_01 (instanced) [StaticBatch[2] sources=dfd0051d0a4d48b6bc974f54a9f4e124,d524ad6f546843a087b8f808b8d9d771]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 250,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01 (instanced) [StaticBatch[2] sources=49ba90b80b754a96a41c7aa8dfcd859a,8b2625e14ba7412492b27d9cdfb9a057]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 251,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01/slot0 (instanced) [StaticBatch[2] sources=861c8c65bb06441794b39477c01c0af5,a688841bb42d4e29a760974d2bac6725]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 252,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced) [StaticBatch[2] sources=57d652e210c44016bc6a11c2b0d8b35f,a52736bf0a1246d3958a43150860a104]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 253,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_Lyzc_yaojia03 (instanced) [StaticBatch[4] sources=689a0608e13d47e098a5957e39ae44ba,040e82e480a84dd4b4b93cfef1e3a8ec,6f8a4f4df1de4dd2b796167bf5c21805,60972399db704555b5507354cae3eb62]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 254,
+      "kind": "Draw",
+      "label": "Draw Mesh i_Lyzc_yaojia05",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 255,
+      "kind": "Draw",
+      "label": "Draw Mesh i_Lyzc_yaojia06",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 256,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_yaojia01_01_lod1 (instanced) [StaticBatch[2] sources=70adc117137f451295892adbf0bc9b2c,d8523f2d18a24b29b93434f581cdfd40]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 257,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_zhuxi02_01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 258,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[4] sources=64fcee8b3d9a4fbd89c2be89587cd514,072003939e494a328bcfea71cbf90036,e43dd47724fb422ca443aeedf4e4b372,017c59933f0e4fd79bd233048eca2ce3]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 259,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xz_posun02_04 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 260,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01 (instanced) [StaticBatch[4] sources=0486fd229175455ab583e3b3e649ac52,3b23f17e64e54cceb2d1bcc82214f02d,571d9268904a47a7b93e416e9954865c,6598e241a3a947928363a1984192a205]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 261,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshuye01_01 (instanced) [StaticBatch[4] sources=59554ac704c4470b887ba47ece919d91,4476b475f9154b6c8ce992cf64dae2ed,37ce48c3eb9c4547965dfef9288b5b7d,c301aec7ebb548dc8238cc639f901ca6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 262,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced) [StaticBatch[2] sources=07ce1bca46e4453c843a3c416e26fb5c,6d2d4ba9135c43e2a17908147f86e670]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 263,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan01_01_lod1 (instanced) [StaticBatch[4] sources=c5f0c81f10464888a968284286666163,e84ff627432b42ee8f86404368bd15fb,60d97e9c977148cc996e39bca6650ff0,cfe3b176eb4f482f9e9b66551560e743]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 264,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_mutong01_01_lod1 (instanced) [StaticBatch[3] sources=049824e6fab24fcba997378a00b49cab,dc76a4fcaa0e4f5faaede2b8c5904660,961ebfa3a433460dab61f4492a5a0a71]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 265,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod2 (instanced) [StaticBatch[2] sources=5b8f53d76596408185e5b6e48dbd7ec1,058ebc0ab2f9401da71fc40626a84184]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 266,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi01_01_lod1 (instanced) [StaticBatch[2] sources=caa930d0686d4159967b41c7f3355bbf,c18c6a77ad294867847aba84b8305f1c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 267,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03 (instanced) [StaticBatch[3] sources=2805dc30c64d4292a24d4c2719395803,4f0a126d6e9f4f9bbb3c91a816860740,2b2c99432eb84a369cf3f0c76f8262f7]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 268,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01_lod2 (instanced) [StaticBatch[3] sources=91259613b9c045bb83ce5f71a57dc125,1b659411184941d4966d597e601f517f,fc8c75b46a0c4782b41add54ddaee748]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 269,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03_lod1 (instanced) [StaticBatch[3] sources=115c310b37854fd6a4c0af98ef9504a6,05ee2614d9444549884b7bb00e9f949d,01d71fd71825450bbfa57fab2063cd9e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 270,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02_lod1 (instanced) [StaticBatch[3] sources=054962a54a7c4acfa8554516ae075612,7d12e3d86c4840e68c9a2801c14fd26d,75633f5c08a446029b65274d24367516]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 271,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01_lod1 (instanced) [StaticBatch[3] sources=8329cfd7583540a9ad2ab597d47f25d6,a147fb74f78640eebdb921ed19b4b647,bb45ab58049d4250b0ff13827e7a7f40]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 272,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01 (instanced) [StaticBatch[3] sources=96f745434fb74f74b9d4af4975ed5229,f97427b2937d476c917552ff9fd58db2,b51f24cf524b4fbf95142c7c17437ab8]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 273,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02 (instanced) [StaticBatch[3] sources=3be407cb3bd54b8ba07bac86c4bf7ed8,a72476304243488f9c11e0d43d634afd,d77409f2528845a7a0d26432c11bdd0a]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 274,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan02_01 (instanced) [StaticBatch[2] sources=818e991fb1b24db286cbfdb8b585d3f1,708ca3246aa742db915946a98916cfd6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 275,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod1 (instanced) [StaticBatch[3] sources=b1a5e8b0c33e42b2b93300abed8565b4,845169ff537847a3825ca1c70b60b93d,1ff51e9f969b4c339b5bfbf9cba79986]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 276,
+      "kind": "Draw",
+      "label": "Draw Mesh i_ly_yaojia01_01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 277,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod2 (instanced) [StaticBatch[4] sources=cf99813bb21f4c71a127ac78e15c8e48,ffaaa9b0438842c1842cd4625c526e5c,1b3891f942c74950a2ede50119c3bf0d,182456750cf746b5a6c7cda744fa81be]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 278,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangziduanqiang01_01 (instanced) [StaticBatch[4] sources=5de287a737b9413fab219f65ceff4c8e,834a2d6c760c44eebb3638fe1d2776b3,984051498046471494bbfc70269b641c,1474f294c8d4405d95c33f229ba184e6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 279,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_zhuxi02_02 (instanced) [StaticBatch[2] sources=68f793829cac46d0af8fa811fac19832,f44ad63c563c4a1583c3c6e7c3474a9f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 280,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xc_luojian01_01 (instanced) [StaticBatch[8] sources=32fd5519c68443b7984a8253af528d7a,b76393594eed4ec0a4c06d9ff6c5a2e1,dac58123c6594457b9c24d497c47faca,f664dc4b7c2d4be5be3ff485816c45c6,0ace4b677fa94fe3bf8222bf8d6e0c14,19050e9d8e46481ba9746618652bab90,2674d909a684456597d788e2f25b5a77,4488c7bb982442869f47811f922d32b6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 281,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod1 (instanced) [StaticBatch[2] sources=2175646859fa4d5aae495501d984bd86,67da157a8f5549bd8cf4d92fb67a1ed6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 282,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod2 (instanced) [StaticBatch[2] sources=cfda050eff3a4bc5b214cf218187f854,a51577b2fd3d4159818ad79c9c5aed55]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 283,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[28] sources=0c613cf4af3144d99f4b342ece20bc95,ba74581dc6a44af1b07c0305655c7972,df82db6b8200465a8308646a52746b27,33c0a46411214a1aa69588cd151509d4,d887214068e44ea7b1456a80b2bf3cca,6249ee2b6cb543929079a881adc38d1c,88efb82d53bd4ddea152fe54bc5bb1b1,e7666bda61d04932b8e3424c112f9c1d,27f927dd6bdc4ae0bd8e8737f2404700,9bea359a03d649b982306b80b7d592c5,a190e021b7dc4732bd308f6a3fff4de1,2a8c8ff8e6864a59b2950c078c18c3fa,6d63739eb6e9445facdd00d944336d74,ea849047e4614953ba8d7d5bd63bf72d,e76f2c0daa4f47a1a9f41b8babb49675,5b311e6540c14d54acf490a50b5f377a,0deefeef127048e0bdeff13ea8511fad,ccf691413e52466fa99f69998f947b3a,2553c3a12f0c4d74b20fc0dc18cf815d,d44ea4e6b95d41fa9174a666d3400b94,d268dbdc4f4c49eb8c4a185804a872cd,fdd12a3de638475d846b4c0944e59e68,b42dedf350554bd8840277345e78cfea,b30e283f3b104e6e83269f0882e633e5,90d0d99054314be487613953f4c6c7ef,13be33571bad49fcad50bcbaa8d2fe74,6c5a39bef3864b3093a016c8171cba72,bfec4048737741938af45a2d565e2546]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 284,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_muban04_01_lod1 (instanced) [StaticBatch[7] sources=5232a61f2cac4d43a45058d701db0d6f,f3abae3060d44168aef0b246b37c87ee,b036d223a69d4c01afd95139dad9a595,c9009c414b1a4da09a1c351b41b669d3,89154b6102e74623bec08638b21dbb4c,977c83580bd941a2916d733855475658,a29da4fdf4a84eaca852037e83fe0eae]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 285,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_zhuxi02_01 (instanced) [StaticBatch[2] sources=24a6d092b6534e0383bd227e54319ab1,b88708a006454b10b30c35c0e1411a41]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 286,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_zhuxi01_04 (instanced) [StaticBatch[3] sources=da79836a376a45e18425ce8adb660005,4d5eba6867d94613a935921c1585032a,5880bf00d9824ce096cffa109222c464]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 287,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod1 (instanced) [StaticBatch[6] sources=079614abc61f4f0f8f4316d5f9c59795,e9c8c11215cb4435924f1975437dc6c9,5b17905a78fd4bb1ad88d39e1c6efaac,6decd2f0056045139a9d47b0982ea17d,920b5c5002da411281f51dd4ea17fe5d,1a91b9f8605f47a1bb19aeba07c24b84]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 288,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_muban01_01_lod1 (instanced) [StaticBatch[3] sources=9ca3f130308d4a179fc9614341f60c9c,111914c1c67f48ad81b9ed189a917aa9,1027afc9c79149f2bd12b515b7eae5a4]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 289,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_zhuxi01_03 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 290,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_03_lod1 (instanced) [StaticBatch[5] sources=bde9d9c7c66744b7ab83cae74c7951b3,c0a799a4e19a49009cab20bb6995236e,e797664f94d341908d899030a30980b4,6307f6238cfb4d9bb75d15fc459240ea,a5731e966fea480dbed08825b4a151b9]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 291,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01_lod1 (instanced) [StaticBatch[5] sources=339319d011974ec986b1e0cf714b9cee,8233e03e27864870908ec4ba17f80c25,06b3634d76bf4cd8a76ee07533f4a472,1a309e6f44f3457c9513c9a029e76e5d,4f3f9c5f6bc0461483468a6bf2f32384]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 292,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_03 (instanced) [StaticBatch[5] sources=29226888f668446d8a3c8e456af7dd63,a426e29d825947b5925cd7cedf7b9310,72a6d49b78514942a6336d80dfb93bb4,e74956c8af674345a107b96a619ad598,e7355d4ec0324fcdbe053c971d838c25]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 293,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_02 (instanced) [StaticBatch[5] sources=409f63b4ac944e8f904a959b52657013,a72fe2614b35465f8c265ef9cf23e724,45d9aa6482e344719d4be6efd302f4b9,2256e69cadc447449130296e1f3c75d6,6495668975d245918147d770eae8967c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 294,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01 (instanced) [StaticBatch[5] sources=7c0f4d7750fb4e7990bdfcf213b19236,91869bef8a8c42159b804ce85630bed6,b11ffa83676e4f718cf83adeac54cc81,c27186e3dc014fcd9d642cefa202fe87,3a0fb74a07db42838220fdd4959ad76e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 295,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_02_lod1 (instanced) [StaticBatch[5] sources=105f5869ee574c1cab8227f311e0ff03,442cd46649354156a27a9505cc0e6a13,70b942016eb147a986d788d92f243614,c322ab17230f46a58e2c301a079c09e5,40092639c3d5461eabb70aea157cb223]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 296,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi02_01_lod2 (instanced) [StaticBatch[5] sources=3a332c37c137466380bb1cc38f69c447,dea5189512e94847bb7ecc0d281c4e8f,7ee4274d400d445e9db07bfd3fb59cc1,757080b825794ad9a6b39523a521a661,f2ff310c301a42e49cec88189d9c8a98]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 297,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_muban01_01_lod1 (instanced) [StaticBatch[2] sources=a9e8e3cac75a4ce0a65d6e97610a0602,a287373b97074e5f9c07a7e40985b24f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 298,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01_lod1 (instanced) [StaticBatch[2] sources=e310c6aca041401e9c000fd4ecedf360,411c3c78d2d649698152b8f315166a8c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 299,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai03_01_lod2 (instanced) [StaticBatch[4] sources=f7d9bd18f566417ebba69414dba01fed,986f3044635d49f69fbccb5cc5ad7868,546c4b090dbc4273ac5c28ece5af1b54,4efaa66fed04450e95d15bf73cce266b]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 300,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai03_01_lod1 (instanced) [StaticBatch[4] sources=3586d25e503943bf9dd4ad1e86ac5f1f,99a7fc416054466489683f00e6baa8a1,5096dd0b2ef041938a6ffd2d2e35c44d,4dd0ccda3fd442b794a034683bbf47ce]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 301,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod2 (instanced) [StaticBatch[7] sources=b780cfcd3adc451d8a606770b048d5d8,a3a88ce619b943df97bb930db7b24070,ad3bcc4557b44f9fa48e4ed7faaaa60e,21ff5361bc894ec6bf8b9ab6ec21e38b,0327839ff8114df0a93dc8774039e79b,fb9dfc0e41974535a322f7537e5b3a16,f730a6bf12ad4708887d5431240cf813]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 302,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi06_03_lod1 (instanced) [StaticBatch[2] sources=9fb5c0954d734a2e97e12525dab8f521,1a745aad660b40faa4d68b569c4058f6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 303,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi06_01_lod2 (instanced) [StaticBatch[2] sources=7af65a21ef0047088d22f807835d3074,2cfad36443b7489982ad56d183dd65cb]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 304,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi07_01_lod2 (instanced) [StaticBatch[2] sources=95ba4e2746684a569e6a5b5a929b60b9,0e23cf0068e6461e9be66233cb2cf0d4]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 305,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_muche01_01_lod1 (instanced) [StaticBatch[2] sources=6ace228a58074a8daff8457ad2e63a84,71d26fbfab1e47bf84abf99a1a262d03]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 306,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh S\u001e\u0000\u0000\u0000i_ly_muche01_01_lod2\u0000\u0001Geometry/slot0 (instanced) [StaticBatch[2] sources=11f525a7be444eb9a4973147e71b3104,8310b9e45e854deebe3fbf0247d6a73f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 307,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi06_01_lod2 (instanced) [StaticBatch[2] sources=f83613c30e8b4aad9182f98346e33be8,1481bb5679204e33a898a64dd19cdc7c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 308,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi06_03_lod1 (instanced) [StaticBatch[2] sources=0e44009f70fc47eab4733ee4f7bd4c2c,2602b372361f49a6a4d0a6092c72dde5]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 309,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai03 (instanced) [StaticBatch[17] sources=d4ed3d902f4941eeb05749159e3259e7,bacec8817555431db1d6f6610024dd10,afb79c1a2495418fb8eb3b4e363aa483,c96c850dc45e475f8bfd975269fa8947,4bb4e95dee9d4632b35caf22c8738220,4fb19e913b1e463e9038e5ca333b71a8,68bd7cddb9854868abc6d4c856932d67,44abc18c393743bdb8f45d0059c1629e,ac0696dab6d8424caae7eb551014a18c,ef0f026a955147a7ae811027106c6b6d,cd03b5feb45448549978c5014f808e96,c0c124433f9743e18536a256f03479ab,5faf335396c443eb8d57b1bf85699ab0,aeca5bcf49cf46cd93099f2b0d8a0d00,722bcf07c0074b83b746e2ec898c1b1b,80ea07e99093475db74519f7583644b0,da702e3b283940f1b03fd3293c590e18]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 310,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi05_01 (instanced) [StaticBatch[2] sources=895c2939b2a542cebdcd0d23c8ac498e,a83e34070ad24fc5bffd0bfe591e1fcb]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 311,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi05_01_lod2 (instanced) [StaticBatch[2] sources=337627becb9746bda833dc6ddc330feb,be891068ea9943b0adfc773044854840]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 312,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi05_03_lod1 (instanced) [StaticBatch[2] sources=a536743a1eb944088fae048a5854bb79,589f9c6b9a9545368b1587e9b25d17a3]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 313,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi05_02 (instanced) [StaticBatch[2] sources=bf15839ae2b74eccb4e84ac23bc43080,47c3b9b4945149acb9ff33aa1a74e2cf]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 314,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi05_02_lod1 (instanced) [StaticBatch[2] sources=bc178ef3f01f4c3dbba9f5d1a862f2c8,57f3016271174f93b2dd720519861100]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 315,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi05_01_lod1 (instanced) [StaticBatch[2] sources=6d45df3969aa422ea8346fe86547a155,bb7638f0f64047f489f3a29fa6b5b833]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 316,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi05_03 (instanced) [StaticBatch[2] sources=779f78dd03364211a3727279de8a465f,7eb66c16fa6340f08a6e1a3e24bf2f4a]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 317,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan03_01 (instanced) [StaticBatch[2] sources=f57c0022220a43d4a0c04b24320eb5f5,ddea892ee7014b51b7e49425557c9c10]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 318,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan01_01_lod1 (instanced) [StaticBatch[8] sources=4b19ce6e51ce49639fe2d6525c8de6d2,f8455beedca14f019b229ccf729b2c26,8a407caef71248758191041b2fdb1d2b,c4dedb5c16ff4d708356de5956d3b4d7,1055fc708a98418fbf2eeb378a8000ea,d51938889b63481781915aa09627fbeb,7cbc4aded6b34da58bb14e3e91eba855,34e440ff7df14534bd4c0414f45a26be]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 319,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangziduanqiang01_01 (instanced) [StaticBatch[3] sources=e47f7c466f36441698bd9d4369fc81a0,4ed5b3a8f8674fbb9d4b1e9efd534293,844421abe72c4a43abb6b71528ffb2ff]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 320,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod1 (instanced) [StaticBatch[2] sources=cb1576c647104abfb4e95cc015663e87,48072ba1903e4779899ab55ce8f57ae6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 321,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai02_01_lod2 (instanced) [StaticBatch[2] sources=84394d2782bc418f913ade0154dc513f,c92c19709654415f9068d09b54ce0807]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 322,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_taoshugan01_01_lod1 (instanced) [StaticBatch[2] sources=d8a7c18bedf841abbd8f1e0f65096beb,f6a546b8643a498c9d8493f03c00b587]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 323,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_shuigang01 (instanced) [StaticBatch[7] sources=905a63b57cbf4e67803383d718e271b6,efca56b06750401788f26596c2895475,c5b1442f787a41688bfdd71119351bba,3071e058a8734066b7747215bf08ac82,a0fa1eb466804643854249fcbd156f31,897b6937c8484c82951c71f10580c61c,479b4cd87f9c4e67b61088adf06cf0e9]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 324,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_shuigang01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 325,
+      "kind": "Draw",
+      "label": "Draw Mesh i_xzcw_muban02_01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 326,
+      "kind": "Draw",
+      "label": "Draw Mesh i_qy_muban01_01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 327,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_louti03",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 328,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai05 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 329,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai03 (instanced) [StaticBatch[2] sources=8c26875936234437bef0330573f98000,38e7fecb6bbb46439143f8f240d8f6d9]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 330,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_jiutan02_lod1 (instanced) [StaticBatch[3] sources=83f31cdd6c484bb28b1a12e29b1d48aa,ee7ad945567e4e9686cf028e08b5fca3,3675a17519d84ed09e12300965ccab5c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 331,
+      "kind": "Draw",
+      "label": "Draw Mesh i_zx_taohuaban01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 332,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_jiutan01_lod1 (instanced) [StaticBatch[5] sources=ed9251b0065e47a58b0686feff4502fb,db67b02be5d043f5b27bdce481931698,5d9cb858e55c480eb8a2a3f43d6ff407,a3363269c59e48c596d4931df2592ed1,22d8bc2040a541718957e4209607d40a]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 333,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_taohuaban02 (instanced) [StaticBatch[2] sources=f5738920669a458cb87b74fe9865f360,081b6195f31e469aa1c820677f30ae3b]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 334,
+      "kind": "Draw",
+      "label": "Draw Mesh i_ly_jiupan02_01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 335,
+      "kind": "Draw",
+      "label": "Draw Mesh i_ly_jiupan02_02",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 336,
+      "kind": "Draw",
+      "label": "Draw Mesh i_ly_jiupan03_01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 337,
+      "kind": "Draw",
+      "label": "Draw Mesh i_ly_jiupan03_02",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 338,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_jiuwan01 (instanced) [StaticBatch[2] sources=0394ff5d39a94d46b6086457ca8d0325,38e33dcacf404e6d87fa0a1a18ea2ec2]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 339,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_jiuyizi01 (instanced) [StaticBatch[2] sources=4fbf5cf50b8142ba8b4f18dd85ab632f,23d1b1e11ea24c38851c83657987c4a8]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 340,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_jiuzhuozi01 (instanced) [StaticBatch[2] sources=8b1f777cf9a947d19c8467f48b96b4ea,84dec6a9e55a4641be0f1f577ca9d9cc]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 341,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xz_posun02_03_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 342,
+      "kind": "Draw",
+      "label": "Draw Mesh i_ly_jing03",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 343,
+      "kind": "Draw",
+      "label": "Draw Mesh i_zx_taohuaban02",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 344,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02 (instanced) [StaticBatch[2] sources=908e4a15dae348c6ac3c803933ca47b8,dfc35f1359414e15a9c1cbb4f4de3452]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 345,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01 (instanced) [StaticBatch[2] sources=126a55787acf472fb7e609b71a999d94,1b28c448fca74032b567f5cc23aaf755]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 346,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01_lod1 (instanced) [StaticBatch[2] sources=56469b9982c34011a07de1e343f26fd6,1310ad514bef4b0c84ab984ab349c406]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 347,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03 (instanced) [StaticBatch[2] sources=cd2bee004c16415695e73d846d0c6612,0806327281824ecabe9acf28846f216d]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 348,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_01_lod2 (instanced) [StaticBatch[2] sources=937291b358bc4a01a88614011f489d29,d349e825533542f7b0a9457f11f4b44e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 349,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_03_lod1 (instanced) [StaticBatch[2] sources=57ba4f11ffda43aebb65343be8a0876b,658327832b9a4d36805784fd44dad163]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 350,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_fangzi03_02_lod1 (instanced) [StaticBatch[2] sources=b89ab683aa13459ea8bc9641d2c314ad,701951c683e24f7083814e602685780f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 351,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod2 (instanced) [StaticBatch[2] sources=aed4303c2982477c9f752bb3357762c6,a9f6a652340a47c593806da547780158]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 352,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod1 (instanced) [StaticBatch[2] sources=eb75d2a0a75d42ce9cebed649d36a2b4,47a926b247c44cbfb0a5b138ed0b6ca6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 353,
+      "kind": "Draw",
+      "label": "Draw Mesh i_zx_zhuxi02_01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 354,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xzcw_muban04_01_lod1 (instanced) [StaticBatch[3] sources=aec8b3f4922c4641b35f1e265d9d2026,a5dc9f67d0d64b82a89f465fe5895c52,637402d810e3453d93d8843ace22daec]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 355,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai03 (instanced) [StaticBatch[11] sources=4e62c7d340994191927b7b383c35810e,8331596ffcf64d14a7f17c586c4d1b36,af3fdc3d91f6424e804eb611999d2d04,8711193471084c2da0659c4bfc79bd0a,93e91dee170d45e285dffc75b6253dd6,e09b64e760dd449e9dd4d434cee27184,f97267b1126c41c5add946e8d2a8531d,d6644e423e134393b3b346f0ba87eaf1,46802b89c11a4553a0f24040cc14bbb2,a86fe53be7234edc9f3d13a6505fc0cc,8802265a90cb4f20ac76ba9912e4dbde]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 356,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_zhuxi02_02 (instanced) [StaticBatch[2] sources=2e914fcb0e2a4c6c82b9a036fb3c782f,f9152aa501de48088b5ff3f957e483e0]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 357,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan01_01_lod1 (instanced) [StaticBatch[5] sources=b8f8f295953f4d4e8fc8f7606f52145f,615b165ee2a94dedabe10f33113f6d72,f24a1f1bd43b488c9b1ba5c44363ff02,a784b26bd01e4e46a3b07763bf80f8b7,564660201d864d9d9ae53788c83f30b5]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 358,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai05_01_lod1 (instanced) [StaticBatch[2] sources=f27019a74c5c4a5c8ae528056265c9cb,28e09ffa5475476ea2fdc393dd228592]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 359,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod2 (instanced) [StaticBatch[2] sources=435d823e37b140c9a7a0af79db1c4dac,1cd8a67bcb6645d8888825bdf7e06663]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 360,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai01_01_lod1 (instanced) [StaticBatch[2] sources=9506140c9c8f41ae88e9dd12d76cbece,a7104df4096945f8aa75eb4725483593]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 361,
+      "kind": "Draw",
+      "label": "Draw Mesh i_zx_zhuxi02_02",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 362,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xc_luojian01_01 (instanced) [StaticBatch[2] sources=0559975ca20149d697a0a90c3e77749b,eae23ab1bd66465f9ccda6cb2de4037d]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 363,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_mulangan01_01_lod1 (instanced) [StaticBatch[3] sources=0060bea3bd1f484686b427e7100f6c07,057b7857da49420db68a5340aba21113,74deba2f1ccf48309d1ba47b4ff9cb88]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 364,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_xc_luojian01_01 (instanced) [StaticBatch[7] sources=bd7c466677744ff3807ab9fe648cd30f,3a811f2be880467bb89af7d7da68b831,55f11e4576ec46588a46076b7e07a46c,89fc6e39b78e40e5a26f9d0c5e6e35ff,77fd535b9bde4b7783eb2c96b2fe6d38,50a1ef39bf2541d4bfb3f40c99476a2b,9b23a160808b45a195226a629efd9967]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 365,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_zhuankuai03_01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 366,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[7] sources=3f74f87d8aa543f9965a4908aa040797,7978bcde6a564f67b094566258c7750b,7dad98b87454435b9413890981405bd6,adcd1bb8f96a4599b17e5f96ce1c1718,0e45cf9bd909413a93a6989a7c33381d,0bf3f04fe98542f4811b106c3589d4e1,e509ceaece524e38b050be29de7b3599]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 367,
+      "kind": "Draw",
+      "label": "Draw Mesh i_xz_mache01_01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 368,
+      "kind": "Draw",
+      "label": "Draw Mesh i_xz_mache01_02_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 369,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[10] sources=4240fb4fcf9b475b8475929915dfdfa2,0e5f4c08442e4da4aec38de51817c231,452a7d2e35514e5a816ebd9ee90e2237,7172d460188a4cf6ba674d938d6f12a8,8340ec536bb14bb5bd3535113a632ac8,7aab9803e18641329490fd73aab80222,1902f8a52f304572b016d818a05554a5,1a7a88cd0fe84588b3568bb759b91083,b65b6b00966647198da5469b6daf4ce1,cbd999d97b094944bfc6e7c6f0c84f13]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 370,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_zhugan01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 371,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_louti01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 372,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_taohuaban01 (instanced) [StaticBatch[6] sources=a6bf0486f432419c8f44cf1e37c8e817,7b8915ae85d14ac5acaf394d78c3ea61,edcf574dd1aa4b6297c4aab49dfb2ca4,72b1d49e50e940098b4337db727863a3,0fac3f44f6594ded982c198099357c9a,00650f2d3d0f44298040399adb113df8]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 373,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai05_01_lod1 (instanced) [StaticBatch[2] sources=d92c650f5c9444d2a65b376700a98acd,4a9e8988f3844fd99519a6b7c986983e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 374,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_taohuaban02 (instanced) [StaticBatch[5] sources=b0db2631f14840e5b0c9a3a27e9a07c8,7245eeee436b48348535688aedc59312,f4f7ff4f6c8c492e87e9f13243b6430e,e50a033cb06a46e98361297b809acc2e,ab5c29c7b3124672884e1f0b1e9684f7]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 375,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_com_zhugan01 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 376,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_01_lod2 (instanced) [StaticBatch[2] sources=0a27fe8cf5e2463a9446760f95a2e02b,97d28ef3729848c095146ea8d51256a9]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 377,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_01_01_lod1 (instanced) [StaticBatch[2] sources=77ea0ee270354c84b2991ae35ca257b5,80af58b3ae71411d947e7fc804d14492]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 378,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_taohuaban01 (instanced) [StaticBatch[13] sources=67f100250f74408db01cdbbd39eaaff8,386901c2d28a452da837d73c487da292,a3454b14deac408aa5d4c4e47a7370bb,dc9d72f85a804449a2f693089f9ab7f1,8dae99adfd614616a04662ce466da2ce,e56594c7923a496b86995a6d385135a8,af7f541dd5504c17a4beb6dcd3512610,3692fe2bda4b491b8a3de42c6ea494fd,f549eab5329e45efb2120fc93632c11c,d2c4cb46499a4b1db4b8c6aae3114545,0a74ebf0a08344d78c3a98ef98291ec4,24afd8a126114f08984e0fd40d585a75,1b673bbb12264d779f88ce8ca23622f7]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 379,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_03_01_lod1 (instanced) [StaticBatch[3] sources=8ea863135ded4ee3a9fa4fa21d65789a,ed8d256f9e064ce6b955acd0ea7d6a71,0299dddf456a47f6ad68ccf29578d54c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 380,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_03_lod2 (instanced) [StaticBatch[3] sources=18dff7edce254ec7a91ed2c205043dfa,46f34c8c1a9848f694b95ad6cfcff617,5a010930284a409eb687f053529864c1]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 381,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_zhuankuai04",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 382,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_04 (instanced) [StaticBatch[5] sources=fdc0c2c659e642c18ed238b753f8b0bb,eb4735e37fb844f982341b8bfb2557c9,9f060676098a46d0b288f1c4d5da1856,73b1f488a7754f73af5299a0567106b0,29ad56dd17ec42d68594a9b6e259d57e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 383,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_qiangbi01_04",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 384,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_qiangbi01_03_01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 385,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_qiangbi01_03_lod2",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 386,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen01_lod2 (instanced) [StaticBatch[2] sources=05f8355476954cb38d76878a5cca38e8,a8645bdd22db421a82e5af54cdbf8ee3]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 387,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen01_01_lod1 (instanced) [StaticBatch[2] sources=e1fa702041194a76b2ae8b0819c27d99,569ac21f23694ef79edf4030f25ca0c2]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 388,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen01_02_lod1 (instanced) [StaticBatch[2] sources=5c80ce96032e46a5b884131b0face77c,759be662c15343f59bd113f1ad2894d0]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 389,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmenmuqiang01_lod1 (instanced) [StaticBatch[2] sources=44d2f28e746f4d6081a6110d50742ff1,dd4ba1ec084546409bad42dc21b1711e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 390,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmenmuqiang01_lod2 (instanced) [StaticBatch[2] sources=6324a5cab5f4497cb34e7a4c9b989718,e1f13310e368480cbc3019ce822846d8]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 391,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_louti02 (instanced) [StaticBatch[2] sources=87c5dbc529a44f3898e24abaa07a193b,a30896cbd5c34a91b951a49be62fff5b]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 392,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen01_03 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 393,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen02_lod2 (instanced) [StaticBatch[4] sources=323104870bd3471fb4fd9a24d9e8a505,d92c26f1971c441b90de874ffd664747,19285b5f76e0491482c8708245fca14a,4e0c2ca7d25945a8b619cf71b3d1000e]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 394,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen02_02 (instanced) [StaticBatch[4] sources=e4164515dba541d5acb70b1058a380a8,c9ab6106e14d4050baf2df6ca6ba5a1e,2d7964da102341f1a81e694889ef9802,5e59d4115b6c416b9eb1cb6fdcbe260c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 395,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen02_02_lod1 (instanced) [StaticBatch[4] sources=9c3c521f29a440669ce17781c4c2978c,6ca406e986f94a01ba2fc6135439936b,7e9fff6b0c224b009a003ae440d6ce38,c4061aea27a84b2fbbb9c175080215a4]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 396,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen02_01_lod1 (instanced) [StaticBatch[4] sources=1a6449493a1b4d748a0587c80de75230,e50af30246dd4ccf967bdab80d43600d,a3152ffc4bd9400d88922ef8eb0931e3,2be2ef03464049f7a0b5e5ed91b1e8e2]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 397,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh S\"\u0000\u0000\u0000i_zx_xiaodiaodeng01_lod2\u0000\u0001Geometry/slot0 (instanced) [StaticBatch[4] sources=520afb10552d41e3b8b49f1f89a44744,78855369f47b41c599d3a186cceda139,17bf0e35bfcd4aaa99ea6ba16d8d8a3a,9adba08f43f24934bbea7d240a3522ed]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 398,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh S\"\u0000\u0000\u0000i_zx_xiaodiaodeng01_lod1\u0000\u0001Geometry/slot0 (instanced) [StaticBatch[4] sources=68bb35e2a308445983659bc28fc2d9bb,15afffd2213149619f5ffc5fd3333979,40e36ff0707747cdadd05cf4aeffb36c,32cf6a3eb17d43c98dd1ddf4c4ef4174]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 399,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmenmuqiang01_lod2 (instanced) [StaticBatch[4] sources=895baa8dd9054fd6a9319cbe080d5f54,7a9b38abb68842b397f2c471c54322fb,7abc54da03c9431e973ffe6a0cb2aefb,2f5828a0c9094ad5b735fb969c37ee3c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 400,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmenmuqiang01_lod1 (instanced) [StaticBatch[4] sources=b22a751ab0534a04a45fb13ac21e1880,3140347f50d6435ab520462a1da3a7e7,82bf2ca9a5614ddf9fe11d8a55633dbc,ed17abf651b1403194c829f65b86d1ec]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 401,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_02_lod2 (instanced) [StaticBatch[14] sources=450f7348afc2476897a7468094eb4145,afbfe13edfac4b69a84be1da68b5eca6,ec23318e208f48999283e5ddc5984c39,2172b0aec2374d03af63b1f71298f343,6ee7d6473ad142599bc037031d097ccb,ba335c9ed5884027bf75ac5137115571,cec14a99f2ac4eefbd45d01bfb781764,a0461efc4e0c40319d0de651f4dd0315,f2a561e51d81463b878d033cce3c8e99,18a99e37d050494bba9923b7d446efd3,8f955d71b5294902bcf982d76d26ed19,067f19ada4d5438cbb79f87a5ed8b1e3,9a4ea6cd1608461ca6b532ee0acfbf30,67ba83a7ad9a479696b80b7cd44d639f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 402,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_02_01_lod1 (instanced) [StaticBatch[14] sources=4bb6ae6c4bc24963a90ae0de15778ab2,291b2c18b18a4246b72018dfd70fc4ba,d41d56001c684f9285b880d76096b55f,136b47b78bb245d5a92090b166a3c21f,35e97221fa19499d999077aee2262588,7a0590fad7ed46d4a26b9ca786c4aaa2,07ce3bace6714ae89ee5b2a214f3da8c,6ef20d1348564a309751692637e6977c,e312c2ad3c1e4e67b971bda8cffc2006,304be66a01af43aaa492b1c225f59b13,a966fa32c3d34de99d98c7778a1e9335,47e2733a23a7404db2f5efff3b73294d,e4b940bb9f2341c8a6e2c2098137ec33,7f8c149ccb724c439cdbe43480ca75fe]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 403,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_02_lod2 (instanced) [StaticBatch[9] sources=bc38353790264b808cfb0fa115821339,da38e902ce3b4efc9b2089a863da5fe6,b2d9be6064474cbd9e3f6ee2c98c633e,32e62a658fd84b76bb38153600f58315,24c3ce13cb554d8ba7f31b2730092d3d,5e82071a26a241e7b590d1a0634a94d1,70a42099bc3742d5aaad71d94eec909d,12ffdc4514344bb9a27016025c53eb4d,b985622667e148b3a6eabfdaf676dcef]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 404,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_02_01_lod1 (instanced) [StaticBatch[9] sources=ae5d0a61a749462992c265c75c8b8eba,86c85d771c8d40e2b7d6d328608a1e80,c72d76d2a7284f43aab871e3d26b59d8,b7a5b4b3d9f34690bf3e95002feab5da,3025a6ff32754821a6ab975ad83ca4d6,b51399880b944d398eb1c38edad44f62,30b8800b6ebf4cb297a4374854d600dc,4a0f3e8b33bc4230b4997b75f7e30c60,ef572cb9bcb64d9baf1a0c35a28a6454]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 405,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced)",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 406,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_guanmu01_01 (instanced) [StaticBatch[3] sources=17dbaffecb17489ab51756d76a8721f0,73b00d52cc93443d8092a0ebcd61c2f7,7a0a11acfbe246b2920c1d123542a5d6]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 407,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_xz_guanmu02_01 (instanced) [StaticBatch[2] sources=40a1818ecaf54a1bb60ec492ab679481,4cb13030312f4c828010c890d2ea758c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 408,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_shideng01_lod1 (instanced) [StaticBatch[3] sources=65c94ba6fd6a4ff18898c7dbdd7941b6,2f9f8583084649f9b6c79ac03b9c0dd4,48966f2bcf324d79af2e21c582457895]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 409,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_zhuankuai01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 410,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh p_jz_hua01 (instanced) [StaticBatch[5] sources=6d717e9addc24e5c80a6d5e38be49457,c8376744cdac4881b4b2869fa8ea775f,f8efab4c151341bbb1bc2b0a2c9b5aa4,697885cea91a47f3a9b03b27a58d9d75,8db9d8c140be49b0bab7ad1483d411fa]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 411,
+      "kind": "Draw",
+      "label": "Draw Mesh i_zx_shideng01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 412,
+      "kind": "Draw",
+      "label": "Draw Mesh p_jz_hua01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 413,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_louti02",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 414,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_damen01_lod1 (instanced) [StaticBatch[2] sources=636dbd164eea49f4962516996cd46bcd,bc18784fa13b4a89b70cee7cd039ef14]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 415,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_damen01_lod2 (instanced) [StaticBatch[2] sources=5aa55fdd746b43f89b9895bf81e4bcc7,27a3aeb26da74b1ca01d2de81560121c]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 416,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen02_lod2 (instanced) [StaticBatch[4] sources=21c1f870ff2b428080b81c86a2d8e661,dbb50896fb694cc3889148b7e562c7ee,d5bbddad8ac64973bb47522f31970b12,8767e09f138c4bef8e0f3a085d508ffb]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 417,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen02_02_lod1 (instanced) [StaticBatch[4] sources=202fa8a3eed54b76a645b727f9b90b2e,ed4cd6fd3943424087aaebc9c04eecef,797e91921c1e4e99abf87f725487592e,fa409f95b45146aa8b2bcc2b4d5a20e0]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 418,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen02_01_lod1 (instanced) [StaticBatch[4] sources=978007831f4745a3ad8115b336d921fc,c498393f56f54994b4060d76fc713eda,e1bcf63221724c8aa4e19a87b51f0617,511f699d871640c9b32238033242dcd9]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 419,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen02_02 (instanced) [StaticBatch[4] sources=a7ac55b03803487c861f3e26b5206d7e,e381ddc489d14f3dbf9d2b395d13f7cc,f4146e21389b4a63a89e05783ff7757a,853ee92d582247e5a1da6f244bbc2be2]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 420,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen01_01_lod1 (instanced) [StaticBatch[2] sources=a1f5e03c2db54cf5a713160d112d8c04,d36bc5a52c644a8c9cf85a0dba252d0f]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 421,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen01_02_lod1 (instanced) [StaticBatch[2] sources=aac1ec412da047b19ea3fdb36cad8294,f9cab71ae5454559bd9681f986135e76]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 422,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmen01_lod2 (instanced) [StaticBatch[2] sources=1bf5884c098b4e58a3ad186da0a5096e,db47d5973cc642e9a543d351ddcc3ad9]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 423,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmenmuqiang01_lod1 (instanced) [StaticBatch[4] sources=a0e0b51d6e6f4a05a07206b1852e799c,479dd74663ec4a218d9f3a682b9db146,44a3ef4bd7184d4ebad27685d6ad25a7,d8416274ba034727ad3aa62d12e4edda]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 424,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_yuanmenmuqiang01_lod2 (instanced) [StaticBatch[4] sources=eda054edb8554ac59dcb43076fa0836a,cb55674f0a0c4f0b8816cdc3f2d0ef25,66a04cef73104c4a9001a2611b12119d,c59fa7303bd94a5ab4807329900e6e75]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 425,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh t_shanshi04_01_lod1 (instanced) [StaticBatch[3] sources=99cc44a829d9403f845b394983d8f17f,1c723cbcef2c4896bbb8ddf31d12a162,6302ec1c772544bb93647531882fb812]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 426,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_02_lod2 (instanced) [StaticBatch[8] sources=bd6737ce6e1d4c82865695855e83708a,b49780aa7e0448fdaac0a8999a7aa900,6aa19f9b609b493ab5f2cac0aecf9983,b120d3a92f02486f9b154b28d091869b,d74d8b6af00543e0acc179303d9de5d9,36dd1f92c9d24f608673a609544a6af2,5ffa51997d1e4708bc9f42da530f66e6,9ed3c6ca2c0840de9330a652b4bc3fb0]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 427,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_02_01_lod1 (instanced) [StaticBatch[8] sources=446d3339608c45fc96d45b127d818f42,bdeb8a577be04b35b1391a9300808b99,2c45a6d183864cca81daa5a0b5b1c00a,1613cc9d6948453d84101edf7ca67c9e,1f8b120b66554498948ac2e70fe925dc,f237304f00634dc1881536aed4f078fc,dd31d1a11d974f7a8a5c354b8c75c884,b766e76cc09d4348aeb1b84de38f7c62]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 428,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_03_01_lod1 (instanced) [StaticBatch[4] sources=bd6440cf7dcd4533b5cb3ffb3f4bed82,2ea9e849dc8e4a3c86d12207fc7e80b3,3ef9b03e348d47eea83e02fc7f7191ca,c3cbf584d2c4445d9ab2ce94ccaf63bf]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 429,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_03_lod2 (instanced) [StaticBatch[4] sources=9f022e8038954b8a824882afb1bff004,43f61a2e46d84ca38b0719f46b780123,90596291c7434d48b08c59dc5326051d,12b6c6be93cc44b3ad7e3cc85d8bdf59]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 430,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai06 (instanced) [StaticBatch[5] sources=aa232428dbca4eb3b925901a2f1c80da,ed287398ba2c4f4e92f7647e11872d31,651619efccca4211aa9ef4a5b0fd3198,91c64dad33a64b6c986f7bcd115374a7,2a463d9863f8439088c49a53832055a8]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 431,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_01_01_lod1 (instanced) [StaticBatch[4] sources=3c8e9ed18a9b46d8a92014dcb7deb538,bbabdee0b74d4a298eaf1f09daf8f2f6,d1ff39cf51bd4db3be94b75f76fb8ed1,c1a2226a84c043f68e8371ac95d138cc]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 432,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_01_lod2 (instanced) [StaticBatch[4] sources=a0381b2882534a50bcc1140659c0707c,cb1f5c30039f47dfb5894945df530ae3,90af2e38823543fc92388d14363899cd,924945093dd34314aa3347ca556194ea]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 433,
+      "kind": "Draw",
+      "label": "Draw Mesh i_zx_zhuxi01_02",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 434,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_zx_zhuxi01_01 (instanced) [StaticBatch[2] sources=a3a45acc360a4bd6bad4c98542d664ad,b34d5a549e174a86bfcc681d76dd6145]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 435,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_02_01_lod1 (instanced) [StaticBatch[30] sources=9255fc7680134e6180cb00abdf4c6a15,83e0dc1b1f344839ad34854ac0261177,c4c01698fb6440de87b37fb76ab2ffbc,a459aac8c8e5494092230abc13923c48,c64e6cbf20d04ec88b8a9286f542ccef,414b28ab2722433786ddb8752a59a180,5930191a9af041b9bfb27146a6531826,1f04a00477c340ceb5c1594df5cba284,86233e65f579402b8e017eb296bea645,311d9f0a0a0447999a4b4994b9c0dd5e,56ffeb5cadcd4849bc22cd94231de8d1,110869117bac4690aaa3df59e5712a40,52cc9af2d7304f4fa94e3396a70014ca,ea4cc979b12d4c68af875a960981399b,be2101d4381f449a82ee439b3ed8843b,aa5fd306ca7f49f8807a4e7f33946e03,28db8c15a2a34db39515808b7a6b9043,8993457b9c404754b0946b1b55161b22,b35e38f7d3de402ba12b1dc8586fa4f6,3e55b55687e940c1804e78521eb2b083,ed1fef82148148a2940a3ed082df7c5f,fce3a2c9e032450fa6cfa28a1f6d8f15,cf43667c840b4ed99a91c2d0816bda1f,9cccfbc5e3284b6da58fd393ed068c75,3582fef226c04ac6aed2204660c3954f,5b15db1d9dc14081b45ba25b9bb38809,7df3825b4beb4cb996424c6682e7f89e,689284b55b4745e59d55918104280c16,c8ae58d1c4b54c8892f1e5d523837518,2768004181dc4e8a833df9fb027e6e60]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 436,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_02_lod2 (instanced) [StaticBatch[30] sources=d6c8fd5c03764b3d9106c654798e73b1,8f3788dedee446159f4f0bd4a423d8de,df1e6b802d7a4ce29c1bd33a35e20690,19f7f4fed0ce4b8da30be7efc6764e25,7f4ee3b756b84f4f98cbbe1a095f50f6,48e6dd519b5544d9b1d07beac5ad28c8,aa9551e93a5d4f29807e06ccf48dedd9,b4b96986cafc4242963eca9598aa964c,abe254497ef94506b86948c8641f0edb,adc62324a5aa4d359c3dde57160375cb,843d41f988a1454bb03f61d47a7c0935,dcc001f1b46245b190a1f91e9a73011e,58f08560d3c742baa37c1b026f51f887,70995aef37db4729ac0eede289a580f3,b07be58011634ac39202bbd592092800,c5d7c2f693204543b88982389106dfa7,94a5be1aa7494729be403fb2e669a606,03ec5c38f88045e59b45abb69a483471,e753a45936f74bcb8c65c1f3379aebf0,7cdac3ff0c70470fa08ad7a304dc5c34,b9bf05bef4524e60b7540986296d7e7a,938ef6b5945d47989c30e58e64b98d70,185ca385bb564e5889bfd80c7603310c,ee160bb44f8f442ca6ccbb30118a5060,f9ac6c0732344855825d5391e29ed7fb,842d8dbf2e7c441c9f350af0b67dabb6,e2d0d648a9b64baf8319d3ef0d750bf0,526d55011eda4f7a953e4f3d56aed621,5824b2249c704283b6d4b6ccbf914dbb,75920c5128cb4afd84e626e145b3be4b]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 437,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh i_ly_shiyizi01_lod1 (instanced) [StaticBatch[4] sources=0bb930cf6756433bacb08a20f7752c3f,92600640ad7c41fcb04c4f3d235f0745,904fd822642743c88ba86a7acf0c06be,d2d51823c936479182bcc8ab16945958]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 438,
+      "kind": "Draw",
+      "label": "Draw Mesh i_ly_shizuo01_lod1",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 439,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_zhuankuai01 (instanced) [StaticBatch[2] sources=7ee745ee572d4251a8311445435315b4,485172ff664c4dc1a14107875530a296]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 440,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_qiangbi01_04 (instanced) [StaticBatch[5] sources=946d61d7dc2d406194c2dd7e0cd592d8,7f8ebaa26b964239bf17f22512af5177,45580070d78f476184d591cc1600c31a,9284e5d3419d47e784f1b5b43926dd45,e1ca994b34d449898121fed80acf4bba]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 441,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[11] sources=a8bffcc5775e475fa0ccf8fa388098cd,11dbed9d7e744c0db26b5b18a972110e,c8e6ea2f49674841a0eaa063ca91a0b3,eed1bbe0d21042749c76ff4f80b187a8,e4619d9e047e4ed7b4e276a2eda905fe,0bc6275484764c00a1bb334068f2abf6,5f1705887af640dba8d0657c1e63a6b1,0abff9fd09bb47b2b3f16823edefc873,4cf32904c8464dc28f39463bd55dee27,96be2d5beaa64f71b94d6fe1634fa721,4741f32031254858b94a33475cbe9089]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 442,
+      "kind": "DrawInstanced",
+      "label": "Draw Mesh b_zx_shitai04_01 (instanced) [StaticBatch[2] sources=d88198e527cb42d48ad1bba004c542c4,4336a271d42f4dc1b60516025c86cc40]",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 443,
+      "kind": "Draw",
+      "label": "Draw Mesh b_zx_muzhandao01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 444,
+      "kind": "Draw",
+      "label": "Draw Mesh t_zxty_Terrain01",
+      "commandBufferName": "ColorPass",
+      "scope": "GameView"
+    },
+    {
+      "index": 445,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget _CameraColorTexture",
+      "commandBufferName": "Transparents",
+      "scope": "GameView"
+    },
+    {
+      "index": 446,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget TempRT 640x360",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 447,
+      "kind": "Draw",
+      "label": "Draw Mesh NewMesh",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 448,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget TempRT 320x180",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 449,
+      "kind": "Draw",
+      "label": "Draw Mesh NewMesh",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 450,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget TempRT 160x90",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 451,
+      "kind": "Draw",
+      "label": "Draw Mesh NewMesh",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 452,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget TempRT 80x45",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 453,
+      "kind": "Draw",
+      "label": "Draw Mesh NewMesh",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 454,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget TempRT 160x90",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 455,
+      "kind": "Draw",
+      "label": "Draw Mesh NewMesh",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 456,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget TempRT 320x180",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 457,
+      "kind": "Draw",
+      "label": "Draw Mesh NewMesh",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 458,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget TempRT 640x360",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 459,
+      "kind": "Draw",
+      "label": "Draw Mesh NewMesh",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 460,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTargets TempRT 1280x720",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 461,
+      "kind": "Blit",
+      "label": "BlitFramebuffer 1280x720",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 462,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget TempRT 1280x720",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 463,
+      "kind": "Draw",
+      "label": "Draw Mesh NewMesh",
+      "commandBufferName": "Bloom",
+      "scope": "GameView"
+    },
+    {
+      "index": 464,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTargets _CameraColorTexture",
+      "commandBufferName": "Tonemapper",
+      "scope": "GameView"
+    },
+    {
+      "index": 465,
+      "kind": "Blit",
+      "label": "BlitFramebuffer 1280x720",
+      "commandBufferName": "Tonemapper",
+      "scope": "GameView"
+    },
+    {
+      "index": 466,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget _CameraColorTexture",
+      "commandBufferName": "Tonemapper",
+      "scope": "GameView"
+    },
+    {
+      "index": 467,
+      "kind": "Draw",
+      "label": "Draw Mesh NewMesh",
+      "commandBufferName": "Tonemapper",
+      "scope": "GameView"
+    },
+    {
+      "index": 468,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget Game view",
+      "commandBufferName": "FinalBlit",
+      "scope": "GameView"
+    },
+    {
+      "index": 469,
+      "kind": "Draw",
+      "label": "Draw Mesh NewMesh",
+      "commandBufferName": "FinalBlit",
+      "scope": "GameView"
+    },
+    {
+      "index": 470,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget Backbuffer",
+      "commandBufferName": "PipelineReset",
+      "scope": "GameView"
+    },
+    {
+      "index": 471,
+      "kind": "SetRenderTarget",
+      "label": "SetRenderTarget Backbuffer",
+      "commandBufferName": "GameViewPanel.GUI Unbind",
+      "scope": "GameView"
+    }
+  ],
+  "selected": {
+    "index": 0,
+    "kind": "SetRenderTarget",
+    "label": "SetRenderTargets FBO 4096x4096",
+    "commandBufferName": "ShadowStaticCacheRestore",
+    "rtName": "FBO 4096x4096",
+    "rtWidth": 4096,
+    "rtHeight": 4096,
+    "rtFormat": "",
+    "shaderLabel": "",
+    "shaderAssetName": "",
+    "topology": "Triangles",
+    "indexCount": 0,
+    "textures": [
+      "global:_BRDFLut=BRDF LUT",
+      "global:_LightCookieMain=New Texture",
+      "global:_LightCookieAtlas=New Texture"
+    ]
+  },
+  "captureScope": "GameRendering",
+  "captureStale": true,
+  "indexMappingReliable": true,
+  "renderTargets": [
+    "FBO 4096x4096 4096x4096 ",
+    "_CameraColorTexture 1280x720 Short4",
+    "TempRT 640x360 640x360 Short4 (transient)",
+    "TempRT 320x180 320x180 Short4 (transient)",
+    "TempRT 160x90 160x90 Short4 (transient)",
+    "TempRT 80x45 80x45 Short4 (transient)",
+    "TempRT 1280x720 1280x720 Short4 (transient)",
+    "Game view 1280x720 Color4b"
+  ]
+}

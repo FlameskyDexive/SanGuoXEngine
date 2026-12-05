@@ -1,0 +1,179 @@
+{
+  "d3d12": {
+    "standard-close": {
+      "frameTimeMs": 174.7707,
+      "gpuFrameTimeMs": 85.01244,
+      "drawCalls": 442,
+      "instancedDrawCalls": 379,
+      "triangles": 482227,
+      "renderablesDrawn": 779,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "standard-mid": {
+      "frameTimeMs": 145.1987,
+      "gpuFrameTimeMs": 78.59292,
+      "drawCalls": 467,
+      "instancedDrawCalls": 399,
+      "triangles": 526757,
+      "renderablesDrawn": 838,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "standard-panorama": {
+      "frameTimeMs": 142.9555,
+      "gpuFrameTimeMs": 128.10286,
+      "drawCalls": 488,
+      "instancedDrawCalls": 418,
+      "triangles": 508092,
+      "renderablesDrawn": 1360,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "standard-battle": {
+      "frameTimeMs": 238.68,
+      "gpuFrameTimeMs": 7.2286983,
+      "drawCalls": 164,
+      "instancedDrawCalls": 88,
+      "triangles": 265551,
+      "renderablesDrawn": 212,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "atlas-close": {
+      "frameTimeMs": 152.7022,
+      "gpuFrameTimeMs": 67.17464,
+      "drawCalls": 442,
+      "instancedDrawCalls": 379,
+      "triangles": 482227,
+      "renderablesDrawn": 779,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "atlas-mid": {
+      "frameTimeMs": 164.4331,
+      "gpuFrameTimeMs": 74.56281,
+      "drawCalls": 467,
+      "instancedDrawCalls": 399,
+      "triangles": 526757,
+      "renderablesDrawn": 838,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "atlas-panorama": {
+      "frameTimeMs": 234.424,
+      "gpuFrameTimeMs": 266.15012,
+      "drawCalls": 488,
+      "instancedDrawCalls": 418,
+      "triangles": 508092,
+      "renderablesDrawn": 1360,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "atlas-battle": {
+      "frameTimeMs": 24.261,
+      "gpuFrameTimeMs": 8.484531,
+      "drawCalls": 164,
+      "instancedDrawCalls": 88,
+      "triangles": 265551,
+      "renderablesDrawn": 212,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "delta-close": {
+      "changedRgbPixels": 48666,
+      "meanAbsRgbDelta": 1.172379
+    },
+    "delta-mid": {
+      "changedRgbPixels": 35898,
+      "meanAbsRgbDelta": 0.851365
+    },
+    "delta-panorama": {
+      "changedRgbPixels": 38126,
+      "meanAbsRgbDelta": 0.995972
+    },
+    "delta-battle": {
+      "changedRgbPixels": 8253,
+      "meanAbsRgbDelta": 0.19642
+    }
+  },
+  "vulkan": {
+    "close": {
+      "frameTimeMs": 217.4564,
+      "gpuFrameTimeMs": 95.38583,
+      "drawCalls": 442,
+      "instancedDrawCalls": 379,
+      "triangles": 482227,
+      "renderablesDrawn": 779,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "mid": {
+      "frameTimeMs": 870.2977,
+      "gpuFrameTimeMs": 210.66963,
+      "drawCalls": 467,
+      "instancedDrawCalls": 399,
+      "triangles": 526757,
+      "renderablesDrawn": 838,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "panorama": {
+      "frameTimeMs": 251.64708,
+      "gpuFrameTimeMs": 233.46056,
+      "drawCalls": 488,
+      "instancedDrawCalls": 418,
+      "triangles": 508092,
+      "renderablesDrawn": 1360,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    },
+    "battle": {
+      "frameTimeMs": 52.6559,
+      "gpuFrameTimeMs": 31.837187,
+      "drawCalls": 164,
+      "instancedDrawCalls": 88,
+      "triangles": 265551,
+      "renderablesDrawn": 212,
+      "gameViewRenderTargetWidth": 1280,
+      "gameViewRenderTargetHeight": 720,
+      "gameViewDisplayScale": 1,
+      "gameViewMinFilter": "Nearest",
+      "gameViewMagFilter": "Nearest"
+    }
+  },
+  "perf": {}
+}

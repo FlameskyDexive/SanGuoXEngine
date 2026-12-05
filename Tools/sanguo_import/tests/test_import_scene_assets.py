@@ -246,22 +246,57 @@ def test_lightmaps_and_the_sky_are_recorded_for_the_builder(project):
     assert importer.report["legacyFbxUpgraded"] == []      # the fixture FBX is not a legacy file
 
 
-def test_scene_material_mapping_degrades_with_notes():
+def test_terrain_material_mapping_binds_control_textures():
     mapped = material_mapping.map_scene_material({
         "name": "Mat_t_taoyuan01_terrain", "shader": "Standards/S_Standard_TerrainAtla",
+        "guid": "00b613fd23e652e4891c0abcd344614f",
         "keywords": [], "properties": {
             "_MainTex": {"type": "TexEnv", "texture": "t" * 32, "scale": [1, 1], "offset": [0, 0]},
             "_IndexTex": {"type": "TexEnv", "texture": "i" * 32, "scale": [1, 1], "offset": [0, 0]},
+            "_BlendTex": {"type": "TexEnv", "texture": "b" * 32, "scale": [1, 1], "offset": [0, 0]},
         }})
-    assert mapped["shader"] == "Standard"
+    assert mapped["shader"] == "Sanguo/TerrainAtlas"
     assert mapped["properties"]["_MainTex"] == "t" * 32
     assert mapped["properties"]["_AlphaClip"] == 0.0
-    assert "_IndexTex" not in mapped["properties"]
-    assert any("splat" in note for note in mapped["notes"])
+    assert mapped["properties"]["_IndexTex"] == "i" * 32
+    assert mapped["properties"]["_BlendTex"] == "b" * 32
 
+
+def test_other_terrain_materials_keep_existing_standard_fallback():
+    mapped = material_mapping.map_scene_material({
+        "name": "another_terrain", "shader": "Standards/S_Standard_TerrainAtla", "guid": "f" * 32,
+        "properties": {"_IndexTex": {"type": "TexEnv", "texture": "i" * 32}},
+    })
+    assert mapped["shader"] == "Standard"
+    assert "_IndexTex" not in mapped["properties"]
+
+
+def test_unmapped_effect_material_has_a_diagnostic():
     with pytest.raises(ValueError, match="no mapping"):
         material_mapping.map_scene_material({"name": "fx", "shader": "Effects/S_Cj_Fire_01",
                                              "keywords": [], "properties": {}})
+
+
+def test_terrain_control_maps_remain_linear_with_distinct_filters(project):
+    tmp_path, unity, export, scene, _ = project
+    terrain = export["materials"][MAT]
+    terrain["shader"] = "Standards/S_Standard_TerrainAtla"
+    terrain["guid"] = "32234366d1c2f5f45a6812e017440b05"
+    for key, guid, filter_mode in (("_IndexTex", "i" * 32, "Point"), ("_BlendTex", "j" * 32, "Bilinear")):
+        texture = _texture(guid, key + ".png", _color_importer(sRGB=False, mipmaps=False, filterMode=filter_mode))
+        pixels = np.full((SIZE, SIZE, 3), (16, 32, 0), dtype=np.uint8)
+        Image.fromarray(pixels).save(unity / texture["path"])
+        export["textures"][guid] = texture
+        terrain["properties"][key] = {"type": "TexEnv", "texture": guid}
+    scene_root, importer = _run(tmp_path, unity, export, scene)
+    properties = importer.manifest["materials"][MAT]["properties"]
+    assert importer.manifest["materials"][MAT]["shader"] == "Sanguo/TerrainAtlas"
+    for key, expected_filter in (("_IndexTex", 0), ("_BlendTex", 1)):
+        target = scene_root.parent / properties[key]
+        settings = _meta(target)["settings"]
+        assert not settings["sRGB"] and not settings["generateMipmaps"]
+        assert settings["minFilter"] == settings["magFilter"] == expected_filter
+        assert _png(target)[0, 0, :3].tolist() == [16, 32, 0]
 
 
 def test_grass_alpha_clip_comes_from_its_keyword():
