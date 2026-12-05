@@ -229,6 +229,6 @@ dotnet test XEngine.Runtime.Test\XEngine.Runtime.csproj -c Release --filter "Ful
 
 1. 采样节点已完成。编辑器冷导入先完成资产刷新并确认项目打开阶段结束，再进入 Play。D3D12 在原生 1280×720 下分别采集旧采样和 Unity 采样配置。证据见 [P3 纹理采样](../evidence/replan/p3-sampler-assets-20261205/README.md)。
 2. 角色 close/mid 机位及五张头发贴图的 Unity 源 Alpha 已验收。引擎按着色器能力选择蒙皮调色板，支持实例的 Standard 走图集，StandardAnisotropic 使用独立行。继续核对 Windows 后端头发 PBR 和 Unity 透明多遍。见 [机位](../evidence/replan/p2-role-fixture-orientation-20261205/README.md) 和 [发片](../evidence/replan/p3-hair-alpha-20261205/README.md)。
-3. 在 `sub/sanguo-scene-culling` 按 Unity 不透明 Forward、ShadowCaster 的背面剔除验证 84 个材质，检查岩体、桥墙和 AlphaTest 植被。随后验收 `sub/sanguo-terrain-atlas` 的地形 Index、Blend、局部 XZ 平铺、近远 LOD 与原有 Standard pass。
+3. 不透明剔除节点已验收 84 个材质。D3D12 四机位 GameView 与 Vulkan 逐 Draw 记录见 [场景剔除](../evidence/replan/p4-opaque-scene-culling/README.md)。继续验收 `sub/sanguo-terrain-atlas` 的地形 Index、Blend、局部 XZ 平铺、近远 LOD 与原有 Standard pass。
 4. 引擎 `main` 统一检查线性 EXR 光照图的 UV 模式解码、每实例 ST 和岩体缺失的烘焙 UV 数据。用区分 UV0、UV2 的色块和不同 ST 的两个实例，分别验证 Forward、GBuffer 与批处理行为。方向图和 ShadowMask 仍按 P4 的场景证据逐项处理。
 5. 保持 P5/P6 跨 Pass 验收、P7 帧时间与内存预算、P8 效果/音频完整性及 P9 终验。P10 仍以 P9 通过为前置条件。

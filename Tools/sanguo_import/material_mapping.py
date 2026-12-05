@@ -187,6 +187,12 @@ SCENE_SHADER_MAP = {
     "FX/TKWater": "Standard",
 }
 
+OPAQUE_SCENE_BACKFACE_SHADERS = frozenset({
+    "Standards/S_Standard_Scene",
+    "Standards/S_Standard_Scene_Lod1",
+    "Standards/S_Standard_Scene_Lod2",
+})
+
 
 def map_scene_material(material):
     """Maps one 桃园 scene material (as export_scene_assets.csx writes it) to engine properties.
@@ -253,11 +259,16 @@ def map_scene_material(material):
         linear = texture_math.srgb_to_linear(color[:3])
         properties["_MainColor"] = [float(linear[0]), float(linear[1]), float(linear[2]), float(color[3])]
 
-    # The 桃园 scene family is authored with two-sided environment geometry. Unity's
-    # custom scene shaders keep the back faces visible (the FBX source also records
-    # CullingOff), while XEngine's Standard default is back-face culling. Preserve the
-    # authored contract in the material instead of relying on a battle-only runtime patch.
-    properties["_Cull"] = 0
+    # These three Unity shaders use ShaderLab's default back-face culling in their
+    # runtime passes. Their Cull Off directive belongs to the baking Meta pass.
+    opaque_cull = (shader_name in OPAQUE_SCENE_BACKFACE_SHADERS
+                   and not alpha_test
+                   and not keywords.intersection(("_ALPHABLEND_ON", "_ALPHAPREMULTIPLY_ON"))
+                   and material.get("renderQueue", 2000) <= 2500
+                   and props.get("_Mode", 0) == 0
+                   and props.get("_SrcBlend", 1) == 1
+                   and props.get("_DstBlend", 0) == 0)
+    properties["_Cull"] = 2 if opaque_cull else 0
 
     emission = None
     recipe = texture_math.emission_recipe(props.get("_EmissionColor", (0.0, 0.0, 0.0, 1.0)), props.get("_EmissionScale", 0.0))

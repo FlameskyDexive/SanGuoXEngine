@@ -1,0 +1,23 @@
+{
+  "d3d12-views/close": {
+    "changedRgbPixels": 4359,
+    "meanAbsoluteRgbDelta": 0.070624
+  },
+  "d3d12-views/mid": {
+    "changedRgbPixels": 3442,
+    "meanAbsoluteRgbDelta": 0.09465
+  },
+  "d3d12-views/panorama": {
+    "changedRgbPixels": 6459,
+    "meanAbsoluteRgbDelta": 0.128028
+  },
+  "d3d12-battle/battle": {
+    "changedRgbPixels": 137,
+    "meanAbsoluteRgbDelta": 0.00581
+  },
+  "vulkan-close/close": {
+    "changedRgbPixels": 785,
+    "meanAbsoluteRgbDelta": 0.046902
+  },
+  "runtimeBinarySha256": "3b00bd951feac980441ad9e21628a6932cb411ef5a5d704d41eeba374d55dd45"
+}

@@ -208,5 +208,6 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P3 纹理采样 | 完成 Windows 编辑器节点 | 引擎 `a4be8a3db`，335 张贴图按 Unity 源参数导入。D3D12 默认战斗机位 A/B 确认 239 张已加载纹理使用 authored sampler，Runtime 25 项、项目 C# 53 项、Python 130 项通过。见 [验收记录](evidence/replan/p3-sampler-assets-20261205/README.md)。 |
 | P7 启动场景重导入 | 完成启动依赖合并 | 引擎 `c9c007c42`，独立 worktree 完整刷新 1753/1753 个资产，三份场景各导入一次，Editor 测试 84 项通过。稳态帧率仍需按 P7 客观验收。 |
 | P3 头发源 Alpha 和蒙皮提交 | 源 Alpha 与发片出图已验收 | 五张头发贴图恢复 Unity Alpha，引擎 `97dbd505e` 修正非实例材质的骨骼调色板选择。刘备发片同姿态 A/B 和裁剪控制通过，见 [验收记录](evidence/replan/p3-hair-alpha-20261205/README.md)。Windows 发片 PBR、双面排序和 Unity 透明多遍仍开放。 |
-| P4 场景保真 | 进行中 | `sub/sanguo-scene-culling` 和 `sub/sanguo-terrain-atlas` 分别准备了不透明剔除与地形图集候选。真实 GameView 仍需 Unity 固定机位复验。线性 EXR 光照图 UV 选择、实例 ST、方向图和 ShadowMask 单独取证。 |
+| P4 不透明剔除 | 84 个源材质已通过验收 | D3D12 四机位的主轮廓和 Draw 数保持一致。Vulkan 逐 Draw 确认岩体主 Pass、阴影 Pass 样本和静态实例组使用 Back，植被样本保留双面。[复验记录](evidence/replan/p4-opaque-scene-culling/README.md) |
+| P4 场景保真 | 进行中 | 地形图集候选在 `sub/sanguo-terrain-atlas`。线性 EXR 光照图 UV 选择、实例 ST、方向图、ShadowMask 和天空色差继续单独取证。 |
 | P2 角色固定检查机位 | close/mid 方向验收通过 | D3D12 两档和 Vulkan mid 角色均正向，1280×720、RenderScale=1，关羽 5/5 蒙皮网格。[角色机位记录](evidence/replan/p2-role-fixture-orientation-20261205/README.md)。D3D12 重开场景的命令缓冲复用异常继续归入 P7。 |

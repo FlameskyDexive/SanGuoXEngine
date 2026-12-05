@@ -1,0 +1,102 @@
+[
+  {
+    "waitCompile": 180
+  },
+  {
+    "tag": "project-open-ready",
+    "timeout": 900,
+    "until": {
+      "tool": "runtime_eval",
+      "contains": "project-ready=Yes",
+      "every": 5,
+      "args": {
+        "code": "\nvar e = XEngine.Editor.Core.EditorApplication.Instance;\nvar t = e.GetType().Assembly.GetType(\"XEngine.Editor.GUI.ProjectOpenProgress\");\nbool opening = (bool)t.GetProperty(\"IsActive\").GetValue(null);\nint stage = (int)t.GetProperty(\"DisplayedStep\").GetValue(null);\nbool intro = (bool)e.GetType().GetField(\"_introClosing\",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(e);\nreturn \"project-ready=\"+(!opening && !intro && XEngine.Editor.Projects.Project.Current!=null ? \"Yes\" : \"No\")+\" stage=\"+stage+\" intro=\"+intro;\n"
+      }
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "open-scene-panel",
+    "args": {
+      "code": "System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");if(t!=null){manager=t;break;}} bool opened=(bool)manager.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"}); System.Type gv=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\");if(t!=null){gv=t;break;}} gv?.GetMethod(\"Open\",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)?.Invoke(null,null); return \"opened=\"+opened;"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "focus-gameview",
+    "args": {
+      "code": "\nvar win = XEngine.Runtime.Window.InternalWindow;\nvar wasVisible = win.IsVisible;\nvar oldState = win.WindowState;\nif (!wasVisible) win.IsVisible = true;\nif (oldState == Silk.NET.Windowing.WindowState.Minimized) win.WindowState = Silk.NET.Windowing.WindowState.Normal;\nvar e = XEngine.Editor.Core.EditorApplication.Instance;\nvar type = typeof(XEngine.Editor.GUI.Panels.GameViewPanel);\ne.OpenPanel(type);\nreturn System.Text.Json.JsonSerializer.Serialize(new { wasVisible, oldState=oldState.ToString(), win.Size, hosts=System.Linq.Enumerable.Select(e.Workspace.Hosts, h=>new { h.Id, h.IsVisible, h.HasNativeWindow, h.RenderedFrameCount, game=h.HasVisiblePanel(type) }) });\n"
+    },
+    "full": true
+  },
+  {
+    "delay": 8
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "reset-gameview-zoom",
+    "args": {
+      "code": "var gt=System.Type.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel, XEngine.Editor\"); var g=gt.GetProperty(\"ActiveInstance\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Static).GetValue(null); var fl=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic; gt.GetField(\"_zoom\",fl).SetValue(g,0f); gt.GetField(\"_scaleFollowsDefault\",fl).SetValue(g,true); gt.GetField(\"_scaleRangeInitialized\",fl).SetValue(g,false); g.GetType().GetMethod(\"RequestRender\",fl|System.Reflection.BindingFlags.Public)?.Invoke(g,null); return \"reset\";"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "enter-play",
+    "args": {
+      "code": "System.Type app=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.Core.EditorApplication\");if(t!=null){app=t;break;}} var inst=app.GetProperty(\"Instance\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)?.GetValue(null); app.GetMethod(\"EnterPlayMode\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)?.Invoke(inst,null); return \"play\";"
+    }
+  },
+  {
+    "delay": 7
+  },
+  {
+    "tag": "prepare",
+    "tool": "runtime_eval",
+    "args": {
+      "code": "\nusing XEngine.Runtime;\nusing XEngine.Runtime.Resources;\nusing XEngine.Runtime.Rendering;\nvar scene=Scene.Current;\nif (!Application.IsPlaying || scene?.Name != \"TaoYuanBattle\") throw new InvalidOperationException(\"TaoYuanBattle Play required.\");\nApplication.IsPaused=true;\n\nvar mats=new Dictionary<string, Material>();\nforeach (string id in new string[]{\"46b5302b-4c4e-3385-d386-7a6a1d6266a2\",\"02e018fc-ccdc-2062-e54f-bc61af01a895\",\"eaf761d7-bba9-d226-55f1-debe8e77bda4\",\"e3be39e3-70ef-5254-b085-3debf275efa6\",\"b5f703e1-f8af-2c18-2c7c-8338d897a852\",\"4202e022-8b9d-c2ed-3ed3-217144bcd855\",\"2bbe1942-d1d1-53cd-9622-57ce91d5a76c\",\"2ef41dcb-9c53-8440-1c0f-5c207a27862d\",\"6fb71259-9750-eeef-1be2-7f78e94c6e07\",\"aa94a2d8-77b6-6367-01e1-fc43d3fcdfa1\",\"0666b0ca-6a5c-fa4b-3ab0-b077c26064dc\",\"2fc23f81-bc36-acf7-5c17-15d5d8945f49\",\"c0e978c8-85aa-0f84-4d28-556d3c44e6e7\",\"2750c71e-8f81-365d-7833-9489fe8a1625\",\"d2c7294b-6d61-5a27-8cdc-db1b74eb6ad8\",\"6c1d88d1-2844-1ae2-ebc4-cb2969c2a5bc\",\"5ef0ae8d-b3cd-d9d6-fe49-fb60ed08eb15\",\"668f2e28-b2b5-32cb-afc9-9b834697df46\",\"a0e233b4-97bf-9c7c-41df-bf6f484ff4d2\",\"af742f7b-0e7a-5d81-ff83-736f8d2a1ba2\",\"f373d8dc-4002-321c-ef1f-6af48f6cbd75\",\"981e6dd9-c00d-859c-1b87-b1bd171e8c70\",\"f0327ebc-5e69-2867-ed14-5d10a4ebc6df\",\"3680bea1-069b-f3ee-6c78-3283321af56e\",\"cde0802f-e303-e2fd-13da-b5815c12cf9c\",\"1f50f3f0-3e32-c767-52d5-06a08fed8473\",\"4dd20fab-9c34-e094-d5c4-bfde766c3dde\",\"ab4f2203-87c9-604d-4751-707b3e5cd7f4\",\"f6a35031-b166-3d44-81fa-fabe2bb93d57\",\"6c1f6823-9f14-e099-72fc-4a30bc3004b9\",\"f6e72b63-bdc0-5191-b569-bdfdbef616fb\",\"31cc3baa-ec79-e2ee-8692-ad62ff90e484\",\"8ab5f909-fd31-cad6-3f06-6ad2ba13844d\",\"3cdfa305-f5fb-ea44-31e0-82111af177bb\",\"dc36d945-d748-9561-b600-fff71e3ebdcc\",\"e71795c2-565e-1a3e-8a94-b554bc9ba69a\",\"8beb5fda-bf60-b995-df26-f399126e0e22\",\"91fb1321-d37f-509c-3572-587e2511d90f\",\"6386a73a-627e-3d1b-6152-340d92dea3f1\",\"0b1661d0-fcef-f9ce-ddc2-a7ad3926af67\",\"1af7bf93-ba9d-f03f-6798-12760c81d6fe\",\"c89570e6-bd6e-90fa-5483-dbf58cfb2247\",\"fdfa235e-2cb4-4367-dbed-e9eb047777c7\",\"0f9e9d07-a3ed-0114-2b9d-b750afe70360\",\"936de064-5e12-583a-d9f7-6a05a9a962a0\",\"bc774de1-aefb-b981-6695-f79d26bccf77\",\"9003a4bb-54d0-a0aa-4d31-3e2884b36a9b\",\"ac33da9a-1d84-5e87-197b-becf088feaf1\",\"2bd8e58a-ec26-bd31-8880-5d9969e63520\",\"71f31179-a603-61a4-a9b9-483a7a1d3f29\",\"9f517779-3742-86de-68dc-3f12eebffa0b\",\"dc15e187-99b5-9546-bf93-8a549e7a0b44\",\"b2cf69c8-9693-440f-7f17-d2881ae0920e\",\"6e9aa1a9-bab6-51a1-4445-7bb051e77ac6\",\"2c817102-4080-67cc-0f60-8f612f9f10be\",\"754bc6bc-ce18-2397-d9e0-bc513b26c760\",\"b059b1e2-6a2d-a8c8-0001-04ab115a34a3\",\"13909806-28b1-a426-3c47-fcb1bdd734ac\",\"4c85b630-5dcd-f3cd-5b8c-13cbb88bf681\",\"899c4063-e52d-e231-61f1-87ed9256ea94\",\"3665a86c-a83f-e868-7703-e28259ca69b7\",\"2d6a9e30-08a0-759c-ab8c-ab76caecdcad\",\"cab06819-5652-398d-4918-eb72f7b556d0\",\"a8fc35db-c43c-5a53-f762-13c098d1616f\",\"8c792079-318f-99ba-25cf-2ea4c7b648eb\",\"548a8311-dcf5-fb5a-eabf-1f9b9f292cc4\",\"896dbea9-6c8e-2c34-af4d-2da092e90dfd\",\"f75b3c06-a931-d1d7-17e1-454e89f4269c\",\"91f934c2-7c8f-7e9f-dddc-e513f6ad8692\",\"a9cab8f7-c6c3-0bd0-5d7d-47dda8d699df\",\"47f7b31e-eb2e-63b9-c7ef-7d3b75746486\",\"8504b19b-9f3b-55a2-f869-e46374e18981\",\"b28d4a4f-688b-eaa2-c1c9-5d81cbf73214\",\"f91e91e9-a8dd-66ba-c2d8-e0ebc4b04b41\",\"87946d8a-d8dc-d0f2-14d1-ce446a81969b\",\"d55c9b6d-2fb2-f3d6-5fdd-0436ab3eb9d7\",\"15ecb751-c6c7-9334-1e4e-9cfa17a8407d\",\"87b06dcd-24aa-0d89-8908-53daa7cbcdec\",\"0cb50216-25d3-3e8a-b52f-e5387a710aa2\",\"90c0c8db-c567-b00b-3b0c-4df91fd00d92\",\"7eb0e11a-1c21-aa8b-8585-cfff7c249efb\",\"d9ea32f5-2473-6537-f200-7389918d81cb\",\"1c2e054f-9127-4b86-09b8-cbbb7f76f03f\",\"6896271b-5460-6772-49fc-93ca3c6cfe45\"})\n{\n    var m=AssetDatabase.Get(Guid.Parse(id)) as Material ?? throw new InvalidOperationException(\"Missing \"+id);\n    if (m._properties.GetFloat(\"_Cull\") != 2f) throw new InvalidOperationException(\"Candidate Cull is not 2: \"+m.AssetPath);\n    mats[id]=m;\n}\nAppDomain.CurrentDomain.SetData(\"sanguo-p4-culling\",mats);\nreturn \"loaded=\"+mats.Count;\n"
+    }
+  },
+  {
+    "tag": "off-apply",
+    "tool": "runtime_eval",
+    "args": {
+      "code": "\nusing XEngine.Runtime.Resources;\nvar mats=(Dictionary<string,Material>)AppDomain.CurrentDomain.GetData(\"sanguo-p4-culling\");\nforeach(var m in mats.Values) m.SetFloat(\"_Cull\",0f);\nXEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance.RequestRender();\nreturn \"cull=0 materials=\"+mats.Count;\n"
+    }
+  },
+  {
+    "delay": 4
+  },
+  {
+    "tag": "off-battle-png",
+    "tool": "runtime_screenshot"
+  },
+  {
+    "tag": "off-battle-stats",
+    "tool": "runtime_stats"
+  },
+  {
+    "tag": "back-apply",
+    "tool": "runtime_eval",
+    "args": {
+      "code": "\nusing XEngine.Runtime.Resources;\nvar mats=(Dictionary<string,Material>)AppDomain.CurrentDomain.GetData(\"sanguo-p4-culling\");\nforeach(var m in mats.Values) m.SetFloat(\"_Cull\",2f);\nXEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance.RequestRender();\nreturn \"cull=2 materials=\"+mats.Count;\n"
+    }
+  },
+  {
+    "delay": 4
+  },
+  {
+    "tag": "back-battle-png",
+    "tool": "runtime_screenshot"
+  },
+  {
+    "tag": "back-battle-stats",
+    "tool": "runtime_stats"
+  },
+  {
+    "tag": "exit",
+    "tool": "runtime_eval",
+    "args": {
+      "code": "\nXEngine.Runtime.Application.IsPaused=false;\nXEngine.Editor.Core.EditorApplication.Instance.ExitPlayMode();\nreturn \"exited\";\n"
+    }
+  }
+]

@@ -186,6 +186,7 @@ def test_import_writes_models_textures_and_the_manifest(project):
     assert manifest["meshes"][MESH_KEY]["meshName"] == "b_zx_shitai04_01"
     material = manifest["materials"][MAT]
     assert material["shader"] == "Standard"
+    assert material["properties"]["_Cull"] == 2
     assert material["properties"]["_MainTex"] == manifest["textures"][ALBEDO]["enginePath"]
     assert material["properties"]["_NormalTex"] == manifest["textures"][NORMAL]["enginePath"]
     assert "_SFX" in material["properties"]["_SurfaceTex"]     # the packed map is repacked
@@ -264,6 +265,30 @@ def test_scene_material_mapping_degrades_with_notes():
                                              "keywords": [], "properties": {}})
 
 
+@pytest.mark.parametrize("suffix", ["", "_Lod1", "_Lod2"])
+def test_opaque_scene_and_lod_materials_use_runtime_pass_backface_culling(suffix):
+    mapped = material_mapping.map_scene_material({
+        "shader": "Standards/S_Standard_Scene" + suffix,
+        "properties": {"_Cull": {"type": "Float", "value": 0}},
+    })
+    assert mapped["properties"]["_Cull"] == 2
+    assert mapped["properties"]["_AlphaClip"] == 0.0
+
+
+@pytest.mark.parametrize("overrides", [
+    {"keywords": ["_ALPHATEST_ON"]},
+    {"keywords": ["_ALPHABLEND_ON"]},
+    {"keywords": ["_ALPHAPREMULTIPLY_ON"]},
+    {"renderQueue": 3000},
+    {"properties": {"_Mode": {"type": "Float", "value": 1}}},
+    {"properties": {"_SrcBlend": {"type": "Float", "value": 5}}},
+    {"properties": {"_DstBlend": {"type": "Float", "value": 10}}},
+])
+def test_scene_material_culling_preserves_cutout_and_blended_materials(overrides):
+    mapped = material_mapping.map_scene_material({"shader": "Standards/S_Standard_Scene", **overrides})
+    assert mapped["properties"]["_Cull"] == 0
+
+
 def test_grass_alpha_clip_comes_from_its_keyword():
     mapped = material_mapping.map_scene_material({
         "name": "p_zx_grass01_02", "shader": "Standards/S_Standard_Scene_Grass",
@@ -275,6 +300,7 @@ def test_grass_alpha_clip_comes_from_its_keyword():
         }})
     assert mapped["properties"]["_AlphaClip"] == 1.0
     assert mapped["properties"]["_AlphaCutoff"] == pytest.approx(0.25)
+    assert mapped["properties"]["_Cull"] == 0
     # The flat emission colour has no scale behind it in jws2, so it stays off here too.
     assert mapped["emission"] is None
     assert any("wind" in note for note in mapped["notes"])
