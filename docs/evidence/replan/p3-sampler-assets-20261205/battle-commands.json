@@ -1,0 +1,142 @@
+[
+  {
+    "waitCompile": 180
+  },
+  {
+    "tag": "project-open-ready",
+    "timeout": 900,
+    "until": {
+      "tool": "runtime_eval",
+      "contains": "project-ready=Yes",
+      "every": 5,
+      "args": {
+        "code": "\nvar e = XEngine.Editor.Core.EditorApplication.Instance;\nvar t = e.GetType().Assembly.GetType(\"XEngine.Editor.GUI.ProjectOpenProgress\");\nbool opening = (bool)t.GetProperty(\"IsActive\").GetValue(null);\nint stage = (int)t.GetProperty(\"DisplayedStep\").GetValue(null);\nbool intro = (bool)e.GetType().GetField(\"_introClosing\",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(e);\nreturn \"project-ready=\"+(!opening && !intro && XEngine.Editor.Projects.Project.Current!=null ? \"Yes\" : \"No\")+\" stage=\"+stage+\" intro=\"+intro;\n"
+      }
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "open-scene-panel",
+    "args": {
+      "code": "System.Type manager=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.SceneView.EditorSceneManager\");if(t!=null){manager=t;break;}} bool opened=(bool)manager.GetMethod(\"OpenScene\").Invoke(null,new object[]{\"Scenes/TaoYuanBattle.scene\"}); System.Type gv=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel\");if(t!=null){gv=t;break;}} gv?.GetMethod(\"Open\",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)?.Invoke(null,null); return \"opened=\"+opened;"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "focus-gameview",
+    "args": {
+      "code": "\nvar win = XEngine.Runtime.Window.InternalWindow;\nvar wasVisible = win.IsVisible;\nvar oldState = win.WindowState;\nif (!wasVisible) win.IsVisible = true;\nif (oldState == Silk.NET.Windowing.WindowState.Minimized) win.WindowState = Silk.NET.Windowing.WindowState.Normal;\nvar e = XEngine.Editor.Core.EditorApplication.Instance;\nvar type = typeof(XEngine.Editor.GUI.Panels.GameViewPanel);\ne.OpenPanel(type);\nreturn System.Text.Json.JsonSerializer.Serialize(new { wasVisible, oldState=oldState.ToString(), win.Size, hosts=System.Linq.Enumerable.Select(e.Workspace.Hosts, h=>new { h.Id, h.IsVisible, h.HasNativeWindow, h.RenderedFrameCount, game=h.HasVisiblePanel(type) }) });\n"
+    },
+    "full": true
+  },
+  {
+    "delay": 8
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "reset-gameview-zoom",
+    "args": {
+      "code": "var gt=System.Type.GetType(\"XEngine.Editor.GUI.Panels.GameViewPanel, XEngine.Editor\"); var g=gt.GetProperty(\"ActiveInstance\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.Static).GetValue(null); var fl=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic; gt.GetField(\"_zoom\",fl).SetValue(g,0f); gt.GetField(\"_scaleFollowsDefault\",fl).SetValue(g,true); gt.GetField(\"_scaleRangeInitialized\",fl).SetValue(g,false); g.GetType().GetMethod(\"RequestRender\",fl|System.Reflection.BindingFlags.Public)?.Invoke(g,null); return \"reset\";"
+    }
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "enter-play",
+    "args": {
+      "code": "System.Type app=null; foreach(var a in System.AppDomain.CurrentDomain.GetAssemblies()){var t=a.GetType(\"XEngine.Editor.Core.EditorApplication\");if(t!=null){app=t;break;}} var inst=app.GetProperty(\"Instance\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static)?.GetValue(null); app.GetMethod(\"EnterPlayMode\",System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)?.Invoke(inst,null); return \"play\";"
+    }
+  },
+  {
+    "delay": 7
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "scene-check",
+    "args": {
+      "code": "return \"play=\"+XEngine.Runtime.Application.IsPlaying+\" scene=\"+XEngine.Runtime.Resources.Scene.Current?.Name+\" panel=\"+(XEngine.Editor.Core.EditorApplication.Instance.FindOpenPanel(typeof(XEngine.Editor.GUI.Panels.GameViewPanel))!=null);"
+    },
+    "full": true
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "fixture-state",
+    "args": {
+      "code": "// In Editor Play, records the role-fixture camera and first hero presentation state. Run with\n// SANGUO_ROLE_FIXTURE=close or mid before launching the editor; this does not move the camera.\n\nvar scene = XEngine.Runtime.Resources.Scene.Current;\nif (scene == null || !XEngine.Runtime.Application.IsPlaying)\n    return \"TaoYuanBattle must be open in Play mode.\";\n\nXEngine.Runtime.Camera? camera = null;\nobject? firstPresenter = null;\nXEngine.Runtime.GameObject? firstRole = null;\nSystem.Type? presenterType = null;\nforeach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies())\n{\n    presenterType = assembly.GetType(\"SanGuoXEngine.Battle.SanguoActorPresenter\");\n    if (presenterType != null) break;\n}\nforeach (var go in scene.AllObjects)\n{\n    foreach (var component in go.GetComponents())\n    {\n        if (component is XEngine.Runtime.Camera c && go.Name == \"Battle Camera\") camera = c;\n        if (presenterType != null && presenterType.IsInstanceOfType(component)\n            && firstPresenter == null)\n        {\n            firstPresenter = component;\n            firstRole = go;\n        }\n    }\n}\nif (camera == null || firstRole == null) return \"Battle Camera or role presenter not found.\";\n\nvar cameraPosition = camera.Transform.Position;\nvar rolePosition = firstRole.Transform.Position;\nfloat distance = XEngine.Vector.Float3.Distance(cameraPosition, rolePosition);\nint skinned = 0;\nint meshes = 0;\nforeach (var renderer in firstRole.GetComponentsInChildren<XEngine.Runtime.SkinnedMeshRenderer>(includeInactive: true))\n{\n    skinned++;\n    if (renderer.SharedMesh.Res != null) meshes++;\n}\n\nvar stats = XEngine.Runtime.Rendering.RenderStats.Last;\nreturn \"fixture=\" + (System.Environment.GetEnvironmentVariable(\"SANGUO_ROLE_FIXTURE\") ?? \"none\")\n    + \" camera=\" + cameraPosition.X + \",\" + cameraPosition.Y + \",\" + cameraPosition.Z\n    + \" fov=\" + camera.FieldOfView + \" renderScale=\" + camera.RenderScale\n    + \" role=\" + firstRole.Name + \" rolePos=\" + rolePosition.X + \",\" + rolePosition.Y + \",\" + rolePosition.Z\n    + \" distance=\" + distance + \" skinnedRenderers=\" + skinned + \" meshesLoaded=\" + meshes\n    + \" drawCalls=\" + stats.DrawCalls + \" triangles=\" + stats.Triangles\n    + \" gpuMs=\" + stats.GpuFrameTimeMs + \" presentFps=\" + stats.PresentFps;\n"
+    },
+    "full": true
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "diagnostics-native-default",
+    "full": true,
+    "args": {
+      "code": "return System.Text.Json.JsonSerializer.Serialize(XEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance?.GetDisplayDiagnostics());"
+    }
+  },
+  {
+    "tool": "runtime_stats",
+    "tag": "stats-steady",
+    "full": true
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "pause-legacy-sampler",
+    "args": {
+      "code": "\nvar entries = new System.Collections.Generic.List<(XEngine.Runtime.Resources.Texture2D Texture, float Bias, int Aniso)>();\nvar backend = XEngine.Editor.EditorAssetBackend.Instance;\nvar project = XEngine.Editor.Projects.Project.Current;\nforeach (string folder in new[] {\"Heroes/Textures\", \"Scene/Textures\", \"Monsters/Textures\"})\n{\n    if (!System.IO.Directory.Exists(System.IO.Path.Combine(project.AssetsPath, folder))) continue;\n    foreach (string file in System.IO.Directory.EnumerateFiles(System.IO.Path.Combine(project.AssetsPath, folder), \"*.png\", System.IO.SearchOption.AllDirectories))\n    {\n        string path = System.IO.Path.GetRelativePath(project.AssetsPath, file).Replace((char)92, '/');\n        var entry = backend.GetEntry(path);\n        if (entry == null || XEngine.Runtime.AssetDatabase.GetCached(entry.Guid) is not XEngine.Runtime.Resources.Texture2D tex || tex.MipBias == 0f)\n            continue;\n        entries.Add((tex, tex.MipBias, tex.AnisoLevel));\n    }\n}\nSystem.AppDomain.CurrentDomain.SetData(\"SanguoSamplerEvidence\", entries);\nXEngine.Runtime.Application.IsPaused = true;\nint disabled = 0;\nforeach (var item in entries)\n{\n    var min = item.Texture.MinFilter;\n    item.Texture.SetTextureSamplerParameters(0, min == XEngine.Runtime.TextureMin.LinearMipmapLinear ? 8 : 1);\n    disabled++;\n}\nreturn System.Text.Json.JsonSerializer.Serialize(new {\n    authored = entries.Count,\n    disabled,\n    firstBias = entries.Count == 0 ? 0f : entries[0].Bias,\n    requestedAniso = System.Linq.Enumerable.Count(entries, x => x.Aniso > 1),\n});\n"
+    },
+    "full": true
+  },
+  {
+    "delay": 3
+  },
+  {
+    "tool": "runtime_screenshot",
+    "tag": "capture-legacy-sampler"
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "restore-authored-sampler",
+    "args": {
+      "code": "\nvar entries = (System.Collections.Generic.List<(XEngine.Runtime.Resources.Texture2D Texture, float Bias, int Aniso)>)System.AppDomain.CurrentDomain.GetData(\"SanguoSamplerEvidence\");\nforeach (var item in entries)\n    item.Texture.SetTextureSamplerParameters(item.Bias, item.Aniso);\nreturn \"restored=\" + entries.Count;\n"
+    },
+    "full": true
+  },
+  {
+    "delay": 3
+  },
+  {
+    "tool": "runtime_screenshot",
+    "tag": "capture-authored-sampler"
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "display-diagnostics",
+    "args": {
+      "code": "return System.Text.Json.JsonSerializer.Serialize(XEngine.Editor.GUI.Panels.GameViewPanel.ActiveInstance.GetDisplayDiagnostics());"
+    },
+    "full": true
+  },
+  {
+    "tool": "runtime_logs",
+    "tag": "warnings",
+    "args": {
+      "minimumSeverity": "Warning",
+      "limit": 15
+    },
+    "full": true
+  },
+  {
+    "tool": "runtime_eval",
+    "tag": "resume",
+    "args": {
+      "code": "XEngine.Runtime.Application.IsPaused = false; return true;"
+    }
+  },
+  {
+    "tool": "runtime_playmode",
+    "tag": "exit",
+    "args": {
+      "action": "exit"
+    }
+  }
+]

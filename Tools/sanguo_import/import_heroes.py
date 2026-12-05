@@ -195,8 +195,9 @@ class HeroImport:
                 texture_math.channel_to_unit(packed[..., 3]))
             destination = self._texture_destination(PACKED_SUFFIX.sub("", entry["stem"]) + "_SFX.png")
             save_png(array, destination)
+            importer = self.export["textures"][guid].get("importer")
             engine_meta.write_meta(destination, engine_meta.stable_guid("derived", guid, "surface"), engine_meta.TEXTURE_IMPORTER,
-                                   engine_meta.surface_texture_settings(max(array.shape[:2])))
+                                   engine_meta.surface_texture_settings(max(array.shape[:2]), importer))
             entry["surface"] = self._relative(destination).as_posix()
             self.report["derivedMaps"] += 1
         return entry["surface"]
@@ -213,8 +214,9 @@ class HeroImport:
                 stem += f"_{len(entry['emission']) + 1}"
             destination = self._texture_destination(stem + ".png")
             save_png(array, destination)
+            importer = self.export["textures"][guid].get("importer")
             engine_meta.write_meta(destination, engine_meta.stable_guid("derived", guid, "emission", key), engine_meta.TEXTURE_IMPORTER,
-                                   engine_meta.emission_texture_settings(max(array.shape[:2])))
+                                   engine_meta.emission_texture_settings(max(array.shape[:2]), importer))
             entry["emission"][key] = self._relative(destination).as_posix()
             self.report["derivedMaps"] += 1
         return entry["emission"][key]

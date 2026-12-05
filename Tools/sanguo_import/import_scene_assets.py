@@ -216,8 +216,9 @@ class SceneAssetImport:
         source_stem = Path(_without_assets(self.export["textures"][guid]["path"])).stem
         destination = self._texture_destination(f"{source_stem}_SFX", ".png")
         save_png(array, destination)
+        importer = self.export["textures"][guid].get("importer")
         engine_meta.write_meta(destination, engine_meta.stable_guid("derived", guid, "surface"),
-                               engine_meta.TEXTURE_IMPORTER, engine_meta.surface_texture_settings(max(array.shape[:2])))
+                               engine_meta.TEXTURE_IMPORTER, engine_meta.surface_texture_settings(max(array.shape[:2]), importer))
         entry = self._relative(destination).as_posix()
         self.derived[("surface", guid)] = entry
         self.report["derivedMaps"] += 1
@@ -235,8 +236,9 @@ class SceneAssetImport:
         source_stem = Path(_without_assets(self.export["textures"][guid]["path"])).stem
         destination = self._texture_destination(f"{source_stem}_EMI", ".png")
         save_png(array, destination)
+        importer = self.export["textures"][guid].get("importer")
         engine_meta.write_meta(destination, engine_meta.stable_guid("derived", guid, "emission", texture_math.emission_key(recipe)),
-                               engine_meta.TEXTURE_IMPORTER, engine_meta.emission_texture_settings(max(array.shape[:2])))
+                               engine_meta.TEXTURE_IMPORTER, engine_meta.emission_texture_settings(max(array.shape[:2]), importer))
         entry = self._relative(destination).as_posix()
         self.derived[key] = entry
         self.report["derivedMaps"] += 1

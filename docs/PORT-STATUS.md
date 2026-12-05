@@ -198,3 +198,14 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P8 胜负与重新开始真实验收 | 完成当前整合源码真实 D3D12 GameView 取证 | `evidence/replan/p8-outcome-restart-20261203/` | 战败提示和 `RestartBattle` 后的战斗提示均由运行时对象查询确认，前后截图均为 1280×720；重开后静态注册表重新初始化，重复重开内存回归仍开放 |
 | P9 编辑器终验 | 三后端首轮回归进行中 | `evidence/replan/p6-vulkan-retry-20261203/`、`evidence/replan/p7-restart-stability-20261204/`、`evidence/replan/p9-editor-final-20261204/` | D3D12、Vulkan、OpenGL 已取得真实 GameView 画面；Vulkan 性能、长时间 Play、资源卸载和 P7 CPU/GPU 门禁仍开放 |
 | P10 出包解冻 | 冻结 | — | P9 完成后另立包体计划 |
+
+
+## 2026-12-05 复验
+
+| 节点 | 状态 | 证据与剩余工作 |
+| --- | --- | --- |
+| P2 GameView 默认固定分辨率 | 已启用 | 引擎 `e4e85a375`。当前 D3D12 Play 验证 1280×720、1.0x、Nearest。角色近景 fixture 额外滚转导致上下颠倒，默认战斗机位正常。 |
+| P3 纹理采样 | 完成 Windows 编辑器节点 | 引擎 `a4be8a3db`，335 张贴图按 Unity 源参数导入。D3D12 默认战斗机位 A/B 确认 239 张已加载纹理使用 authored sampler，Runtime 25 项、项目 C# 53 项、Python 130 项通过。见 [验收记录](evidence/replan/p3-sampler-assets-20261205/README.md)。 |
+| P7 启动场景重导入 | 完成启动依赖合并 | 引擎 `c9c007c42`，独立 worktree 完整刷新 1753/1753 个资产，三份场景各导入一次，Editor 测试 84 项通过。稳态帧率仍需按 P7 客观验收。 |
+| P3 头发透明和材质 | 进行中 | 五张 hair diffuse 的 Unity 导入缓存保留 Alpha，XEngine 需要恢复该输入。分支 `sub/sanguo-hair-alpha` 待原生近景、测试和截图验收。之后逐项处理光照、双面排序、透明多遍。 |
+| P4 场景保真 | 进行中 | `sub/sanguo-scene-culling` 和 `sub/sanguo-terrain-atlas` 分别准备了不透明剔除与地形图集候选。真实 GameView 仍需 Unity 固定机位复验。线性 EXR 光照图 UV 选择、实例 ST、方向图和 ShadowMask 单独取证。 |

@@ -101,7 +101,8 @@ def project(tmp_path):
             ALBEDO: _texture("Tex_Test_Body_D", "Tex_Test_Body_D.tga", _color_importer()),
             NORMAL: _texture("Tex_Test_Body_N_NRM", "Tex_Test_Body_N_NRM.tga",
                              _color_importer(sRGB=False, textureType="NormalMap")),
-            PACKED: _texture("Tex_Test_Body_M_Alpha", "Tex_Test_Body_M_Alpha.tga", _color_importer(sRGB=False)),
+            PACKED: _texture("Tex_Test_Body_M_Alpha", "Tex_Test_Body_M_Alpha.tga",
+                             _color_importer(sRGB=False, anisoLevel=2, mipBias=-0.3)),
             RAMP: _texture("Tex_Test_Body_SSSLUT", "Tex_Test_Body_SSSLUT.tga", _color_importer()),
         },
     }
@@ -157,10 +158,13 @@ def test_import_writes_models_textures_and_the_manifest(project):
     assert np.array_equal(surface[..., 2], packed[..., 0])         # B = metallic
     surface_meta = _meta(heroes / "Textures" / "Tex_Test_Body_SFX.png")["settings"]
     assert surface_meta["sRGB"] is False
+    assert (surface_meta["anisoLevel"], surface_meta["mipBias"]) == (2, -0.3)
 
     # Emission map: an sRGB map that, decoded and scaled by the intensity, is Unity's emission.
     emission = heroes / "Textures" / "Tex_Test_Body_EMI.png"
-    assert _meta(emission)["settings"]["sRGB"] is True
+    emission_meta = _meta(emission)["settings"]
+    assert emission_meta["sRGB"] is True
+    assert (emission_meta["anisoLevel"], emission_meta["mipBias"]) == (2, -0.3)
     recipe = texture_math.emission_recipe(COLOR, SCALE)
     decoded = texture_math.srgb_to_linear(_png(emission) / 255.0) * recipe["intensity"]
     expected = (packed[..., 2:3] / 255.0) * texture_math.srgb_to_linear(COLOR[:3]) * SCALE
