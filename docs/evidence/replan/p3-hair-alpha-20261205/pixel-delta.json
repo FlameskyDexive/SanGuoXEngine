@@ -1,0 +1,24 @@
+{
+  "hair-opaque": {
+    "pixels": 6987,
+    "bounds": [
+      537,
+      123,
+      716,
+      377
+    ]
+  },
+  "hair-restored": {
+    "pixels": 0,
+    "bounds": null
+  },
+  "hair-clipped-control": {
+    "pixels": 27728,
+    "bounds": [
+      543,
+      124,
+      712,
+      370
+    ]
+  }
+}

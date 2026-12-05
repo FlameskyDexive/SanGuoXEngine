@@ -1,0 +1,66 @@
+[
+  {
+    "tag": "waitCompile",
+    "ok": true
+  },
+  {
+    "tag": "project-open-ready",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"project-ready=Yes stage=5 intro=False\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "open-scene-panel",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"already-open\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "focus-gameview",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"{\\u0022wasVisible\\u0022:true,\\u0022oldState\\u0022:\\u0022Normal\\u0022,\\u0022Size\\u0022:{\\u0022Length\\u0022:2202,\\u0022LengthSquared\\u0022:4852800},\\u0022hosts\\u0022:[{\\u0022Id\\u0022:0,\\u0022IsVisible\\u0022:true,\\u0022HasNativeWindow\\u0022:true,\\u0022RenderedFrameCount\\u0022:0,\\u0022game\\u0022:true}]}\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "reset-gameview-zoom",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"reset\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "enter-play",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"play\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "scene-check",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"play=True scene=TaoYuanBattle panel=True\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "role-state",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"fixture=close camera=42.895042,177.62462,473.50104 fov=38 renderScale=1 role=Hero_GuanYu rolePos=44.10995,176.11018,478.86096 distance=5.7007284 skinnedRenderers=5 meshesLoaded=5 cameraWorldUp=0.99644846\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "diagnostics-native-default",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"result\":\"{\\u0022HasRenderTarget\\u0022:true,\\u0022RenderTargetWidth\\u0022:1280,\\u0022RenderTargetHeight\\u0022:720,\\u0022DisplayWidth\\u0022:1280,\\u0022DisplayHeight\\u0022:720,\\u0022Scale\\u0022:1,\\u0022MinFilter\\u0022:\\u0022Nearest\\u0022,\\u0022MagFilter\\u0022:\\u0022Nearest\\u0022}\",\"resultType\":\"System.String\"}"
+  },
+  {
+    "tag": "stats-steady",
+    "ok": true,
+    "text": "{\"frameTimeMs\":169.2253,\"colorPassMs\":0.2913,\"shadowPassMs\":0,\"postFxMs\":0.0006,\"gpuWaitMs\":0.0003,\"drawCalls\":176,\"instancedDrawCalls\":106,\"batches\":173,\"triangles\":295605,\"vertices\":886815,\"renderablesCollected\":803,\"renderablesCulled\":580,\"renderablesDrawn\":223,\"cameras\":1,\"lights\":1,\"directionalLights\":1,\"pointLights\":0,\"spotLights\":0,\"shadowDrawCalls\":0,\"shadowTriangles\":0,\"shadowPasses\":0,\"shadowCasters\":1,\"imageEffects\":0,\"imageEffectPasses\":0,\"commandBufferSubmissions\":19,\"colorPassSubmissions\":2,\"shadowPassSubmissions\":0,\"postFxSubmissions\":0,\"finalPassSubmissions\":1,\"uiSubmissions\":0,\"clearOperations\":1,\"blitOperations\":0,\"blitPixels\":0,\"transientRenderTargetBytes\":0,\"prepassSubmissions\":0,\"prepassSkipped\":1,\"recentFrameTimesMs\":[76.3256,33.6146,38.8688,48.1694,50.013,41.3226,42.8912,34.6913,34.4153,47.1695,34.9778,49.3177,35.1272,50.525,53.0569,44.7276,34.463,49.9012,49.2036,37.4338,44.8123,35.5193,49.483,36.2947,47.9057,36.0458,50.078,48.8161,45.8428,36.2294,47.0287,37.3353,46.1289,35.5287,47.8973,50.8127,35.7068,52.0043,45.4765,36.8966,30.1622,35.2996,33.9757,53.968,42.5055,34.4205,36.3356,30.3747,35.5919,47.5268,34.6077,51.0477,48.7503,52.9763,45.7062,35.2817,35.572,45.6457,32.2108,33.6509,49.7043,34.198,32.9884,34.1815,34.5331,35.1924,47.4944,33.2043,32.9984,33.49,36.7496,46.0555,36.6091,50.9264,48.2527,42.3974,40.4337,42.4032,39.5213,34.3108,31.881798,37.4456,28.886,36.3522,48.2312,34.9806,51.1882,49.1979,49.1502,51.7179,47.1328,36.9707,49.3263,47.2281,34.7549,55.2897,43.0981,33.7997,34.8598,47.9898,37.2644,55.585,40.9825,34.7054,50.3648,48.7113,33.8239,34.1726,49.0055,35.1193,46.8405,34.6537,35.6955,46.1391,42.5744,129.7952,48.8568,251.676,49.7289,169.2253],\"backendName\":\"Direct3D 12\",\"gpuTimestampQueriesSupported\":true,\"hardwareTimestampQueriesSupported\":true,\"shadowPassesCached\":0,\"gpuFrameTimeMs\":41.29276,\"gpuFrameId\":692,\"surfaceWidth\":1920,\"surfaceHeight\":1080,\"dirtyReason\":\"None\",\"schedulerState\":\"Idle\",\"uiDrawCalls\":167,\"uiRenderTargetBytes\":0,\"presentCount\":694,\"presentWaitMs\":0.0003,\"presentFps\":14,\"sustainedFps\":4.829917078244831,\"cpuFrameMs\":41.6535,\"managedMemoryBytes\":809065552,\"privateMemoryBytes\":2876956672,\"managedAllocatedBytes\":2000863848,\"cpuFrameTimeP50Ms\":42.39739990234375,\"cpuFrameTimeP95Ms\":53.96799850463867,\"lodRenderersHidden\":487,\"staticBatchGroups\":190,\"staticBatchInstances\":762,\"dynamicBatchGroups\":6,\"dynamicBatchInstances\":46,\"staticCollectionCacheHits\":0,\"staticCollectionCacheBuilds\":0,\"staticRegistryFullRebuilds\":1,\"staticRegistryPartialRebuilds\":3,\"staticInstanceUploadBytes\":133344,\"dynamicCollectionCacheHits\":162,\"dynamicCollectionCacheBuilds\":0,\"renderCollectMs\":30.170299530029297,\"staticRegistryMs\":0.027400000020861626,\"componentCollectMs\":29.441999435424805,\"meshRendererCollectMs\":0,\"skinnedRendererCollectDetailedMs\":0,\"particleCollectDetailedMs\":0,\"otherComponentCollectMs\":0,\"lodUpdateMs\":0.5891000032424927,\"skinnedCollectMs\":28.665199279785156,\"particleCollectMs\":0.0013000001199543476,\"skinningUpdateMs\":2.6723999977111816,\"boneTextureUploadMs\":25.680599212646484,\"skinnedPaletteRows\":41,\"skinnedPaletteUploads\":1,\"reflectionProbeCount\":1,\"ambientReflectionFallback\":false,\"gameViewHasRenderTarget\":true,\"gameViewRenderTargetWidth\":1280,\"gameViewRenderTargetHeight\":720,\"gameViewDisplayWidth\":1280,\"gameViewDisplayHeight\":720,\"gameViewDisplayScale\":1,\"gameViewMinFilter\":\"Nearest\",\"gameViewMagFilter\":\"Nearest\"}"
+  },
+  {
+    "tag": "gameview",
+    "ok": true,
+    "text": "{\"path\":\"D:\\\\Engine\\\\XEngine\\\\Build\\\\Worktrees\\\\sanguo-sampler-assets\\\\.xengine\\\\screenshots\\\\gameview-20261205-015909537.png\",\"width\":1280,\"height\":720}"
+  },
+  {
+    "tag": "warnings",
+    "ok": true,
+    "text": "{\"returned\":15,\"totalBuffered\":445,\"logs\":[{\"severity\":\"Warning\",\"message\":\"[PlayInit] slow OnEnable: SanguoBattleDriver on \\u0027Battle Driver\\u0027 took 603ms\",\"stackTrace\":\"Scene.Enable (D:\\\\Engine\\\\XEngine\\\\XEngine.Runtime\\\\Resources\\\\Scene.cs:599)\",\"timestampUtc\":\"2026-12-05T01:58:55.615405+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.xgui/Runtime/Graphics/VideoImageBinding.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6200172+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Runtime/XEngine.UnityImporter.Runtime.asmdef\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6020689+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Runtime/UnityImporterRuntime.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.602004+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/XEngine.UnityImporter.Editor.asmdef\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6019214+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/UnityYaml.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6018578+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/UnityTextureMetaAligner.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6017946+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/UnityPrefabReader.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6017299+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/UnityPrefabImporter.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6016703+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/UnityParticleReader.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6016059+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/UnityMeshReader.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6015402+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/UnityMeshImporter.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6014305+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/UnityMatImporter.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6013685+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/UnityGuidMap.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.60128+00:00\"},{\"severity\":\"Warning\",\"message\":\"[Packages] Asset \\u0027Packages/com.xengine.unityimporter/Editor/UnityAssetSniffer.cs\\u0027 has no .meta \\u2014 package assets must ship with one. Skipping.\",\"stackTrace\":\"EditorAssetBackend.ScanAssetFile (D:\\\\Engine\\\\XEngine\\\\XEngine.Editor\\\\AssetsDatabase\\\\EditorAssetBackend.cs:1243)\",\"timestampUtc\":\"2026-12-05T01:58:41.6012069+00:00\"}]}"
+  },
+  {
+    "tag": "exit",
+    "ok": true,
+    "text": "{\"succeeded\":true,\"isPlayingNow\":false}"
+  }
+]

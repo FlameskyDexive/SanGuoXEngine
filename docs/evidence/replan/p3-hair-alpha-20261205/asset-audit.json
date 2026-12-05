@@ -1,0 +1,231 @@
+{
+  "baseCommit": "c6662df",
+  "unityEditorVersion": "2022.3.62f3",
+  "hairMaterials": [
+    {
+      "material": "Hero_ZhaoYun_Hair",
+      "cutoff": 0.95,
+      "unityGuid": "de0ef54af5299fe4aa4036e99b1a50a4",
+      "unityPath": "Assets/Actor/Hero/Hero_ZhaoYun/BattleMat/Tex_ZhaoYun_Hair_D.tga",
+      "unityExportAlphaSource": "None",
+      "engineTexture": "Assets/Heroes/Textures/Tex_ZhaoYun_Hair_D.png",
+      "textureDimensions": [
+        256,
+        256
+      ],
+      "baselineAlphaSource": 0,
+      "candidateAlphaSource": 1,
+      "preImportSourceAndPortAlphaEqual": true,
+      "sourceAlpha": {
+        "min": 0,
+        "max": 255,
+        "unique": 256,
+        "percentZero": 12.711,
+        "percentFractionalBelowClip": 39.348,
+        "percentAtOrAboveClip": 47.942
+      },
+      "cacheMatches": [
+        {
+          "contentHash": "c16e8b82e2924e7c3bac5f774dc53661",
+          "sha256": "c0393b7bae56efee8032bc751f2d0e9589eed880d96afbab41ae13a689a1d04a",
+          "artifactDbGuidOffset": 394682548,
+          "artifactHashRelativeOffset": 80,
+          "textureName": "Tex_ZhaoYun_Hair_D",
+          "unityFormat": 12,
+          "mipCount": 9,
+          "width": 256,
+          "height": 256,
+          "alpha": {
+            "min": 0,
+            "max": 255,
+            "unique": 256,
+            "percentZero": 13.943,
+            "percentFractionalBelowClip": 38.045,
+            "percentAtOrAboveClip": 48.012
+          },
+          "meanAbsoluteAlphaErrorVsSource": 0.996
+        }
+      ]
+    },
+    {
+      "material": "Hero_GuanYu_Hair",
+      "cutoff": 0.95,
+      "unityGuid": "9a5b85e82056cf044bad11cc8dda6dd4",
+      "unityPath": "Assets/Actor/Hero/Hero_GuanYu/BattleMat/Tex_GuanYu_Hair_D.tga",
+      "unityExportAlphaSource": "None",
+      "engineTexture": "Assets/Heroes/Textures/Tex_GuanYu_Hair_D.png",
+      "textureDimensions": [
+        256,
+        256
+      ],
+      "baselineAlphaSource": 0,
+      "candidateAlphaSource": 1,
+      "preImportSourceAndPortAlphaEqual": true,
+      "sourceAlpha": {
+        "min": 0,
+        "max": 255,
+        "unique": 256,
+        "percentZero": 21.881,
+        "percentFractionalBelowClip": 20.224,
+        "percentAtOrAboveClip": 57.895
+      },
+      "cacheMatches": [
+        {
+          "contentHash": "405d454fad08e3a97b4eb5ad1a3f7781",
+          "sha256": "74a27bf8d1a0d3a5486713822f14a9516fe2b1e8eaadb8c55f2f81b4f1b4126d",
+          "artifactDbGuidOffset": 540406648,
+          "artifactHashRelativeOffset": 80,
+          "textureName": "Tex_GuanYu_Hair_D",
+          "unityFormat": 12,
+          "mipCount": 9,
+          "width": 256,
+          "height": 256,
+          "alpha": {
+            "min": 0,
+            "max": 255,
+            "unique": 256,
+            "percentZero": 23.033,
+            "percentFractionalBelowClip": 19.038,
+            "percentAtOrAboveClip": 57.928
+          },
+          "meanAbsoluteAlphaErrorVsSource": 0.726
+        }
+      ]
+    },
+    {
+      "material": "Hero_LiuBei_Hair",
+      "cutoff": 0.9,
+      "unityGuid": "acbf12fbc0c8854409416bd45665e876",
+      "unityPath": "Assets/Actor/Hero/Hero_LiuBei/BattleMat/Tex_LiuBei_Hair_D.tga",
+      "unityExportAlphaSource": "None",
+      "engineTexture": "Assets/Heroes/Textures/Tex_LiuBei_Hair_D.png",
+      "textureDimensions": [
+        256,
+        256
+      ],
+      "baselineAlphaSource": 0,
+      "candidateAlphaSource": 1,
+      "preImportSourceAndPortAlphaEqual": true,
+      "sourceAlpha": {
+        "min": 0,
+        "max": 255,
+        "unique": 256,
+        "percentZero": 30.295,
+        "percentFractionalBelowClip": 30.232,
+        "percentAtOrAboveClip": 39.473
+      },
+      "cacheMatches": [
+        {
+          "contentHash": "381876405dce74effc9bf899ced3759d",
+          "sha256": "303b48251c466132cf90ffe02ad8d6d8096efe838f00f05836ab2cd709585214",
+          "artifactDbGuidOffset": 638687916,
+          "artifactHashRelativeOffset": 80,
+          "textureName": "Tex_LiuBei_Hair_D",
+          "unityFormat": 12,
+          "mipCount": 9,
+          "width": 256,
+          "height": 256,
+          "alpha": {
+            "min": 0,
+            "max": 255,
+            "unique": 256,
+            "percentZero": 31.477,
+            "percentFractionalBelowClip": 29.141,
+            "percentAtOrAboveClip": 39.381
+          },
+          "meanAbsoluteAlphaErrorVsSource": 1.275
+        }
+      ]
+    },
+    {
+      "material": "Hero_ZhangFei_Hair",
+      "cutoff": 0.944,
+      "unityGuid": "e37f174ecaa23ca439adb2e48eb4f5e5",
+      "unityPath": "Assets/Actor/Hero/Hero_ZhangFei/BattleMat/Tex_ZhangFei_Hair_D_Alpha.tga",
+      "unityExportAlphaSource": "None",
+      "engineTexture": "Assets/Heroes/Textures/Tex_ZhangFei_Hair_D_Alpha.png",
+      "textureDimensions": [
+        512,
+        512
+      ],
+      "baselineAlphaSource": 0,
+      "candidateAlphaSource": 1,
+      "preImportSourceAndPortAlphaEqual": true,
+      "sourceAlpha": {
+        "min": 0,
+        "max": 255,
+        "unique": 256,
+        "percentZero": 14.88,
+        "percentFractionalBelowClip": 13.504,
+        "percentAtOrAboveClip": 71.616
+      },
+      "cacheMatches": [
+        {
+          "contentHash": "9a6d6939a48ebaf7dfffbf88492fb6a3",
+          "sha256": "1bfe9bead4076451be052c565f9dc795f68fdae5be610cd942c2a8879e888229",
+          "artifactDbGuidOffset": 395527368,
+          "artifactHashRelativeOffset": 80,
+          "textureName": "Tex_ZhangFei_Hair_D_Alpha",
+          "unityFormat": 12,
+          "mipCount": 10,
+          "width": 512,
+          "height": 512,
+          "alpha": {
+            "min": 0,
+            "max": 255,
+            "unique": 256,
+            "percentZero": 15.295,
+            "percentFractionalBelowClip": 13.071,
+            "percentAtOrAboveClip": 71.634
+          },
+          "meanAbsoluteAlphaErrorVsSource": 0.379
+        }
+      ]
+    },
+    {
+      "material": "Hero_LvBu_Hair",
+      "cutoff": 0.9,
+      "unityGuid": "a21daa6bdfa70184dbae27112ac35d44",
+      "unityPath": "Assets/Actor/Hero/Hero_LvBu/BattleMat/Tex_LvBu_Hair_D.tga",
+      "unityExportAlphaSource": "None",
+      "engineTexture": "Assets/Heroes/Textures/Tex_LvBu_Hair_D.png",
+      "textureDimensions": [
+        512,
+        512
+      ],
+      "baselineAlphaSource": 0,
+      "candidateAlphaSource": 1,
+      "preImportSourceAndPortAlphaEqual": true,
+      "sourceAlpha": {
+        "min": 0,
+        "max": 255,
+        "unique": 256,
+        "percentZero": 32.551,
+        "percentFractionalBelowClip": 20.953,
+        "percentAtOrAboveClip": 46.495
+      },
+      "cacheMatches": [
+        {
+          "contentHash": "fb84d40a77573fb1d80d1f3ce2b64f66",
+          "sha256": "608c79e90e03ee47ac3ff0509b313bbab76c83e301aa157eeec46e61a2aca143",
+          "artifactDbGuidOffset": 249322126,
+          "artifactHashRelativeOffset": 80,
+          "textureName": "Tex_LvBu_Hair_D",
+          "unityFormat": 12,
+          "mipCount": 10,
+          "width": 512,
+          "height": 512,
+          "alpha": {
+            "min": 0,
+            "max": 255,
+            "unique": 256,
+            "percentZero": 33.551,
+            "percentFractionalBelowClip": 20.124,
+            "percentAtOrAboveClip": 46.324
+          },
+          "meanAbsoluteAlphaErrorVsSource": 1.092
+        }
+      ]
+    }
+  ]
+}

@@ -187,6 +187,35 @@ def test_import_writes_models_textures_and_the_manifest(project):
     assert importer.report["texturesResizedToUnitySize"] == 1
 
 
+@pytest.mark.parametrize(
+    ("shader", "expected_alpha_source"),
+    [(HERO_SHADER, "None"), ("Standards/S_Standard_Hair", "FromInput")],
+)
+def test_hair_albedo_preserves_authored_coverage(project, shader, expected_alpha_source):
+    tmp_path, unity, export, _ = project
+    material = export["materials"][MAT]
+    material["shader"] = shader
+    material["properties"].append({"name": "_Cutoff", "type": "Range", "value": 0.95})
+    albedo = export["textures"][ALBEDO]
+    albedo["importer"].update(alphaSource="None", anisoLevel=2, mipBias=-0.3)
+    pixels = np.full((SIZE, SIZE, 4), 255, dtype=np.uint8)
+    pixels[0, 0, 3] = 128
+    _write_tga(unity / albedo["path"], pixels)
+
+    heroes, importer = _run(tmp_path, unity, export)
+
+    texture = heroes / "Textures" / "Tex_Test_Body_D.png"
+    settings = _meta(texture)["settings"]
+    assert settings["alphaSource"] == engine_meta.ALPHA_SOURCE[expected_alpha_source]
+    assert (settings["anisoLevel"], settings["mipBias"]) == (2, -0.3)
+    assert not settings.get("alphaIsTransparency", False)
+    with Image.open(texture) as png:
+        assert png.getpixel((0, 0))[3] == 128
+    if shader != HERO_SHADER:
+        assert importer.manifest["materials"][MAT]["properties"]["_AlphaCutoff"] == 0.95
+    assert albedo["importer"]["alphaSource"] == "None"
+
+
 def test_textures_without_an_engine_slot_are_not_imported(project):
     tmp_path, unity, export, _ = project
     (unity / MAT_DIR / "Tex_Test_Body_SSSLUT.tga").write_bytes(b"not even an image")

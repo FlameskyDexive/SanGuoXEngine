@@ -8,7 +8,7 @@
     "generateMipmaps": true,
     "sRGB": true,
     "sRGBSampling": false,
-    "alphaSource": 0,
+    "alphaSource": 1,
     "minFilter": 3,
     "magFilter": 1,
     "wrapMode": 0,

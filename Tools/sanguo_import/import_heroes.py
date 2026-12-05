@@ -116,16 +116,19 @@ class HeroImport:
             self.report["models"] += 1
 
     # ------------------------------------------------------------ textures
-    def referenced_texture_guids(self):
-        """The Unity guids the mapped materials actually read. jws2 materials bind more textures
-        than Default/Standard has slots for (flow-light layers, skin ramps); those are not imported."""
+    def _texture_dependencies(self):
+        """Return the textures read by the mapped materials and the albedos that supply hair coverage."""
         guids = set()
+        hair_albedos = set()
         for material in self.used_materials():
-            properties = material_mapping.map_material(material)["properties"]
+            mapped = material_mapping.map_material(material)
+            properties = mapped["properties"]
             for key in ("_MainTex", "_NormalTex", "_SurfaceTex"):
                 if properties.get(key):
                     guids.add(properties[key])
-        return guids
+            if mapped["shader"] == "StandardAnisotropic" and properties.get("_MainTex"):
+                hair_albedos.add(properties["_MainTex"])
+        return guids, hair_albedos
 
     def used_materials(self):
         """The exported material records of every slot a hero sub-mesh draws with, each once."""
@@ -139,7 +142,7 @@ class HeroImport:
                     yield self.export["materials"][slot["path"]]
 
     def import_textures(self):
-        needed = self.referenced_texture_guids()
+        needed, hair_albedos = self._texture_dependencies()
         self.report["texturesSkippedUnused"] = len(self.export.get("textures", {})) - len(needed)
         for guid, texture in self.export.get("textures", {}).items():
             if guid not in needed:
@@ -151,6 +154,10 @@ class HeroImport:
             destination = self._texture_destination(source.stem + ".png")
             save_png(array, destination)
             importer = texture.get("importer", {})
+            if guid in hair_albedos and importer.get("alphaSource") == "None" and array.shape[2] == 4:
+                # The legacy Unity importer record reports None for these DXT5 hair albedos.
+                # Both hair shaders use the authored alpha channel for strand coverage.
+                importer = {**importer, "alphaSource": "FromInput"}
             max_size = max(int(texture["width"]), int(texture["height"]))
             engine_meta.write_meta(destination, engine_meta.unity_guid(guid), engine_meta.TEXTURE_IMPORTER,
                                    engine_meta.texture_settings(importer, max_size))
