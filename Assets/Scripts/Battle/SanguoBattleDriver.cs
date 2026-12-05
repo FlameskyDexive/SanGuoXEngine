@@ -1418,10 +1418,6 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             float blend = Math.Clamp(deltaTime * 12f, 0f, 1f);
             _battleCamera.Transform.Position = position + (desiredPosition - position) * blend;
             _battleCamera.Transform.LookAt(target, Float3.UnitY);
-            // XEngine's presentation image is vertically inverted relative to the authoring
-            // camera. Preserve the same roll correction used by the authored battle fixture.
-            _battleCamera.Transform.LocalRotation =
-                Quaternion.FromEuler(0f, 0f, 180f) * _battleCamera.Transform.LocalRotation;
             return;
         }
         if (_hasPresentationFrame)

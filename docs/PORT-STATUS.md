@@ -209,3 +209,4 @@ V8 不改变编辑器主验收优先级。PC、手机和安装器仍冻结到 V9
 | P7 启动场景重导入 | 完成启动依赖合并 | 引擎 `c9c007c42`，独立 worktree 完整刷新 1753/1753 个资产，三份场景各导入一次，Editor 测试 84 项通过。稳态帧率仍需按 P7 客观验收。 |
 | P3 头发透明和材质 | 进行中 | 五张 hair diffuse 的 Unity 导入缓存保留 Alpha，XEngine 需要恢复该输入。分支 `sub/sanguo-hair-alpha` 待原生近景、测试和截图验收。之后逐项处理光照、双面排序、透明多遍。 |
 | P4 场景保真 | 进行中 | `sub/sanguo-scene-culling` 和 `sub/sanguo-terrain-atlas` 分别准备了不透明剔除与地形图集候选。真实 GameView 仍需 Unity 固定机位复验。线性 EXR 光照图 UV 选择、实例 ST、方向图和 ShadowMask 单独取证。 |
+| P2 角色固定检查机位 | close/mid 方向验收通过 | D3D12 两档和 Vulkan mid 角色均正向，1280×720、RenderScale=1，关羽 5/5 蒙皮网格。[角色机位记录](evidence/replan/p2-role-fixture-orientation-20261205/README.md)。D3D12 重开场景的命令缓冲复用异常继续归入 P7。 |

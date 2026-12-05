@@ -37,14 +37,12 @@ int meshes = 0;
 foreach (var renderer in firstRole.GetComponentsInChildren<XEngine.Runtime.SkinnedMeshRenderer>(includeInactive: true))
 {
     skinned++;
-    if (renderer.Mesh.Res != null) meshes++;
+    if (renderer.SharedMesh.Res != null) meshes++;
 }
 
-var stats = XEngine.Runtime.Rendering.RenderStats.Last;
 return "fixture=" + (System.Environment.GetEnvironmentVariable("SANGUO_ROLE_FIXTURE") ?? "none")
     + " camera=" + cameraPosition.X + "," + cameraPosition.Y + "," + cameraPosition.Z
     + " fov=" + camera.FieldOfView + " renderScale=" + camera.RenderScale
     + " role=" + firstRole.Name + " rolePos=" + rolePosition.X + "," + rolePosition.Y + "," + rolePosition.Z
     + " distance=" + distance + " skinnedRenderers=" + skinned + " meshesLoaded=" + meshes
-    + " drawCalls=" + stats.DrawCalls + " triangles=" + stats.Triangles
-    + " gpuMs=" + stats.GpuFrameTimeMs + " presentFps=" + stats.PresentFps;
+    + " cameraWorldUp=" + camera.Transform.Up.Y;
