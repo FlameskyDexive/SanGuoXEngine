@@ -102,9 +102,23 @@ def texture_settings(unity_importer, max_size):
             raise ValueError(f"texture importer setting {name}={value!r} has no engine value")
 
     mipmaps = bool(unity_importer.get("mipmaps", True))
-    # Unity stores these values beside filterMode in every TextureImporter. Keep them in source
-    # meta even while the engine-side sampler contract is being completed; dropping them at export
-    # time makes a later runtime fix impossible to validate against the authored data.
+    return {
+        "textureType": TEXTURE_TYPE[texture_type],
+        "maxTextureSize": int(max_size),
+        "generateMipmaps": mipmaps,
+        "sRGB": bool(unity_importer.get("sRGB", True)),
+        "sRGBSampling": False,
+        "alphaSource": ALPHA_SOURCE[alpha_source],
+        "minFilter": MIN_FILTER[(mipmaps, filter_mode)],
+        "magFilter": MAG_FILTER[filter_mode],
+        "wrapMode": WRAP_MODE[wrap_mode],
+        "npotScale": 0,
+        **texture_sampler_settings(unity_importer),
+    }
+
+
+def texture_sampler_settings(unity_importer):
+    """Validate the sampler settings shared by source textures and channel repacks."""
     try:
         aniso_level = int(unity_importer.get("anisoLevel", 1))
     except (TypeError, ValueError) as exc:
@@ -117,25 +131,12 @@ def texture_settings(unity_importer, max_size):
         raise ValueError(f"texture importer setting mipBias={unity_importer.get('mipBias')!r} is invalid") from exc
     if not -16.0 <= mip_bias <= 16.0:
         raise ValueError(f"texture importer setting mipBias={mip_bias!r} is outside the supported diagnostic range")
-    return {
-        "textureType": TEXTURE_TYPE[texture_type],
-        "maxTextureSize": int(max_size),
-        "generateMipmaps": mipmaps,
-        "sRGB": bool(unity_importer.get("sRGB", True)),
-        "sRGBSampling": False,
-        "alphaSource": ALPHA_SOURCE[alpha_source],
-        "minFilter": MIN_FILTER[(mipmaps, filter_mode)],
-        "magFilter": MAG_FILTER[filter_mode],
-        "wrapMode": WRAP_MODE[wrap_mode],
-        "npotScale": 0,
-        "anisoLevel": aniso_level,
-        "mipBias": mip_bias,
-    }
+    return {"anisoLevel": aniso_level, "mipBias": mip_bias}
 
 
-def _data_texture_settings(max_size):
+def _data_texture_settings(max_size, unity_importer):
     """Settings for a texture the import derives itself: linear data, mipmaps, repeat."""
-    return {
+    settings = {
         "textureType": TEXTURE_TYPE["Default"],
         "maxTextureSize": int(max_size),
         "generateMipmaps": True,
@@ -147,16 +148,19 @@ def _data_texture_settings(max_size):
         "wrapMode": WRAP_MODE["Repeat"],
         "npotScale": 0,
     }
+    if unity_importer and any(key in unity_importer for key in ("anisoLevel", "mipBias", "mipMapBias")):
+        settings.update(texture_sampler_settings(unity_importer))
+    return settings
 
 
-def surface_texture_settings(max_size):
+def surface_texture_settings(max_size, unity_importer=None):
     """Settings for a derived `_SurfaceTex` (occlusion / roughness / metallic: plain data)."""
-    return _data_texture_settings(max_size)
+    return _data_texture_settings(max_size, unity_importer)
 
 
-def emission_texture_settings(max_size):
+def emission_texture_settings(max_size, unity_importer=None):
     """Settings for a derived `_EmissionTex`: authored colour, so sRGB."""
-    settings = _data_texture_settings(max_size)
+    settings = _data_texture_settings(max_size, unity_importer)
     settings["sRGB"] = True
     return settings
 

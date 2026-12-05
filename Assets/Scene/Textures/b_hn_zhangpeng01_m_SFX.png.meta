@@ -12,6 +12,8 @@
     "minFilter": 5,
     "magFilter": 1,
     "wrapMode": 0,
-    "npotScale": 0
+    "npotScale": 0,
+    "anisoLevel": 4,
+    "mipBias": -0.3
   }
 }

@@ -1,0 +1,28 @@
+coalesced-refresh.json
+Importing 3 scenes after their startup dependencies.
+[AssetDatabase] Importing 'Scenes/SampleScene.scene' via SceneImporter
+[AssetDatabase] Importing 'Scenes/TaoYuan.scene' via SceneImporter
+[AssetDatabase] Importing 'Scenes/TaoYuanBattle.scene' via SceneImporter
+Import complete: 1753/1753 succeeded.
+{"Success":true,"AssetCount":1873,"CachePath":"D:\\Engine\\XEngine\\Build\\Worktrees\\sanguo-sampler-assets\\Library\\cache","ProjectRoot":"D:\\Engine\\XEngine\\Build\\Worktrees\\sanguo-sampler-assets","Error":null}
+
+editor-import-tests-final.log
+
+Test Run Successful.
+Total tests: 84
+     Passed: 84
+ Total time: 1.1527 Minutes
+
+sanguo-sampler-regression.log
+
+Test Run Successful.
+Total tests: 25
+     Passed: 25
+ Total time: 12.6478 Seconds
+
+project-tests.log
+D:\Engine\XEngine\Build\Worktrees\sanguo-sampler-assets\Assets\Scripts\Tests\SanguoClipBuilderTests.cs(120,9): warning xUnit2013: Do not use Assert.Equal() to check for collection size. Use Assert.Single instead. (https://xunit.net/xunit.analyzers/rules/xUnit2013) [D:\Engine\XEngine\Build\Worktrees\sanguo-sampler-assets\SanGuoXEngine.Tests.csproj]
+Test run for D:\Engine\XEngine\Build\Worktrees\sanguo-sampler-assets\Library\ScriptAssemblies\SanGuoXEngine.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    53, Skipped:     0, Total:    53, Duration: 712 ms - SanGuoXEngine.Tests.dll (net10.0)

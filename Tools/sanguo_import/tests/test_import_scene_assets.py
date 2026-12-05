@@ -115,7 +115,7 @@ def project(tmp_path):
         "textures": {
             ALBEDO: _texture(ALBEDO, "b_zx_shitai04_01_d.tga", _color_importer()),
             NORMAL: _texture(NORMAL, "b_zx_shitai04_01_n.tga", _color_importer(sRGB=False, textureType="NormalMap")),
-            PACKED: _texture(PACKED, "b_zx_shitai04_01_m.tga", _color_importer(sRGB=False)),
+            PACKED: _texture(PACKED, "b_zx_shitai04_01_m.tga", _color_importer(sRGB=False, anisoLevel=4, mipBias=-0.3)),
             STRIP: _texture(STRIP, "Tex_luoyang_xiaobingyuanjing_2_Body_D.png", _color_importer(), SIZE * 5, SIZE * 5),
         },
     }
@@ -189,6 +189,8 @@ def test_import_writes_models_textures_and_the_manifest(project):
     assert material["properties"]["_MainTex"] == manifest["textures"][ALBEDO]["enginePath"]
     assert material["properties"]["_NormalTex"] == manifest["textures"][NORMAL]["enginePath"]
     assert "_SFX" in material["properties"]["_SurfaceTex"]     # the packed map is repacked
+    surface_meta = _meta(scene_root.parent / material["properties"]["_SurfaceTex"])["settings"]
+    assert (surface_meta["anisoLevel"], surface_meta["mipBias"]) == (4, -0.3)
 
 
 def test_sequence_material_becomes_alpha_clipped_first_frame(project):

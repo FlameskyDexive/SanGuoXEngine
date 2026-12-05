@@ -1,0 +1,117 @@
+{
+  "baseline": "c6662df",
+  "groups": [
+    {
+      "area": "Actor",
+      "kind": "source",
+      "anisoLevel": 1,
+      "mipBias": -0.3,
+      "count": 1
+    },
+    {
+      "area": "Heroes",
+      "kind": "emission",
+      "anisoLevel": 1,
+      "mipBias": -0.3,
+      "count": 5
+    },
+    {
+      "area": "Heroes",
+      "kind": "source",
+      "anisoLevel": 1,
+      "mipBias": -0.3,
+      "count": 71
+    },
+    {
+      "area": "Heroes",
+      "kind": "source",
+      "anisoLevel": 2,
+      "mipBias": -0.3,
+      "count": 7
+    },
+    {
+      "area": "Heroes",
+      "kind": "surface",
+      "anisoLevel": 1,
+      "mipBias": -0.3,
+      "count": 26
+    },
+    {
+      "area": "Scene",
+      "kind": "source",
+      "anisoLevel": 1,
+      "mipBias": -0.3,
+      "count": 176
+    },
+    {
+      "area": "Scene",
+      "kind": "source",
+      "anisoLevel": 4,
+      "mipBias": -0.3,
+      "count": 1
+    },
+    {
+      "area": "Scene",
+      "kind": "surface",
+      "anisoLevel": 1,
+      "mipBias": -0.3,
+      "count": 47
+    },
+    {
+      "area": "Scene",
+      "kind": "surface",
+      "anisoLevel": 4,
+      "mipBias": -0.3,
+      "count": 1
+    }
+  ],
+  "assetsChecked": 335,
+  "samples": [
+    {
+      "enginePath": "Assets/Actor/Monster/Monster_YellowArmy/Textures/Tex_Monster_YellowArmy_Body_D.png.meta",
+      "unityPath": "Assets/Actor/GPUMonster/Monster_YellowArmy/BattleMat/Tex_Monster_YellowArmy_Body_D.tga",
+      "unityGuid": "38d0c3090c6b9554382a5f3f4c08cc57",
+      "engineGuid": "9d42083e-1a78-522a-a084-ea32be7ede8a",
+      "kind": "source",
+      "anisoLevel": 1,
+      "mipBias": -0.3,
+      "provenance": "Unity material GUID and equal 1024x1024 RGBA pixels"
+    },
+    {
+      "enginePath": "Assets/Heroes/Textures/Tex_GuanYu_Body_D.png.meta",
+      "unityPath": "Assets/Actor/Hero/Hero_GuanYu/BattleMat/Tex_GuanYu_Body_D.tga",
+      "unityGuid": "9ae9aa5bbf9e3814b99c03d933f2a8ff",
+      "engineGuid": "a7531b1a-6a99-0540-7108-47f280dcd409",
+      "kind": "source",
+      "anisoLevel": 1,
+      "mipBias": -0.3
+    },
+    {
+      "enginePath": "Assets/Heroes/Textures/Tex_GuanYu_Skin_N_NRM.png.meta",
+      "unityPath": "Assets/Actor/Hero/Hero_GuanYu/BattleMat/Tex_GuanYu_Skin_N_NRM.tga",
+      "unityGuid": "dc82da3cafe792946be63511d54e31a0",
+      "engineGuid": "2abc0dc4-61fa-197d-54a2-89f8fa79b040",
+      "kind": "source",
+      "anisoLevel": 2,
+      "mipBias": -0.3
+    },
+    {
+      "enginePath": "Assets/Scene/Textures/GameLevels/Raw/Textures/b_hn_zhangpeng01_m.png.meta",
+      "unityPath": "Assets/GameLevels/Raw/Textures/b_hn_zhangpeng01_m.tga",
+      "unityGuid": "b1ecd2a394025e842af50ca81c91824c",
+      "engineGuid": "885fb49c-7a29-9b75-e2b5-8cb8deb694b9",
+      "kind": "source",
+      "anisoLevel": 4,
+      "mipBias": -0.3
+    },
+    {
+      "enginePath": "Assets/Scene/Textures/b_hn_zhangpeng01_m_SFX.png.meta",
+      "unityPath": "Assets/GameLevels/Raw/Textures/b_hn_zhangpeng01_m.tga",
+      "unityGuid": "b1ecd2a394025e842af50ca81c91824c",
+      "engineGuid": "22deb2d2-3a21-d058-2ca2-9dd1f0852748",
+      "kind": "surface",
+      "anisoLevel": 4,
+      "mipBias": -0.3
+    }
+  ]
+}
