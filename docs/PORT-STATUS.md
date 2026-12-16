@@ -1,11 +1,26 @@
 # SanGuoXEngine 移植进度
 
-- 计划：[`plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v11.md`](plans/2026-11-30-sanguo-taoyuan-editor-first-port-plan-v11.md)（当前执行基线；v10/v9/v8/v7/v6/v5 保留作历史索引）
-- 纪律：一个节点 = 代码 + 测试 + Unity/XEngine 并排截图（`evidence/mN/`）→ commit（`[feat]sanguo port function + …`）→ push
-- 证据目录约定：`evidence/mN/<节点>.md` + 截图，分 `unity/` 与 `xengine/` 两侧
+- **当前权威计划**：[`plans/2026-12-16-sanguo-full-alignment-plan.md`](plans/2026-12-16-sanguo-full-alignment-plan.md)（全量视觉与商业能力对齐计划，Phase 0–6；此前 v11/v10/v9/v5 保留作历史索引）
+- **锁定基准**：Desktop High（等同 jws2 `Beautiful` / `FourBones` / 4 级联阴影 / `PostProcessMain` + `Bloom` + `ACES` + `Lut0..5` + UE `HeightFog` + `GlobalParamSetter`）；主流程聚焦黄昏桃园 + 4 可切英雄 + 吕布基础形态 + 234 真实 GPU 蒙皮黄巾兵；Phase 6 强制 `win-x64` Standalone + AssetBundle。
+- 纪律：引擎层缺口在父仓库 `main` 逐节点补齐并提交推送；子模块内零 Lua、100% C#（协程一律 `XTask`），单节点 = 代码 + 测试 + 真实对照证据 → commit（`[feat]sanguo <module> function + …`）→ push
 - 仓库：私有的 `FlameskyDexive/SanGuoXEngine`，在 XEngine 仓库里登记为子模块 `SanGuoXEngine`
 
-## 里程碑
+## 全量对齐计划进度（2026-12-16 起）
+
+| 阶段 / 节点 | 所在轨 | 状态 | 说明 / 证据 |
+|---|---|---|---|
+| **S0.1** 基线收口与延迟 LOD 绑定 | `SanGuoXEngine` | **完成** | 权威计划入库（`plans/2026-12-16-sanguo-full-alignment-plan.md`）、合入 `ce7c38e` 延迟子级 `LODGroup` 渲染器绑定修复 + C# 54/54 全绿（含 `SanguoSceneBuilderTests` 与 `NoLuaGuardTests`）+ Python 契约测试、`Build/` 加入 `.gitignore`，证据见 `evidence/v2-baseline/s0.1-baseline.md` |
+| **S0.2** 补全 Unity 导出器与真运行时参考基准 | `SanGuoXEngine` | 待开始 | 升级 `export_scene.csx` + 离线 YAML 解析（`GlobalParamSetter` / `MeshPainter` / `RuntimeBillBoardItem` / `SceneDetailManager` / 125 粒子 / 21 蒙皮景物 / 16 SpeedTree） |
+| **E1.1–E1.7** 引擎渲染/着色器/GI/后处理底座 | 引擎 `main` | 待开始 | 全局 Uniform/Keyword、每材质 Cubemap+导入器、分离 Alpha 混合+3D 透明排序修复、MPB+UV3/4+OpaqueTex+D3D12 根签名、Slang 一致性+阴影开关、方向图+ShadowMask+CSM、高度雾+LUT/Bloom/FX+RendererFeature |
+| **S2.1–S2.7** 桃园全场景视觉 1:1 对齐 | `SanGuoXEngine` | 待开始 | 6 套氛围预设、天空 Cubemap、16 层地形图集、LOD0/1/2+SpeedTree、风摆植被+109 公告板、TKWater+瀑布+598 序列帧军阵+21 蒙皮旗帜、125 粒子+93 火焰 |
+| **E3.1–E3.4 / S3.1–S3.3** 蒙皮/GPU 人群/动画/布料 + 五英雄与黄巾军 | 引擎 `main`/`pkg` + `SanGuo` | 待开始 | 泛化蒙皮合批、GPU 骨骼矩阵人群、Animator.Speed 修复、BoneCloth 加固、RayShader 英雄/皮肤/3-Pass 头发/怪物族、全员 50–200+ 黄巾兵同屏 |
+| **E4.1–E4.5 / S4.1–S4.3** VFX/刀光/贴花/相机/导航/物理 + 实战动作闭环 | 引擎 `main`/`pkg` + `SanGuo` | 待开始 | 移除假坐标/4 怪上限、真实 NavMesh+RVO、PsEffect 粒子+武器刀光+预警贴花、顿帧/震屏/闪白/连段 AI |
+| **E5.1–E5.3 / S5.1–S5.3** CJK UI/音频/Timeline + 商业 HUD/Wwise/过场 | 引擎 `main`/`pkg` + `SanGuo` | 待开始 | 根除 CJK `□□□`、SDF 描边、PlayOneShot 重叠+3D 声场、Wwise→OGG 全事件、Boss 出场与无双 Timeline |
+| **E6.1–E6.2 / S6.1–S6.3** 60 FPS 性能收敛、三后端终验与出包 | 引擎 `main` + `SanGuo` | 待开始 | 1280×720 Editor & 1080p Standalone ≥60 FPS、10 分钟零泄漏、D3D12/Vulkan/OpenGL 矩阵、AssetBundle + `win-x64` 独立出包 |
+
+---
+
+## 历史里程碑（M0–M8 / v5–v11 归档记录）
 
 | 里程碑 | 状态 | 节点 / 说明 | 证据 |
 |---|---|---|---|

@@ -185,9 +185,13 @@ public static class SanguoSceneBuilder
         // Hierarchy first: every node in scene order (parents always precede children).
         Dictionary<string, GameObject> nodeByPath = new(StringComparer.Ordinal);
         Dictionary<string, MeshRenderer> rendererByPath = new(StringComparer.Ordinal);
+        List<(LODLevel Level, string RendererPath, string GroupPath)> pendingLodRenderers = new();
         JsonElement nodes = scene.GetProperty("nodes");
         for (int i = 0; i < nodes.GetArrayLength(); i++)
-            CreateNode(nodes[i], nativeScene, nodeByPath, rendererByPath, manifest, builtinMeshes, warnings);
+            CreateNode(nodes[i], nativeScene, nodeByPath, rendererByPath, manifest, builtinMeshes,
+                pendingLodRenderers, warnings);
+
+        ResolvePendingLodRenderers(pendingLodRenderers, rendererByPath, warnings);
 
         // The directional light: engine lights shine along the node's -Z where Unity's shine along
         // +Z, so the node takes Unity's rotation composed with a half turn about X.
@@ -209,9 +213,27 @@ public static class SanguoSceneBuilder
         return nativeScene;
     }
 
+    // Unity exports a parent LODGroup before the child renderer nodes. Resolve references after
+    // the complete hierarchy exists so a valid LOD does not silently become an empty level.
+    public static void ResolvePendingLodRenderers(
+        List<(LODLevel Level, string RendererPath, string GroupPath)> pendingLodRenderers,
+        Dictionary<string, MeshRenderer> rendererByPath,
+        List<string> warnings)
+    {
+        foreach ((LODLevel level, string rendererPath, string groupPath) in pendingLodRenderers)
+        {
+            if (rendererByPath.TryGetValue(rendererPath, out MeshRenderer? renderer))
+                level.Renderers.Add(renderer);
+            else
+                warnings.Add($"LOD renderer '{rendererPath}' was not found for group '{groupPath}'");
+        }
+    }
+
     private static void CreateNode(JsonElement node, Scene scene,
         Dictionary<string, GameObject> nodeByPath, Dictionary<string, MeshRenderer> rendererByPath,
-        JsonElement manifest, Dictionary<string, Guid> builtinMeshes, List<string> warnings)
+        JsonElement manifest, Dictionary<string, Guid> builtinMeshes,
+        List<(LODLevel Level, string RendererPath, string GroupPath)> pendingLodRenderers,
+        List<string> warnings)
     {
         string path = node.GetProperty("path").GetString()!;
         int nameStart = path.LastIndexOf('/') + 1;
@@ -251,6 +273,8 @@ public static class SanguoSceneBuilder
                     string? rendererRef = rendererPath.GetString();
                     if (rendererRef != null && rendererByPath.TryGetValue(rendererRef, out MeshRenderer? renderer))
                         lodLevel.Renderers.Add(renderer);
+                    else if (rendererRef != null)
+                        pendingLodRenderers.Add((lodLevel, rendererRef, path));
                 }
                 group.Levels.Add(lodLevel);
             }
