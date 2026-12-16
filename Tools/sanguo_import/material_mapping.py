@@ -187,6 +187,18 @@ SCENE_SHADER_MAP = {
     "FX/TKWater": "Sanguo/TKWater",
     "Effects/S_WaterFall": "Sanguo/WaterFall2",
     "Effects/S_WaterFall2": "Sanguo/WaterFall2",
+    "Effects/Scenes/S_WaterFall2": "Sanguo/WaterFall2",
+    # Native TaoYuan scene VFX & particle shaders (Node S2.7).
+    "Effects/S_Cj_Fire_01": "Sanguo/CjFire01",
+    "Effects/Scenes/S_Smoke_01": "Sanguo/Smoke01",
+    "Effects/S_Add": "Sanguo/EffectAdd",
+    "Effects/Particles/Additive": "Sanguo/EffectAdd",
+    "Effects/S_Alpha": "Sanguo/EffectAlpha",
+    "Effects/Scenes/S_Alpha": "Sanguo/EffectAlpha",
+    "Effects/Scenes/S_Base_Alpha": "Sanguo/EffectAlpha",
+    "Effects/Particles/Alpha Blended": "Sanguo/EffectAlpha",
+    "Effects/S_Point_01": "Sanguo/Point01",
+    "Effects/S_Distort_add": "Sanguo/DistortAdd",
 }
 
 SCENE_CUSTOM_SHADER_PATHS = {
@@ -197,6 +209,12 @@ SCENE_CUSTOM_SHADER_PATHS = {
     "Sanguo/TKWater": "Shaders/SanguoTKWater.shader",
     "Sanguo/WaterFall2": "Shaders/SanguoWaterFall2.shader",
     "Sanguo/Sequence": "Shaders/SanguoSequence.shader",
+    "Sanguo/CjFire01": "Shaders/SanguoCjFire01.shader",
+    "Sanguo/Smoke01": "Shaders/SanguoSmoke01.shader",
+    "Sanguo/EffectAdd": "Shaders/SanguoEffectAdd.shader",
+    "Sanguo/EffectAlpha": "Shaders/SanguoEffectAlpha.shader",
+    "Sanguo/Point01": "Shaders/SanguoPoint01.shader",
+    "Sanguo/DistortAdd": "Shaders/SanguoDistortAdd.shader",
 }
 
 OPAQUE_SCENE_BACKFACE_SHADERS = frozenset({
@@ -324,6 +342,49 @@ def map_scene_material(material):
             "shader": "Sanguo/WaterFall2",
             "shaderPath": SCENE_CUSTOM_SHADER_PATHS["Sanguo/WaterFall2"],
             "properties": wf_props,
+            "emission": None,
+            "notes": notes,
+            "sequence": None,
+        }
+
+    if engine_shader in ("Sanguo/CjFire01", "Sanguo/Smoke01", "Sanguo/EffectAdd",
+                         "Sanguo/EffectAlpha", "Sanguo/Point01", "Sanguo/DistortAdd"):
+        fx_props = {}
+        main_guid = (_texture_guid(props, "_MainTex") or _texture_guid(props, "_Tex")
+                     or _texture_guid(props, "_Tex1") or _texture_guid(props, "_BaseMap"))
+        if main_guid:
+            fx_props["_MainTex"] = main_guid
+        noise_guid = _texture_guid(props, "_NoiseTex") or _texture_guid(props, "_Tex_Noise")
+        if noise_guid and engine_shader in ("Sanguo/CjFire01", "Sanguo/Smoke01"):
+            fx_props["_NoiseTex"] = noise_guid
+        mask_guid = _texture_guid(props, "_MaskTex") or _texture_guid(props, "_Mask")
+        if mask_guid and engine_shader != "Sanguo/Point01":
+            fx_props["_MaskTex"] = mask_guid
+        tint = props.get("_TintColor") or props.get("_Color") or props.get("_Color1")
+        if tint is not None:
+            lin = texture_math.srgb_to_linear(tint[:3])
+            fx_props["_TintColor"] = [float(lin[0]), float(lin[1]), float(lin[2]), float(tint[3])]
+        if engine_shader in ("Sanguo/CjFire01", "Sanguo/EffectAdd", "Sanguo/EffectAlpha", "Sanguo/Point01"):
+            for k in ("_Intensity", "_Bright", "_Alpha"):
+                if k in props:
+                    fx_props["_Intensity"] = float(props[k])
+                    break
+        if engine_shader in ("Sanguo/CjFire01", "Sanguo/Smoke01"):
+            if "_Speed" in props:
+                fx_props["_Speed"] = float(props["_Speed"])
+            if "_Distort" in props or "_Noise_Intensity" in props:
+                fx_props["_Distort"] = float(props.get("_Distort", props.get("_Noise_Intensity", 0.06)))
+        if engine_shader in ("Sanguo/EffectAdd", "Sanguo/EffectAlpha", "Sanguo/DistortAdd"):
+            if "_U_Speed" in props or "_U1" in props:
+                fx_props["_U_Speed"] = float(props.get("_U_Speed", props.get("_U1", 0.0)))
+            if "_V_Speed" in props or "_V1" in props:
+                fx_props["_V_Speed"] = float(props.get("_V_Speed", props.get("_V1", 0.0)))
+        if engine_shader == "Sanguo/DistortAdd" and ("_DistortStrength" in props or "_Noise_Intensity" in props):
+            fx_props["_DistortStrength"] = float(props.get("_DistortStrength", props.get("_Noise_Intensity", 0.025)))
+        return {
+            "shader": engine_shader,
+            "shaderPath": SCENE_CUSTOM_SHADER_PATHS[engine_shader],
+            "properties": fx_props,
             "emission": None,
             "notes": notes,
             "sequence": None,

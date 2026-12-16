@@ -10,6 +10,8 @@ using XEngine.Echo;
 using XEngine.Editor;
 using XEngine.Editor.Projects;
 using XEngine.Runtime;
+using XEngine.Runtime.ParticleSystem;
+using XEngine.Runtime.ParticleSystem.Modules;
 using XEngine.Runtime.Rendering;
 using XEngine.Runtime.Resources;
 using XEngine.Vector;
@@ -261,6 +263,12 @@ public static class SanguoSceneBuilder
                 nativeScene.Add(detailGo);
                 SanguoSceneDetailManager detailMgr = detailGo.AddComponent<SanguoSceneDetailManager>();
                 detailMgr.ConfigureFrom(bundle.SceneDetail);
+            }
+            string extrasFullPath = Path.Combine(rootPath, "Export/scene/scene-v2-extras.json");
+            if (File.Exists(extrasFullPath))
+            {
+                using JsonDocument extrasDoc = JsonDocument.Parse(File.ReadAllText(extrasFullPath));
+                AttachSceneParticles(extrasDoc.RootElement, nodeByPath, manifest);
             }
         }
 
@@ -540,6 +548,140 @@ public static class SanguoSceneBuilder
             if (template != null)
                 item.ConfigureFrom(template);
         }
+    }
+
+    /// <summary>
+    /// Attaches real <see cref="ParticleSystemComponent"/>s to all 125 TaoYuan scene particle nodes
+    /// from the offline S0.2 extras document (Node S2.7).
+    /// </summary>
+    public static int AttachSceneParticles(JsonElement extrasRoot, Dictionary<string, GameObject> nodeByPath,
+        JsonElement manifest)
+    {
+        if (!extrasRoot.TryGetProperty("particles", out JsonElement pRoot)
+            || !pRoot.TryGetProperty("particles", out JsonElement pList))
+            return 0;
+
+        JsonElement manifestMaterials = manifest.TryGetProperty("materials", out JsonElement mats)
+            ? mats : default;
+        int attached = 0;
+
+        for (int i = 0; i < pList.GetArrayLength(); i++)
+        {
+            JsonElement item = pList[i];
+            string? path = item.GetProperty("path").GetString();
+            if (string.IsNullOrEmpty(path) || !nodeByPath.TryGetValue(path, out GameObject? go))
+                continue;
+            if (!item.TryGetProperty("module", out JsonElement mod) || mod.ValueKind != JsonValueKind.Object)
+                continue;
+
+            ParticleSystemComponent ps = go.GetComponent<ParticleSystemComponent>()
+                ?? go.AddComponent<ParticleSystemComponent>();
+            ps.Duration = mod.TryGetProperty("duration", out JsonElement dur) ? dur.GetSingle() : 5f;
+            ps.Looping = !mod.TryGetProperty("looping", out JsonElement lp) || lp.GetBoolean();
+            ps.Prewarm = mod.TryGetProperty("prewarm", out JsonElement pw) && pw.GetBoolean();
+            ps.PlayOnEnable = !mod.TryGetProperty("playOnAwake", out JsonElement pa) || pa.GetBoolean();
+            ps.MaxParticles = Math.Clamp(
+                mod.TryGetProperty("maxParticles", out JsonElement mp) ? mp.GetInt32() : 100, 1, 1000);
+            ps.SimulationSpace = mod.TryGetProperty("simulationSpace", out JsonElement ss) && ss.GetInt32() == 1
+                ? SimulationSpace.World : SimulationSpace.Local;
+
+            ps.Initial.Enabled = true;
+            ps.Initial.StartLifetime = ReadMinMaxCurve(mod, "startLifetime", 1f);
+            ps.Initial.StartSpeed = ReadMinMaxCurve(mod, "startSpeed", 0f);
+            ps.Initial.StartSize = ReadMinMaxCurve(mod, "startSize", 1f);
+            ps.Initial.StartRotation = ReadMinMaxCurve(mod, "startRotation", 0f);
+            if (mod.TryGetProperty("startColorMax", out JsonElement cMax) && cMax.GetArrayLength() >= 4)
+            {
+                Color maxCol = new(cMax[0].GetSingle(), cMax[1].GetSingle(), cMax[2].GetSingle(), cMax[3].GetSingle());
+                ps.Initial.StartColor = new MinMaxGradient(maxCol);
+            }
+
+            ps.Emission.Enabled = !mod.TryGetProperty("emissionEnabled", out JsonElement ee) || ee.GetBoolean();
+            ps.Emission.RateOverTime = ReadMinMaxCurve(mod, "rateOverTime", 5f);
+            ps.Emission.ShapeEnabled = mod.TryGetProperty("shapeEnabled", out JsonElement se) && se.GetBoolean();
+            int shapeType = mod.TryGetProperty("shapeType", out JsonElement st) ? st.GetInt32() : 4;
+            ps.Emission.Shape = shapeType switch
+            {
+                0 or 1 or 2 => EmissionShape.Sphere,
+                5 => EmissionShape.Box,
+                10 => EmissionShape.Circle,
+                _ => EmissionShape.Cone,
+            };
+            ps.Emission.Radius = mod.TryGetProperty("shapeRadius", out JsonElement sr) ? sr.GetSingle() : 1f;
+            ps.Emission.ConeAngle = mod.TryGetProperty("shapeAngle", out JsonElement sa) ? sa.GetSingle() : 25f;
+            if (mod.TryGetProperty("shapeScale", out JsonElement sc) && sc.GetArrayLength() >= 3)
+                ps.Emission.ShapeScale = new Float3(sc[0].GetSingle(), sc[1].GetSingle(), sc[2].GetSingle());
+
+            if (mod.TryGetProperty("bursts", out JsonElement bursts) && bursts.ValueKind == JsonValueKind.Array)
+            {
+                ps.Emission.Bursts.Clear();
+                for (int b = 0; b < bursts.GetArrayLength(); b++)
+                {
+                    JsonElement burst = bursts[b];
+                    float time = burst.TryGetProperty("time", out JsonElement bt) ? bt.GetSingle() : 0f;
+                    int minC = 1, maxC = 1;
+                    if (burst.TryGetProperty("count", out JsonElement bc) && bc.GetArrayLength() >= 2)
+                    {
+                        minC = Math.Max(0, (int)MathF.Round(bc[0].GetSingle()));
+                        maxC = Math.Max(minC, (int)MathF.Round(bc[1].GetSingle()));
+                    }
+                    int cycles = burst.TryGetProperty("cycles", out JsonElement cyc) ? Math.Max(1, cyc.GetInt32()) : 1;
+                    float interval = burst.TryGetProperty("interval", out JsonElement iv) ? iv.GetSingle() : 0.01f;
+                    ps.Emission.Bursts.Add(new ParticleBurst
+                    {
+                        Time = time,
+                        MinCount = minC,
+                        MaxCount = maxC,
+                        CycleCount = cycles,
+                        RepeatInterval = interval,
+                    });
+                }
+            }
+
+            if (mod.TryGetProperty("textureSheetEnabled", out JsonElement uvEn) && uvEn.GetBoolean())
+            {
+                ps.UV.Enabled = true;
+                ps.UV.TilesX = Math.Max(1, mod.TryGetProperty("tilesX", out JsonElement tx) ? tx.GetInt32() : 1);
+                ps.UV.TilesY = Math.Max(1, mod.TryGetProperty("tilesY", out JsonElement ty) ? ty.GetInt32() : 1);
+            }
+
+            if (mod.TryGetProperty("renderer", out JsonElement ren) && ren.ValueKind == JsonValueKind.Object)
+            {
+                int rm = ren.TryGetProperty("renderMode", out JsonElement rme) ? rme.GetInt32() : 0;
+                ps.RenderMode = rm == 1 ? ParticleRenderMode.StretchedBillboard : ParticleRenderMode.Billboard;
+                ps.LengthScale = ren.TryGetProperty("lengthScale", out JsonElement ls) ? ls.GetSingle() : 2f;
+                ps.VelocityScale = ren.TryGetProperty("velocityScale", out JsonElement vs) ? vs.GetSingle() : 0f;
+            }
+
+            // Bind the first mapped material from manifest if available.
+            if (manifestMaterials.ValueKind == JsonValueKind.Object
+                && item.TryGetProperty("materials", out JsonElement itemMats)
+                && itemMats.GetArrayLength() > 0)
+            {
+                string? matPath = itemMats[0].GetString();
+                if (!string.IsNullOrEmpty(matPath)
+                    && manifestMaterials.TryGetProperty(matPath, out JsonElement matEntry)
+                    && matEntry.TryGetProperty("guid", out JsonElement matGuidEl)
+                    && Guid.TryParse(matGuidEl.GetString(), out Guid matGuid))
+                {
+                    ps.Material = new AssetRef<Material>(matGuid);
+                }
+            }
+
+            attached++;
+        }
+        return attached;
+    }
+
+    private static MinMaxCurve ReadMinMaxCurve(JsonElement obj, string propName, float fallback)
+    {
+        if (!obj.TryGetProperty(propName, out JsonElement el) || el.ValueKind != JsonValueKind.Array || el.GetArrayLength() < 2)
+            return new MinMaxCurve(fallback);
+        float minV = el[0].GetSingle();
+        float maxV = el[1].GetSingle();
+        return MathF.Abs(maxV - minV) < 1e-5f
+            ? new MinMaxCurve(maxV)
+            : new MinMaxCurve { Mode = MinMaxCurveMode.Random, MinValue = minV, MaxValue = maxV };
     }
 
     private static AssetRef<Texture2D>[] ResolveLutAssetRefs()

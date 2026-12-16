@@ -261,8 +261,16 @@ def test_scene_material_mapping_degrades_with_notes():
     assert mapped["properties"]["_IndexTex"] == "i" * 32
     assert mapped["properties"]["_BlendTex"] == "b" * 32
 
+    fx_fire = material_mapping.map_scene_material({
+        "name": "fx_fire", "shader": "Effects/S_Cj_Fire_01",
+        "keywords": [], "properties": {
+            "_MainTex": {"type": "TexEnv", "texture": "f" * 32, "scale": [1, 1], "offset": [0, 0]},
+        }})
+    assert fx_fire["shader"] == "Sanguo/CjFire01"
+    assert fx_fire["shaderPath"] == "Shaders/SanguoCjFire01.shader"
+
     with pytest.raises(ValueError, match="no mapping"):
-        material_mapping.map_scene_material({"name": "fx", "shader": "Effects/S_Cj_Fire_01",
+        material_mapping.map_scene_material({"name": "unknown", "shader": "Effects/Unknown_Unmapped",
                                              "keywords": [], "properties": {}})
 
 
