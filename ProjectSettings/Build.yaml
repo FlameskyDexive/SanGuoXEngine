@@ -1,13 +1,13 @@
 Scenes:
   $id: 2
   $values:
-    - Path: "Scenes/SampleScene.scene"
-      SceneGuid: "5f587eab-675b-420b-86b0-e59f1f3dd181"
+    - Path: "Scenes/TaoYuanBattle.scene"
+      SceneGuid: "85a273a9-22d3-86eb-64ba-a599ad07e003"
       Enabled: true
       $id: 3
 Config: 1
 OutputDirectory: "Builds"
-PackagingMode: 1
+PackagingMode: 2
 AssetMode: 1
 MaxPakSizeMB: 2048
 ActiveProfileGuid: "1936e5eb-1d39-46c9-92ec-9eebe8ee267c"
@@ -18,8 +18,8 @@ PlatformProfiles:
     - Platform: 0
       SelfContained: false
       PublishTrimmed: false
-      WindowWidth: 1280
-      WindowHeight: 720
+      WindowWidth: 1920
+      WindowHeight: 1080
       MacOSArch: 0
       ScriptingDefineSymbols:
         $id: 6

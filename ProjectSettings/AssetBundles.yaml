@@ -2,13 +2,188 @@ Packages:
   $id: 2
   $values:
     - PackageName: "default"
-      PackageDescription: ""
+      PackageDescription: "SanGuoXEngine TaoYuan commercial battle package"
       EnableAddressable: true
       LocationToLower: false
-      IgnoreExtensions: ""
+      IgnoreExtensions: "cs,meta,md,py,txt,bytes,json"
       Groups:
         $id: 4
-        $values: []
+        $values:
+          - GroupName: "Scenes"
+            GroupDescription: "Playable TaoYuan battle and environment scenes"
+            Enabled: true
+            PackRule: 1
+            Tags:
+              $id: 6
+              $values:
+                - "core"
+                - "scene"
+            Collectors:
+              $id: 7
+              $values:
+                - CollectPath: "Scenes/TaoYuanBattle.scene"
+                  AssetTypeFilter: ""
+                  PackRule: -1
+                  AddressRule: 0
+                  FilterRule: 0
+                  Tags:
+                    $id: 9
+                    $values:
+                      - "battle"
+                  UserData: "Primary playable TaoYuan battle scene"
+                  $id: 8
+                - CollectPath: "Scenes/TaoYuan.scene"
+                  AssetTypeFilter: ""
+                  PackRule: -1
+                  AddressRule: 0
+                  FilterRule: 0
+                  Tags:
+                    $id: 11
+                    $values:
+                      - "environment"
+                  UserData: "TaoYuan environment showcase scene"
+                  $id: 10
+            $id: 5
+          - GroupName: "Shaders"
+            GroupDescription: "All custom Sanguo environment, character, and combat VFX shaders"
+            Enabled: true
+            PackRule: 0
+            Tags:
+              $id: 13
+              $values:
+                - "core"
+                - "shader"
+            Collectors:
+              $id: 14
+              $values:
+                - CollectPath: "Shaders"
+                  AssetTypeFilter: ""
+                  PackRule: -1
+                  AddressRule: 4
+                  FilterRule: 0
+                  Tags:
+                    $id: 16
+                    $values:
+                      - "shader"
+                  UserData: "Dual GLSL+SLANG commercial shaders"
+                  $id: 15
+            $id: 12
+          - GroupName: "Data"
+            GroupDescription: "Authored terrain heightfield grid, wave configs, hero stats, and LUTs"
+            Enabled: true
+            PackRule: 0
+            Tags:
+              $id: 18
+              $values:
+                - "core"
+                - "data"
+            Collectors:
+              $id: 19
+              $values:
+                - CollectPath: "Data"
+                  AssetTypeFilter: ""
+                  PackRule: -1
+                  AddressRule: 4
+                  FilterRule: 0
+                  Tags:
+                    $id: 21
+                    $values:
+                      - "data"
+                  UserData: "TaoYuanTerrainGrid.bytes + battle JSON configs"
+                  $id: 20
+            $id: 17
+          - GroupName: "HeroesAndActors"
+            GroupDescription: "4 playable heroes, LvBu Boss, and Yellow Turban crowd assets"
+            Enabled: true
+            PackRule: 2
+            Tags:
+              $id: 23
+              $values:
+                - "character"
+            Collectors:
+              $id: 24
+              $values:
+                - CollectPath: "Heroes"
+                  AssetTypeFilter: ""
+                  PackRule: -1
+                  AddressRule: 4
+                  FilterRule: 0
+                  Tags:
+                    $id: 26
+                    $values:
+                      - "hero"
+                  UserData: "GuanYu, ZhaoYun, LiuBei, ZhangFei, LvBu"
+                  $id: 25
+                - CollectPath: "Actor"
+                  AssetTypeFilter: ""
+                  PackRule: -1
+                  AddressRule: 4
+                  FilterRule: 0
+                  Tags:
+                    $id: 28
+                    $values:
+                      - "actor"
+                  UserData: "Character models, textures, and combat props"
+                  $id: 27
+            $id: 22
+          - GroupName: "Environment"
+            GroupDescription: "TaoYuan terrain, buildings, foliage, water, skyboxes, and scene props"
+            Enabled: true
+            PackRule: 2
+            Tags:
+              $id: 30
+              $values:
+                - "environment"
+            Collectors:
+              $id: 31
+              $values:
+                - CollectPath: "Environment"
+                  AssetTypeFilter: ""
+                  PackRule: -1
+                  AddressRule: 4
+                  FilterRule: 0
+                  Tags:
+                    $id: 33
+                    $values:
+                      - "taoyuan"
+                  UserData: "Environment meshes, textures, and materials"
+                  $id: 32
+                - CollectPath: "Scene"
+                  AssetTypeFilter: ""
+                  PackRule: -1
+                  AddressRule: 4
+                  FilterRule: 0
+                  Tags:
+                    $id: 35
+                    $values:
+                      - "taoyuan"
+                  UserData: "TaoYuan scene prefabs, lightmaps, and particles"
+                  $id: 34
+            $id: 29
+          - GroupName: "Settings"
+            GroupDescription: "Render pipeline, renderer features, and post-processing volume profiles"
+            Enabled: true
+            PackRule: 0
+            Tags:
+              $id: 37
+              $values:
+                - "core"
+                - "settings"
+            Collectors:
+              $id: 38
+              $values:
+                - CollectPath: "Settings"
+                  AssetTypeFilter: ""
+                  PackRule: -1
+                  AddressRule: 4
+                  FilterRule: 0
+                  Tags:
+                    $id: 40
+                    $values:
+                      - "settings"
+                  UserData: "URP pipeline & SanguoBattleVolumeProfile"
+                  $id: 39
+            $id: 36
       $id: 3
 ShowPackagesView: false
 ShowRuleAlias: true

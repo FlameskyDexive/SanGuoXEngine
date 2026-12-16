@@ -8,8 +8,8 @@
     "Platform": 0L,
     "SelfContained": false,
     "PublishTrimmed": false,
-    "WindowWidth": 1280,
-    "WindowHeight": 720,
+    "WindowWidth": 1920,
+    "WindowHeight": 1080,
     "MacOSArch": 0L,
     "ScriptingDefineSymbols": {
       "$id": 3,
@@ -24,8 +24,8 @@
     "$values": [
       {
         "$id": 5,
-        "Path": "Scenes/SampleScene.scene",
-        "SceneGuid": "5f587eab-675b-420b-86b0-e59f1f3dd181",
+        "Path": "Scenes/TaoYuanBattle.scene",
+        "SceneGuid": "85a273a9-22d3-86eb-64ba-a599ad07e003",
         "Enabled": true
       }
     ]
@@ -34,8 +34,8 @@
   "OutputDirectory": "Builds",
   "OverrideConfiguration": false,
   "Configuration": 1L,
-  "OverridePackaging": false,
-  "PackagingMode": 1L,
+  "OverridePackaging": true,
+  "PackagingMode": 2L,
   "AssetMode": 1L,
   "MaxPakSizeMB": 2048,
   "SettingOverrides": {
