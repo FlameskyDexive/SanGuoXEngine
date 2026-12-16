@@ -180,14 +180,27 @@ try {
         if (particleRenderer != null) {
             hasRenderer = true;
             doc.Append(",\"particle\":true");
+            doc.Append(",\"particleRenderMode\":").Append(__S(particleRenderer.renderMode.ToString()));
+            if (particleRenderer.mesh != null) doc.Append(",\"particleMesh\":").Append(AssetRef(particleRenderer.mesh));
+            UnityEngine.ParticleSystem ps = t.GetComponent<UnityEngine.ParticleSystem>();
+            if (ps != null) {
+                UnityEngine.ParticleSystem.MainModule pm = ps.main;
+                doc.Append(",\"particleMain\":{\"duration\":").Append(__F(pm.duration))
+                    .Append(",\"loop\":").Append(__B(pm.loop))
+                    .Append(",\"prewarm\":").Append(__B(pm.prewarm))
+                    .Append(",\"simulationSpeed\":").Append(__F(pm.simulationSpeed))
+                    .Append(",\"maxParticles\":").Append(pm.maxParticles).Append('}');
+            }
             doc.Append(",\"materials\":[");
             UnityEngine.Material[] materials = particleRenderer.sharedMaterials;
             for (int m = 0; m < materials.Length; m++) {
                 if (m > 0) doc.Append(',');
                 UnityEngine.Material material = materials[m];
                 if (material == null) { doc.Append("null"); continue; }
+                UnityEngine.Shader psShader = material.shader;
                 doc.Append("{\"path\":").Append(__S(UnityEditor.AssetDatabase.GetAssetPath(material)))
-                    .Append(",\"name\":").Append(__S(material.name)).Append('}');
+                    .Append(",\"name\":").Append(__S(material.name))
+                    .Append(",\"shader\":").Append(psShader != null ? __S(psShader.name) : "null").Append('}');
             }
             doc.Append(']');
         }
@@ -195,6 +208,21 @@ try {
         if (skinned != null) {
             hasRenderer = true;
             doc.Append(",\"skinned\":true");
+            if (skinned.sharedMesh != null) doc.Append(",\"skinnedMesh\":").Append(AssetRef(skinned.sharedMesh));
+            doc.Append(",\"castShadows\":").Append(__S(skinned.shadowCastingMode.ToString()));
+            doc.Append(",\"receiveShadows\":").Append(__B(skinned.receiveShadows));
+            doc.Append(",\"materials\":[");
+            UnityEngine.Material[] smats = skinned.sharedMaterials;
+            for (int m = 0; m < smats.Length; m++) {
+                if (m > 0) doc.Append(',');
+                UnityEngine.Material material = smats[m];
+                if (material == null) { doc.Append("null"); continue; }
+                UnityEngine.Shader smShader = material.shader;
+                doc.Append("{\"path\":").Append(__S(UnityEditor.AssetDatabase.GetAssetPath(material)))
+                    .Append(",\"name\":").Append(__S(material.name))
+                    .Append(",\"shader\":").Append(smShader != null ? __S(smShader.name) : "null").Append('}');
+            }
+            doc.Append(']');
         }
         UnityEngine.LODGroup group = t.GetComponent<UnityEngine.LODGroup>();
         if (group != null) {
