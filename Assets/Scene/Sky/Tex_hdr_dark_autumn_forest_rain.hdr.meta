@@ -1,0 +1,21 @@
+{
+  "guid": "d763ab7d-a074-3576-d11f-87be3eb236dd",
+  "importer": "TextureImporter",
+  "importerVersion": 9,
+  "settings": {
+    "textureType": 0,
+    "textureShape": 1,
+    "cubemapFaceSize": 256,
+    "cubemapMapping": 0,
+    "cubemapConvolution": 1,
+    "maxTextureSize": 2048,
+    "generateMipmaps": true,
+    "sRGB": false,
+    "sRGBSampling": false,
+    "alphaSource": 0,
+    "minFilter": 1,
+    "magFilter": 1,
+    "wrapMode": 1,
+    "npotScale": 0
+  }
+}

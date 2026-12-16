@@ -288,6 +288,10 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
             light.Transform.LocalRotation = SanguoScenePresetBundle.UnityLightEulerToEngineRotation(euler);
         }
 
+        // Publish direction toward sun (opposite of light travel direction) for HeightFog inscattering & sky shaders.
+        Float3 towardSun = Float3.Normalize(light.Transform.Forward);
+        Shader.SetGlobalVector("_SunDirection", new Float4(towardSun.X, towardSun.Y, towardSun.Z, 0f));
+
         // Locked Desktop High shadow configuration (4 cascades, custom jws2 splits, smooth cascade & distance fade).
         light.Cascades = DirectionalLight.CascadeCount.Four;
         light.SplitMode = DirectionalLight.CascadeSplitMode.Custom;
