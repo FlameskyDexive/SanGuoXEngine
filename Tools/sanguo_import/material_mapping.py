@@ -174,8 +174,8 @@ SCENE_SHADER_MAP = {
     "Standards/S_Standard_Scene_Lod1": "Sanguo/Scene",
     "Standards/S_Standard_Scene_Lod2": "Sanguo/Scene",
     "Standards/S_Standard_Scene_Monster": "Sanguo/Scene",
-    # A flipbook of distant soldiers (598 instances): the port shows the first frame, static.
-    "Standards/S_Standard_Sequence": "Standard",
+    # Animated flipbook of distant soldiers (598 instances, Node S2.6).
+    "Standards/S_Standard_Sequence": "Sanguo/Sequence",
     "Standards/S_Standard_Scene_Grass": "Sanguo/ScenePlant",
     "Standards/S_Standard_Scene_Plant": "Sanguo/ScenePlant",
     "Standards/S_Standard_Scene_PBR_Plant": "Sanguo/ScenePlant",
@@ -183,8 +183,10 @@ SCENE_SHADER_MAP = {
     "Standards/S_Standard_TerrainAtla": "Sanguo/TerrainAtlas",
     # Native 8-angle cylindrical billboard shader (Node S2.5).
     "Unlit/BillBoard": "Sanguo/BillBoard",
-    # The water plane loses its refraction / foam / flow; one static wave texture stands in.
-    "FX/TKWater": "Standard",
+    # Native refraction/foam/Fresnel river water & 2-layer waterfall shaders (Node S2.6).
+    "FX/TKWater": "Sanguo/TKWater",
+    "Effects/S_WaterFall": "Sanguo/WaterFall2",
+    "Effects/S_WaterFall2": "Sanguo/WaterFall2",
 }
 
 SCENE_CUSTOM_SHADER_PATHS = {
@@ -192,6 +194,9 @@ SCENE_CUSTOM_SHADER_PATHS = {
     "Sanguo/Scene": "Shaders/SanguoScene.shader",
     "Sanguo/ScenePlant": "Shaders/SanguoScenePlant.shader",
     "Sanguo/BillBoard": "Shaders/SanguoBillBoard.shader",
+    "Sanguo/TKWater": "Shaders/SanguoTKWater.shader",
+    "Sanguo/WaterFall2": "Shaders/SanguoWaterFall2.shader",
+    "Sanguo/Sequence": "Shaders/SanguoSequence.shader",
 }
 
 OPAQUE_SCENE_BACKFACE_SHADERS = frozenset({
@@ -254,15 +259,77 @@ def map_scene_material(material):
             "sequence": None,
         }
 
+    if engine_shader == "Sanguo/Sequence":
+        seq_props = {}
+        main = _texture_guid(props, "_MainTex")
+        if main:
+            seq_props["_MainTex"] = main
+        seq_props["_Width"] = float(props.get("_Width", 4.0))
+        seq_props["_Height"] = float(props.get("_Height", 4.0))
+        seq_props["_StartIndex"] = float(props.get("_StartIndex", 0.0))
+        seq_props["_EndIndex"] = float(props.get("_EndIndex", 15.0))
+        seq_props["_Speed"] = float(props.get("_Speed", 12.0))
+        seq_props["_Offset"] = float(props.get("_Offset", 0.0))
+        return {
+            "shader": "Sanguo/Sequence",
+            "shaderPath": SCENE_CUSTOM_SHADER_PATHS["Sanguo/Sequence"],
+            "properties": seq_props,
+            "emission": None,
+            "notes": notes,
+            "sequence": None,
+        }
+
+    if engine_shader == "Sanguo/TKWater":
+        w_props = {}
+        for tex_key in ("_BumpMap", "_FoamTex", "_WaveTex", "_DepthTex"):
+            tex_guid = _texture_guid(props, tex_key)
+            if tex_guid:
+                w_props[tex_key] = tex_guid
+        for col_key in ("_Color", "_LOD0Color", "_FoamColor", "_Specular"):
+            c = props.get(col_key)
+            if c is not None:
+                lin = texture_math.srgb_to_linear(c[:3])
+                w_props[col_key] = [float(lin[0]), float(lin[1]), float(lin[2]), float(c[3])]
+        for f_key in ("_Gloss", "_WaveRefraction", "_WavesTiling", "_LargeWavesSpeed", "_MediumWavesSpeed",
+                      "_BumpScale2", "_CubeBlur", "_ReflectionIntensity", "_ReflectionPow",
+                      "_DepthValue", "_DepthValueFade", "_InterSectionFoamDepth", "_InterSectionWaveSpeed"):
+            if f_key in props:
+                w_props[f_key] = float(props[f_key])
+        return {
+            "shader": "Sanguo/TKWater",
+            "shaderPath": SCENE_CUSTOM_SHADER_PATHS["Sanguo/TKWater"],
+            "properties": w_props,
+            "emission": None,
+            "notes": notes,
+            "sequence": None,
+        }
+
+    if engine_shader == "Sanguo/WaterFall2":
+        wf_props = {}
+        for tex_key, dst_key in (("_Tex1", "_Tex1"), ("_Tex", "_Tex1"), ("_Tex2", "_Tex2"),
+                                 ("_Tex_Noise", "_Tex_Noise"), ("_Mask", "_Mask")):
+            tex_guid = _texture_guid(props, tex_key)
+            if tex_guid and dst_key not in wf_props:
+                wf_props[dst_key] = tex_guid
+        for col_key in ("_Color1", "_Color2"):
+            c = props.get(col_key)
+            if c is not None:
+                lin = texture_math.srgb_to_linear(c[:3])
+                wf_props[col_key] = [float(lin[0]), float(lin[1]), float(lin[2]), float(c[3])]
+        for f_key in ("_U1", "_V1", "_Alpha1", "_U2", "_V2", "_Alpha2",
+                      "_U_Noise", "_V_Noise", "_Noise_Intensity", "_Culled"):
+            if f_key in props:
+                wf_props[f_key] = float(props[f_key])
+        return {
+            "shader": "Sanguo/WaterFall2",
+            "shaderPath": SCENE_CUSTOM_SHADER_PATHS["Sanguo/WaterFall2"],
+            "properties": wf_props,
+            "emission": None,
+            "notes": notes,
+            "sequence": None,
+        }
+
     sequence = None
-    if shader_name == "Standards/S_Standard_Sequence":
-        # Frame 0 of the W×H flipbook: Unity's UV origin is the bottom-left cell. The port shows
-        # that one frame statically, alpha-clipped, instead of the blended animation.
-        width = int(float(props.get("_Width", 1.0)))
-        height = int(float(props.get("_Height", 1.0)))
-        sequence = {"columns": width, "rows": height, "frame": 0}
-        notes.append(f"flipbook ({width}x{height}, {int(float(props.get('_EndIndex', 0.0)))} frames) "
-                     "replaced by its first frame, alpha-clipped and static")
 
     properties = {}
     cutoff_name = "_CutOff" if shader_name == "Unlit/BillBoard" else "_Cutoff"

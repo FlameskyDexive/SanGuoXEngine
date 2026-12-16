@@ -63,6 +63,7 @@ def _is_legacy_fbx(path):
 _DIRECT_TEXTURE_KEYS = (
     "_MainTex", "_NormalTex", "_BumpMap", "_IndexTex", "_BlendTex",
     "_MaskTex", "_NoiseTex", "_WaveTex", "_NormalTex2", "_FoamTex", "_FlowMap",
+    "_DepthTex", "_Tex1", "_Tex2", "_Tex_Noise", "_Mask",
 )
 
 

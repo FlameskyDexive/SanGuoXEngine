@@ -1,0 +1,10 @@
+{
+  "guid": "85a81f65-0d87-7e4e-c786-09d6787de522",
+  "importer": "ModelImporter",
+  "importerVersion": 1,
+  "settings": {
+    "globalScale": 1.0,
+    "importNormals": true,
+    "importTangents": true
+  }
+}

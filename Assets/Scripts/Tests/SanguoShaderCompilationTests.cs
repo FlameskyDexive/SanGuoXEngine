@@ -60,6 +60,9 @@ public sealed class SanguoShaderCompilationTests
     [InlineData("Shaders/SanguoScene.shader", "Sanguo/Scene")]
     [InlineData("Shaders/SanguoScenePlant.shader", "Sanguo/ScenePlant")]
     [InlineData("Shaders/SanguoBillBoard.shader", "Sanguo/BillBoard")]
+    [InlineData("Shaders/SanguoTKWater.shader", "Sanguo/TKWater")]
+    [InlineData("Shaders/SanguoWaterFall2.shader", "Sanguo/WaterFall2")]
+    [InlineData("Shaders/SanguoSequence.shader", "Sanguo/Sequence")]
     public void Sanguo_Shader_Parses_And_Compiles_To_D3D12_And_Vulkan(string relPath, string expectedName)
     {
         string fullPath = Path.Combine(FindAssetsDir(), relPath);

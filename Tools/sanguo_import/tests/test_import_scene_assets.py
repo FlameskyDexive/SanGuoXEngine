@@ -200,13 +200,12 @@ def test_sequence_material_becomes_alpha_clipped_first_frame(project):
     scene_root, importer = _run(tmp_path, unity, export, scene)
 
     material = importer.manifest["materials"][SEQ_MAT]
-    crop = material["properties"]["_MainTex"]
-    assert "_SEQ0" in crop
-    frame = _png(scene_root.parent / crop)          # scene_root is Assets/Scene
-    assert frame.shape == (SIZE, SIZE, 4)
-    # Frame 0 is the bottom-left cell of the strip: its last-row band and first-column band.
-    assert (frame[:, :, :3] == images["strip"][SIZE * 4:, 0:SIZE, :3]).all()
-    assert material["properties"]["_AlphaClip"] == 1.0
+    assert material["shader"] == "Sanguo/Sequence"
+    assert material["shaderPath"] == "Shaders/SanguoSequence.shader"
+    atlas = material["properties"]["_MainTex"]
+    assert (scene_root.parent / atlas).is_file()
+    assert material["properties"]["_Width"] == pytest.approx(5.0)
+    assert material["properties"]["_Height"] == pytest.approx(5.0)
 
 
 def test_billboard_material_is_two_sided_and_alpha_clipped(project):
