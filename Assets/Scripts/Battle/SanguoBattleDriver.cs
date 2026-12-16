@@ -6,6 +6,7 @@ using SanGuoXEngine.Animation;
 using SanGuoXEngine.Characters;
 using SanGuoXEngine.Data;
 using SanGuoXEngine.Audio;
+using SanGuoXEngine.UI;
 
 using XEngine.Animation;
 using XEngine.Cinemachine;
@@ -272,6 +273,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private SanguoEnemyCrowdRenderer? _enemyCrowdRenderer;
     private SanguoTerrainHeightField? _heightField;
     private SanguoCombatVfxDirector? _vfxDirector;
+    private SanguoBattleHudController? _battleHud;
+    private SanguoCutsceneDirector? _cutsceneDirector;
     private readonly SanguoBossController _bossController = new();
     private CinemachineBrain? _cinemachineBrain;
     private CinemachineImpulseSource? _impulseSource;
@@ -434,6 +437,20 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         TrackRuntimeRoot(audioObject);
         _audioDirector = audioObject.AddComponent<SanguoAudioDirector>();
         _audioDirector.StartBattleLoop();
+
+        GameObject hudHost = new("Sanguo Battle HUD Host");
+        Scene.Current!.Add(hudHost);
+        TrackRuntimeRoot(hudHost);
+        _battleHud = hudHost.AddComponent<SanguoBattleHudController>();
+        _battleHud.Initialize(Scene.Current!);
+
+        GameObject cutsceneHost = new("Sanguo Cutscene Director");
+        Scene.Current!.Add(cutsceneHost);
+        TrackRuntimeRoot(cutsceneHost);
+        _cutsceneDirector = cutsceneHost.AddComponent<SanguoCutsceneDirector>();
+        _cutsceneDirector.Initialize(Scene.Current!);
+        _cutsceneDirector.CutsceneSignal += OnCutsceneSignal;
+
         CreateOutcomeUi();
 
         // the four playable heroes enter at the authored spawn marker on real TaoYuan ground
@@ -938,6 +955,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _battleCamera = null;
         _leader = null;
         _audioDirector = null;
+        _battleHud?.DisposeHud();
+        _battleHud = null;
+        _cutsceneDirector = null;
         _vfxDirector?.ClearAll();
         _vfxDirector = null;
         _cinemachineBrain = null;
@@ -1132,6 +1152,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     {
         _battleTimeMs += deltaTime * 1000f;
         _vfxDirector?.Tick(deltaTime);
+        _cutsceneDirector?.Step(deltaTime);
 
         if (_musouCooldown > 0f)
             _musouCooldown = MathF.Max(0f, _musouCooldown - deltaTime);
@@ -1147,7 +1168,22 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             _hitStopRemaining = MathF.Max(0f, _hitStopRemaining - deltaTime);
             bool stillFrozen = _hitStopRemaining > 0f;
             SetCombatHitStop(stillFrozen);
-            FollowCamera(deltaTime);
+            // Sync commercial CJK Battle HUD (Node S5.1)
+        if (_battleHud != null)
+        {
+            SanguoFieldActor? bossActor = null;
+            int aliveEnemies = 0;
+            for (int i = 0; i < _stage.Enemies.Count; i++)
+            {
+                SanguoFieldActor e = _stage.Enemies[i];
+                if (!e.Dead) aliveEnemies++;
+                if (e.ID == SanguoBossController.LvBuActorId) bossActor = e;
+            }
+            _battleHud.SyncState(_leader, _stage.Heroes, bossActor, _bossController,
+                _musouGauge, _comboCount, aliveEnemies, deltaTime);
+        }
+
+        FollowCamera(deltaTime);
             return;
         }
 
@@ -1185,6 +1221,21 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             foreach (KeyValuePair<SanguoFieldActor, Hud> pair in _huds)
                 UpdateHud(pair.Key, pair.Value);
         }
+        // Sync commercial CJK Battle HUD (Node S5.1)
+        if (_battleHud != null)
+        {
+            SanguoFieldActor? bossActor = null;
+            int aliveEnemies = 0;
+            for (int i = 0; i < _stage.Enemies.Count; i++)
+            {
+                SanguoFieldActor e = _stage.Enemies[i];
+                if (!e.Dead) aliveEnemies++;
+                if (e.ID == SanguoBossController.LvBuActorId) bossActor = e;
+            }
+            _battleHud.SyncState(_leader, _stage.Heroes, bossActor, _bossController,
+                _musouGauge, _comboCount, aliveEnemies, deltaTime);
+        }
+
         FollowCamera(deltaTime);
         if (_shakeRemaining > 0f)
             _shakeRemaining = MathF.Max(0f, _shakeRemaining - deltaTime);
@@ -1299,7 +1350,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _musouCooldown = 6f;
         SanguoFieldActor leader = _leader;
         leader.StateMachine.TryStartAttack(0.85f);
-        _audioDirector?.PlaySkill();
+        _audioDirector?.PlayMusou();
+        _cutsceneDirector?.PlayMusouCutscene();
+        _battleHud?.ShowBanner($"无双乱舞 · {SanguoBattleHudController.LocalizedHeroName(leader.Name)}!", 1.4f);
         EmitSkillParticles(leader, isMusou: true);
         TriggerCameraShake(0.45f, 0.30f);
 
@@ -1518,6 +1571,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         if (step.EnteredPhase2)
         {
             Debug.Log("[SanguoBoss] LvBu entered Phase 2 Enrage!");
+            _battleHud?.ShowBanner("温侯吕布 · 魔神降世!", 2.5f);
+            _audioDirector?.PlayBossSlam();
             EmitSkillParticles(boss, isMusou: true);
             TriggerCameraShake(0.4f, 0.35f);
         }
@@ -1537,7 +1592,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 _vfxDirector?.SpawnGroundCrack(Scene.Current, ground, step.ImpactRadius, 3.8f);
             _vfxDirector?.SpawnSkillShockwave(ground, isMusou: step.Pattern == LvBuAttackPattern.HalberdSlam);
             TriggerCameraShake(step.Pattern == LvBuAttackPattern.HalberdSlam ? 0.5f : 0.3f, 0.25f);
-            _audioDirector?.PlaySkill();
+            _audioDirector?.PlayBossSlam();
 
             int bossAtk = MonsterAttackOf(boss);
             for (int i = 0; i < _stage!.Heroes.Count; i++)
@@ -1720,6 +1775,24 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
         _battleCamera.Transform.Position = camState.Position;
         _battleCamera.Transform.Rotation = camState.Rotation;
+    }
+
+    private void OnCutsceneSignal(string signalName)
+    {
+        switch (signalName)
+        {
+            case "BossBannerShow":
+                _battleHud?.ShowBanner("温侯 · 吕布  率军杀到!", 2.6f);
+                break;
+            case "BossRoar":
+                _audioDirector?.PlayBossSlam();
+                TriggerCameraShake(0.35f, 0.28f);
+                break;
+            case "MusouBannerShow":
+                if (_leader != null)
+                    _battleHud?.ShowBanner($"无双乱舞 · {SanguoBattleHudController.LocalizedHeroName(_leader.Name)}!", 1.2f);
+                break;
+        }
     }
 
     private void OnHeroHit(SanguoFieldActor hero, int damage)
