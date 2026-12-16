@@ -39,7 +39,8 @@ def test_body_material_maps_the_three_textures_and_disables_alpha_clipping():
         HERO, _MainTex=texenv("albedo"), _MetallicGlossMap=texenv("packed"), _BumpMap=texenv("normal"),
         _Color=[1, 1, 1, 1], _Cutoff=0.5, _Cull=2, _Unity_SpecCube=texenv("cube")))
 
-    assert mapped["shader"] == "Standard"
+    assert mapped["shader"] == "Sanguo/Hero"
+    assert mapped["shaderPath"] == "Shaders/SanguoHero.shader"
     assert mapped["properties"]["_MainTex"] == "albedo"
     assert mapped["properties"]["_NormalTex"] == "normal"
     # Named by the packed texture's guid: the import swaps in the derived surface map.
@@ -117,18 +118,20 @@ def test_skin_tint_is_decoded_from_srgb():
         SKIN, _MainTex=texenv("skin"), _MetallicGlossMap=texenv("packed"), _Color=[0.83, 0.83, 0.83, 1], _SkinLightScale=0.8))
 
     expected = texture_math.srgb_to_linear([0.83, 0.83, 0.83])
+    assert mapped["shader"] == "Sanguo/Skin"
+    assert mapped["shaderPath"] == "Shaders/SanguoSkin.shader"
     assert mapped["properties"]["_MainColor"] == pytest.approx([expected[0], expected[1], expected[2], 1.0])
-    assert any("fake-skin shading" in note for note in mapped["notes"])
+    assert mapped["properties"]["_SkinLightScale"] == pytest.approx(0.8)
 
 
 def test_hair_uses_the_anisotropic_shader_and_always_alpha_tests():
     mapped = material_mapping.map_material(material(
         HAIR, _MainTex=texenv("hair"), _MetallicGlossMap=texenv("packed"), _Color=[0.77, 0.70, 0.63, 1], _Cutoff=0.944))
 
-    assert mapped["shader"] == "StandardAnisotropic"
-    assert mapped["properties"]["_AlphaCutoff"] == 0.944
-    assert "_AlphaClip" not in mapped["properties"]       # that shader has no clipping toggle
-    assert any("strand specular" in note for note in mapped["notes"])
+    assert mapped["shader"] == "Sanguo/Hair"
+    assert mapped["shaderPath"] == "Shaders/SanguoHair.shader"
+    assert mapped["properties"]["_Cutoff"] == 0.944
+    assert "_AlphaClip" not in mapped["properties"]
 
 
 def test_hair_cards_are_drawn_from_both_sides():
@@ -165,6 +168,7 @@ def test_unmapped_shader_falls_back_to_standard_and_says_so():
     mapped = material_mapping.map_material(material("Custom/Unknown", _MainTex=texenv("a"), _MetallicGlossMap=texenv("p")))
 
     assert mapped["shader"] == "Standard"
+    assert mapped["shaderPath"] is None
     assert any("has no mapping" in note for note in mapped["notes"])
 
 
@@ -174,6 +178,5 @@ def test_unreproduced_effects_are_listed():
         _RimLight=1, _EffectToggle=1, _PassColor=1))
 
     joined = "\n".join(mapped["notes"])
-    assert "rim light is not reproduced" in joined
-    assert "flow-light layer is not reproduced" in joined
+    assert mapped["properties"]["_FlowIntensity"] == pytest.approx(1.0)
     assert "dye recolouring is not reproduced" in joined

@@ -172,7 +172,8 @@ def test_import_writes_models_textures_and_the_manifest(project):
 
     # Manifest: what the C# generators read.
     mapped = importer.manifest["materials"][MAT]
-    assert mapped["shader"] == "Standard"
+    assert mapped["shader"] == "Sanguo/Hero"
+    assert mapped["shaderPath"] == "Shaders/SanguoHero.shader"
     assert mapped["properties"]["_MainTex"] == "Heroes/Textures/Tex_Test_Body_D.png"
     assert mapped["properties"]["_NormalTex"] == "Heroes/Textures/Tex_Test_Body_N_NRM.png"
     assert mapped["properties"]["_SurfaceTex"] == "Heroes/Textures/Tex_Test_Body_SFX.png"
@@ -212,7 +213,7 @@ def test_hair_albedo_preserves_authored_coverage(project, shader, expected_alpha
     with Image.open(texture) as png:
         assert png.getpixel((0, 0))[3] == 128
     if shader != HERO_SHADER:
-        assert importer.manifest["materials"][MAT]["properties"]["_AlphaCutoff"] == 0.95
+        assert importer.manifest["materials"][MAT]["properties"]["_Cutoff"] == 0.95
     assert albedo["importer"]["alphaSource"] == "None"
 
 

@@ -69,6 +69,11 @@ public sealed class SanguoShaderCompilationTests
     [InlineData("Shaders/SanguoEffectAlpha.shader", "Sanguo/EffectAlpha")]
     [InlineData("Shaders/SanguoPoint01.shader", "Sanguo/Point01")]
     [InlineData("Shaders/SanguoDistortAdd.shader", "Sanguo/DistortAdd")]
+    [InlineData("Shaders/SanguoHero.shader", "Sanguo/Hero")]
+    [InlineData("Shaders/SanguoSkin.shader", "Sanguo/Skin")]
+    [InlineData("Shaders/SanguoHair.shader", "Sanguo/Hair")]
+    [InlineData("Shaders/SanguoMonster.shader", "Sanguo/Monster")]
+    [InlineData("Shaders/SanguoMonsterGpuSkinning.shader", "Sanguo/MonsterGpuSkinning")]
     public void Sanguo_Shader_Parses_And_Compiles_To_D3D12_And_Vulkan(string relPath, string expectedName)
     {
         string fullPath = Path.Combine(FindAssetsDir(), relPath);
@@ -107,5 +112,41 @@ public sealed class SanguoShaderCompilationTests
             }
         }
         Assert.True(passCount > 0, $"Shader {expectedName} must have at least one pass.");
+    }
+
+    [Theory]
+    [InlineData("Shaders/SanguoHero.shader", "Sanguo/Hero", true)]
+    [InlineData("Shaders/SanguoSkin.shader", "Sanguo/Skin", true)]
+    [InlineData("Shaders/SanguoHair.shader", "Sanguo/Hair", true)]
+    [InlineData("Shaders/SanguoMonster.shader", "Sanguo/Monster", true)]
+    [InlineData("Shaders/SanguoMonsterGpuSkinning.shader", "Sanguo/MonsterGpuSkinning", false)]
+    public void Sanguo_Character_Shaders_Compile_Skinned_Instanced_Variants(string relPath, string expectedName, bool paletteSkinned)
+    {
+        string fullPath = Path.Combine(FindAssetsDir(), relPath);
+        using Shader shader = Shader.LoadFromFile(fullPath);
+        Assert.Equal(expectedName, shader.Name);
+
+        string[] defines = paletteSkinned
+            ? ["ENABLE_HEIGHT_FOG", "GPU_INSTANCING", "SKINNED", "HAS_BONEINDICES", "HAS_BONEWEIGHTS", "HAS_UV", "HAS_NORMALS", "HAS_TANGENTS"]
+            : ["ENABLE_HEIGHT_FOG", "GPU_INSTANCING", "HAS_BONEINDICES", "HAS_BONEWEIGHTS", "HAS_UV", "HAS_NORMALS", "HAS_TANGENTS"];
+
+        foreach (ShaderPass pass in shader.Passes)
+        {
+            foreach (GraphicsBackend backend in new[] { GraphicsBackend.Direct3D12, GraphicsBackend.Vulkan })
+            {
+                ShaderCompileResult result = s_compiler.Compile(new ShaderCompileRequest
+                {
+                    TargetBackend = backend,
+                    Language = ShaderLanguage.Hlsl,
+                    ShaderName = expectedName,
+                    PassName = pass.Name,
+                    VertexSource = pass.HlslVertexSource,
+                    FragmentSource = pass.HlslFragmentSource,
+                    ExtraDefines = defines,
+                });
+                Assert.True(result.Success,
+                    $"Skinned/Instanced compile failed for {expectedName}/{pass.Name} ({backend}): {result.ErrorMessage}\n{result.Diagnostics}");
+            }
+        }
     }
 }

@@ -126,7 +126,7 @@ class HeroImport:
             for key in ("_MainTex", "_NormalTex", "_SurfaceTex"):
                 if properties.get(key):
                     guids.add(properties[key])
-            if mapped["shader"] == "StandardAnisotropic" and properties.get("_MainTex"):
+            if mapped["shader"] in ("StandardAnisotropic", "Sanguo/Hair") and properties.get("_MainTex"):
                 hair_albedos.add(properties["_MainTex"])
         return guids, hair_albedos
 
@@ -272,6 +272,7 @@ class HeroImport:
             "enginePath": self._relative(destination).as_posix(),
             "guid": engine_meta.unity_guid(material["guid"]),
             "shader": mapped["shader"],
+            "shaderPath": mapped.get("shaderPath"),
             "properties": properties,
             "notes": mapped["notes"],
         }

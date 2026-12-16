@@ -42,7 +42,7 @@ public static class SanguoHeroGenerator
     private const string ColorProperty = "_MainColor";
 
     /// <summary>How a manifest property value is applied to a material.</summary>
-    public enum PropertyKind { Texture, Vector2, Color, Float }
+    public enum PropertyKind { Texture, Vector2, Vector4, Color, Float }
 
     /// <summary>One material property as the manifest states it.</summary>
     public readonly record struct MaterialProperty(string Name, PropertyKind Kind, string? TexturePath, float[] Values);
@@ -88,12 +88,14 @@ public static class SanguoHeroGenerator
             JsonElement value = property.Value;
             if (value.ValueKind == JsonValueKind.Null) continue;
 
-            if (property.Name is "_MainTex" or "_NormalTex" or "_SurfaceTex" or "_EmissionTex")
+            if (property.Name is "_MainTex" or "_NormalTex" or "_SurfaceTex" or "_EmissionTex" or "_SSSLUT")
                 result.Add(new MaterialProperty(property.Name, PropertyKind.Texture, value.GetString(), Array.Empty<float>()));
             else if (property.Name is "_Tiling" or "_Offset")
                 result.Add(new MaterialProperty(property.Name, PropertyKind.Vector2, null, ReadNumbers(value, 2)));
-            else if (property.Name == ColorProperty)
+            else if (property.Name is ColorProperty or "_RimColor" or "_RimLightColor" or "_EmissionColor" or "_HitFlashColor" or "_FlowColor" or "_BackColor" or "_SpecularColor1" or "_SpecularColor2")
                 result.Add(new MaterialProperty(property.Name, PropertyKind.Color, null, ReadNumbers(value, 4)));
+            else if (value.ValueKind == JsonValueKind.Array && value.GetArrayLength() == 4)
+                result.Add(new MaterialProperty(property.Name, PropertyKind.Vector4, null, ReadNumbers(value, 4)));
             else
                 result.Add(new MaterialProperty(property.Name, PropertyKind.Float, null, new[] { value.GetSingle() }));
         }
@@ -134,10 +136,41 @@ public static class SanguoHeroGenerator
         return report.ToString();
     }
 
+    private static Shader ResolveHeroShader(JsonElement material, string assetsPath)
+    {
+        if (material.TryGetProperty("shaderPath", out JsonElement sp) && sp.ValueKind == JsonValueKind.String)
+        {
+            string? relPath = sp.GetString();
+            if (!string.IsNullOrEmpty(relPath))
+            {
+                string fullPath = Path.Combine(assetsPath, relPath);
+                if (File.Exists(fullPath))
+                    return Shader.LoadFromFile(fullPath);
+            }
+        }
+        string shaderName = material.GetProperty("shader").GetString() ?? "Standard";
+        string? mappedPath = shaderName switch
+        {
+            "Sanguo/Hero" => "Shaders/SanguoHero.shader",
+            "Sanguo/Skin" => "Shaders/SanguoSkin.shader",
+            "Sanguo/Hair" => "Shaders/SanguoHair.shader",
+            "Sanguo/Monster" => "Shaders/SanguoMonster.shader",
+            "Sanguo/MonsterGpuSkinning" => "Shaders/SanguoMonsterGpuSkinning.shader",
+            _ => null,
+        };
+        if (mappedPath != null)
+        {
+            string fullPath = Path.Combine(assetsPath, mappedPath);
+            if (File.Exists(fullPath))
+                return Shader.LoadFromFile(fullPath);
+        }
+        return Shader.LoadDefault(shaderName == "StandardAnisotropic" ? DefaultShader.StandardAnisotropic : DefaultShader.Standard);
+    }
+
     private static void WriteMaterial(JsonElement material, string root)
     {
-        string shaderName = material.GetProperty("shader").GetString() ?? "Standard";
-        Material native = new Material(Shader.LoadDefault(shaderName == "StandardAnisotropic" ? DefaultShader.StandardAnisotropic : DefaultShader.Standard));
+        string assetsPath = Project.Current?.AssetsPath ?? "";
+        Material native = new Material(ResolveHeroShader(material, assetsPath));
         native.Name = material.GetProperty("name").GetString() ?? "Material";
 
         foreach (MaterialProperty property in ReadMaterialProperties(material.GetProperty("properties")))
@@ -149,6 +182,9 @@ public static class SanguoHeroGenerator
                     break;
                 case PropertyKind.Vector2:
                     native.SetVector(property.Name, new Float2(property.Values[0], property.Values[1]));
+                    break;
+                case PropertyKind.Vector4:
+                    native.SetVector(property.Name, new Float4(property.Values[0], property.Values[1], property.Values[2], property.Values[3]));
                     break;
                 case PropertyKind.Color:
                     native.SetColor(property.Name, new Color(property.Values[0], property.Values[1], property.Values[2], property.Values[3]));

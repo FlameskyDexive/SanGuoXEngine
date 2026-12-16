@@ -17,12 +17,25 @@ from __future__ import annotations
 
 from sanguo_import import texture_math
 
-# jws2 shader -> XEngine built-in shader that stands in for it.
+# jws2 character shader -> custom commercial XEngine character shader (Node S3.1).
 SHADER_MAP = {
-    "Standards/S_Standard_Hero": "Standard",
-    "Standards/S_Standard_Skin": "Standard",
-    "Standards/S_Standard_Monster": "Standard",
-    "Standards/S_Standard_Hair": "StandardAnisotropic",
+    "Standards/S_Standard_Hero": "Sanguo/Hero",
+    "Standards/S_Standard_Hero_FlowLight1": "Sanguo/Hero",
+    "Standards/S_Standard_Hero_Dissolve": "Sanguo/Hero",
+    "Standards/S_Standard_Skin": "Sanguo/Skin",
+    "Standards/S_Standard_Monster": "Sanguo/Monster",
+    "Standards/S_Standard_Monster_Advance": "Sanguo/Monster",
+    "Standards/S_Standard_Monster_GPUSkinning": "Sanguo/MonsterGpuSkinning",
+    "Standards/S_Standard_Hair": "Sanguo/Hair",
+    "Standards/S_Standard_Hair_FlowLight1": "Sanguo/Hair",
+}
+
+HERO_CUSTOM_SHADER_PATHS = {
+    "Sanguo/Hero": "Shaders/SanguoHero.shader",
+    "Sanguo/Skin": "Shaders/SanguoSkin.shader",
+    "Sanguo/Hair": "Shaders/SanguoHair.shader",
+    "Sanguo/Monster": "Shaders/SanguoMonster.shader",
+    "Sanguo/MonsterGpuSkinning": "Shaders/SanguoMonsterGpuSkinning.shader",
 }
 
 _WHITE = (1.0, 1.0, 1.0)
@@ -117,40 +130,65 @@ def map_material(material):
         properties["_SurfaceTex"] = None
 
     # jws2's character shaders only cut holes when _ALPHATEST_ON is set; the hair shader always does.
-    alpha_test = "_ALPHATEST_ON" in keywords or engine_shader == "StandardAnisotropic"
+    alpha_test = "_ALPHATEST_ON" in keywords or engine_shader in ("StandardAnisotropic", "Sanguo/Hair")
     if alpha_test:
-        properties["_AlphaCutoff"] = float(props.get("_Cutoff", 0.5))
-        if engine_shader == "Standard":
+        if engine_shader == "Sanguo/Hair":
+            properties["_Cutoff"] = float(props.get("_Cutoff", 0.65))
+        else:
+            properties["_AlphaCutoff"] = float(props.get("_Cutoff", 0.5))
             properties["_AlphaClip"] = 1.0
-    elif engine_shader == "Standard":
-        # Default/Standard clips below the alpha cutoff unless told not to.
+    elif engine_shader in ("Standard", "Sanguo/Hero", "Sanguo/Monster", "Sanguo/MonsterGpuSkinning"):
         properties["_AlphaClip"] = 0.0
 
     if "_Cull" in props:
         properties["_Cull"] = int(props["_Cull"])
-    elif engine_shader == "StandardAnisotropic":
-        # The hair shader draws its cards from both sides (an opaque front-face pass, then
-        # transparent back-face and front-face passes). One two-sided opaque pass stands in for
-        # all three; with the engine's default (back faces culled) every card seen from behind
-        # vanished — 吕布's left plume disappeared in most poses.
+    elif engine_shader in ("StandardAnisotropic", "Sanguo/Hair"):
         properties["_Cull"] = 0
+
+    if "_DarkFaceIntensity" in props:
+        properties["_DarkFaceIntensity"] = float(props["_DarkFaceIntensity"])
+
+    if engine_shader == "Sanguo/Skin":
+        sss_lut = _texture_guid(props, "_SSSLUT")
+        if sss_lut:
+            properties["_SSSLUT"] = sss_lut
+        if "_SkinLightScale" in props:
+            properties["_SkinLightScale"] = float(props["_SkinLightScale"])
+        if "_SkinNl" in props:
+            properties["_SkinNl"] = float(props["_SkinNl"])
+
+    if engine_shader == "Sanguo/Hair":
+        for k in ("_HighlightPosition", "_HighlightStrength", "_HighlightExponent",
+                  "_HighlightPosition2", "_HighlightStrength2", "_HighlightExponent2", "_Noise"):
+            if k in props:
+                properties[k] = float(props[k])
+        for ck in ("_SpecularColor1", "_SpecularColor2"):
+            cval = props.get(ck)
+            if cval is not None:
+                lin = texture_math.srgb_to_linear(cval[:3])
+                properties[ck] = [float(lin[0]), float(lin[1]), float(lin[2]), float(cval[3])]
+
+    if _enabled(props, keywords, "_RimLight", "_RIMLIGHT_ON"):
+        if "_RimWidth" in props:
+            properties["_RimWidth"] = float(props["_RimWidth"])
+        if "_RimShadeWidth" in props:
+            properties["_RimShadeWidth"] = float(props["_RimShadeWidth"])
+        rim_c = props.get("_RimLightColor")
+        if rim_c is not None:
+            lin = texture_math.srgb_to_linear(rim_c[:3])
+            properties["_RimLightColor"] = [float(lin[0]), float(lin[1]), float(lin[2]), float(rim_c[3])]
+
+    if _enabled(props, keywords, "_EffectToggle", "_EFFECTTOGGLE_ON") and engine_shader == "Sanguo/Hero":
+        properties["_FlowIntensity"] = 1.0
 
     emission = None
     recipe = texture_math.emission_recipe(props.get("_EmissionColor", (0.0, 0.0, 0.0, 1.0)), props.get("_EmissionScale", 0.0))
     if recipe is not None:
         emission = {"maskTexture": surface, "recipe": recipe}
         properties["_EmissionIntensity"] = recipe["intensity"]
+        properties["_EmissionScale"] = float(props.get("_EmissionScale", 1.0))
         notes.append("emission pulse replaced by its mean")
 
-    if shader_name == "Standards/S_Standard_Skin":
-        notes.append(f"fake-skin shading is not reproduced (_SSSLUT ramp, _SkinLightScale {props.get('_SkinLightScale', 1.0)})")
-    if shader_name == "Standards/S_Standard_Hair":
-        notes.append("strand specular replaced by GGX anisotropy; the transparent front-face and back-face "
-                     "passes are not reproduced (one two-sided alpha-tested opaque pass, cull off)")
-    if _enabled(props, keywords, "_RimLight", "_RIMLIGHT_ON"):
-        notes.append("rim light is not reproduced")
-    if _enabled(props, keywords, "_EffectToggle", "_EFFECTTOGGLE_ON"):
-        notes.append("flow-light layer is not reproduced")
     if float(props.get("_PassColor", 0.0) or 0.0) != 0.0:
         notes.append("dye recolouring is not reproduced")
     reflection = _reflection_metadata(props)
@@ -162,7 +200,8 @@ def map_material(material):
         else:
             notes.append("per-material reflection cubemap replaced by the scene's image-based lighting")
 
-    return {"shader": engine_shader, "properties": properties, "emission": emission,
+    return {"shader": engine_shader, "shaderPath": HERO_CUSTOM_SHADER_PATHS.get(engine_shader),
+            "properties": properties, "emission": emission,
             "notes": notes, "reflection": reflection}
 
 
