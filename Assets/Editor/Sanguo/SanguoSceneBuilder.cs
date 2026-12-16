@@ -256,6 +256,10 @@ public static class SanguoSceneBuilder
                 paramCtrl.EnsureLoaded(bundle);
                 paramCtrl.ApplyPreset(0, immediate: true);
                 AttachMeshPainters(bundle, nodeByPath);
+                GameObject detailGo = new("Sanguo Scene Detail Manager");
+                nativeScene.Add(detailGo);
+                SanguoSceneDetailManager detailMgr = detailGo.AddComponent<SanguoSceneDetailManager>();
+                detailMgr.ConfigureFrom(bundle.SceneDetail);
             }
         }
 
@@ -365,19 +369,27 @@ public static class SanguoSceneBuilder
 
         MeshRenderer renderer = go.AddComponent<MeshRenderer>();
         renderer.Mesh = new AssetRef<Mesh>(meshGuid);
+        bool isLod2Material = false;
         if (node.TryGetProperty("materials", out JsonElement materialsElement))
         foreach (JsonElement material in materialsElement.EnumerateArray())
         {
             string materialPath = material.GetProperty("path").GetString()!;
+            if (material.TryGetProperty("shader", out JsonElement shEl)
+                && string.Equals(shEl.GetString(), "Standards/S_Standard_Scene_Lod2", StringComparison.Ordinal))
+            {
+                isLod2Material = true;
+            }
             if (manifest.GetProperty("materials").TryGetProperty(materialPath, out JsonElement materialEntry)
                 && materialEntry.GetProperty("guid").GetString() is string materialGuid)
             {
                 renderer.Materials.Add(new AssetRef<Material>(Guid.Parse(materialGuid)));
             }
-            // Materials without a manifest entry are the M5 effect materials; the renderer just
-            // draws the mapped subset.
         }
-        if (node.TryGetProperty("castShadows", out JsonElement castEl) && castEl.GetString() is string castStr)
+        if (isLod2Material)
+        {
+            renderer.ShadowCastingMode = ShadowCastingMode.Off;
+        }
+        else if (node.TryGetProperty("castShadows", out JsonElement castEl) && castEl.GetString() is string castStr)
         {
             renderer.ShadowCastingMode = castStr switch
             {

@@ -170,10 +170,10 @@ def map_material(material):
 # the hero shaders' texture slots (_MainTex / _BumpMap / _MetallicGlossMap / _EmissionMap), so the
 # same property mapping applies; wind, wetness and snow layers are recorded as degraded.
 SCENE_SHADER_MAP = {
-    "Standards/S_Standard_Scene": "Standard",
-    "Standards/S_Standard_Scene_Lod1": "Standard",
-    "Standards/S_Standard_Scene_Lod2": "Standard",
-    "Standards/S_Standard_Scene_Monster": "Standard",
+    "Standards/S_Standard_Scene": "Sanguo/Scene",
+    "Standards/S_Standard_Scene_Lod1": "Sanguo/Scene",
+    "Standards/S_Standard_Scene_Lod2": "Sanguo/Scene",
+    "Standards/S_Standard_Scene_Monster": "Sanguo/Scene",
     # A flipbook of distant soldiers (598 instances): the port shows the first frame, static.
     "Standards/S_Standard_Sequence": "Standard",
     "Standards/S_Standard_Scene_Grass": "Standard",
@@ -189,6 +189,7 @@ SCENE_SHADER_MAP = {
 
 SCENE_CUSTOM_SHADER_PATHS = {
     "Sanguo/TerrainAtlas": "Shaders/SanguoTerrainAtlas.shader",
+    "Sanguo/Scene": "Shaders/SanguoScene.shader",
 }
 
 OPAQUE_SCENE_BACKFACE_SHADERS = frozenset({
@@ -310,14 +311,18 @@ def map_scene_material(material):
         emission = {"maskTexture": packed, "recipe": recipe}
         properties["_EmissionIntensity"] = recipe["intensity"]
 
+    if shader_name == "Standards/S_Standard_Scene":
+        properties["_SceneLodTier"] = 0.0
+    elif shader_name == "Standards/S_Standard_Scene_Lod1":
+        properties["_SceneLodTier"] = 1.0
+    elif shader_name == "Standards/S_Standard_Scene_Lod2":
+        properties["_SceneLodTier"] = 2.0
+    elif shader_name == "Standards/S_Standard_Scene_Monster":
+        properties["_SceneLodTier"] = 0.0
+
     if shader_name in ("Standards/S_Standard_Scene_Grass", "Standards/S_Standard_Scene_Plant",
                        "Standards/S_Standard_Scene_PBR_Plant"):
         notes.append("wind animation (_Speed/_Rigidness/_SwayMax) is not reproduced")
-    if shader_name == "Standards/S_Standard_TerrainAtla":
-        notes.append("terrain splat (_IndexTex/_BlendTex) degrades to the composited diffuse map; "
-                     "wetness and ripple layers are not reproduced")
-    if shader_name == "Standards/S_Standard_Scene":
-        notes.append("wetness / snow / ripple layers are not reproduced")
     if shader_name == "Unlit/BillBoard":
         properties["_Cull"] = 0    # a single quad seen from both sides
         notes.append("the card stands still (RuntimeBillBoardItem camera-facing is not reproduced)")
@@ -325,8 +330,15 @@ def map_scene_material(material):
         notes.append("the water shader degrades to a static wave texture "
                      "(no refraction, foam, SSR or flow)")
 
-    return {"shader": "Standard", "shaderPath": None, "properties": properties, "emission": emission,
-            "notes": notes, "sequence": sequence}
+    out_shader = engine_shader if engine_shader in SCENE_CUSTOM_SHADER_PATHS else "Standard"
+    return {
+        "shader": out_shader,
+        "shaderPath": SCENE_CUSTOM_SHADER_PATHS.get(out_shader),
+        "properties": properties,
+        "emission": emission,
+        "notes": notes,
+        "sequence": sequence,
+    }
 
 
 def _Exposure(props):

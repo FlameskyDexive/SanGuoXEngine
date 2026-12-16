@@ -185,7 +185,8 @@ def test_import_writes_models_textures_and_the_manifest(project):
     assert manifest["meshes"][MESH_KEY]["fbx"] == "Scene/Fbx/GameLevels/Raw/Fbx/b_zx_shitai04_01.FBX"
     assert manifest["meshes"][MESH_KEY]["meshName"] == "b_zx_shitai04_01"
     material = manifest["materials"][MAT]
-    assert material["shader"] == "Standard"
+    assert material["shader"] == "Sanguo/Scene"
+    assert material["shaderPath"] == "Shaders/SanguoScene.shader"
     assert material["properties"]["_Cull"] == 2
     assert material["properties"]["_MainTex"] == manifest["textures"][ALBEDO]["enginePath"]
     assert material["properties"]["_NormalTex"] == manifest["textures"][NORMAL]["enginePath"]

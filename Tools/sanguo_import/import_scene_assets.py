@@ -88,9 +88,23 @@ class SceneAssetImport:
         for unity_path, model in self.export.get("models", {}).items():
             if not unity_path.lower().endswith(".fbx"):
                 if unity_path.lower().endswith(".asset"):
-                    for key, mesh in self.export["meshes"].items():
-                        if mesh["file"] == unity_path:
-                            self.report["meshesUnimplemented"].append(key)
+                    # Support decoded SpeedTree .obj exported by offline_scene_export.py (Node S0.2/S2.4).
+                    stem = Path(unity_path).stem
+                    decoded_obj = REPO_ROOT / "Export" / "scene" / "speedtree" / f"{stem}.obj"
+                    if decoded_obj.is_file():
+                        relative = Path(self.manifest["root"]) / "Fbx" / Path(_without_assets(unity_path)).with_suffix(".obj")
+                        destination = self.assets_root / relative
+                        destination.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(decoded_obj, destination)
+                        guid = engine_meta.stable_guid("speedtree", stem)
+                        engine_meta.write_meta(destination, guid, engine_meta.MODEL_IMPORTER,
+                                               engine_meta.model_settings(model.get("importer")))
+                        self.manifest["models"][unity_path] = {"enginePath": relative.as_posix(), "guid": guid}
+                        self.report["models"] += 1
+                    else:
+                        for key, mesh in self.export["meshes"].items():
+                            if mesh["file"] == unity_path:
+                                self.report["meshesUnimplemented"].append(key)
                 continue
             source = self.source_project / unity_path
             if not source.is_file():

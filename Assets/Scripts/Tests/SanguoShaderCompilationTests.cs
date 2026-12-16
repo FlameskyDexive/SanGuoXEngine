@@ -57,6 +57,7 @@ public sealed class SanguoShaderCompilationTests
     [Theory]
     [InlineData("Environment/SkyCubemap.shader", "Sanguo/SkyCubemap")]
     [InlineData("Shaders/SanguoTerrainAtlas.shader", "Sanguo/TerrainAtlas")]
+    [InlineData("Shaders/SanguoScene.shader", "Sanguo/Scene")]
     public void Sanguo_Shader_Parses_And_Compiles_To_D3D12_And_Vulkan(string relPath, string expectedName)
     {
         string fullPath = Path.Combine(FindAssetsDir(), relPath);

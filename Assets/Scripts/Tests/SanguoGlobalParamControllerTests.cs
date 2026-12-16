@@ -162,4 +162,40 @@ public sealed class SanguoGlobalParamControllerTests
         Assert.Equal(18f, g0.Z, 3);
         Assert.Equal(20f, g0.W, 3);
     }
+
+    [Fact]
+    public void SanguoSceneDetailManager_Applies_HideLevel_Rules_For_Desktop_High_And_Low()
+    {
+        SanguoScenePresetBundle bundle = SanguoScenePresetBundle.LoadFromFile(FindRepoPresetsJson());
+        Assert.Equal(2, bundle.SceneDetail.OptimizeObjects.Count);
+
+        using var scene = new Scene { Name = "DetailTest" };
+        var root = new GameObject("Root");
+        var hid0 = new GameObject("Hid_lod0");
+        var hid1 = new GameObject("Hid_lod1");
+        scene.Add(root);
+        scene.Add(hid0);
+        scene.Add(hid1);
+        hid0.SetParent(root, false);
+        hid1.SetParent(root, false);
+
+        var mgrGo = new GameObject("DetailMgr");
+        scene.Add(mgrGo);
+        var mgr = mgrGo.AddComponent<SanguoSceneDetailManager>();
+        mgr.QualityLevel = 2; // Desktop High
+        mgr.ConfigureFrom(bundle.SceneDetail);
+
+        Assert.True(hid0.Enabled);
+        Assert.True(hid1.Enabled);
+
+        mgr.QualityLevel = 1; // Medium hides hideLevel==1
+        mgr.ApplyQualityRules();
+        Assert.True(hid0.Enabled);
+        Assert.False(hid1.Enabled);
+
+        mgr.QualityLevel = 0; // Low hides hideLevel 0 & 1
+        mgr.ApplyQualityRules();
+        Assert.False(hid0.Enabled);
+        Assert.False(hid1.Enabled);
+    }
 }
