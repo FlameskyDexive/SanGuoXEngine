@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text.Json;
 
+using SanGuoXEngine.SceneEnv;
 using XEngine.Echo;
 using XEngine.Editor;
 using XEngine.Editor.Projects;
@@ -160,27 +161,47 @@ public static class SanguoSceneBuilder
 
         // A real panorama-derived cubemap lets Standard consume the same dusk environment as
         // the sky instead of falling back to a flat ambient gradient for metallic characters.
+        ReflectionProbe? skyProbe = null;
         if (skyCubemapGuid != Guid.Empty)
         {
             GameObject probeObject = new("TaoYuan Sky Reflection Probe");
             nativeScene.Add(probeObject);
             probeObject.Transform.Position = new Float3(0f, 180f, 0f);
-            ReflectionProbe probe = probeObject.AddComponent<ReflectionProbe>();
-            probe.Size = new Float3(4000f, 4000f, 4000f);
-            probe.BlendDistance = 0f;
-            probe.Resolution = 32;
-            probe.Texture = new AssetRef<Cubemap>(skyCubemapGuid);
+            skyProbe = probeObject.AddComponent<ReflectionProbe>();
+            skyProbe.Size = new Float3(4000f, 4000f, 4000f);
+            skyProbe.BlendDistance = 0f;
+            skyProbe.Resolution = 32;
+            skyProbe.Texture = new AssetRef<Cubemap>(skyCubemapGuid);
         }
 
-        // Baked lightmap atlas pages: the manifest's colour maps (dir/shadowmask stay on disk for
-        // a later node that teaches the engine to consume them).
+        // Baked lightmap atlas pages: color + directional lightmap + shadowmask (E1.6).
         JsonElement lightmaps = manifest.GetProperty("lightmaps");
+        bool hasAnyShadowMask = false;
         for (int i = 0; i < lightmaps.GetArrayLength(); i++)
         {
-            JsonElement color = lightmaps[i].GetProperty("color");
+            JsonElement lmEntry = lightmaps[i];
+            JsonElement color = lmEntry.GetProperty("color");
             nativeScene.BakedLighting.Lightmaps.Add(new AssetRef<Texture2D>(
                 Guid.Parse(color.GetProperty("guid").GetString()!)));
+
+            if (lmEntry.TryGetProperty("dir", out JsonElement dirEl)
+                && dirEl.ValueKind == JsonValueKind.Object
+                && dirEl.TryGetProperty("guid", out JsonElement dirGuidEl)
+                && Guid.TryParse(dirGuidEl.GetString(), out Guid dirGuid))
+            {
+                nativeScene.BakedLighting.DirectionalLightmaps.Add(new AssetRef<Texture2D>(dirGuid));
+            }
+            if (lmEntry.TryGetProperty("shadowMask", out JsonElement smEl)
+                && smEl.ValueKind == JsonValueKind.Object
+                && smEl.TryGetProperty("guid", out JsonElement smGuidEl)
+                && Guid.TryParse(smGuidEl.GetString(), out Guid smGuid))
+            {
+                nativeScene.BakedLighting.ShadowMasks.Add(new AssetRef<Texture2D>(smGuid));
+                hasAnyShadowMask = true;
+            }
         }
+        if (hasAnyShadowMask)
+            nativeScene.BakedLighting.MixedLightingMode = Scene.MixedLightingMode.DistanceShadowmask;
 
         // Hierarchy first: every node in scene order (parents always precede children).
         Dictionary<string, GameObject> nodeByPath = new(StringComparer.Ordinal);
@@ -195,9 +216,10 @@ public static class SanguoSceneBuilder
 
         // The directional light: engine lights shine along the node's -Z where Unity's shine along
         // +Z, so the node takes Unity's rotation composed with a half turn about X.
+        DirectionalLight? sunLight = null;
         JsonElement lights = scene.GetProperty("lights");
         for (int i = 0; i < lights.GetArrayLength(); i++)
-            CreateLight(lights[i], nodeByPath);
+            sunLight ??= CreateLight(lights[i], nodeByPath);
 
         // The scene camera sits at the close reference frame; M3-4's capture drives it per frame.
         GameObject volumeObject = new("Sanguo Post FX");
@@ -206,6 +228,27 @@ public static class SanguoSceneBuilder
         volume.IsGlobal = true;
         volume.Priority = 100;
         volume.Profile = new AssetRef<VolumeProfile>(BattleVolumeProfileGuid);
+
+        // Wire jws2 GlobalParamSetter parity controller (S2.1) with Lut0..5 & Preset 0 ("院内") defaults.
+        GameObject globalParamGo = new("Sanguo Global Params");
+        nativeScene.Add(globalParamGo);
+        SanguoGlobalParamController paramCtrl = globalParamGo.AddComponent<SanguoGlobalParamController>();
+        paramCtrl.ActivePresetId = 0;
+        paramCtrl.SunLight = sunLight;
+        paramCtrl.SkyReflectionProbe = skyProbe;
+        paramCtrl.PostProcessVolume = volume;
+        paramCtrl.PresetLuts = ResolveLutAssetRefs();
+        string? rootPath = Project.Current?.RootPath;
+        if (!string.IsNullOrEmpty(rootPath))
+        {
+            string presetFullPath = Path.Combine(rootPath, SanguoGlobalParamController.DefaultPresetJsonRelativePath);
+            if (File.Exists(presetFullPath))
+            {
+                SanguoScenePresetBundle bundle = SanguoScenePresetBundle.LoadFromFile(presetFullPath);
+                paramCtrl.EnsureLoaded(bundle);
+                paramCtrl.ApplyPreset(0, immediate: true);
+            }
+        }
 
         JsonElement close = scene.GetProperty("frames").GetProperty("close");
         CreateCamera(close, nativeScene);
@@ -325,6 +368,18 @@ public static class SanguoSceneBuilder
             // Materials without a manifest entry are the M5 effect materials; the renderer just
             // draws the mapped subset.
         }
+        if (node.TryGetProperty("castShadows", out JsonElement castEl) && castEl.GetString() is string castStr)
+        {
+            renderer.ShadowCastingMode = castStr switch
+            {
+                "Off" => ShadowCastingMode.Off,
+                "TwoSided" => ShadowCastingMode.TwoSided,
+                "ShadowsOnly" => ShadowCastingMode.ShadowsOnly,
+                _ => ShadowCastingMode.On,
+            };
+        }
+        if (node.TryGetProperty("receiveShadows", out JsonElement recvEl) && recvEl.ValueKind is JsonValueKind.True or JsonValueKind.False)
+            renderer.ReceiveShadows = recvEl.GetBoolean();
         if (node.TryGetProperty("lightmapIndex", out JsonElement lightmapIndex))
         {
             renderer.LightmapIndex = lightmapIndex.GetInt32();
@@ -376,11 +431,11 @@ public static class SanguoSceneBuilder
         return derivedGuid;
     }
 
-    private static void CreateLight(JsonElement light, Dictionary<string, GameObject> nodeByPath)
+    private static DirectionalLight? CreateLight(JsonElement light, Dictionary<string, GameObject> nodeByPath)
     {
-        if (light.GetProperty("type").GetString() != "Directional") return;
+        if (light.GetProperty("type").GetString() != "Directional") return null;
         string path = light.GetProperty("path").GetString()!;
-        if (!nodeByPath.TryGetValue(path, out GameObject? go)) return;
+        if (!nodeByPath.TryGetValue(path, out GameObject? go)) return null;
 
         DirectionalLight component = go.AddComponent<DirectionalLight>();
         JsonElement color = light.GetProperty("color");
@@ -390,11 +445,30 @@ public static class SanguoSceneBuilder
         component.CastShadows = light.GetProperty("shadows").GetString() != "None";
         component.BakeMode = light.GetProperty("bakeType").GetString() == "Baked"
             ? LightBakeMode.Baked : LightBakeMode.Mixed;
+        component.Cascades = DirectionalLight.CascadeCount.Four;
+        component.SplitMode = DirectionalLight.CascadeSplitMode.Custom;
+        component.Cascade4Splits = new Float3(0.06f, 0.20f, 0.46f);
+        component.CascadeBlendWidth = 0.10f;
+        component.ShadowFadeFraction = 0.15f;
+        component.ShadowDistance = 120f;
         // The node record carries Unity's rotation; re-derive it from the light's own world
         // forward so the engine's -Z convention points the same way.
         JsonElement forward = light.GetProperty("forward");
         Float3 direction = -new Float3(forward[0].GetSingle(), forward[1].GetSingle(), forward[2].GetSingle());
         go.Transform.LocalRotation = Quaternion.LookRotation(direction, Float3.UnitY);
+        return component;
+    }
+
+    private static AssetRef<Texture2D>[] ResolveLutAssetRefs()
+    {
+        EditorAssetBackend? backend = EditorAssetBackend.Instance;
+        var refs = new AssetRef<Texture2D>[6];
+        for (int i = 0; i < 6; i++)
+        {
+            AssetEntry? entry = backend?.GetEntry($"Scene/Textures/Luts/C-ZhuoXian_TaoYuan_Lut{i}.png");
+            refs[i] = entry != null ? new AssetRef<Texture2D>(entry.Guid) : default;
+        }
+        return refs;
     }
 
     private static void CreateCamera(JsonElement frame, Scene scene)

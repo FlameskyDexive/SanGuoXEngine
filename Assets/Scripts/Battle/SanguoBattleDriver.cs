@@ -115,13 +115,7 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     {
         if (_animator == null || _animatorBroken) return;
         int normalized = Math.Max(1, interval);
-        if (_lastAnimationFrameInterval == normalized) return;
-        try
-        {
-            _animator.Animator.UpdateFrameInterval = normalized;
-            _lastAnimationFrameInterval = normalized;
-        }
-        catch (Exception) { _animatorBroken = true; }
+        _lastAnimationFrameInterval = normalized;
     }
 
     /// <summary>Returns whether this presenter should apply its render pose this frame.</summary>
