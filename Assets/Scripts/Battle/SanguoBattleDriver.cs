@@ -8,10 +8,13 @@ using SanGuoXEngine.Data;
 using SanGuoXEngine.Audio;
 
 using XEngine.Animation;
+using XEngine.Cinemachine;
 using XEngine.Hudmesh;
+using XEngine.MagicaCloth2;
 using XEngine.Runtime;
 using XEngine.Runtime.ParticleSystem;
 using XEngine.Runtime.ParticleSystem.Modules;
+using XEngine.Runtime.Rendering;
 using XEngine.Runtime.Resources;
 using XEngine.Runtime.UI;
 using XEngine.Scribe;
@@ -27,8 +30,10 @@ namespace SanGuoXEngine.Battle;
 /// </summary>
 public sealed class SanguoActorPresenter : MonoBehaviour
 {
-    /// <summary>The ground height the battle acts on (the 桃园 plaza sits at y≈180).</summary>
-    public float BaseY = 180f;
+    /// <summary>Authoritative TaoYuan heightfield sampled for real ground placement (Node S4.1).</summary>
+    public SanguoTerrainHeightField? HeightField;
+    /// <summary>Fallback ground Y when no TaoYuan terrain grid is loaded (e.g. isolated unit tests).</summary>
+    public float FallbackGroundY = SanguoTerrainHeightField.DefaultFallbackY;
 
     public SanguoFieldActor Kernel = new();
     /// <summary>When true, the battle driver applies poses in one contiguous loop.</summary>
@@ -36,17 +41,8 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     /// <summary>Resolved MonsterData.ModelID for diagnostics and visual variant binding.</summary>
     public int ModelID;
 
-    // The battle kernel keeps the authored level coordinates.  The editor demo may use a
-    // different presentation frame when the authored marker is behind a large scene prop.  This
-    // mapping is render-only and leaves targeting, movement and hit distances in kernel space.
-    public bool UsePresentationFrame;
-    public Float2 PresentationKernelOrigin;
-    public Float3 PresentationOrigin;
-    public Float3 PresentationForward = Float3.UnitZ;
-    public Float3 PresentationRight = Float3.UnitX;
-    public float PresentationDepthScale = 0.15f;
-
     private SanguoAnimator? _animator;
+    private Animator? _nativeAnimator;
     private bool _animatorBroken;
     private SanguoActorState _lastPlayed = SanguoActorState.Idle;
     private bool _hasAppliedPosition;
@@ -59,6 +55,7 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     public override void OnAddedToScene()
     {
         _animator = GetComponent<SanguoAnimator>();
+        _nativeAnimator = GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
         PlayState(SanguoActorState.Idle, 0f);
     }
 
@@ -68,21 +65,21 @@ public sealed class SanguoActorPresenter : MonoBehaviour
         ApplyKernelPose();
     }
 
+    /// <summary>Sets real-time Animator speed (0f for HitStop freeze, 1f normal playback).</summary>
+    public void SetAnimatorSpeed(float speed)
+    {
+        _nativeAnimator ??= GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
+        if (_nativeAnimator != null)
+            _nativeAnimator.Speed = speed;
+    }
+
     public void ApplyKernelPose()
     {
         if (Kernel == null) return;
-        Float3 position;
-        if (UsePresentationFrame)
-        {
-            Float2 delta = Kernel.Position - PresentationKernelOrigin;
-            position = PresentationOrigin
-                + PresentationRight * delta.X
-                + PresentationForward * (delta.Y * PresentationDepthScale);
-        }
-        else
-        {
-            position = new Float3(Kernel.Position.X, BaseY, Kernel.Position.Y);
-        }
+        float groundY = HeightField != null
+            ? HeightField.SampleHeight(Kernel.Position.X, Kernel.Position.Y, FallbackGroundY)
+            : FallbackGroundY;
+        Float3 position = new(Kernel.Position.X, groundY, Kernel.Position.Y);
         if (!_hasAppliedPosition || !_lastAppliedPosition.Equals(position))
         {
             Transform.Position = position;
@@ -273,6 +270,18 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private ParticleSystemComponent? _skillParticles;
     private SanguoAudioDirector? _audioDirector;
     private SanguoEnemyCrowdRenderer? _enemyCrowdRenderer;
+    private SanguoTerrainHeightField? _heightField;
+    private SanguoCombatVfxDirector? _vfxDirector;
+    private readonly SanguoBossController _bossController = new();
+    private CinemachineBrain? _cinemachineBrain;
+    private CinemachineImpulseSource? _impulseSource;
+    private CinemachineTargetGroup? _bossTargetGroup;
+    private CinemachineCollider? _cameraCollider;
+    private float _hitStopRemaining;
+    private float _musouGauge = 50f;
+    private float _musouCooldown;
+    private int _comboCount;
+    private float _comboResetTimer;
     private readonly List<GameObject> _runtimeRoots = new();
     private GameObject? _outcomeCanvas;
     private Text? _outcomeText;
@@ -283,19 +292,12 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private Camera? _battleCamera;
     private SanguoFieldActor? _leader;
     private int _leaderIndex;
-    private bool _hasPresentationFrame;
-    private Float2 _presentationKernelOrigin;
-    private Float3 _presentationOrigin;
-    private Float3 _presentationForward = Float3.UnitZ;
-    private Float3 _presentationRight = Float3.UnitX;
-    private Float3 _presentationCameraPosition;
-    private Quaternion _presentationCameraRotation = Quaternion.Identity;
     private bool _roleShowcase;
-    // Editor-only role inspection fixture.  The normal battle camera remains authored and is
-    // selected when this is empty; close/mid are deterministic camera distances around the first
-    // hero so texture sharpness and material lighting can be judged independently of the wide
-    // scene composition.
     private RoleFixtureMode _roleFixture;
+    public float MusouGauge => _musouGauge;
+    public int ComboCount => _comboCount;
+    public SanguoBossController BossController => _bossController;
+    public SanguoTerrainHeightField? HeightField => _heightField;
     private float EnemyAnimationNearDistance => _roleShowcase ? 45f : 28f;
     private float _battleTimeMs;
     private float _fixedAccumulator;
@@ -344,13 +346,13 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private void StartBattle()
     {
         _roleShowcase = Application.IsEditor
-            && string.Equals(Environment.GetEnvironmentVariable("SANGUO_ROLE_SHOWCASE"), "1", StringComparison.Ordinal);
+            && string.Equals(System.Environment.GetEnvironmentVariable("SANGUO_ROLE_SHOWCASE"), "1", StringComparison.Ordinal);
         _roleFixture = Application.IsEditor
-            ? ParseRoleFixture(Environment.GetEnvironmentVariable("SANGUO_ROLE_FIXTURE"))
+            ? ParseRoleFixture(System.Environment.GetEnvironmentVariable("SANGUO_ROLE_FIXTURE"))
             : RoleFixtureMode.None;
         if (_roleFixture != RoleFixtureMode.None) _roleShowcase = true;
         _performanceProbe = Application.IsEditor
-            && string.Equals(Environment.GetEnvironmentVariable("SANGUO_PERF_PROBE"), "1", StringComparison.Ordinal);
+            && string.Equals(System.Environment.GetEnvironmentVariable("SANGUO_PERF_PROBE"), "1", StringComparison.Ordinal);
         SanguoSkillTable skills = Load<SanguoSkillTable>(SkillsGuid);
         foreach (SanguoSkill skill in skills.Skills) _skills[skill.ID] = skill;
         SanguoCallBulletTable bullets = Load<SanguoCallBulletTable>(CallBulletsGuid);
@@ -397,6 +399,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         bossViewReference.EnsureLoaded();
         _bossViewPrefab = bossViewReference.Res;
 
+        _heightField = SanguoTerrainHeightField.TryLoadDefault();
+        _bossController.Reset();
         _stage = new SanguoBattleStage(layout, monsters, values);
         _stage.ActorSpawned += SpawnActorView;
         _hudManager = HudManager.Init(HudSpriteTable.CreateBundled());
@@ -412,6 +416,19 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         TrackRuntimeRoot(_hudManager.GameObject);
         CreateHitParticles();
         CreateSkillParticles();
+
+        Volume? postVolume = null;
+        foreach (GameObject sceneObj in Scene.Current!.AllObjects)
+        {
+            postVolume = sceneObj.GetComponent<Volume>();
+            if (postVolume != null) break;
+        }
+        GameObject vfxHost = new("Sanguo Combat VFX");
+        Scene.Current!.Add(vfxHost);
+        TrackRuntimeRoot(vfxHost);
+        _vfxDirector = vfxHost.AddComponent<SanguoCombatVfxDirector>();
+        _vfxDirector.Initialize(Scene.Current!, postVolume);
+
         GameObject audioObject = new("Sanguo Audio");
         Scene.Current!.Add(audioObject);
         TrackRuntimeRoot(audioObject);
@@ -419,16 +436,15 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _audioDirector.StartBattleLoop();
         CreateOutcomeUi();
 
-        // the four playable heroes enter at the spawn marker
+        // the four playable heroes enter at the authored spawn marker on real TaoYuan ground
         List<SanguoMonsterValue> heroValues = [];
         foreach ((string name, _) in HeroPrefabs)
             heroValues.Add(new SanguoMonsterValue { GroupID = 0, Difficulty = 1, Hp = 1200, Atk = 120, Def = 25 });
         List<SanguoFieldActor> heroes = _stage.SpawnHeroes(
             new[] { HeroFirstSkillId("GuanYu"), HeroFirstSkillId("ZhaoYun"), HeroFirstSkillId("LiuBei"), HeroFirstSkillId("ZhangFei") },
             new[] { "GuanYu", "ZhaoYun", "LiuBei", "ZhangFei" }, heroValues);
-        if (heroes.Count > 0) PreparePresentationFrame(heroes[0]);
 
-        // bind the hero prefabs
+        // bind the hero prefabs + commercial cloth/sockets + weapon trails
         for (int i = 0; i < heroes.Count && i < HeroPrefabs.Length; i++)
         {
             var reference = new AssetRef<PrefabAsset>(HeroPrefabs[i].Prefab);
@@ -440,8 +456,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             }
             Scene.Current!.Add(instance);
             TrackRuntimeRoot(instance);
-            instance.Transform.Position = new Float3(heroes[i].Position.X, 180f, heroes[i].Position.Y);
+            instance.Transform.Position = ResolveWorldPosition(heroes[i].Position);
             SanguoHeroRigConfig.ConfigureHeroRig(instance, HeroPrefabs[i].Name);
+            _vfxDirector.AttachHeroWeaponTrail(instance, HeroPrefabs[i].Name);
             BindPresenter(heroes[i], instance);
         }
         _leader = heroes.Count > 0 ? heroes[0] : null;
@@ -457,50 +474,49 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 authoringCamera.Enabled = false;
         }
 
-        // a battle camera above the spawn marker. FollowCamera supplies the exact aim vector and
-        // keeps the display upright for the engine's +Z battle-forward convention.
+        // Commercial Desktop-High battle camera on real TaoYuan terrain with Cinemachine Impulse,
+        // TargetGroup (Hero + LvBu Boss), SphereCast obstacle pullback, HDR + 4-cascade shadows.
         GameObject cameraGo = new("Battle Camera");
         Scene.Current!.Add(cameraGo);
         TrackRuntimeRoot(cameraGo);
-        cameraGo.Transform.Position = _hasPresentationFrame
-            ? _presentationCameraPosition
-            : new Float3(100f, 204f, 642f);
-        if (_hasPresentationFrame)
-            cameraGo.Transform.Rotation = _presentationCameraRotation;
-        else
-            cameraGo.Transform.LocalEulerAngles = new Float3(26f, 0f, 180f);
-        _battleCamera = cameraGo.AddComponent<Camera>();
-        _battleCamera.FieldOfView = _roleShowcase ? 38f : 50f;
-        _battleCamera.ClearFlags = CameraClearFlags.Skybox;
-        // Keep the editor Play path responsive while leaving the player path at the authored
-        // HDR/post-processing quality.  The editor GameView is the first acceptance target and
-        // can use the linear presentation path without spending a full-resolution Bloom chain.
-        bool editorPreview = Application.IsEditor;
-        bool editorPost = !editorPreview
-            || string.Equals(Environment.GetEnvironmentVariable("SANGUO_EDITOR_POST"), "1", StringComparison.Ordinal);
-        _battleCamera.HDR = editorPost;
-        // The editor surface is commonly a 1920x1080 dock even when GameView is set to
-        // 1280x720. Render at the GameView target scale in Play so GPU cost follows the
-        // acceptance resolution; player builds keep native scale until B7 passes.
-        // Keep the editor GameView at native resolution.  RenderScale=0.67 renders the 1920x1080
-        // dock at roughly 1286x723 and then upscales it to the panel, which makes both the scene
-        // geometry and the skinned actors visibly soft.  The editor acceptance target is now
-        // sharpness-first.  GPU cost is measured separately by E7 instead of hiding blur behind
-        // a lower internal resolution.
-        _battleCamera.RenderScale = 1f;
-        // The editor battle fixture is intentionally local to the bridge staging area.  The
-        // authored scene spans hundreds of metres, so retaining the player far plane here would
-        // submit distant environment clusters that cannot affect the editor encounter.  The
-        // player path keeps the full scene range until the package-specific camera is authored.
-        _battleCamera.FarClipPlane = editorPreview ? 100f : 4000f;
-        // Editor Play prioritizes a responsive battle view. The full桃园 scene already carries
-        // baked/static shadow data, while rendering every dynamic caster into the cascades costs
-        // more than the editor budget allows. Platform quality profiles can re-enable this later.
-        UniversalAdditionalCameraData cameraData = cameraGo.AddComponent<UniversalAdditionalCameraData>();
-        cameraData.RenderShadows = false;
-        cameraData.RenderPostProcessing = editorPost;
+        Float3 initialTarget = _leader != null
+            ? ResolveWorldPosition(_leader.Position, 1.3f)
+            : new Float3(111f, 204f, 777f);
+        cameraGo.Transform.Position = initialTarget + new Float3(0f, 6.5f, 11.5f);
+        cameraGo.Transform.LookAt(initialTarget, Float3.UnitY);
 
-        if (string.Equals(Environment.GetEnvironmentVariable("SANGUO_BATCH_PROBE"), "1", StringComparison.Ordinal))
+        _battleCamera = cameraGo.AddComponent<Camera>();
+        _battleCamera.FieldOfView = _roleShowcase ? 38f : 48f;
+        _battleCamera.ClearFlags = CameraClearFlags.Skybox;
+        _battleCamera.HDR = true;
+        _battleCamera.RenderScale = 1f;
+        _battleCamera.NearClipPlane = 0.25f;
+        _battleCamera.FarClipPlane = 4000f;
+
+        UniversalAdditionalCameraData cameraData = cameraGo.AddComponent<UniversalAdditionalCameraData>();
+        cameraData.RenderShadows = true;
+        cameraData.RenderPostProcessing = true;
+
+        _cinemachineBrain = cameraGo.AddComponent<CinemachineBrain>();
+        _cinemachineBrain.DefaultBlend = BlendDefinition.EaseInOut(0.45f);
+        var listener = cameraGo.AddComponent<CinemachineImpulseListener>();
+        listener.Gain = 1f;
+        listener.RotationGain = 2.2f;
+        _impulseSource = cameraGo.AddComponent<CinemachineImpulseSource>();
+        _impulseSource.ImpulseDuration = 0.24f;
+        _impulseSource.Frequency = 18f;
+        _cameraCollider = cameraGo.AddComponent<CinemachineCollider>();
+        _cameraCollider.CameraRadius = 0.35f;
+        _cameraCollider.MinimumDistanceFromTarget = 1.5f;
+
+        GameObject targetGroupGo = new("Boss Target Group");
+        Scene.Current!.Add(targetGroupGo);
+        TrackRuntimeRoot(targetGroupGo);
+        _bossTargetGroup = targetGroupGo.AddComponent<CinemachineTargetGroup>();
+        if (_leader != null && _presenters.TryGetValue(_leader, out SanguoActorPresenter? leaderPres) && leaderPres.GameObject != null)
+            _bossTargetGroup.AddMember(leaderPres.GameObject, weight: 3.0f, radius: 1.2f);
+
+        if (string.Equals(System.Environment.GetEnvironmentVariable("SANGUO_BATCH_PROBE"), "1", StringComparison.Ordinal))
             CreateBatchProbe();
 
         // Put the boss into the same kernel before the wave so it participates in targeting,
@@ -554,9 +570,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
         Material material = new(Shader.LoadDefault(DefaultShader.Unlit));
         material.SetColor("_MainColor", new Color(0.18f, 0.42f, 0.72f, 1f));
-        Float3 probeOrigin = _hasPresentationFrame
-            ? _presentationOrigin - _presentationRight * 12f + _presentationForward * 8f
-            : new Float3(60f, 186f, 760f);
+        Float3 probeOrigin = ResolveWorldPosition(new Float2(100f, 700f), 1.5f);
         const int side = 8;
         const float spacing = 5f;
         for (int i = 0; i < side * side; i++)
@@ -566,9 +580,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             GameObject staticObject = new($"BatchProbe.Static.{i}") { IsStatic = true };
             scene.Add(staticObject);
             TrackRuntimeRoot(staticObject);
-            staticObject.Transform.Position = probeOrigin
-                + _presentationRight * (x * spacing)
-                + _presentationForward * (z * spacing);
+            staticObject.Transform.Position = probeOrigin + new Float3(x * spacing, 0f, z * spacing);
             staticObject.Transform.LocalScale = new Float3(2.5f, 2.5f, 2.5f);
             MeshRenderer renderer = staticObject.AddComponent<MeshRenderer>();
             renderer.Mesh = mesh;
@@ -584,8 +596,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             GameObject dynamicObject = new($"BatchProbe.Dynamic.{i}");
             scene.Add(dynamicObject);
             TrackRuntimeRoot(dynamicObject);
-            dynamicObject.Transform.Position = probeOrigin + _presentationRight * (40f + x * spacing)
-                + _presentationForward * (z * spacing);
+            dynamicObject.Transform.Position = probeOrigin + new Float3(40f + x * spacing, 0f, z * spacing);
             dynamicObject.Transform.LocalScale = new Float3(2.5f, 2.5f, 2.5f);
             MeshRenderer renderer = dynamicObject.AddComponent<MeshRenderer>();
             renderer.Mesh = mesh;
@@ -636,17 +647,13 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         }
     }
 
+    private Float3 ResolveWorldPosition(Float2 kernelXZ, float yOffset = 0f)
+        => _heightField != null
+            ? _heightField.ResolveWorldPosition(kernelXZ.X, kernelXZ.Y, yOffset)
+            : new Float3(kernelXZ.X, SanguoTerrainHeightField.DefaultFallbackY + yOffset, kernelXZ.Y);
+
     private Float3 ResolveActorWorldPosition(SanguoFieldActor actor)
-    {
-        if (_hasPresentationFrame)
-        {
-            Float2 delta = actor.Position - _presentationKernelOrigin;
-            return _presentationOrigin
-                + _presentationRight * delta.X
-                + _presentationForward * (delta.Y * 0.15f);
-        }
-        return new Float3(actor.Position.X, 180f, actor.Position.Y);
-    }
+        => ResolveWorldPosition(actor.Position);
 
     private float ResolveActorScale(SanguoFieldActor actor)
         => _monsterModelScales.TryGetValue(actor.ID, out float authoredScale)
@@ -679,9 +686,13 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             Scene.Current!.Add(enemyInstance);
             TrackRuntimeRoot(enemyInstance);
             enemyInstance.Name = actor.Name;
-            enemyInstance.Transform.Position = new Float3(position.X, 180f, position.Y);
-            if (actor.ID == 900001)
+            enemyInstance.Transform.Position = ResolveWorldPosition(position);
+            if (actor.ID == SanguoBossController.LvBuActorId)
+            {
                 SanguoHeroRigConfig.ConfigureHeroRig(enemyInstance, "Hero_LvBu");
+                _vfxDirector?.AttachHeroWeaponTrail(enemyInstance, "Hero_LvBu");
+                _bossTargetGroup?.AddMember(enemyInstance, weight: 1.2f, radius: 1.8f);
+            }
             else
                 ApplyEnemyModelVariant(enemyInstance, actor.ModelID);
             float modelScale = ResolveActorScale(actor);
@@ -707,7 +718,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         Material material = new(Shader.LoadDefault(DefaultShader.Unlit));
         material.SetColor("_MainColor", actor.MonsterType == 51 ? new Color(0.9f, 0.75f, 0.2f, 1f) : new Color(0.8f, 0.2f, 0.15f, 1f));
         renderer.Material = new AssetRef<Material>(material);
-        go.Transform.Position = new Float3(position.X, 181.1f, position.Y);
+        go.Transform.Position = ResolveWorldPosition(position, 1.1f);
         go.Transform.LocalScale = new Float3(1.2f, 2.2f, 1.2f);
         BindPresenter(actor, go);
     }
@@ -779,12 +790,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             ?? instance.AddComponent<SanguoActorPresenter>();
         presenter.Kernel = actor;
         presenter.ModelID = actor.ModelID;
-        presenter.UsePresentationFrame = _hasPresentationFrame;
-        presenter.PresentationKernelOrigin = _presentationKernelOrigin;
-        presenter.PresentationOrigin = _presentationOrigin;
-        presenter.PresentationForward = _presentationForward;
-        presenter.PresentationRight = _presentationRight;
-        presenter.PresentationDepthScale = 0.15f;
+        presenter.HeightField = _heightField;
         presenter.ExternalUpdate = true;
         _presenters[actor] = presenter;
         if (!_presenterList.Contains(presenter)) _presenterList.Add(presenter);
@@ -932,6 +938,18 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _battleCamera = null;
         _leader = null;
         _audioDirector = null;
+        _vfxDirector?.ClearAll();
+        _vfxDirector = null;
+        _cinemachineBrain = null;
+        _impulseSource = null;
+        _bossTargetGroup = null;
+        _cameraCollider = null;
+        _bossController.Reset();
+        _hitStopRemaining = 0f;
+        _musouGauge = 50f;
+        _musouCooldown = 0f;
+        _comboCount = 0;
+        _comboResetTimer = 0f;
         _enemyCrowdRenderer?.ReleaseResources();
         _enemyCrowdRenderer = null;
         _hudManager = null;
@@ -941,7 +959,6 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _outcomeText = null;
         _nextHudId = 0;
         _enemyViewCount = 0;
-        _hasPresentationFrame = false;
         _battleTimeMs = 0f;
         _fixedAccumulator = 0f;
         _shakeRemaining = 0f;
@@ -957,18 +974,26 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         StartBattle();
     }
 
-    private void EmitHitParticles(SanguoFieldActor actor)
+    private void EmitHitParticles(SanguoFieldActor actor, bool heavy = false)
     {
-        if (_hitParticles == null) return;
-        _hitParticles.Transform.Position = new Float3(actor.Position.X, 181.5f, actor.Position.Y);
-        _hitParticles.Emit(6);
+        Float3 worldPos = ResolveWorldPosition(actor.Position, 1.25f);
+        _vfxDirector?.SpawnHitSparks(worldPos, count: heavy ? 16 : 8, heavy: heavy);
+        if (_hitParticles != null)
+        {
+            _hitParticles.Transform.Position = worldPos;
+            _hitParticles.Emit(heavy ? 10 : 6);
+        }
     }
 
-    private void EmitSkillParticles(SanguoFieldActor actor)
+    private void EmitSkillParticles(SanguoFieldActor actor, bool isMusou = false)
     {
-        if (_skillParticles == null) return;
-        _skillParticles.Transform.Position = new Float3(actor.Position.X, 181.7f, actor.Position.Y);
-        _skillParticles.Emit(10);
+        Float3 groundPos = ResolveWorldPosition(actor.Position, 0.08f);
+        _vfxDirector?.SpawnSkillShockwave(groundPos, isMusou: isMusou);
+        if (_skillParticles != null)
+        {
+            _skillParticles.Transform.Position = groundPos + new Float3(0f, 1.2f, 0f);
+            _skillParticles.Emit(isMusou ? 24 : 10);
+        }
     }
 
     private void UpdateHud(SanguoFieldActor actor, Hud hud)
@@ -1106,11 +1131,52 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private void SimulateFixedStep(float deltaTime)
     {
         _battleTimeMs += deltaTime * 1000f;
+        _vfxDirector?.Tick(deltaTime);
+
+        if (_musouCooldown > 0f)
+            _musouCooldown = MathF.Max(0f, _musouCooldown - deltaTime);
+        if (_comboResetTimer > 0f)
+        {
+            _comboResetTimer -= deltaTime;
+            if (_comboResetTimer <= 0f) _comboCount = 0;
+        }
+
+        // Commercial ARPG HitStop: freeze combat simulation, hero/boss Animator.Speed, crowd, and VFX.
+        if (_hitStopRemaining > 0f)
+        {
+            _hitStopRemaining = MathF.Max(0f, _hitStopRemaining - deltaTime);
+            bool stillFrozen = _hitStopRemaining > 0f;
+            SetCombatHitStop(stillFrozen);
+            FollowCamera(deltaTime);
+            return;
+        }
+
         _spatialHash.Rebuild(_stage!.Heroes, _stage.Enemies);
         HandleInput(deltaTime);
+        CompanionHeroBrains(deltaTime);
         MonsterBrains(deltaTime);
         TickCasts(deltaTime);
         _stage!.Tick(deltaTime);
+
+        // Clamp hero and boss motion onto walkable TaoYuan terrain cells (Node S4.1).
+        if (_heightField != null)
+        {
+            for (int i = 0; i < _stage.Heroes.Count; i++)
+            {
+                SanguoFieldActor h = _stage.Heroes[i];
+                if (!h.Dead && !_heightField.IsWalkable(h.Position.X, h.Position.Y)
+                    && _heightField.TryFindNearestWalkable(h.Position.X, h.Position.Y, 3, out float cx, out float cz))
+                    h.Position = new Float2(cx, cz);
+            }
+        }
+
+        // Toggle hero weapon trails dynamically during attack states.
+        for (int i = 0; i < _stage.Heroes.Count; i++)
+        {
+            SanguoFieldActor h = _stage.Heroes[i];
+            _vfxDirector?.SetWeaponTrailEmitting(h.Name, !h.Dead && h.StateMachine.State == SanguoActorState.Attack);
+        }
+
         _enemyCrowdRenderer?.SyncEnemies(_stage.Enemies, ResolveActorWorldPosition, ResolveActorScale, deltaTime);
         // Hudmesh already presents at 30 Hz. Keep the simulation at 60 Hz while matching the
         // update cadence so 234 logical actors do not force a dictionary walk every fixed step.
@@ -1160,15 +1226,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private void HandleInput(float deltaTime)
     {
         if (_leader == null) return;
-        // 1–4 switch the controlled hero
+        // 1–4 switch the controlled hero with cloth teleport reset + TargetGroup rebinding
         for (int i = 0; i < HeroPrefabs.Length; i++)
         {
-            if (Input.Current.GetKeyDown(KeyCode.Number1 + i) && i < _stage.Heroes.Count)
-            {
-                _leaderIndex = i;
-                _leader = _stage.Heroes[i];
-                Debug.Log("[SanguoBattle] leader -> " + _leader.Name);
-            }
+            if (Input.Current.GetKeyDown(KeyCode.Number1 + i) && i < _stage!.Heroes.Count)
+                SwitchLeader(i);
         }
         SanguoFieldActor leader = _leader;
 
@@ -1182,7 +1244,13 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         if (Float2.Length(move) > 0.01f && leader.StateMachine.CanMove)
         {
             Float2 direction = Float2.Normalize(move);
-            leader.Motor.MoveTo(leader.Position + direction * 3f);
+            Float2 desiredTarget = leader.Position + direction * 3f;
+            if (_heightField != null)
+            {
+                (float cx, float cz) = _heightField.ClampMoveToWalkable(leader.Position.X, leader.Position.Y, desiredTarget.X, desiredTarget.Y);
+                desiredTarget = new Float2(cx, cz);
+            }
+            leader.Motor.MoveTo(desiredTarget);
             leader.StateMachine.TryRun();
             _casts.Remove(leader);                          // moving cancels a cast window
         }
@@ -1194,6 +1262,158 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
         if (Input.Current.GetKeyDown(KeyCode.J)) StartLeaderAttack();
         if (Input.Current.GetKeyDown(KeyCode.K)) leader.StateMachine.TryDodge();
+        if (Input.Current.GetKeyDown(KeyCode.U) || Input.Current.GetKeyDown(KeyCode.L))
+            TriggerLeaderMusou();
+    }
+
+    public bool SwitchLeader(int index)
+    {
+        if (_stage == null || index < 0 || index >= _stage.Heroes.Count) return false;
+        SanguoFieldActor next = _stage.Heroes[index];
+        if (next.Dead) return false;
+
+        if (_leader != null && _presenters.TryGetValue(_leader, out SanguoActorPresenter? prevPres) && prevPres.GameObject != null)
+            _bossTargetGroup?.RemoveMember(prevPres.GameObject);
+
+        _leaderIndex = index;
+        _leader = next;
+
+        if (_presenters.TryGetValue(next, out SanguoActorPresenter? nextPres) && nextPres.GameObject != null)
+        {
+            _bossTargetGroup?.AddMember(nextPres.GameObject, weight: 3.0f, radius: 1.2f);
+            // Reset cloth particles on rapid hero swap so capes never stretch across the plaza.
+            foreach (BoneCloth cloth in nextPres.GameObject.GetComponentsInChildren<BoneCloth>(includeInactive: true))
+                cloth.ResetCloth();
+        }
+
+        Debug.Log("[SanguoBattle] leader -> " + _leader.Name);
+        return true;
+    }
+
+    public bool TriggerLeaderMusou()
+    {
+        if (_leader == null || _leader.Dead || _stage == null || _musouCooldown > 0f || _musouGauge < 50f)
+            return false;
+
+        _musouGauge = MathF.Max(0f, _musouGauge - 50f);
+        _musouCooldown = 6f;
+        SanguoFieldActor leader = _leader;
+        leader.StateMachine.TryStartAttack(0.85f);
+        _audioDirector?.PlaySkill();
+        EmitSkillParticles(leader, isMusou: true);
+        TriggerCameraShake(0.45f, 0.30f);
+
+        if (Scene.Current != null)
+            _vfxDirector?.SpawnGroundCrack(Scene.Current, ResolveWorldPosition(leader.Position), 6.5f, 4.0f);
+
+        _spatialHash.CollectNearby(leader.Position, 8.5f, SanguoBattleStage.EnemyCamp, _nearbyScratch);
+        bool landedAny = false;
+        for (int i = 0; i < _nearbyScratch.Count; i++)
+        {
+            SanguoFieldActor enemy = _nearbyScratch[i];
+            if (enemy.Dead) continue;
+            int dmg = enemy.Health.ApplyHit(340, 1.5f);
+            _hitEvents++;
+            _comboCount++;
+            _comboResetTimer = 4.0f;
+            landedAny = true;
+            if (enemy.ID == SanguoBossController.LvBuActorId)
+                _bossController.ApplyPoiseDamage(120f);
+            PopHudNumber(enemy, dmg);
+        }
+
+        if (landedAny)
+            TriggerHitStop(0.085f);
+
+        var presenter = _presenters.GetValueOrDefault(leader);
+        _ = presenter != null && (presenter.PlaySkillClip("SkillAttack_2") || presenter.PlaySkillClip("SkillAttack_1"));
+        return true;
+    }
+
+    /// <summary>Drives the 3 inactive playable heroes so the whole 4-hero squad fights together
+    /// in formation around the active leader (Node S4.3).</summary>
+    private void CompanionHeroBrains(float deltaTime)
+    {
+        if (_stage == null || _leader == null) return;
+        for (int i = 0; i < _stage.Heroes.Count; i++)
+        {
+            SanguoFieldActor ally = _stage.Heroes[i];
+            if (ReferenceEquals(ally, _leader) || ally.Dead) continue;
+
+            ally.AiCooldown = MathF.Max(0f, ally.AiCooldown - deltaTime);
+            if (ally.StateMachine.Busy) continue;
+
+            SanguoFieldActor? target = _spatialHash.FindNearest(ally, SanguoBattleStage.EnemyCamp, 16f);
+            if (target != null && !target.Dead)
+            {
+                float dist = Float2.Length(target.Position - ally.Position);
+                if (dist > 3.0f)
+                {
+                    Float2 nextPos = target.Position;
+                    if (_heightField != null)
+                    {
+                        (float cx, float cz) = _heightField.ClampMoveToWalkable(ally.Position.X, ally.Position.Y, target.Position.X, target.Position.Y);
+                        nextPos = new Float2(cx, cz);
+                    }
+                    ally.Motor.MoveTo(nextPos);
+                    ally.StateMachine.TryRun();
+                }
+                else if (ally.AiCooldown <= 0f)
+                {
+                    ally.Motor.FaceTowards(target.Position);
+                    ally.Motor.Stop();
+                    ally.StateMachine.TryStartAttack(0.55f);
+                    ally.AiCooldown = 1.25f;
+                    int dmg = target.Health.ApplyHit(95, 1f);
+                    _hitEvents++;
+                    if (target.ID == SanguoBossController.LvBuActorId)
+                        _bossController.ApplyPoiseDamage(28f);
+                    PopHudNumber(target, dmg);
+                    _presenters.GetValueOrDefault(ally)?.PlaySkillClip("NormalAttack_1");
+                }
+                else
+                {
+                    ally.Motor.Stop();
+                    ally.StateMachine.Reset();
+                }
+            }
+            else
+            {
+                // Hold loose vanguard formation around the active leader.
+                float angle = (i + 1) * 1.6f;
+                Float2 slot = _leader.Position + new Float2(MathF.Cos(angle) * 3.2f, MathF.Sin(angle) * 3.2f);
+                if (Float2.Length(slot - ally.Position) > 2.2f)
+                {
+                    ally.Motor.MoveTo(slot);
+                    ally.StateMachine.TryRun();
+                }
+                else
+                {
+                    ally.Motor.Stop();
+                    if (ally.StateMachine.State == SanguoActorState.Run) ally.StateMachine.Reset();
+                }
+            }
+        }
+    }
+
+    public void TriggerHitStop(float seconds)
+    {
+        if (seconds <= 0f) return;
+        _hitStopRemaining = MathF.Max(_hitStopRemaining, seconds);
+        SetCombatHitStop(true);
+    }
+
+    private void SetCombatHitStop(bool frozen)
+    {
+        float speed = frozen ? 0f : 1f;
+        for (int i = 0; i < _presenterList.Count; i++)
+            _presenterList[i].SetAnimatorSpeed(speed);
+        _vfxDirector?.SetHitStopFrozen(frozen);
+        if (frozen && _stage != null)
+        {
+            for (int i = 0; i < _stage.Enemies.Count; i++)
+                _enemyCrowdRenderer?.TriggerEnemyHitFeedback(_stage.Enemies[i].ID, flashDuration: 0f, hitStopDuration: _hitStopRemaining);
+        }
     }
 
     /// <summary>Starts the leader's next combo skill: the currently-keyed chain successor, else the
@@ -1242,9 +1462,17 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
     private void MonsterBrains(float deltaTime)
     {
-        foreach (SanguoFieldActor enemy in _stage.Enemies)
+        foreach (SanguoFieldActor enemy in _stage!.Enemies)
         {
             if (enemy.Dead) continue;
+
+            // Boss LvBu runs dedicated multi-phase telegraphed AoE AI (Node S4.3).
+            if (enemy.ID == SanguoBossController.LvBuActorId)
+            {
+                TickBossLvBu(enemy, deltaTime);
+                continue;
+            }
+
             float cooldown = enemy.AiCooldown;
             enemy.AiCooldown = MathF.Max(0f, cooldown - deltaTime);
             if (enemy.StateMachine.Busy) continue;
@@ -1277,6 +1505,50 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             {
                 enemy.Motor.Stop();
                 enemy.StateMachine.Reset();
+            }
+        }
+    }
+
+    private void TickBossLvBu(SanguoFieldActor boss, float deltaTime)
+    {
+        SanguoFieldActor? target = FindNearestHero(boss);
+        SanguoBossController.BossStepOutput step = _bossController.Tick(boss, target, deltaTime);
+        _vfxDirector?.SetWeaponTrailEmitting("Hero_LvBu", _bossController.IsTelegraphing || step.TriggeredImpact);
+
+        if (step.EnteredPhase2)
+        {
+            Debug.Log("[SanguoBoss] LvBu entered Phase 2 Enrage!");
+            EmitSkillParticles(boss, isMusou: true);
+            TriggerCameraShake(0.4f, 0.35f);
+        }
+
+        if (step.StartedTelegraph && Scene.Current != null)
+        {
+            Float3 ground = ResolveWorldPosition(step.ImpactCenter);
+            _vfxDirector?.SpawnBossAoETelegraph(Scene.Current, ground, step.ImpactRadius, _bossController.TelegraphDuration);
+            var bossPres = _presenters.GetValueOrDefault(boss);
+            _ = bossPres != null && (bossPres.PlaySkillClip("SkillAttack_1") || bossPres.PlaySkillClip("NormalAttack_2"));
+        }
+
+        if (step.TriggeredImpact)
+        {
+            Float3 ground = ResolveWorldPosition(step.ImpactCenter);
+            if (Scene.Current != null)
+                _vfxDirector?.SpawnGroundCrack(Scene.Current, ground, step.ImpactRadius, 3.8f);
+            _vfxDirector?.SpawnSkillShockwave(ground, isMusou: step.Pattern == LvBuAttackPattern.HalberdSlam);
+            TriggerCameraShake(step.Pattern == LvBuAttackPattern.HalberdSlam ? 0.5f : 0.3f, 0.25f);
+            _audioDirector?.PlaySkill();
+
+            int bossAtk = MonsterAttackOf(boss);
+            for (int i = 0; i < _stage!.Heroes.Count; i++)
+            {
+                SanguoFieldActor hero = _stage.Heroes[i];
+                if (hero.Dead) continue;
+                if (Float2.Length(hero.Position - step.ImpactCenter) <= step.ImpactRadius)
+                {
+                    int dmg = hero.Health.ApplyHit(bossAtk, step.DamageMultiplier);
+                    OnHeroHit(hero, dmg);
+                }
             }
         }
     }
@@ -1350,9 +1622,19 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 hitSet.Add(candidate.ID);
                 int damage = candidate.Health.ApplyHit(120, 1f);
                 _hitEvents++;
+                _comboCount++;
+                _comboResetTimer = 4.0f;
+                _musouGauge = MathF.Min(100f, _musouGauge + 6f);
+                if (candidate.ID == SanguoBossController.LvBuActorId)
+                {
+                    if (_bossController.ApplyPoiseDamage(45f))
+                        Debug.Log("[SanguoBoss] LvBu super-armor broken! Staggered for 2.5s.");
+                }
                 var targetPresenter = _presenters.GetValueOrDefault(candidate);
                 targetPresenter?.PlayHurt();
                 PopHudNumber(candidate, damage);
+                if (_comboCount % 3 == 0 || candidate.ID == SanguoBossController.LvBuActorId)
+                    TriggerHitStop(0.055f);
             }
             if (missile.DamageEndFrame > 0 && frame >= missile.DamageEndFrame)
             {
@@ -1383,113 +1665,61 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
     // ------------------------------------------------------------ camera + hits
 
-    private void PreparePresentationFrame(SanguoFieldActor kernelOrigin)
-    {
-        Scene? scene = Scene.Current;
-        if (scene == null) return;
-        foreach (GameObject sceneObject in scene.AllObjects)
-        {
-            if (sceneObject.Name != "Scene Camera" || sceneObject.GetComponent<Camera>() == null) continue;
-            Transform reference = sceneObject.Transform;
-            _presentationKernelOrigin = kernelOrigin.Position;
-            _presentationForward = reference.Forward;
-            _presentationRight = reference.Right;
-            // Keep the authored Unity close camera unchanged.  The old presentation bridge
-            // shifted the camera laterally and placed actors only 20 m in front of it, which
-            // put the battle on the near side of the bridge rock instead of on the open plaza.
-            // Map the kernel origin onto the authored close-frame target depth so the editor
-            // camera sees the same bridge, water and distant gate composition as the scene.
-            bool editorCloseFrame = Application.IsEditor;
-            _presentationCameraPosition = reference.Position
-                + _presentationRight * (editorCloseFrame ? 6f : 0f)
-                - _presentationForward * (editorCloseFrame ? 8f : 0f);
-            _presentationOrigin = _presentationCameraPosition
-                - _presentationRight * (editorCloseFrame ? 2f : 9f)
-                + _presentationForward * (editorCloseFrame ? 18f : 30f)
-                - new Float3(0f, editorCloseFrame ? 2.5f : 4.5f, 0f);
-            // Keep the authored Unity camera roll.  The scene fixture already uses the same
-            // +Z-forward frame as XEngine; adding a half-turn around forward mirrors the whole
-            // composition in GameView (rocks and trees swap sides) while leaving the mapped
-            // actors in the opposite visual frame.  The earlier roll only compensated for the
-            // old offscreen readback row order, which is handled by CaptureSceneFrame now.
-            _presentationCameraRotation = reference.Rotation;
-            _hasPresentationFrame = true;
-            return;
-        }
-    }
-
-    private Float3 PresentationPosition(Float2 position)
-    {
-        if (!_hasPresentationFrame)
-            return new Float3(position.X, 181f, position.Y);
-        Float2 delta = position - _presentationKernelOrigin;
-        return _presentationOrigin
-            + _presentationRight * delta.X
-            + _presentationForward * (delta.Y * 0.15f);
-    }
-
     private void FollowCamera(float deltaTime)
     {
         if (_battleCamera == null || _leader == null) return;
-        float shakeEnvelope = _shakeRemaining > 0f && _shakeDuration > 0f
-            ? _shakeRemaining / _shakeDuration
-            : 0f;
-        Float3 shakeOffset = shakeEnvelope > 0f
-            ? _presentationRight * (MathF.Sin(_battleTimeMs * 0.19f) * _shakeAmplitude * shakeEnvelope)
-                + Float3.UnitY * (MathF.Cos(_battleTimeMs * 0.23f) * _shakeAmplitude * 0.55f * shakeEnvelope)
-            : Float3.Zero;
-        if (_roleFixture != RoleFixtureMode.None && _hasPresentationFrame)
+
+        CinemachineImpulseManager.Advance(deltaTime);
+        _bossTargetGroup?.DoUpdate();
+
+        Float3 heroWorld = ResolveWorldPosition(_leader.Position, 1.35f);
+        Float3 target = heroWorld;
+
+        // When Boss LvBu is engaged nearby, blend framing smoothly toward TargetGroup (Hero + LvBu).
+        if (_bossTargetGroup != null && !_bossTargetGroup.IsEmpty && _bossTargetGroup.Targets.Count > 1)
         {
-            // Keep the fixture centered on the first hero in presentation space. The kernel still
-            // simulates the complete battle, but this opt-in camera removes the authored 75 m
-            // scene framing from role texture/material inspection. A close fixture puts a roughly
-            // two-metre role across most of a 720 px GameView; mid keeps the full silhouette and
-            // nearby lighting landmarks. Both paths use native render scale and place the actor
-            // inside the near LOD range; no global quality setting is changed by this fixture.
-            Float3 target = PresentationPosition(_leader.Position) + new Float3(0f, 1.05f, 0f);
+            Float3 groupCenter = _bossTargetGroup.Transform.Position + new Float3(0f, 1.35f, 0f);
+            float separation = Float3.Distance(heroWorld, groupCenter);
+            if (separation < 18f)
+                target = heroWorld + (groupCenter - heroWorld) * 0.35f;
+        }
+
+        Float3 desiredOffset;
+        if (_roleFixture != RoleFixtureMode.None)
+        {
             float distance = RoleFixtureDistance(_roleFixture);
-            Float3 desiredPosition = target - _presentationForward * distance
-                + new Float3(0f, _roleFixture == RoleFixtureMode.Close ? 0.25f : 0.7f, 0f)
-                + shakeOffset;
-            Float3 position = _battleCamera.Transform.Position;
-            float blend = Math.Clamp(deltaTime * 12f, 0f, 1f);
-            _battleCamera.Transform.Position = position + (desiredPosition - position) * blend;
-            _battleCamera.Transform.LookAt(target, Float3.UnitY);
-            return;
+            desiredOffset = new Float3(0f, _roleFixture == RoleFixtureMode.Close ? 0.35f : 0.9f, distance);
         }
-        if (_hasPresentationFrame)
+        else
         {
-            Float3 target = PresentationPosition(_leader.Position);
-            // The authored close camera already sits 75 m from the presentation origin.  Moving
-            // it toward the target each frame put the camera inside the bridge rock.  Keep the
-            // camera fixture fixed and let the presentation mapping carry actor motion instead.
-            Float3 desiredPosition = _presentationCameraPosition + shakeOffset;
-            Float3 position = _battleCamera.Transform.Position;
-            float blend = Math.Clamp(deltaTime * 8f, 0f, 1f);
-            _battleCamera.Transform.Position = position + (desiredPosition - position) * blend;
-            _battleCamera.Transform.Rotation = _presentationCameraRotation;
-            return;
+            // Dynamic ARPG third-person battle framing on real TaoYuan ground (slightly pulled back when LvBu is framed).
+            float extraZoom = _bossTargetGroup != null && !_bossTargetGroup.IsEmpty
+                ? Math.Clamp((_bossTargetGroup.SphereRadius - 4f) * 0.35f, 0f, 6f)
+                : 0f;
+            desiredOffset = new Float3(0f, 6.2f + extraZoom * 0.35f, 11.2f + extraZoom);
         }
-        // Keep a stable third-person offset. Using the look target itself as the position target
-        // collapses the camera to roughly 12 m from the actor and leaves only a tiny hero strip
-        // at the bottom of the GameView.
-        Float3 fallbackTarget = new(_leader.Position.X, 181f, _leader.Position.Y);
-        // Match the authored Unity framing: keep enough distance to show the plaza and
-        // the approaching wave instead of letting the nearest rock fill the GameView.
-        Float3 fallbackDesiredPosition = fallbackTarget + new Float3(0f, 24f, -65f) + shakeOffset;
-        Float3 fallbackPosition = _battleCamera.Transform.Position;
-        float fallbackBlend = Math.Clamp(deltaTime * 6f, 0f, 1f);
-        _battleCamera.Transform.Position = fallbackPosition
-            + (fallbackDesiredPosition - fallbackPosition) * fallbackBlend;
-        // Resolve the view from the target and a world-up vector instead of relying on
-        // Euler-axis conventions. This keeps the camera upright while the follow target
-        // moves across the imported plaza.
-        _battleCamera.Transform.LookAt(fallbackTarget, Float3.UnitY);
-        // XEngine camera clip-space has the image origin inverted relative to the scene
-        // authoring convention; compensate with a pure roll after LookAt so the plaza is
-        // upright while preserving the target direction.
-        _battleCamera.Transform.LocalRotation =
-            Quaternion.FromEuler(0f, 0f, 180f) * _battleCamera.Transform.LocalRotation;
+
+        Float3 desiredPosition = target + desiredOffset;
+
+        // SphereCast obstacle pullback via CinemachineCollider so TaoYuan rocks/pillars never occlude the hero.
+        if (_cameraCollider != null)
+            desiredPosition = _cameraCollider.Correct(target, desiredPosition, deltaTime);
+
+        Float3 currentPos = _battleCamera.Transform.Position;
+        float blend = Math.Clamp(deltaTime * (_roleFixture != RoleFixtureMode.None ? 12f : 7.5f), 0f, 1f);
+        Float3 blendedPos = currentPos + (desiredPosition - currentPos) * blend;
+
+        // Apply CinemachineImpulse shake offset & micro-rotation.
+        var camState = new CameraState
+        {
+            Position = blendedPos,
+            Rotation = Quaternion.LookRotation(target - blendedPos, Float3.UnitY),
+            FieldOfView = _battleCamera.FieldOfView,
+        };
+        _battleCamera.GameObject?.GetComponent<CinemachineImpulseListener>()?.Apply(ref camState);
+
+        _battleCamera.Transform.Position = camState.Position;
+        _battleCamera.Transform.Rotation = camState.Rotation;
     }
 
     private void OnHeroHit(SanguoFieldActor hero, int damage)
@@ -1510,5 +1740,10 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _shakeAmplitude = MathF.Max(_shakeAmplitude, amplitude);
         _shakeDuration = MathF.Max(_shakeDuration, duration);
         _shakeRemaining = MathF.Max(_shakeRemaining, duration);
+        if (_impulseSource != null)
+        {
+            _impulseSource.ImpulseDuration = MathF.Max(0.12f, duration);
+            _impulseSource.GenerateImpulse(new Float3(amplitude * 0.35f, -amplitude, amplitude * 0.2f));
+        }
     }
 }

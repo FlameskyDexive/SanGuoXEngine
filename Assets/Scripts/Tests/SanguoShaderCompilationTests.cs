@@ -74,6 +74,13 @@ public sealed class SanguoShaderCompilationTests
     [InlineData("Shaders/SanguoHair.shader", "Sanguo/Hair")]
     [InlineData("Shaders/SanguoMonster.shader", "Sanguo/Monster")]
     [InlineData("Shaders/SanguoMonsterGpuSkinning.shader", "Sanguo/MonsterGpuSkinning")]
+    [InlineData("Shaders/SanguoSwordTrail.shader", "Sanguo/SwordTrail")]
+    [InlineData("Shaders/SanguoSkillSlash.shader", "Sanguo/SkillSlash")]
+    [InlineData("Shaders/SanguoGroundCrackDecal.shader", "Sanguo/GroundCrackDecal")]
+    [InlineData("Shaders/SanguoBossAoEDecal.shader", "Sanguo/BossAoEDecal")]
+    [InlineData("Shaders/SanguoHitSpark.shader", "Sanguo/HitSpark")]
+    [InlineData("Shaders/SanguoShockwave.shader", "Sanguo/Shockwave")]
+    [InlineData("Shaders/SanguoMusouAura.shader", "Sanguo/MusouAura")]
     public void Sanguo_Shader_Parses_And_Compiles_To_D3D12_And_Vulkan(string relPath, string expectedName)
     {
         string fullPath = Path.Combine(FindAssetsDir(), relPath);
