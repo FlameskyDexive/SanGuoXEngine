@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 using SanGuoXEngine.Battle;
 using SanGuoXEngine.Animation;
+using SanGuoXEngine.Characters;
 using SanGuoXEngine.Data;
 using SanGuoXEngine.Audio;
 
@@ -229,15 +230,6 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     // battle presentation.
     private static readonly Guid EnemyViewPrefabGuid = new("6f864fb6-05e4-58fd-92ba-a3e291b018d6");
     private static readonly Guid BuiltinCubeMeshGuid = new("3baf3103-ea03-e2d9-7e45-ca749920713c");
-    // The battle kernel keeps the complete 234-enemy wave, but the editor Play view only needs
-    // the actors that can occupy the current encounter.  A hard presentation budget prevents
-    // every logic actor from allocating a full model hierarchy and running a presenter every
-    // frame.  The first wave groups are authored closest to the hero spawn, so they are the
-    // useful initial views while the remaining actors stay fully simulated in the kernel. The
-    // close role showcase opts into the larger budget while normal Play keeps the performance
-    // budget small.
-    private const int DefaultMaxEnemyViewCount = 4;
-    private const int ShowcaseMaxEnemyViewCount = 20;
 
     private static readonly (string Name, Guid Prefab)[] HeroPrefabs =
     [
@@ -280,6 +272,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private ParticleSystemComponent? _hitParticles;
     private ParticleSystemComponent? _skillParticles;
     private SanguoAudioDirector? _audioDirector;
+    private SanguoEnemyCrowdRenderer? _enemyCrowdRenderer;
     private readonly List<GameObject> _runtimeRoots = new();
     private GameObject? _outcomeCanvas;
     private Text? _outcomeText;
@@ -303,7 +296,6 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     // hero so texture sharpness and material lighting can be judged independently of the wide
     // scene composition.
     private RoleFixtureMode _roleFixture;
-    private int MaxEnemyViewCount => _roleShowcase ? ShowcaseMaxEnemyViewCount : DefaultMaxEnemyViewCount;
     private float EnemyAnimationNearDistance => _roleShowcase ? 45f : 28f;
     private float _battleTimeMs;
     private float _fixedAccumulator;
@@ -449,6 +441,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             Scene.Current!.Add(instance);
             TrackRuntimeRoot(instance);
             instance.Transform.Position = new Float3(heroes[i].Position.X, 180f, heroes[i].Position.Y);
+            SanguoHeroRigConfig.ConfigureHeroRig(instance, HeroPrefabs[i].Name);
             BindPresenter(heroes[i], instance);
         }
         _leader = heroes.Count > 0 ? heroes[0] : null;
@@ -617,16 +610,68 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         return reference.Res ?? throw new InvalidOperationException($"data asset {guid} ({typeof(T).Name}) failed to load.");
     }
 
-    /// <summary>Spawns the scene view of a kernel actor. Heroes and enemies use imported model
-    /// prefabs, with the builtin cube retained only when an enemy model is unavailable.</summary>
+    private void EnsureEnemyCrowdRenderer()
+    {
+        if (_enemyCrowdRenderer != null || _enemyViewPrefab == null || Scene.Current == null)
+            return;
+
+        if (_enemyViewPrefab.Instantiate() is not GameObject templateRig)
+            return;
+        try
+        {
+            var crowdHost = new GameObject("YellowTurbanGpuCrowd");
+            Scene.Current.Add(crowdHost);
+            TrackRuntimeRoot(crowdHost);
+            var crowd = crowdHost.AddComponent<SanguoEnemyCrowdRenderer>();
+            if (crowd.InitializeFromPrefab(templateRig, null))
+                _enemyCrowdRenderer = crowd;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning("[SanguoBattle] GPU bone-skinning crowd init fallback: " + ex.Message);
+        }
+        finally
+        {
+            templateRig.Dispose();
+        }
+    }
+
+    private Float3 ResolveActorWorldPosition(SanguoFieldActor actor)
+    {
+        if (_hasPresentationFrame)
+        {
+            Float2 delta = actor.Position - _presentationKernelOrigin;
+            return _presentationOrigin
+                + _presentationRight * delta.X
+                + _presentationForward * (delta.Y * 0.15f);
+        }
+        return new Float3(actor.Position.X, 180f, actor.Position.Y);
+    }
+
+    private float ResolveActorScale(SanguoFieldActor actor)
+        => _monsterModelScales.TryGetValue(actor.ID, out float authoredScale)
+            ? authoredScale
+            : _monsterModelsById.TryGetValue(actor.ModelID, out SanguoMonsterModel? model)
+                ? model.ModelScale
+                : 1.05f;
+
+    /// <summary>Spawns the scene view of a kernel actor. Regular enemies render through the
+    /// full 234-unit GPU bone-skinning crowd (Node S3.3) while Boss LvBu uses a full skeletal hero rig.</summary>
     private void SpawnActorView(SanguoFieldActor actor, Float2 position, Float2 forward)
     {
-        GameObject go;
         if (actor.Camp == SanguoBattleStage.PlayerCamp)
             return;                                     // hero views bind through SpawnHeroes instead
 
-        if (_enemyViewCount >= MaxEnemyViewCount)
-            return;
+        // Regular Yellow Turban army renders in full (all 234+ units) through the GPU bone-skinning crowd.
+        if (actor.ID != 900001)
+        {
+            EnsureEnemyCrowdRenderer();
+            if (_enemyCrowdRenderer != null && _enemyCrowdRenderer.IsGpuSkinningReady)
+            {
+                _enemyViewCount++;
+                return;
+            }
+        }
 
         PrefabAsset? viewPrefab = actor.ID == 900001 ? _bossViewPrefab : _enemyViewPrefab;
         if (viewPrefab?.Instantiate() is GameObject enemyInstance)
@@ -635,18 +680,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             TrackRuntimeRoot(enemyInstance);
             enemyInstance.Name = actor.Name;
             enemyInstance.Transform.Position = new Float3(position.X, 180f, position.Y);
-            ApplyEnemyModelVariant(enemyInstance, actor.ModelID);
-            float modelScale = _monsterModelScales.TryGetValue(actor.ID, out float authoredScale)
-                ? authoredScale
-                : _monsterModelsById.TryGetValue(actor.ModelID, out SanguoMonsterModel? model)
-                    ? model.ModelScale
-                    : 1.1f;
-            // The currently available xiaobingyuanjing import is a billboard quad authored in
-            // centimetre-like units (about 51 world units tall). Unity's prefab import applies
-            // the unit conversion; the raw XEngine FBX sub-asset does not. Normalize only this
-            // obviously oversized presentation mesh so the real enemy prefab enters the same
-            // human-scale frame as the four hero prefabs. Properly sized future models keep
-            // their authored ModelScale unchanged.
+            if (actor.ID == 900001)
+                SanguoHeroRigConfig.ConfigureHeroRig(enemyInstance, "Hero_LvBu");
+            else
+                ApplyEnemyModelVariant(enemyInstance, actor.ModelID);
+            float modelScale = ResolveActorScale(actor);
             if (actor.ID != 900001)
             {
                 float importedExtent = MaxPresentationMeshExtent(enemyInstance);
@@ -659,12 +697,10 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             return;
         }
 
-        go = new GameObject(actor.Name);
+        GameObject go = new GameObject(actor.Name);
         Scene.Current!.Add(go);
         TrackRuntimeRoot(go);
         MeshRenderer renderer = go.AddComponent<MeshRenderer>();
-        // the monsters' real model prefabs are M7 scope; the battle cube asset (the scene
-        // builder's builtin) stands in, tinted by camp
         var placeholder = new AssetRef<Mesh>(BuiltinCubeMeshGuid);
         placeholder.EnsureLoaded();
         renderer.Mesh = placeholder;
@@ -672,7 +708,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         material.SetColor("_MainColor", actor.MonsterType == 51 ? new Color(0.9f, 0.75f, 0.2f, 1f) : new Color(0.8f, 0.2f, 0.15f, 1f));
         renderer.Material = new AssetRef<Material>(material);
         go.Transform.Position = new Float3(position.X, 181.1f, position.Y);
-        go.Transform.LocalScale = new Float3(1.2f, 2.2f, 1.2f);   // humanoid-ish pillar stand-in
+        go.Transform.LocalScale = new Float3(1.2f, 2.2f, 1.2f);
         BindPresenter(actor, go);
     }
 
@@ -896,6 +932,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _battleCamera = null;
         _leader = null;
         _audioDirector = null;
+        _enemyCrowdRenderer?.ReleaseResources();
+        _enemyCrowdRenderer = null;
         _hudManager = null;
         _hitParticles = null;
         _skillParticles = null;
@@ -950,6 +988,10 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     {
         if (damage <= 0) return;
         _audioDirector?.PlayHit();
+        if (_presenters.TryGetValue(actor, out SanguoActorPresenter? presenter))
+            presenter.GameObject?.GetComponent<SanguoHitFlashController>()?.TriggerFlash();
+        else
+            _enemyCrowdRenderer?.TriggerEnemyHitFeedback(actor.ID);
         if (!_huds.TryGetValue(actor, out Hud? hud)) return;
         hud.PopNumber(0, damage, new Float3(0f, 0.5f, 0f));
         EmitHitParticles(actor);
@@ -1069,6 +1111,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         MonsterBrains(deltaTime);
         TickCasts(deltaTime);
         _stage!.Tick(deltaTime);
+        _enemyCrowdRenderer?.SyncEnemies(_stage.Enemies, ResolveActorWorldPosition, ResolveActorScale, deltaTime);
         // Hudmesh already presents at 30 Hz. Keep the simulation at 60 Hz while matching the
         // update cadence so 234 logical actors do not force a dictionary walk every fixed step.
         if ((++_hudUpdateStep & 1) == 0)

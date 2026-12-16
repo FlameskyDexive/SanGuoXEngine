@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 
+using SanGuoXEngine.Characters;
+
 using XEngine.Animation;
 using XEngine.Animation.Humanoid;
 using XEngine.Echo;
@@ -273,6 +275,9 @@ public static class SanguoHeroGenerator
             // SanguoClipBuilder from the same GUID rule, so the reference is stable.
             animator.ApplyRootMotion = true;
             animator.Controller = new AssetRef<AnimatorController>(SanguoClipBuilder.StableGuid("hero-controller", name));
+
+            // Attach hardened MagicaCloth2 BoneCloth, thigh/torso capsules, weapon sockets, and MPB HitFlash (Node S3.2).
+            SanguoHeroRigConfig.ConfigureHeroRig(instance, name);
 
             string enginePath = hero.GetProperty("prefabPath").GetString() ?? "";
             WritePrefab(instance, enginePath, ParseGuid(hero.GetProperty("guid"), "prefab"));
