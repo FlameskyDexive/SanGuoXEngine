@@ -214,9 +214,9 @@ def test_billboard_material_is_two_sided_and_alpha_clipped(project):
     _, importer = _run(tmp_path, unity, export, scene)
 
     material = importer.manifest["materials"][BB_MAT]
-    assert material["properties"]["_Cull"] == 0
-    assert material["properties"]["_AlphaClip"] == 1.0
-    assert material["properties"]["_AlphaCutoff"] == pytest.approx(0.4)
+    assert material["shader"] == "Sanguo/BillBoard"
+    assert material["shaderPath"] == "Shaders/SanguoBillBoard.shader"
+    assert material["properties"]["_CutOff"] == pytest.approx(0.4)
 
 
 def test_lightmaps_and_the_sky_are_recorded_for_the_builder(project):
@@ -300,9 +300,11 @@ def test_grass_alpha_clip_comes_from_its_keyword():
             "_Cutoff": {"type": "Range", "value": 0.25},
             "_EmissionColor": {"type": "Color", "value": [0.972549, 1, 0.8235295, 1]},
         }})
+    assert mapped["shader"] == "Sanguo/ScenePlant"
+    assert mapped["shaderPath"] == "Shaders/SanguoScenePlant.shader"
     assert mapped["properties"]["_AlphaClip"] == 1.0
     assert mapped["properties"]["_AlphaCutoff"] == pytest.approx(0.25)
     assert mapped["properties"]["_Cull"] == 0
+    assert mapped["properties"]["_Speed"] == pytest.approx(20.0)
     # The flat emission colour has no scale behind it in jws2, so it stays off here too.
     assert mapped["emission"] is None
-    assert any("wind" in note for note in mapped["notes"])

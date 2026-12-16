@@ -198,4 +198,34 @@ public sealed class SanguoGlobalParamControllerTests
         Assert.False(hid0.Enabled);
         Assert.False(hid1.Enabled);
     }
+
+    [Fact]
+    public void SanguoBillboardItem_Selects_8_Angle_Azimuth_Slices_And_Updates_MPB()
+    {
+        SanguoScenePresetBundle bundle = SanguoScenePresetBundle.LoadFromFile(FindRepoPresetsJson());
+        Assert.Equal(4, bundle.BillboardTemplates.Count);
+
+        using var scene = new Scene { Name = "BillboardTest" };
+        var go = new GameObject("TreeBB");
+        scene.Add(go);
+        go.Transform.Position = new Float3(10f, 180f, 20f);
+        var mr = go.AddComponent<MeshRenderer>();
+        var bb = go.AddComponent<SanguoBillboardItem>();
+        foreach (SanguoBillboardTemplate tpl in bundle.BillboardTemplates.Values)
+        {
+            bb.ConfigureFrom(tpl);
+            break;
+        }
+
+        Assert.Equal(0, SanguoBillboardItem.SelectAzimuthSlice(new Float3(10f, 180f, 30f), new Float3(10f, 180f, 20f), 8));
+        Assert.Equal(2, SanguoBillboardItem.SelectAzimuthSlice(new Float3(20f, 180f, 20f), new Float3(10f, 180f, 20f), 8));
+        Assert.Equal(4, SanguoBillboardItem.SelectAzimuthSlice(new Float3(10f, 180f, 10f), new Float3(10f, 180f, 20f), 8));
+        Assert.Equal(6, SanguoBillboardItem.SelectAzimuthSlice(new Float3(0f, 180f, 20f), new Float3(10f, 180f, 20f), 8));
+
+        Assert.True(bb.UpdateForCameraPosition(new Float3(20f, 180f, 20f)));
+        Assert.Equal(2, bb.LastSliceIndex);
+        Assert.True(mr.HasPropertyBlock());
+        // Calling again from the same azimuth slice is a zero-upload no-op!
+        Assert.False(bb.UpdateForCameraPosition(new Float3(25f, 180f, 20f)));
+    }
 }

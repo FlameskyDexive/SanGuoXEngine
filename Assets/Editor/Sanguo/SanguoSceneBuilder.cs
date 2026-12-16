@@ -256,6 +256,7 @@ public static class SanguoSceneBuilder
                 paramCtrl.EnsureLoaded(bundle);
                 paramCtrl.ApplyPreset(0, immediate: true);
                 AttachMeshPainters(bundle, nodeByPath);
+                AttachBillboards(scene, bundle, nodeByPath);
                 GameObject detailGo = new("Sanguo Scene Detail Manager");
                 nativeScene.Add(detailGo);
                 SanguoSceneDetailManager detailMgr = detailGo.AddComponent<SanguoSceneDetailManager>();
@@ -493,6 +494,51 @@ public static class SanguoSceneBuilder
                 SanguoMeshPainter comp = terrainGo.GetComponent<SanguoMeshPainter>() ?? terrainGo.AddComponent<SanguoMeshPainter>();
                 comp.ConfigureFrom(mp);
             }
+        }
+    }
+
+    private static void AttachBillboards(JsonElement scene, SanguoScenePresetBundle bundle,
+        Dictionary<string, GameObject> nodeByPath)
+    {
+        if (bundle.BillboardTemplates.Count == 0)
+            return;
+        JsonElement nodes = scene.GetProperty("nodes");
+        for (int i = 0; i < nodes.GetArrayLength(); i++)
+        {
+            JsonElement node = nodes[i];
+            if (!node.TryGetProperty("scripts", out JsonElement scriptsEl))
+                continue;
+            bool isBillboard = false;
+            for (int s = 0; s < scriptsEl.GetArrayLength(); s++)
+            {
+                if (string.Equals(scriptsEl[s].GetString(), "RuntimeBillBoardItem", StringComparison.Ordinal))
+                {
+                    isBillboard = true;
+                    break;
+                }
+            }
+            if (!isBillboard)
+                continue;
+
+            string path = node.GetProperty("path").GetString()!;
+            if (!nodeByPath.TryGetValue(path, out GameObject? go))
+                continue;
+
+            SanguoBillboardTemplate? template = null;
+            if (node.TryGetProperty("materials", out JsonElement matsEl) && matsEl.GetArrayLength() > 0)
+            {
+                JsonElement firstMat = matsEl[0];
+                if (firstMat.ValueKind == JsonValueKind.Object
+                    && firstMat.TryGetProperty("path", out JsonElement matPathEl)
+                    && matPathEl.GetString() is string matPath)
+                {
+                    bundle.BillboardTemplates.TryGetValue(matPath, out template);
+                }
+            }
+
+            SanguoBillboardItem item = go.GetComponent<SanguoBillboardItem>() ?? go.AddComponent<SanguoBillboardItem>();
+            if (template != null)
+                item.ConfigureFrom(template);
         }
     }
 

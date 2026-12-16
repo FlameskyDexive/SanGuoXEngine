@@ -1,0 +1,641 @@
+Shader "Sanguo/ScenePlant"
+
+Variants
+{
+    Variant("HAS_UV")
+    Variant("HAS_UV", "HAS_UV2")
+    Variant("HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("GPU_INSTANCING")
+    Variant("GPU_INSTANCING", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
+}
+
+Properties
+{
+    [HideInInspector] _Cull ("Render Face", Float) = 0.0
+    [HideInInspector] _AlphaClip ("Alpha Clipping", Float) = 1.0
+    _AlphaCutoff ("Alpha Cutoff", Range(0.0, 1.0)) = 0.5
+    [MainTexture] _MainTex ("Base Map", Texture2D) = "white"
+    [HideInInspector] _Tiling ("Tiling", Vector2) = (1.0, 1.0)
+    [HideInInspector] _Offset ("Offset", Vector2) = (0.0, 0.0)
+    [MainColor] _MainColor ("Base Color", Color) = (1.0, 1.0, 1.0, 1.0)
+    [Normal][NoScaleOffset] _NormalTex ("Normal Map", Texture2D) = "normal"
+    [NoScaleOffset] _SurfaceTex ("Surface Map (R 1-AO, G Roughness, B Metallic)", Texture2D) = "surface"
+    _Speed ("Wind Speed", Float) = 20.0
+    _Rigidness ("Wind Rigidness", Float) = 1.0
+    _SwayMax ("Wind Sway Max", Float) = 0.001
+    _YOffset ("Wind Y Offset", Float) = 0.0
+    _MainTex_SrgbDecode ("MainTex sRGB Decode", Float) = 1.0
+}
+
+Pass "Forward"
+{
+    Tags { "RenderOrder" = "Opaque" }
+    Cull [_Cull]
+    ZWrite On
+    ZTest LEqual
+
+    GLSLPROGRAM
+        Vertex
+        {
+            #include "XEngineCG"
+            #include "VertexAttributes"
+
+            uniform vec2 _Tiling;
+            uniform vec2 _Offset;
+            uniform float _Speed;
+            uniform float _Rigidness;
+            uniform float _SwayMax;
+            uniform float _YOffset;
+
+            out vec2 vUV0;
+            out vec2 vUV2;
+            out vec3 vWorldPos;
+            out vec3 vWorldNormal;
+            out vec3 vWorldTangent;
+            out vec3 vWorldBitangent;
+
+            void main()
+            {
+                vec3 localPos = vertexPosition;
+                vec3 preWorld = (xengine_ObjectToWorld * vec4(localPos, 1.0)).xyz;
+                float swayH = max(0.0, localPos.y - _YOffset);
+                float rigid = max(_Rigidness, 0.001);
+                float sx = sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                float sz = sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                localPos.x += sx * _SwayMax;
+                localPos.z += sz * _SwayMax;
+
+                vec4 worldPos = xengine_ObjectToWorld * vec4(localPos, 1.0);
+                vWorldPos = worldPos.xyz;
+                gl_Position = xengine_MatVP * worldPos;
+                vUV0 = vertexTexCoord0 * _Tiling + _Offset;
+                #ifdef HAS_UV2
+                    vUV2 = vertexTexCoord1;
+                #else
+                    vUV2 = vertexTexCoord0;
+                #endif
+
+                mat3 normalMat = mat3(transpose(xengine_WorldToObject));
+                vec3 n = normalize(normalMat * vertexNormal);
+                vec3 t = normalize(mat3(xengine_ObjectToWorld) * vertexTangent.xyz);
+                t = normalize(t - n * dot(n, t));
+                vec3 b = cross(n, t) * vertexTangent.w;
+                vWorldNormal = n;
+                vWorldTangent = t;
+                vWorldBitangent = b;
+            }
+        }
+
+        Fragment
+        {
+            #include "XEngineCG"
+            #include "StandardSurface"
+
+            layout (location = 0) out vec4 fragColor;
+
+            in vec2 vUV0;
+            in vec2 vUV2;
+            in vec3 vWorldPos;
+            in vec3 vWorldNormal;
+            in vec3 vWorldTangent;
+            in vec3 vWorldBitangent;
+
+            uniform sampler2D _MainTex;
+            uniform sampler2D _NormalTex;
+            uniform sampler2D _SurfaceTex;
+
+            uniform vec4 _MainColor;
+            uniform float _AlphaClip;
+            uniform float _AlphaCutoff;
+            uniform float _MainTex_SrgbDecode;
+            uniform vec4 _GlobalLightMapColor;
+
+            void main()
+            {
+                if (!XEngineLodDitherVisible(_LodFade, gl_FragCoord.xy))
+                    discard;
+
+                vec4 albedo = texture(_MainTex, vUV0);
+                albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
+                albedo *= _MainColor;
+                if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff)
+                    discard;
+
+                vec3 surf = texture(_SurfaceTex, vUV0).rgb;
+                float ao = clamp(1.0 - surf.r * 0.8, 0.0, 1.0);
+                float roughness = clamp(surf.g, 0.25, 1.0);
+                float metallic = clamp(surf.b, 0.0, 1.0);
+
+                vec3 tsNormal = texture(_NormalTex, vUV0).rgb * 2.0 - 1.0;
+                mat3 tbn = mat3(normalize(vWorldTangent), normalize(vWorldBitangent), normalize(vWorldNormal));
+                vec3 worldNormal = normalize(tbn * tsNormal);
+                if (!gl_FrontFacing) worldNormal = -worldNormal;
+
+                vec3 viewDir = normalize(_WorldSpaceCameraPos - vWorldPos);
+                float bakedShadowMask = SampleBakedShadowMask(vUV2, vUV0, _LightmapScaleOffset);
+                vec3 lmTint = length(_GlobalLightMapColor.rgb) > 0.001 ? _GlobalLightMapColor.rgb : vec3(1.0);
+
+                vec3 gi = CalculateGI(vWorldPos, worldNormal, vUV2, vUV0, _LightmapScaleOffset);
+                if (_GIMode == 1) gi *= lmTint;
+
+                vec3 direct = CalculateForwardLightingWithShadowMask(
+                    vWorldPos, worldNormal, viewDir,
+                    albedo.rgb, metallic, roughness, ao,
+                    0.25, 2.0, 0.3, 0.5, bakedShadowMask, false);
+
+                vec3 color = gi * albedo.rgb * (1.0 - metallic) * ao + direct;
+                color = ApplyFog(color, vWorldPos);
+                fragColor = vec4(max(color, vec3(0.0)), 1.0);
+            }
+        }
+    ENDGLSL
+
+    SLANGPROGRAM
+        Vertex
+        {
+            #define XENGINE_STANDARD_INSTANCE_VERTEX
+            #include "XEngineCG"
+
+            cbuffer ScenePlantProperties : register(b2)
+            {
+                float2 _Tiling;
+                float2 _Offset;
+                float4 _MainColor;
+                float _AlphaClip;
+                float _AlphaCutoff;
+                float _Speed;
+                float _Rigidness;
+                float _SwayMax;
+                float _YOffset;
+                float _MainTex_SrgbDecode;
+                float _Cull;
+                float4 _GlobalLightMapColor;
+            };
+
+            struct VSInput
+            {
+                XENGINE_INSTANCE_ATTRIBUTES
+                float3 vertexPosition : POSITION;
+                #ifdef HAS_UV
+                    float2 vertexTexCoord0 : TEXCOORD0;
+                #endif
+                #ifdef HAS_UV2
+                    float2 vertexTexCoord1 : TEXCOORD1;
+                #endif
+                #ifdef HAS_NORMALS
+                    float3 vertexNormal : NORMAL;
+                #endif
+                #ifdef HAS_TANGENTS
+                    float4 vertexTangent : TANGENT;
+                #endif
+            };
+
+            struct VSOutput
+            {
+                float4 position : SV_Position;
+                float2 vUV0 : TEXCOORD0;
+                float2 vUV2 : TEXCOORD1;
+                float3 vWorldPos : TEXCOORD2;
+                float3 vWorldNormal : TEXCOORD3;
+                float3 vWorldTangent : TEXCOORD4;
+                float3 vWorldBitangent : TEXCOORD5;
+                float4 vInstanceLightmapScaleOffset : TEXCOORD6;
+            };
+
+            VSOutput main(VSInput input)
+            {
+                XENGINE_SETUP_INSTANCE(input);
+                VSOutput o;
+                float4x4 objToWorld = XENGINE_MATRIX_M;
+
+                float3 localPos = input.vertexPosition;
+                float3 preWorld = mul(objToWorld, float4(localPos, 1.0)).xyz;
+                float swayH = max(0.0, localPos.y - _YOffset);
+                float rigid = max(_Rigidness, 0.001);
+                float sx = sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                float sz = sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                localPos.x += sx * _SwayMax;
+                localPos.z += sz * _SwayMax;
+
+                float4 worldPos = mul(objToWorld, float4(localPos, 1.0));
+                o.vWorldPos = worldPos.xyz;
+                o.position = mul(xengine_MatVP, worldPos);
+                #ifdef HAS_UV
+                    o.vUV0 = input.vertexTexCoord0 * _Tiling + _Offset;
+                #else
+                    o.vUV0 = float2(0.0, 0.0);
+                #endif
+                #ifdef HAS_UV2
+                    o.vUV2 = input.vertexTexCoord1;
+                #else
+                    o.vUV2 = o.vUV0;
+                #endif
+
+                #ifdef HAS_NORMALS
+                    float3 nLocal = input.vertexNormal;
+                #else
+                    float3 nLocal = float3(0.0, 1.0, 0.0);
+                #endif
+                #if defined(GPU_INSTANCING) && defined(XENGINE_STANDARD_INSTANCE_VERTEX)
+                    float3 n = normalize(mul((float3x3)objToWorld, nLocal));
+                    o.vInstanceLightmapScaleOffset = xengine_InstanceCustomData;
+                #else
+                    float3 n = normalize(mul(transpose((float3x3)xengine_WorldToObject), nLocal));
+                    o.vInstanceLightmapScaleOffset = _LightmapScaleOffset;
+                #endif
+
+                #ifdef HAS_TANGENTS
+                    float3 t = normalize(mul((float3x3)objToWorld, input.vertexTangent.xyz));
+                    t = normalize(t - n * dot(n, t));
+                    float3 b = cross(n, t) * input.vertexTangent.w;
+                #else
+                    float3 up = abs(n.y) < 0.99 ? float3(0.0, 1.0, 0.0) : float3(1.0, 0.0, 0.0);
+                    float3 t = normalize(cross(up, n));
+                    float3 b = cross(n, t);
+                #endif
+
+                o.vWorldNormal = n;
+                o.vWorldTangent = t;
+                o.vWorldBitangent = b;
+                return o;
+            }
+        }
+
+        Fragment
+        {
+            #include "XEngineCG"
+            #include "StandardLighting"
+
+            Texture2D _MainTex : register(t0);
+            SamplerState _MainTexSampler : register(s0);
+            Texture2D _NormalTex : register(t1);
+            SamplerState _NormalTexSampler : register(s1);
+            Texture2D _SurfaceTex : register(t2);
+            SamplerState _SurfaceTexSampler : register(s2);
+
+            cbuffer ScenePlantProperties : register(b2)
+            {
+                float2 _Tiling;
+                float2 _Offset;
+                float4 _MainColor;
+                float _AlphaClip;
+                float _AlphaCutoff;
+                float _Speed;
+                float _Rigidness;
+                float _SwayMax;
+                float _YOffset;
+                float _MainTex_SrgbDecode;
+                float _Cull;
+                float4 _GlobalLightMapColor;
+            };
+
+            struct PSInput
+            {
+                float4 position : SV_Position;
+                float2 vUV0 : TEXCOORD0;
+                float2 vUV2 : TEXCOORD1;
+                float3 vWorldPos : TEXCOORD2;
+                float3 vWorldNormal : TEXCOORD3;
+                float3 vWorldTangent : TEXCOORD4;
+                float3 vWorldBitangent : TEXCOORD5;
+                float4 vInstanceLightmapScaleOffset : TEXCOORD6;
+            };
+
+            float4 main(PSInput input, bool isFrontFace : SV_IsFrontFace) : SV_Target
+            {
+                if (!XEngineLodDitherVisible(_LodFade, input.position.xy))
+                    discard;
+
+                float4 albedo = _MainTex.Sample(_MainTexSampler, input.vUV0);
+                albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
+                albedo *= _MainColor;
+                if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff)
+                    discard;
+
+                float3 surf = _SurfaceTex.Sample(_SurfaceTexSampler, input.vUV0).rgb;
+                float ao = saturate(1.0 - surf.r * 0.8);
+                float roughness = clamp(surf.g, 0.25, 1.0);
+                float metallic = saturate(surf.b);
+
+                float3 tsNormal = _NormalTex.Sample(_NormalTexSampler, input.vUV0).rgb * 2.0 - 1.0;
+                float3 nW = normalize(input.vWorldNormal);
+                float3 tW = normalize(input.vWorldTangent);
+                float3 bW = normalize(input.vWorldBitangent);
+                float3 worldNormal = normalize(tW * tsNormal.x + bW * tsNormal.y + nW * tsNormal.z);
+                if (!isFrontFace) worldNormal = -worldNormal;
+
+                float3 viewDir = normalize(_WorldSpaceCameraPos - input.vWorldPos);
+                float bakedShadowMask = StandardSampleBakedShadowMask(input.vUV2, input.vUV0, input.vInstanceLightmapScaleOffset);
+                float3 lmTint = length(_GlobalLightMapColor.rgb) > 0.001 ? _GlobalLightMapColor.rgb : 1.0.xxx;
+
+                float3 gi = StandardCalculateGI(input.vWorldPos, worldNormal, input.vUV2, input.vUV0,
+                    input.vInstanceLightmapScaleOffset, input.position.xy);
+                if (_GIMode == 1) gi *= lmTint;
+
+                float3 direct = StandardCalculateLightingWithShadowMask(
+                    input.vWorldPos, worldNormal, viewDir, input.position.xy,
+                    albedo.rgb, metallic, roughness, ao,
+                    0.25, 2.0, 0.3, 0.5, bakedShadowMask);
+
+                float3 color = gi * albedo.rgb * (1.0 - metallic) * ao + direct;
+                color = StandardApplyFog(color, input.vWorldPos);
+                return float4(max(color, 0.0.xxx), 1.0);
+            }
+        }
+    ENDSLANG
+}
+
+Pass "Prepass"
+{
+    Tags { "LightMode" = "Prepass" }
+    Cull [_Cull]
+    ZWrite On
+    ZTest LEqual
+
+    GLSLPROGRAM
+        Vertex
+        {
+            #include "XEngineCG"
+            #include "VertexAttributes"
+
+            uniform vec2 _Tiling;
+            uniform vec2 _Offset;
+            uniform float _Speed;
+            uniform float _Rigidness;
+            uniform float _SwayMax;
+            uniform float _YOffset;
+            out vec2 vUV0;
+
+            void main()
+            {
+                vec3 localPos = vertexPosition;
+                vec3 preWorld = (xengine_ObjectToWorld * vec4(localPos, 1.0)).xyz;
+                float swayH = max(0.0, localPos.y - _YOffset);
+                float rigid = max(_Rigidness, 0.001);
+                localPos.x += sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
+                localPos.z += sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
+                gl_Position = TransformClip(localPos);
+                vUV0 = vertexTexCoord0 * _Tiling + _Offset;
+            }
+        }
+        Fragment
+        {
+            #include "XEngineCG"
+            layout (location = 0) out vec4 fragColor;
+            in vec2 vUV0;
+            uniform sampler2D _MainTex;
+            uniform vec4 _MainColor;
+            uniform float _AlphaClip;
+            uniform float _AlphaCutoff;
+
+            void main()
+            {
+                if (!XEngineLodDitherVisible(_LodFade, gl_FragCoord.xy))
+                    discard;
+                if (_AlphaClip > 0.5 && texture(_MainTex, vUV0).a * _MainColor.a < _AlphaCutoff)
+                    discard;
+                fragColor = vec4(0.0, 0.0, 0.0, 1.0);
+            }
+        }
+    ENDGLSL
+
+    SLANGPROGRAM
+        Vertex
+        {
+            #define XENGINE_STANDARD_INSTANCE_VERTEX
+            #include "XEngineCG"
+
+            cbuffer PlantPrepassMat : register(b2)
+            {
+                float2 _Tiling;
+                float2 _Offset;
+                float4 _MainColor;
+                float _AlphaClip;
+                float _AlphaCutoff;
+                float _Speed;
+                float _Rigidness;
+                float _SwayMax;
+                float _YOffset;
+                float2 _PadPP;
+            };
+
+            struct VSInput
+            {
+                XENGINE_INSTANCE_ATTRIBUTES
+                float3 vertexPosition : POSITION;
+                #ifdef HAS_UV
+                    float2 vertexTexCoord0 : TEXCOORD0;
+                #endif
+            };
+
+            struct VSOutput
+            {
+                float4 position : SV_Position;
+                float2 vUV0 : TEXCOORD0;
+            };
+
+            VSOutput main(VSInput input)
+            {
+                XENGINE_SETUP_INSTANCE(input);
+                VSOutput o;
+                float4x4 objToWorld = XENGINE_MATRIX_M;
+                float3 localPos = input.vertexPosition;
+                float3 preWorld = mul(objToWorld, float4(localPos, 1.0)).xyz;
+                float swayH = max(0.0, localPos.y - _YOffset);
+                float rigid = max(_Rigidness, 0.001);
+                localPos.x += sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
+                localPos.z += sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
+                o.position = mul(xengine_MatVP, mul(objToWorld, float4(localPos, 1.0)));
+                #ifdef HAS_UV
+                    o.vUV0 = input.vertexTexCoord0 * _Tiling + _Offset;
+                #else
+                    o.vUV0 = float2(0.0, 0.0);
+                #endif
+                return o;
+            }
+        }
+        Fragment
+        {
+            #include "XEngineCG"
+
+            Texture2D _MainTex : register(t0);
+            SamplerState _MainTexSampler : register(s0);
+
+            cbuffer PlantPrepassMat : register(b2)
+            {
+                float2 _Tiling;
+                float2 _Offset;
+                float4 _MainColor;
+                float _AlphaClip;
+                float _AlphaCutoff;
+                float _Speed;
+                float _Rigidness;
+                float _SwayMax;
+                float _YOffset;
+                float2 _PadPP;
+            };
+
+            struct PSInput
+            {
+                float4 position : SV_Position;
+                float2 vUV0 : TEXCOORD0;
+            };
+
+            float4 main(PSInput input) : SV_Target
+            {
+                if (!XEngineLodDitherVisible(_LodFade, input.position.xy))
+                    discard;
+                if (_AlphaClip > 0.5 && _MainTex.Sample(_MainTexSampler, input.vUV0).a * _MainColor.a < _AlphaCutoff)
+                    discard;
+                return float4(0.0, 0.0, 0.0, 1.0);
+            }
+        }
+    ENDSLANG
+}
+
+Pass "ShadowCaster"
+{
+    Tags { "LightMode" = "ShadowCaster" }
+    Cull [_Cull]
+    ZWrite On
+    ZTest LEqual
+
+    GLSLPROGRAM
+        Vertex
+        {
+            #include "XEngineCG"
+            #include "VertexAttributes"
+
+            uniform vec2 _Tiling;
+            uniform vec2 _Offset;
+            uniform float _Speed;
+            uniform float _Rigidness;
+            uniform float _SwayMax;
+            uniform float _YOffset;
+            out vec2 vUV0;
+
+            void main()
+            {
+                vec3 localPos = vertexPosition;
+                vec3 preWorld = (xengine_ObjectToWorld * vec4(localPos, 1.0)).xyz;
+                float swayH = max(0.0, localPos.y - _YOffset);
+                float rigid = max(_Rigidness, 0.001);
+                localPos.x += sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
+                localPos.z += sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
+                gl_Position = ApplyShadowPancakeClamp(TransformClip(localPos));
+                vUV0 = vertexTexCoord0 * _Tiling + _Offset;
+            }
+        }
+        Fragment
+        {
+            #include "XEngineCG"
+            in vec2 vUV0;
+            uniform sampler2D _MainTex;
+            uniform vec4 _MainColor;
+            uniform float _AlphaClip;
+            uniform float _AlphaCutoff;
+
+            void main()
+            {
+                if (!XEngineLodDitherVisible(_LodFade, gl_FragCoord.xy))
+                    discard;
+                if (_AlphaClip > 0.5 && texture(_MainTex, vUV0).a * _MainColor.a < _AlphaCutoff)
+                    discard;
+                gl_FragDepth = gl_FragCoord.z;
+            }
+        }
+    ENDGLSL
+
+    SLANGPROGRAM
+        Vertex
+        {
+            #define XENGINE_STANDARD_INSTANCE_VERTEX
+            #include "XEngineCG"
+
+            cbuffer PlantShadowMat : register(b2)
+            {
+                float2 _Tiling;
+                float2 _Offset;
+                float4 _MainColor;
+                float _AlphaClip;
+                float _AlphaCutoff;
+                float _Speed;
+                float _Rigidness;
+                float _SwayMax;
+                float _YOffset;
+                float2 _PadSh;
+            };
+
+            struct VSInput
+            {
+                XENGINE_INSTANCE_ATTRIBUTES
+                float3 vertexPosition : POSITION;
+                #ifdef HAS_UV
+                    float2 vertexTexCoord0 : TEXCOORD0;
+                #endif
+            };
+
+            struct VSOutput
+            {
+                float4 position : SV_Position;
+                float2 vUV0 : TEXCOORD0;
+            };
+
+            VSOutput main(VSInput input)
+            {
+                XENGINE_SETUP_INSTANCE(input);
+                VSOutput o;
+                float4x4 objToWorld = XENGINE_MATRIX_M;
+                float3 localPos = input.vertexPosition;
+                float3 preWorld = mul(objToWorld, float4(localPos, 1.0)).xyz;
+                float swayH = max(0.0, localPos.y - _YOffset);
+                float rigid = max(_Rigidness, 0.001);
+                localPos.x += sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
+                localPos.z += sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
+                o.position = ApplyShadowPancakeClamp(mul(xengine_MatVP, mul(objToWorld, float4(localPos, 1.0))));
+                #ifdef HAS_UV
+                    o.vUV0 = input.vertexTexCoord0 * _Tiling + _Offset;
+                #else
+                    o.vUV0 = float2(0.0, 0.0);
+                #endif
+                return o;
+            }
+        }
+        Fragment
+        {
+            #include "XEngineCG"
+
+            Texture2D _MainTex : register(t0);
+            SamplerState _MainTexSampler : register(s0);
+
+            cbuffer PlantShadowMat : register(b2)
+            {
+                float2 _Tiling;
+                float2 _Offset;
+                float4 _MainColor;
+                float _AlphaClip;
+                float _AlphaCutoff;
+                float _Speed;
+                float _Rigidness;
+                float _SwayMax;
+                float _YOffset;
+                float2 _PadSh;
+            };
+
+            struct PSInput
+            {
+                float4 position : SV_Position;
+                float2 vUV0 : TEXCOORD0;
+            };
+
+            void main(PSInput input)
+            {
+                if (!XEngineLodDitherVisible(_LodFade, input.position.xy))
+                    discard;
+                if (_AlphaClip > 0.5 && _MainTex.Sample(_MainTexSampler, input.vUV0).a * _MainColor.a < _AlphaCutoff)
+                    discard;
+            }
+        }
+    ENDSLANG
+}

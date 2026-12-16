@@ -176,13 +176,13 @@ SCENE_SHADER_MAP = {
     "Standards/S_Standard_Scene_Monster": "Sanguo/Scene",
     # A flipbook of distant soldiers (598 instances): the port shows the first frame, static.
     "Standards/S_Standard_Sequence": "Standard",
-    "Standards/S_Standard_Scene_Grass": "Standard",
-    "Standards/S_Standard_Scene_Plant": "Standard",
-    "Standards/S_Standard_Scene_PBR_Plant": "Standard",
+    "Standards/S_Standard_Scene_Grass": "Sanguo/ScenePlant",
+    "Standards/S_Standard_Scene_Plant": "Sanguo/ScenePlant",
+    "Standards/S_Standard_Scene_PBR_Plant": "Sanguo/ScenePlant",
     # Native 16-cell 4x4 terrain atlas shader (Node S2.3).
     "Standards/S_Standard_TerrainAtla": "Sanguo/TerrainAtlas",
-    # Billboard cards keep their alpha clip but stand still (no RuntimeBillBoardItem rotation).
-    "Unlit/BillBoard": "Standard",
+    # Native 8-angle cylindrical billboard shader (Node S2.5).
+    "Unlit/BillBoard": "Sanguo/BillBoard",
     # The water plane loses its refraction / foam / flow; one static wave texture stands in.
     "FX/TKWater": "Standard",
 }
@@ -190,6 +190,8 @@ SCENE_SHADER_MAP = {
 SCENE_CUSTOM_SHADER_PATHS = {
     "Sanguo/TerrainAtlas": "Shaders/SanguoTerrainAtlas.shader",
     "Sanguo/Scene": "Shaders/SanguoScene.shader",
+    "Sanguo/ScenePlant": "Shaders/SanguoScenePlant.shader",
+    "Sanguo/BillBoard": "Shaders/SanguoBillBoard.shader",
 }
 
 OPAQUE_SCENE_BACKFACE_SHADERS = frozenset({
@@ -322,10 +324,23 @@ def map_scene_material(material):
 
     if shader_name in ("Standards/S_Standard_Scene_Grass", "Standards/S_Standard_Scene_Plant",
                        "Standards/S_Standard_Scene_PBR_Plant"):
-        notes.append("wind animation (_Speed/_Rigidness/_SwayMax) is not reproduced")
+        properties["_Speed"] = float(props.get("_Speed", 20.0))
+        properties["_Rigidness"] = float(props.get("_Rigidness", 1.0))
+        properties["_SwayMax"] = float(props.get("_SwayMax", 0.001))
+        properties["_YOffset"] = float(props.get("_YOffset", 0.0))
     if shader_name == "Unlit/BillBoard":
-        properties["_Cull"] = 0    # a single quad seen from both sides
-        notes.append("the card stands still (RuntimeBillBoardItem camera-facing is not reproduced)")
+        bb_props = {}
+        if main:
+            bb_props["_MainTex"] = main
+        bb_props["_CutOff"] = float(props.get("_CutOff", props.get("_Cutoff", 0.5)))
+        return {
+            "shader": "Sanguo/BillBoard",
+            "shaderPath": SCENE_CUSTOM_SHADER_PATHS["Sanguo/BillBoard"],
+            "properties": bb_props,
+            "emission": None,
+            "notes": notes,
+            "sequence": None,
+        }
     if shader_name == "FX/TKWater":
         notes.append("the water shader degrades to a static wave texture "
                      "(no refraction, foam, SSR or flow)")
