@@ -60,6 +60,12 @@ def _is_legacy_fbx(path):
     return b"FBX 6.1" in head
 
 
+_DIRECT_TEXTURE_KEYS = (
+    "_MainTex", "_NormalTex", "_BumpMap", "_IndexTex", "_BlendTex",
+    "_MaskTex", "_NoiseTex", "_WaveTex", "_NormalTex2", "_FoamTex", "_FlowMap",
+)
+
+
 class SceneAssetImport:
     def __init__(self, scene, export, source_project, assets_root, root):
         self.scene = scene            # scene.json: nodes, renderSettings, frames
@@ -135,7 +141,7 @@ class SceneAssetImport:
         guids = set()
         for _, material in self.used_materials():
             mapped = material_mapping.map_scene_material(material)
-            for key in ("_MainTex", "_NormalTex", "_SurfaceTex"):
+            for key in (*_DIRECT_TEXTURE_KEYS, "_SurfaceTex"):
                 if mapped["properties"].get(key):
                     guids.add(mapped["properties"][key])
             if mapped["emission"] and mapped["emission"]["maskTexture"]:
@@ -263,7 +269,7 @@ class SceneAssetImport:
 
         properties = {}
         for key, value in mapped["properties"].items():
-            if key in ("_MainTex", "_NormalTex"):
+            if key in _DIRECT_TEXTURE_KEYS:
                 properties[key] = engine_path(value)
             elif key == "_SurfaceTex":
                 properties[key] = self.surface_map(value)
@@ -283,7 +289,7 @@ class SceneAssetImport:
 
         destination = self.assets_root / self.manifest["root"] / "Materials" / _without_assets(unity_path)
         destination.parent.mkdir(parents=True, exist_ok=True)
-        self.manifest["materials"][unity_path] = {
+        entry = {
             "name": name,
             "unityShader": material["shader"],
             "enginePath": self._relative(destination).as_posix(),
@@ -292,6 +298,9 @@ class SceneAssetImport:
             "properties": properties,
             "notes": mapped["notes"],
         }
+        if mapped.get("shaderPath"):
+            entry["shaderPath"] = mapped["shaderPath"]
+        self.manifest["materials"][unity_path] = entry
         self.report["materials"] += 1
         self.report["materialNotes"].append({"material": name, "shader": mapped["shader"], "notes": mapped["notes"]})
 

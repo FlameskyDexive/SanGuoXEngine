@@ -253,12 +253,13 @@ def test_scene_material_mapping_degrades_with_notes():
         "keywords": [], "properties": {
             "_MainTex": {"type": "TexEnv", "texture": "t" * 32, "scale": [1, 1], "offset": [0, 0]},
             "_IndexTex": {"type": "TexEnv", "texture": "i" * 32, "scale": [1, 1], "offset": [0, 0]},
+            "_BlendTex": {"type": "TexEnv", "texture": "b" * 32, "scale": [1, 1], "offset": [0, 0]},
         }})
-    assert mapped["shader"] == "Standard"
+    assert mapped["shader"] == "Sanguo/TerrainAtlas"
+    assert mapped["shaderPath"] == "Shaders/SanguoTerrainAtlas.shader"
     assert mapped["properties"]["_MainTex"] == "t" * 32
-    assert mapped["properties"]["_AlphaClip"] == 0.0
-    assert "_IndexTex" not in mapped["properties"]
-    assert any("splat" in note for note in mapped["notes"])
+    assert mapped["properties"]["_IndexTex"] == "i" * 32
+    assert mapped["properties"]["_BlendTex"] == "b" * 32
 
     with pytest.raises(ValueError, match="no mapping"):
         material_mapping.map_scene_material({"name": "fx", "shader": "Effects/S_Cj_Fire_01",

@@ -179,12 +179,16 @@ SCENE_SHADER_MAP = {
     "Standards/S_Standard_Scene_Grass": "Standard",
     "Standards/S_Standard_Scene_Plant": "Standard",
     "Standards/S_Standard_Scene_PBR_Plant": "Standard",
-    # The terrain splat atlas (index + blend textures) degrades to its composited diffuse.
-    "Standards/S_Standard_TerrainAtla": "Standard",
+    # Native 16-cell 4x4 terrain atlas shader (Node S2.3).
+    "Standards/S_Standard_TerrainAtla": "Sanguo/TerrainAtlas",
     # Billboard cards keep their alpha clip but stand still (no RuntimeBillBoardItem rotation).
     "Unlit/BillBoard": "Standard",
     # The water plane loses its refraction / foam / flow; one static wave texture stands in.
     "FX/TKWater": "Standard",
+}
+
+SCENE_CUSTOM_SHADER_PATHS = {
+    "Sanguo/TerrainAtlas": "Shaders/SanguoTerrainAtlas.shader",
 }
 
 OPAQUE_SCENE_BACKFACE_SHADERS = frozenset({
@@ -216,8 +220,36 @@ def map_scene_material(material):
             raise ValueError("the skybox material binds no _Tex")
         notes.append(f"exposure {_Exposure(props)} and rotation {_Rotation(props)} are not reproduced "
                      "(the engine samples the panorama directly)")
-        return {"shader": "Skybox", "properties": {"_MainTex": texture, "_MainColor": _Tint(props)},
+        return {"shader": "Skybox", "shaderPath": None, "properties": {"_MainTex": texture, "_MainColor": _Tint(props)},
                 "emission": None, "notes": notes, "sequence": None}
+
+    if engine_shader == "Sanguo/TerrainAtlas":
+        t_props = {}
+        for tex_key in ("_MainTex", "_BumpMap", "_IndexTex", "_BlendTex"):
+            tex_guid = _texture_guid(props, tex_key)
+            if tex_guid:
+                t_props[tex_key] = tex_guid
+        color = props.get("_Color")
+        if color is not None:
+            linear = texture_math.srgb_to_linear(color[:3])
+            t_props["_Color"] = [float(linear[0]), float(linear[1]), float(linear[2]), float(color[3])]
+        block_params = props.get("_BlockParams")
+        if isinstance(block_params, (list, tuple)) and len(block_params) == 4:
+            t_props["_BlockParams"] = [float(v) for v in block_params]
+        if "_ReflectionMultiplier" in props:
+            t_props["_ReflectionMultiplier"] = float(props["_ReflectionMultiplier"])
+        if "_SpecularRange" in props:
+            t_props["_SpecularRange"] = float(props["_SpecularRange"])
+        if "_SpecularScale" in props:
+            t_props["_SpecularScale"] = float(props["_SpecularScale"])
+        return {
+            "shader": engine_shader,
+            "shaderPath": SCENE_CUSTOM_SHADER_PATHS[engine_shader],
+            "properties": t_props,
+            "emission": None,
+            "notes": notes,
+            "sequence": None,
+        }
 
     sequence = None
     if shader_name == "Standards/S_Standard_Sequence":
@@ -293,7 +325,7 @@ def map_scene_material(material):
         notes.append("the water shader degrades to a static wave texture "
                      "(no refraction, foam, SSR or flow)")
 
-    return {"shader": "Standard", "properties": properties, "emission": emission,
+    return {"shader": "Standard", "shaderPath": None, "properties": properties, "emission": emission,
             "notes": notes, "sequence": sequence}
 
 

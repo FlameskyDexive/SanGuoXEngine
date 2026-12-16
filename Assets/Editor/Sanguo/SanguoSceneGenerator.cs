@@ -7,6 +7,7 @@ using XEngine.Echo;
 using XEngine.Editor;
 using XEngine.Editor.Projects;
 using XEngine.Runtime;
+using XEngine.Runtime.Rendering.Shaders;
 using XEngine.Runtime.Resources;
 using XEngine.Vector;
 
@@ -35,6 +36,7 @@ public static class SanguoSceneGenerator
     {
         int materials = 0;
         List<string> warnings = new();
+        Dictionary<string, Shader> shaderCache = new(StringComparer.OrdinalIgnoreCase);
         using JsonDocument document = JsonDocument.Parse(File.ReadAllText(manifestPath));
         JsonElement materialsElement = document.RootElement.GetProperty("materials");
         foreach (JsonProperty entry in materialsElement.EnumerateObject())
@@ -43,7 +45,7 @@ public static class SanguoSceneGenerator
             string name = entry.Value.GetProperty("name").GetString() ?? entry.Name;
             try
             {
-                WriteMaterial(entry.Value, Project.Current!.AssetsPath, unityPath);
+                WriteMaterial(entry.Value, Project.Current!.AssetsPath, unityPath, shaderCache);
                 materials++;
             }
             catch (Exception ex)
@@ -57,11 +59,43 @@ public static class SanguoSceneGenerator
         return summary;
     }
 
-    private static void WriteMaterial(JsonElement material, string assetsPath, string unityPath)
+    private static Shader ResolveShader(JsonElement material, string assetsPath, Dictionary<string, Shader> shaderCache)
+    {
+        if (material.TryGetProperty("shaderPath", out JsonElement pathEl)
+            && pathEl.ValueKind == JsonValueKind.String
+            && !string.IsNullOrWhiteSpace(pathEl.GetString()))
+        {
+            string relPath = pathEl.GetString()!;
+            if (!shaderCache.TryGetValue(relPath, out Shader? loaded))
+            {
+                string fullPath = Path.Combine(assetsPath, relPath);
+                loaded = File.Exists(fullPath)
+                    ? Shader.LoadFromFile(fullPath)
+                    : throw new FileNotFoundException($"Custom Sanguo shader not found: {fullPath}");
+                shaderCache[relPath] = loaded;
+            }
+            return loaded;
+        }
+        return Shader.LoadDefault(DefaultShader.Standard);
+    }
+
+    private static bool IsVector4Property(Shader shader, string propertyName)
+    {
+        foreach (ShaderProperty prop in shader.Properties)
+        {
+            if (string.Equals(prop.Name, propertyName, StringComparison.Ordinal))
+                return prop.PropertyType == ShaderPropertyType.Vector4;
+        }
+        return false;
+    }
+
+    private static void WriteMaterial(JsonElement material, string assetsPath, string unityPath,
+        Dictionary<string, Shader> shaderCache)
     {
         string enginePath = material.GetProperty("enginePath").GetString()
             ?? throw new InvalidDataException($"material {unityPath} carries no enginePath.");
-        Material native = new(Shader.LoadDefault(DefaultShader.Standard));
+        Shader shader = ResolveShader(material, assetsPath, shaderCache);
+        Material native = new(shader);
         native.Name = material.GetProperty("name").GetString() ?? "Material";
 
         foreach (JsonProperty property in material.GetProperty("properties").EnumerateObject())
@@ -75,9 +109,16 @@ public static class SanguoSceneGenerator
                 case JsonValueKind.Array:
                     int count = property.Value.GetArrayLength();
                     if (count == 4)
-                        native.SetColor(property.Name, new Color(
-                            property.Value[0].GetSingle(), property.Value[1].GetSingle(),
-                            property.Value[2].GetSingle(), property.Value[3].GetSingle()));
+                    {
+                        float x = property.Value[0].GetSingle();
+                        float y = property.Value[1].GetSingle();
+                        float z = property.Value[2].GetSingle();
+                        float w = property.Value[3].GetSingle();
+                        if (IsVector4Property(shader, property.Name))
+                            native.SetVector(property.Name, new Float4(x, y, z, w));
+                        else
+                            native.SetColor(property.Name, new Color(x, y, z, w));
+                    }
                     else if (count == 2)
                         native.SetVector(property.Name, new Float2(property.Value[0].GetSingle(), property.Value[1].GetSingle()));
                     else

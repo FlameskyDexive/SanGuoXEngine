@@ -24,9 +24,13 @@ public sealed class SanguoShaderCompilationTests
             string engineBin = Path.Combine(dir, "Build", "Editor", "Debug", "net10.0");
             if (File.Exists(Path.Combine(engineBin, "slang-compiler.dll")))
             {
+                string winNative = Path.Combine(engineBin, "runtimes", "win-x64", "native");
                 string currentPath = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
                 if (!currentPath.Contains(engineBin, StringComparison.OrdinalIgnoreCase))
-                    Environment.SetEnvironmentVariable("PATH", engineBin + Path.PathSeparator + currentPath);
+                    currentPath = engineBin + Path.PathSeparator + currentPath;
+                if (Directory.Exists(winNative) && !currentPath.Contains(winNative, StringComparison.OrdinalIgnoreCase))
+                    currentPath = winNative + Path.PathSeparator + currentPath;
+                Environment.SetEnvironmentVariable("PATH", currentPath);
                 break;
             }
             dir = Directory.GetParent(dir)?.FullName;
@@ -52,6 +56,7 @@ public sealed class SanguoShaderCompilationTests
 
     [Theory]
     [InlineData("Environment/SkyCubemap.shader", "Sanguo/SkyCubemap")]
+    [InlineData("Shaders/SanguoTerrainAtlas.shader", "Sanguo/TerrainAtlas")]
     public void Sanguo_Shader_Parses_And_Compiles_To_D3D12_And_Vulkan(string relPath, string expectedName)
     {
         string fullPath = Path.Combine(FindAssetsDir(), relPath);

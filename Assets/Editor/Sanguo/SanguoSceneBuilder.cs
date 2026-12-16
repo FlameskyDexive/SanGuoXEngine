@@ -255,6 +255,7 @@ public static class SanguoSceneBuilder
                 SanguoScenePresetBundle bundle = SanguoScenePresetBundle.LoadFromFile(presetFullPath);
                 paramCtrl.EnsureLoaded(bundle);
                 paramCtrl.ApplyPreset(0, immediate: true);
+                AttachMeshPainters(bundle, nodeByPath);
             }
         }
 
@@ -465,6 +466,22 @@ public static class SanguoSceneBuilder
         Float3 direction = -new Float3(forward[0].GetSingle(), forward[1].GetSingle(), forward[2].GetSingle());
         go.Transform.LocalRotation = Quaternion.LookRotation(direction, Float3.UnitY);
         return component;
+    }
+
+    private static void AttachMeshPainters(SanguoScenePresetBundle bundle, Dictionary<string, GameObject> nodeByPath)
+    {
+        List<SanguoMeshPainterData> painters = bundle.MeshPainters;
+        for (int i = 0; i < painters.Count; i++)
+        {
+            SanguoMeshPainterData mp = painters[i];
+            for (int p = 0; p < mp.ScenePaths.Count; p++)
+            {
+                if (!nodeByPath.TryGetValue(mp.ScenePaths[p], out GameObject? terrainGo))
+                    continue;
+                SanguoMeshPainter comp = terrainGo.GetComponent<SanguoMeshPainter>() ?? terrainGo.AddComponent<SanguoMeshPainter>();
+                comp.ConfigureFrom(mp);
+            }
+        }
     }
 
     private static AssetRef<Texture2D>[] ResolveLutAssetRefs()

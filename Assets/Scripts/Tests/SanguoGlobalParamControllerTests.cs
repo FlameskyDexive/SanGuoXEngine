@@ -141,4 +141,25 @@ public sealed class SanguoGlobalParamControllerTests
         Shader.ClearGlobals();
         Shader.ClearGlobalKeywords();
     }
+
+    [Fact]
+    public void SanguoMeshPainter_Packs_Terrain_16Cell_Arrays_Into_MaterialPropertyBlock()
+    {
+        SanguoScenePresetBundle bundle = SanguoScenePresetBundle.LoadFromFile(FindRepoPresetsJson());
+        Assert.Equal(2, bundle.MeshPainters.Count);
+
+        using var scene = new Scene { Name = "TerrainTest" };
+        var go = new GameObject("t_zxty_Terrain01");
+        scene.Add(go);
+        var mr = go.AddComponent<MeshRenderer>();
+        var painter = go.AddComponent<SanguoMeshPainter>();
+        painter.ConfigureFrom(bundle.MeshPainters[0]);
+
+        Assert.True(mr.HasPropertyBlock());
+        Float4 g0 = SanguoMeshPainter.PackGroup(painter.BlockScale, 0, 1f);
+        Assert.Equal(25f, g0.X, 3);
+        Assert.Equal(12f, g0.Y, 3);
+        Assert.Equal(18f, g0.Z, 3);
+        Assert.Equal(20f, g0.W, 3);
+    }
 }
