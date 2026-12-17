@@ -4,7 +4,7 @@
   "Hdr": true,
   "RenderScale": 1F,
   "ShadowAtlasSize": 4096,
-  "ShadowDistance": 100F,
+  "ShadowDistance": 85F,
   "MaxShadowCascades": 4,
   "ShadowsEnabled": true,
   "SoftShadowQuality": 1L,

@@ -394,7 +394,17 @@ public static class SanguoSceneBuilder
                 renderer.Materials.Add(new AssetRef<Material>(Guid.Parse(materialGuid)));
             }
         }
-        if (isLod2Material)
+        bool disableShadows = isLod2Material
+            || path.StartsWith("Root/DynamicObject/Effect/", StringComparison.Ordinal)
+            || path.StartsWith("Root/StaticObject/ReceiveShadow/", StringComparison.Ordinal)
+            || path.StartsWith("Root/StaticObject/t_zxty_Terrain", StringComparison.Ordinal)
+            || path.StartsWith("Root/Hid_lod0/", StringComparison.Ordinal)
+            || path.StartsWith("Root/Hid_lod1/", StringComparison.Ordinal)
+            || path.StartsWith("Root/wall/", StringComparison.Ordinal)
+            || path.StartsWith("Root/HeightPlane", StringComparison.Ordinal)
+            || string.Equals(path, "Root/sky", StringComparison.Ordinal)
+            || string.Equals(path, "Root/t_zx_water01", StringComparison.Ordinal);
+        if (disableShadows)
         {
             renderer.ShadowCastingMode = ShadowCastingMode.Off;
         }
@@ -480,7 +490,7 @@ public static class SanguoSceneBuilder
         component.Cascade4Splits = new Float3(0.06f, 0.20f, 0.46f);
         component.CascadeBlendWidth = 0.10f;
         component.ShadowFadeFraction = 0.15f;
-        component.ShadowDistance = 120f;
+        component.ShadowDistance = 85f;
         // The node record carries Unity's rotation; re-derive it from the light's own world
         // forward so the engine's -Z convention points the same way.
         JsonElement forward = light.GetProperty("forward");

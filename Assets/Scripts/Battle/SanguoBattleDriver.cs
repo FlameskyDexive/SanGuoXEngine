@@ -1014,7 +1014,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 sun.Color = new Color(1.0f, 0.891f, 0.825f, 1.0f);
                 sun.Intensity = 1.65f;
                 sun.Cascades = (DirectionalLight.CascadeCount)4;
-                sun.ShadowDistance = 160f;
+                sun.ShadowDistance = 85f;
                 sun.ShadowStrength = 0.72f;
                 sun.CastShadows = true;
             }

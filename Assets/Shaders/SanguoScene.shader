@@ -7,6 +7,9 @@ Variants
     Variant("HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
     Variant("HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
     Variant("GPU_INSTANCING")
+    Variant("GPU_INSTANCING", "HAS_UV")
+    Variant("GPU_INSTANCING", "HAS_UV", "HAS_UV2")
+    Variant("GPU_INSTANCING", "HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
     Variant("GPU_INSTANCING", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
 }
 
@@ -56,21 +59,50 @@ Pass "Forward"
 
             void main()
             {
-                vec4 worldPos = xengine_ObjectToWorld * vec4(vertexPosition, 1.0);
+                mat4 modelMat = GetModelMatrix();
+                vec4 worldPos = modelMat * vec4(vertexPosition, 1.0);
                 vWorldPos = worldPos.xyz;
                 gl_Position = xengine_MatVP * worldPos;
-                vUV0 = vertexTexCoord0 * _Tiling + _Offset;
+                vec2 tile = (abs(_Tiling.x) + abs(_Tiling.y) > 0.0001) ? _Tiling : vec2(1.0, 1.0);
+                vUV0 = vertexTexCoord0 * tile + _Offset;
                 #ifdef HAS_UV2
                     vUV2 = vertexTexCoord1;
                 #else
-                    vUV2 = vertexTexCoord0;
+                    vUV2 = vUV0;
                 #endif
 
-                mat3 normalMat = mat3(transpose(xengine_WorldToObject));
-                vec3 n = normalize(normalMat * vertexNormal);
-                vec3 t = normalize(mat3(xengine_ObjectToWorld) * vertexTangent.xyz);
-                t = normalize(t - n * dot(n, t));
-                vec3 b = cross(n, t) * vertexTangent.w;
+                #ifdef GPU_INSTANCING
+                    mat3 normalMat = transpose(inverse(mat3(modelMat)));
+                #else
+                    mat3 normalMat = mat3(transpose(xengine_WorldToObject));
+                #endif
+                #ifdef HAS_NORMALS
+                    vec3 nRaw = normalMat * vertexNormal;
+                    vec3 n = dot(nRaw, nRaw) > 1e-8 ? normalize(nRaw) : vec3(0.0, 1.0, 0.0);
+                #else
+                    vec3 n = vec3(0.0, 1.0, 0.0);
+                #endif
+                #ifdef HAS_TANGENTS
+                    vec3 tRaw = mat3(modelMat) * vertexTangent.xyz;
+                    tRaw = tRaw - n * dot(n, tRaw);
+                    vec3 t;
+                    vec3 b;
+                    if (dot(tRaw, tRaw) > 1e-8)
+                    {
+                        t = normalize(tRaw);
+                        b = cross(n, t) * (abs(vertexTangent.w) > 0.5 ? vertexTangent.w : 1.0);
+                    }
+                    else
+                    {
+                        vec3 up = abs(n.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+                        t = normalize(cross(up, n));
+                        b = cross(n, t);
+                    }
+                #else
+                    vec3 up = abs(n.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+                    vec3 t = normalize(cross(up, n));
+                    vec3 b = cross(n, t);
+                #endif
                 vWorldNormal = n;
                 vWorldTangent = t;
                 vWorldBitangent = b;
@@ -120,7 +152,7 @@ Pass "Forward"
 
                 vec4 albedo = texture(_MainTex, vUV0);
                 albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
-                float4 mainCol = (dot(_MainColor.rgb, 1.0.xxx) > 0.001) ? _MainColor : float4(1.0, 1.0, 1.0, 1.0);
+                vec4 mainCol = (dot(_MainColor.rgb, vec3(1.0)) > 0.001) ? _MainColor : vec4(1.0, 1.0, 1.0, 1.0);
                 albedo *= mainCol;
                 if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff)
                     discard;
@@ -443,11 +475,21 @@ Pass "Prepass"
             uniform vec2 _Tiling;
             uniform vec2 _Offset;
             out vec2 vUV0;
+            out vec3 vViewNormal;
 
             void main()
             {
-                gl_Position = TransformClip(vertexPosition);
-                vUV0 = vertexTexCoord0 * _Tiling + _Offset;
+                mat4 modelMat = GetModelMatrix();
+                gl_Position = xengine_MatVP * (modelMat * vec4(vertexPosition, 1.0));
+                vec2 tile = (abs(_Tiling.x) + abs(_Tiling.y) > 0.0001) ? _Tiling : vec2(1.0, 1.0);
+                vUV0 = vertexTexCoord0 * tile + _Offset;
+                #ifdef HAS_NORMALS
+                    vec3 wn = mat3(modelMat) * vertexNormal;
+                #else
+                    vec3 wn = vec3(0.0, 1.0, 0.0);
+                #endif
+                vec3 vn = mat3(xengine_MatV) * wn;
+                vViewNormal = dot(vn, vn) > 1e-8 ? normalize(vn) : vec3(0.0, 0.0, 1.0);
             }
         }
         Fragment
@@ -455,6 +497,7 @@ Pass "Prepass"
             #include "XEngineCG"
             layout (location = 0) out vec4 fragColor;
             in vec2 vUV0;
+            in vec3 vViewNormal;
             uniform sampler2D _MainTex;
             uniform vec4 _MainColor;
             uniform float _AlphaClip;
@@ -469,7 +512,7 @@ Pass "Prepass"
                     float a = texture(_MainTex, vUV0).a * _MainColor.a;
                     if (a < _AlphaCutoff) discard;
                 }
-                fragColor = vec4(0.0, 0.0, 0.0, 1.0);
+                fragColor = vec4(normalize(vViewNormal) * 0.5 + 0.5, 1.0);
             }
         }
     ENDGLSL
@@ -497,19 +540,24 @@ Pass "Prepass"
                 #ifdef HAS_UV
                     float2 vertexTexCoord0 : TEXCOORD0;
                 #endif
+                #ifdef HAS_NORMALS
+                    float3 vertexNormal : NORMAL;
+                #endif
             };
 
             struct VSOutput
             {
                 float4 position : SV_Position;
                 float2 vUV0 : TEXCOORD0;
+                float3 vViewNormal : TEXCOORD1;
             };
 
             VSOutput main(VSInput input)
             {
                 XENGINE_SETUP_INSTANCE(input);
                 VSOutput o;
-                float4 worldPos = mul(XENGINE_MATRIX_M, float4(input.vertexPosition, 1.0));
+                float4x4 objToWorld = XENGINE_MATRIX_M;
+                float4 worldPos = mul(objToWorld, float4(input.vertexPosition, 1.0));
                 o.position = mul(xengine_MatVP, worldPos);
                 #ifdef HAS_UV
                     float2 tile = (abs(_Tiling.x) + abs(_Tiling.y) > 0.0001) ? _Tiling : float2(1.0, 1.0);
@@ -517,6 +565,13 @@ Pass "Prepass"
                 #else
                     o.vUV0 = float2(0.0, 0.0);
                 #endif
+                #ifdef HAS_NORMALS
+                    float3 wn = mul((float3x3)objToWorld, input.vertexNormal);
+                #else
+                    float3 wn = float3(0.0, 1.0, 0.0);
+                #endif
+                float3 vn = mul((float3x3)xengine_MatV, wn);
+                o.vViewNormal = dot(vn, vn) > 1e-8 ? normalize(vn) : float3(0.0, 0.0, 1.0);
                 return o;
             }
         }
@@ -541,6 +596,7 @@ Pass "Prepass"
             {
                 float4 position : SV_Position;
                 float2 vUV0 : TEXCOORD0;
+                float3 vViewNormal : TEXCOORD1;
             };
 
             float4 main(PSInput input) : SV_Target
@@ -552,7 +608,7 @@ Pass "Prepass"
                     float a = _MainTex.Sample(_MainTexSampler, input.vUV0).a * _MainColor.a;
                     if (a < _AlphaCutoff) discard;
                 }
-                return float4(0.0, 0.0, 0.0, 1.0);
+                return float4(normalize(input.vViewNormal) * 0.5 + 0.5, 1.0);
             }
         }
     ENDSLANG

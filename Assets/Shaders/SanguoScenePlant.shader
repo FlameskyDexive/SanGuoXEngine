@@ -7,6 +7,9 @@ Variants
     Variant("HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
     Variant("HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
     Variant("GPU_INSTANCING")
+    Variant("GPU_INSTANCING", "HAS_UV")
+    Variant("GPU_INSTANCING", "HAS_UV", "HAS_UV2")
+    Variant("GPU_INSTANCING", "HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
     Variant("GPU_INSTANCING", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
 }
 
@@ -57,8 +60,9 @@ Pass "Forward"
 
             void main()
             {
+                mat4 modelMat = GetModelMatrix();
                 vec3 localPos = vertexPosition;
-                vec3 preWorld = (xengine_ObjectToWorld * vec4(localPos, 1.0)).xyz;
+                vec3 preWorld = (modelMat * vec4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
                 float sx = sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0;
@@ -66,7 +70,7 @@ Pass "Forward"
                 localPos.x += sx * _SwayMax;
                 localPos.z += sz * _SwayMax;
 
-                vec4 worldPos = xengine_ObjectToWorld * vec4(localPos, 1.0);
+                vec4 worldPos = modelMat * vec4(localPos, 1.0);
                 vWorldPos = worldPos.xyz;
                 gl_Position = xengine_MatVP * worldPos;
                 vUV0 = vertexTexCoord0 * _Tiling + _Offset;
@@ -76,11 +80,38 @@ Pass "Forward"
                     vUV2 = vertexTexCoord0;
                 #endif
 
-                mat3 normalMat = mat3(transpose(xengine_WorldToObject));
-                vec3 n = normalize(normalMat * vertexNormal);
-                vec3 t = normalize(mat3(xengine_ObjectToWorld) * vertexTangent.xyz);
-                t = normalize(t - n * dot(n, t));
-                vec3 b = cross(n, t) * vertexTangent.w;
+                #ifdef GPU_INSTANCING
+                    mat3 normalMat = transpose(inverse(mat3(modelMat)));
+                #else
+                    mat3 normalMat = mat3(transpose(xengine_WorldToObject));
+                #endif
+                #ifdef HAS_NORMALS
+                    vec3 nRaw = normalMat * vertexNormal;
+                    vec3 n = dot(nRaw, nRaw) > 1e-8 ? normalize(nRaw) : vec3(0.0, 1.0, 0.0);
+                #else
+                    vec3 n = vec3(0.0, 1.0, 0.0);
+                #endif
+                #ifdef HAS_TANGENTS
+                    vec3 tRaw = mat3(modelMat) * vertexTangent.xyz;
+                    tRaw = tRaw - n * dot(n, tRaw);
+                    vec3 t;
+                    vec3 b;
+                    if (dot(tRaw, tRaw) > 1e-8)
+                    {
+                        t = normalize(tRaw);
+                        b = cross(n, t) * (abs(vertexTangent.w) > 0.5 ? vertexTangent.w : 1.0);
+                    }
+                    else
+                    {
+                        vec3 up = abs(n.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+                        t = normalize(cross(up, n));
+                        b = cross(n, t);
+                    }
+                #else
+                    vec3 up = abs(n.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+                    vec3 t = normalize(cross(up, n));
+                    vec3 b = cross(n, t);
+                #endif
                 vWorldNormal = n;
                 vWorldTangent = t;
                 vWorldBitangent = b;
@@ -369,8 +400,9 @@ Pass "Prepass"
 
             void main()
             {
+                mat4 modelMat = GetModelMatrix();
                 vec3 localPos = vertexPosition;
-                vec3 preWorld = (xengine_ObjectToWorld * vec4(localPos, 1.0)).xyz;
+                vec3 preWorld = (modelMat * vec4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
                 localPos.x += sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
@@ -517,8 +549,9 @@ Pass "ShadowCaster"
 
             void main()
             {
+                mat4 modelMat = GetModelMatrix();
                 vec3 localPos = vertexPosition;
-                vec3 preWorld = (xengine_ObjectToWorld * vec4(localPos, 1.0)).xyz;
+                vec3 preWorld = (modelMat * vec4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
                 localPos.x += sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
