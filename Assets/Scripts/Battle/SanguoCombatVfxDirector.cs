@@ -31,16 +31,37 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         public bool IsTelegraph;
     }
 
+    private sealed class ActiveMeshVfx
+    {
+        public GameObject Go = null!;
+        public Material Material = null!;
+        public float Elapsed;
+        public float Duration;
+        public float StartScale;
+        public float EndScale;
+        public float YawDeg;
+        public float YawSpeedDeg;
+        public float PitchDeg;
+        public float RollDeg;
+        public bool IsSlash;
+    }
+
     private readonly Dictionary<string, WeaponTrailRenderer> _weaponTrails = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<ActiveDecal> _activeDecals = new(16);
+    private readonly List<ActiveMeshVfx> _activeMeshVfx = new(24);
     private readonly List<ParticleSystemComponent> _managedParticles = new(4);
 
+    private Scene? _scene;
     private ParticleSystemComponent? _hitSparks;
     private ParticleSystemComponent? _shockwaveRings;
     private ParticleSystemComponent? _musouBurst;
     private Material? _swordTrailBaseMat;
+    private Material? _skillSlashBaseMat;
+    private Material? _shockwaveBaseMat;
     private Material? _bossAoEDecalBaseMat;
     private Material? _groundCrackBaseMat;
+    private Mesh? _crescentSlashMesh;
+    private Mesh? _shockwaveRingMesh;
 
     private float _musouFlashTimer;
     private float _musouFlashDuration;
@@ -53,6 +74,7 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
 
     public void Initialize(Scene scene, Volume? postVolume = null)
     {
+        _scene = scene;
         VolumeProfile? profile = postVolume?.Profile.Res;
         if (profile != null)
         {
@@ -61,15 +83,19 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         }
 
         _swordTrailBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoSwordTrail.shader");
+        _skillSlashBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoSkillSlash.shader");
+        _shockwaveBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoShockwave.shader");
         _bossAoEDecalBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoBossAoEDecal.shader");
         _groundCrackBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoGroundCrackDecal.shader");
+        _crescentSlashMesh = CreateCrescentSlashMesh();
+        _shockwaveRingMesh = CreateHorizontalQuadMesh();
 
         _hitSparks = CreateParticlePool(scene, "CombatVfx_HitSparks", "Assets/Shaders/SanguoHitSpark.shader",
-            ParticleRenderMode.Billboard, maxParticles: 160, startSize: 0.45f, startLifetime: 0.28f, startSpeed: 6.5f);
+            ParticleRenderMode.Billboard, maxParticles: 160, startSize: 0.14f, startLifetime: 0.24f, startSpeed: 10.5f);
         _shockwaveRings = CreateParticlePool(scene, "CombatVfx_Shockwaves", "Assets/Shaders/SanguoShockwave.shader",
-            ParticleRenderMode.HorizontalBillboard, maxParticles: 48, startSize: 2.8f, startLifetime: 0.42f, startSpeed: 0.01f);
+            ParticleRenderMode.HorizontalBillboard, maxParticles: 48, startSize: 3.2f, startLifetime: 0.36f, startSpeed: 0.01f);
         _musouBurst = CreateParticlePool(scene, "CombatVfx_MusouBurst", "Assets/Shaders/SanguoSkillSlash.shader",
-            ParticleRenderMode.VerticalBillboard, maxParticles: 96, startSize: 1.4f, startLifetime: 0.65f, startSpeed: 9.0f);
+            ParticleRenderMode.HorizontalBillboard, maxParticles: 48, startSize: 2.5f, startLifetime: 0.38f, startSpeed: 1.8f);
     }
 
     public WeaponTrailRenderer? AttachHeroWeaponTrail(GameObject heroRoot, string heroName)
@@ -136,18 +162,60 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         }
     }
 
-    public void SpawnSkillShockwave(Float3 groundPosition, bool isMusou = false)
+    public void SpawnSkillShockwave(Float3 groundPosition, bool isMusou = false, string? heroName = null)
     {
-        if (_shockwaveRings != null)
+        (Color head, Color tail) = HeroTrailColors(heroName ?? string.Empty);
+
+        // Spawn crisp animated 3D crescent slash arcs + ground shockwave rings using MeshRenderer
+        // so hero skills read as sharp sweeping blades rather than blurry particle fog blobs.
+        if (_scene != null && _crescentSlashMesh != null && _skillSlashBaseMat != null)
         {
-            _shockwaveRings.Transform.Position = new Float3(groundPosition.X, groundPosition.Y + 0.08f, groundPosition.Z);
-            _shockwaveRings.Emit(isMusou ? 3 : 1);
+            int slashCount = isMusou ? 3 : 2;
+            for (int i = 0; i < slashCount; i++)
+            {
+                float yaw = i * (360f / slashCount) - 35f;
+                float pitch = i == 0 ? 12f : (i == 1 ? -14f : 22f);
+                float roll = i == 0 ? 8f : -12f;
+                SpawnAnimatedMeshVfx(
+                    $"Vfx_SlashArc_{heroName}_{i}",
+                    _crescentSlashMesh,
+                    _skillSlashBaseMat,
+                    groundPosition + new Float3(0f, 1.05f + i * 0.18f, 0f),
+                    head, tail,
+                    startScale: isMusou ? 0.72f : 0.60f,
+                    endScale: isMusou ? 1.45f + i * 0.16f : 1.15f,
+                    duration: isMusou ? 0.38f : 0.30f,
+                    yawDeg: yaw,
+                    yawSpeedDeg: isMusou ? 320f : 240f,
+                    pitchDeg: pitch,
+                    rollDeg: roll,
+                    isSlash: true);
+            }
         }
-        if (isMusou && _musouBurst != null)
+        if (_scene != null && _shockwaveRingMesh != null && _shockwaveBaseMat != null)
         {
-            _musouBurst.Transform.Position = groundPosition + new Float3(0f, 0.9f, 0f);
-            _musouBurst.Emit(24);
-            TriggerMusouScreenEffect(0.45f);
+            int ringCount = isMusou ? 2 : 1;
+            for (int i = 0; i < ringCount; i++)
+            {
+                SpawnAnimatedMeshVfx(
+                    $"Vfx_ShockwaveRing_{heroName}_{i}",
+                    _shockwaveRingMesh,
+                    _shockwaveBaseMat,
+                    groundPosition + new Float3(0f, 0.10f + i * 0.04f, 0f),
+                    head, tail,
+                    startScale: 0.65f + i * 0.30f,
+                    endScale: isMusou ? 3.1f + i * 0.65f : 2.2f,
+                    duration: isMusou ? 0.36f : 0.28f,
+                    yawDeg: 0f,
+                    yawSpeedDeg: 0f,
+                    pitchDeg: 0f,
+                    rollDeg: 0f,
+                    isSlash: false);
+            }
+        }
+        if (isMusou)
+        {
+            TriggerMusouScreenEffect(0.32f);
         }
     }
 
@@ -267,6 +335,36 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
             }
         }
 
+        for (int i = _activeMeshVfx.Count - 1; i >= 0; i--)
+        {
+            ActiveMeshVfx fx = _activeMeshVfx[i];
+            fx.Elapsed += dt;
+            float t = Math.Clamp(fx.Elapsed / fx.Duration, 0f, 1f);
+            float easeOut = 1f - (1f - t) * (1f - t);
+            float scale = fx.StartScale + (fx.EndScale - fx.StartScale) * easeOut;
+            fx.YawDeg += fx.YawSpeedDeg * dt;
+            fx.Go.Transform.LocalScale = new Float3(scale, fx.IsSlash ? scale : 1f, scale);
+            fx.Go.Transform.LocalEulerAngles = new Float3(fx.PitchDeg, fx.YawDeg, fx.RollDeg);
+
+            float fade = t < 0.55f ? 1f : 1f - (t - 0.55f) / 0.45f;
+            if (fx.IsSlash)
+            {
+                fx.Material.SetFloat("_DissolveAmount", t * 0.75f);
+                fx.Material.SetFloat("_Intensity", 1.45f * fade);
+            }
+            else
+            {
+                fx.Material.SetFloat("_Intensity", 1.40f * fade);
+            }
+
+            if (fx.Elapsed >= fx.Duration)
+            {
+                fx.Go.Dispose();
+                fx.Material.Dispose();
+                _activeMeshVfx.RemoveAt(i);
+            }
+        }
+
         if (_musouFlashTimer > 0f)
         {
             _musouFlashTimer = MathF.Max(0f, _musouFlashTimer - dt);
@@ -275,13 +373,13 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
             {
                 _radialBlur.Active = weight > 0.01f;
                 _radialBlur.OverrideStrength = true;
-                _radialBlur.Strength = weight * 0.35f;
+                _radialBlur.Strength = weight * 0.06f;
             }
             if (_screenFade != null)
             {
                 _screenFade.Active = weight > 0.01f;
                 _screenFade.OverrideDarkness = true;
-                _screenFade.Darkness = weight * 0.28f;
+                _screenFade.Darkness = weight * 0.10f;
             }
         }
     }
@@ -291,8 +389,126 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         for (int i = 0; i < _activeDecals.Count; i++)
             _activeDecals[i].Go.Dispose();
         _activeDecals.Clear();
+        for (int i = 0; i < _activeMeshVfx.Count; i++)
+        {
+            _activeMeshVfx[i].Go.Dispose();
+            _activeMeshVfx[i].Material.Dispose();
+        }
+        _activeMeshVfx.Clear();
         _weaponTrails.Clear();
         _managedParticles.Clear();
+    }
+
+    private void SpawnAnimatedMeshVfx(
+        string name, Mesh mesh, Material baseMat, Float3 worldPos,
+        Color head, Color tail, float startScale, float endScale, float duration,
+        float yawDeg, float yawSpeedDeg, float pitchDeg, float rollDeg, bool isSlash)
+    {
+        if (_scene == null) return;
+        var go = new GameObject(name);
+        go.Transform.Position = worldPos;
+        go.Transform.LocalScale = new Float3(startScale, isSlash ? startScale : 1f, startScale);
+        go.Transform.LocalEulerAngles = new Float3(pitchDeg, yawDeg, rollDeg);
+        _scene.Add(go);
+
+        var mr = go.AddComponent<MeshRenderer>();
+        mr.Mesh = new AssetRef<Mesh>(mesh);
+
+        var mat = new Material(baseMat.Shader);
+        mat.SetVector("_TintColor", new Float4(head.R, head.G, head.B, 0.95f));
+        if (isSlash)
+        {
+            mat.SetVector("_EdgeColor", new Float4(tail.R, tail.G, tail.B, 1.0f));
+            mat.SetFloat("_Intensity", 1.45f);
+            mat.SetFloat("_DissolveAmount", 0f);
+        }
+        else
+        {
+            mat.SetFloat("_Intensity", 1.40f);
+            mat.SetFloat("_RingRadius", 0.84f);
+            mat.SetFloat("_RingThickness", 0.07f);
+        }
+        mr.Material = new AssetRef<Material>(mat);
+
+        _activeMeshVfx.Add(new ActiveMeshVfx
+        {
+            Go = go,
+            Material = mat,
+            Elapsed = 0f,
+            Duration = MathF.Max(0.12f, duration),
+            StartScale = startScale,
+            EndScale = endScale,
+            YawDeg = yawDeg,
+            YawSpeedDeg = yawSpeedDeg,
+            PitchDeg = pitchDeg,
+            RollDeg = rollDeg,
+            IsSlash = isSlash,
+        });
+    }
+
+    private static Mesh CreateCrescentSlashMesh()
+    {
+        const int segments = 28;
+        const float innerR = 0.85f;
+        const float outerR = 1.95f;
+        const float arcRad = 220f * (MathF.PI / 180f);
+        var verts = new Float3[(segments + 1) * 2];
+        var uvs = new XEngine.Vector.Float2[(segments + 1) * 2];
+        var norms = new Float3[(segments + 1) * 2];
+        var indices = new uint[segments * 6];
+
+        for (int i = 0; i <= segments; i++)
+        {
+            float u = i / (float)segments;
+            float angle = (u - 0.5f) * arcRad;
+            float ca = MathF.Cos(angle);
+            float sa = MathF.Sin(angle);
+            float lift = MathF.Sin(u * MathF.PI) * 0.25f;
+
+            verts[i * 2] = new Float3(ca * innerR, lift * 0.4f, sa * innerR);
+            verts[i * 2 + 1] = new Float3(ca * outerR, lift, sa * outerR);
+            uvs[i * 2] = new XEngine.Vector.Float2(u, 0f);
+            uvs[i * 2 + 1] = new XEngine.Vector.Float2(u, 1f);
+            norms[i * 2] = Float3.UnitY;
+            norms[i * 2 + 1] = Float3.UnitY;
+        }
+
+        int idx = 0;
+        for (int i = 0; i < segments; i++)
+        {
+            uint a = (uint)(i * 2);
+            uint b = a + 1;
+            uint c = a + 2;
+            uint d = a + 3;
+            indices[idx++] = a; indices[idx++] = c; indices[idx++] = b;
+            indices[idx++] = b; indices[idx++] = c; indices[idx++] = d;
+        }
+
+        return new Mesh { Name = "SanguoCrescentSlashMesh", Vertices = verts, UV = uvs, Normals = norms, Indices = indices };
+    }
+
+    private static Mesh CreateHorizontalQuadMesh()
+    {
+        return new Mesh
+        {
+            Name = "SanguoShockwaveQuadMesh",
+            Vertices =
+            [
+                new Float3(-1f, 0f, -1f),
+                new Float3(1f, 0f, -1f),
+                new Float3(1f, 0f, 1f),
+                new Float3(-1f, 0f, 1f),
+            ],
+            UV =
+            [
+                new XEngine.Vector.Float2(0f, 0f),
+                new XEngine.Vector.Float2(1f, 0f),
+                new XEngine.Vector.Float2(1f, 1f),
+                new XEngine.Vector.Float2(0f, 1f),
+            ],
+            Normals = [Float3.UnitY, Float3.UnitY, Float3.UnitY, Float3.UnitY],
+            Indices = [0, 2, 1, 0, 3, 2],
+        };
     }
 
     private ParticleSystemComponent CreateParticlePool(
@@ -364,11 +580,11 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
 
     private static (Color Head, Color Tail) HeroTrailColors(string heroName) => heroName switch
     {
-        "GuanYu" => (new Color(0.35f, 1.0f, 0.58f, 1f), new Color(0.95f, 0.75f, 0.15f, 0f)),
-        "ZhaoYun" => (new Color(0.75f, 0.95f, 1.0f, 1f), new Color(0.22f, 0.55f, 1.0f, 0f)),
-        "LiuBei" => (new Color(1.0f, 0.92f, 0.45f, 1f), new Color(0.95f, 0.52f, 0.08f, 0f)),
-        "ZhangFei" => (new Color(1.0f, 0.48f, 0.18f, 1f), new Color(0.75f, 0.08f, 0.05f, 0f)),
-        "Hero_LvBu" or "LvBu" => (new Color(1.0f, 0.22f, 0.15f, 1f), new Color(0.45f, 0.02f, 0.08f, 0f)),
-        _ => (new Color(1.0f, 0.90f, 0.60f, 1f), new Color(0.90f, 0.35f, 0.10f, 0f)),
+        "GuanYu" => (new Color(0.12f, 0.92f, 0.36f, 1f), new Color(0.92f, 0.74f, 0.14f, 0f)),
+        "ZhaoYun" => (new Color(0.18f, 0.72f, 1.0f, 1f), new Color(0.12f, 0.38f, 0.95f, 0f)),
+        "LiuBei" => (new Color(1.0f, 0.78f, 0.14f, 1f), new Color(0.95f, 0.45f, 0.05f, 0f)),
+        "ZhangFei" => (new Color(1.0f, 0.28f, 0.08f, 1f), new Color(0.75f, 0.06f, 0.03f, 0f)),
+        "Hero_LvBu" or "LvBu" => (new Color(0.95f, 0.14f, 0.20f, 1f), new Color(0.45f, 0.02f, 0.12f, 0f)),
+        _ => (new Color(1.0f, 0.82f, 0.35f, 1f), new Color(0.90f, 0.35f, 0.10f, 0f)),
     };
 }

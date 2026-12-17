@@ -16,7 +16,7 @@
         "OverrideQuality": true,
         "Quality": 2B,
         "OverrideIntensity": true,
-        "Intensity": 0.72F,
+        "Intensity": 0.85F,
         "OverrideCacheSize": true,
         "CacheSize": 200F,
         "OverrideCascadeCount": true,
@@ -33,9 +33,9 @@
         "OverrideType": true,
         "Type": 1,
         "OverrideContrast": true,
-        "Contrast": 1.12F,
+        "Contrast": 1.10F,
         "OverrideSaturation": true,
-        "Saturation": 1.18F,
+        "Saturation": 1.26F,
         "Active": true
       },
       {

@@ -135,15 +135,22 @@ Pass "Forward"
             {
                 int idx = clamp(int(rawIdx + 0.5), 0, 15);
                 float col = float(idx & 3);
-                float row = float(idx >> 2);
-                float scale = FetchPacked16(idx, _BlockScale0, _BlockScale1, _BlockScale2, _BlockScale3) * 0.01;
+                float row = 3.0 - float(idx >> 2);
+                vec4 bp = (_BlockParams.y > 0.001) ? _BlockParams : vec4(0.0078125, 0.234375, 0.25, 0.0);
+                vec4 bs0 = (dot(_BlockScale0, _BlockScale0) > 0.001) ? _BlockScale0 : vec4(25.0, 12.0, 18.0, 20.0);
+                vec4 bs1 = (dot(_BlockScale1, _BlockScale1) > 0.001) ? _BlockScale1 : vec4(22.0, 22.0, 20.0, 18.0);
+                vec4 bs2 = (dot(_BlockScale2, _BlockScale2) > 0.001) ? _BlockScale2 : vec4(22.0, 22.0, 12.0, 22.0);
+                vec4 bs3 = (dot(_BlockScale3, _BlockScale3) > 0.001) ? _BlockScale3 : vec4(22.0, 1.0, 1.0, 1.0);
+                float rawScale = FetchPacked16(idx, bs0, bs1, bs2, bs3);
+                float scale = max(rawScale, 10.0) * 0.01;
                 float smoothScale = FetchPacked16(idx, _SmoothnessScale0, _SmoothnessScale1, _SmoothnessScale2, _SmoothnessScale3);
+                if (smoothScale < 0.001) smoothScale = 0.35;
                 float metal = FetchPacked16(idx, _MetallicScale0, _MetallicScale1, _MetallicScale2, _MetallicScale3);
 
-                vec2 cellUV = vec2(col, row) * 0.25 + fract(worldXZ * scale) * _BlockParams.yy + _BlockParams.xx;
+                vec2 cellUV = vec2(col, row) * 0.25 + fract(worldXZ * scale) * bp.yy + bp.xx;
                 vec4 alb = textureLod(_MainTex, cellUV, lod);
                 alb.rgb = DecodeColorTexture(alb.rgb, _MainTex_SrgbDecode);
-                alb.a = clamp(alb.a * smoothScale, 0.0, 1.0);
+                alb.a = clamp(alb.a * smoothScale, 0.0, 0.65);
                 outAlbedo = alb;
                 outNormal = textureLod(_BumpMap, cellUV, lod);
                 outMetallic = clamp(metal, 0.0, 1.0);
@@ -168,7 +175,7 @@ Pass "Forward"
                 float metallic = mix(mix(met1, met2, blend.r), met3, blend.g);
 
                 vec3 baseColor = albedo.rgb * _Color.rgb;
-                float roughness = clamp(1.0 - albedo.a, 0.04, 1.0);
+                float roughness = clamp(1.0 - albedo.a * 0.45, 0.58, 1.0);
 
                 // Unpack tangent-space normal (Unity AG/RGB normal map compatible)
                 vec3 tsNormal;
@@ -184,6 +191,9 @@ Pass "Forward"
 
                 vec3 gi = CalculateGI(vWorldPos, worldNormal, vUV2, vUV0, _LightmapScaleOffset);
                 if (_GIMode == 1) gi *= lmTint;
+                float hemi = worldNormal.y * 0.5 + 0.5;
+                vec3 skyFloor = mix(vec3(0.035, 0.030, 0.026), vec3(0.075, 0.065, 0.056), hemi);
+                gi = max(gi, skyFloor);
 
                 vec3 diffuseGI = gi * baseColor * (1.0 - metallic);
                 vec3 f0 = mix(vec3(0.04), baseColor, metallic);
@@ -196,7 +206,9 @@ Pass "Forward"
                     0.0, 1.0, 0.0, 0.0, bakedShadowMask, false);
 
                 vec3 color = diffuseGI + specIBL + direct;
-                color = ApplyFog(color, vWorldPos);
+                float fogDist = length(_WorldSpaceCameraPos - vWorldPos);
+                float fogFactor = clamp((fogDist - 85.0) / 420.0, 0.0, 0.55);
+                color = mix(color, vec3(0.68, 0.54, 0.42), fogFactor);
                 fragColor = vec4(max(color, vec3(0.0)), 1.0);
             }
         }
@@ -343,15 +355,22 @@ Pass "Forward"
             {
                 int idx = clamp((int)floor(rawIdx + 0.5), 0, 15);
                 float col = (float)(idx & 3);
-                float row = (float)(idx >> 2);
-                float scale = FetchPacked16(idx, _BlockScale0, _BlockScale1, _BlockScale2, _BlockScale3) * 0.01;
+                float row = 3.0 - (float)(idx >> 2);
+                float4 bp = (_BlockParams.y > 0.001) ? _BlockParams : float4(0.0078125, 0.234375, 0.25, 0.0);
+                float4 bs0 = (dot(_BlockScale0, _BlockScale0) > 0.001) ? _BlockScale0 : float4(25.0, 12.0, 18.0, 20.0);
+                float4 bs1 = (dot(_BlockScale1, _BlockScale1) > 0.001) ? _BlockScale1 : float4(22.0, 22.0, 20.0, 18.0);
+                float4 bs2 = (dot(_BlockScale2, _BlockScale2) > 0.001) ? _BlockScale2 : float4(22.0, 22.0, 12.0, 22.0);
+                float4 bs3 = (dot(_BlockScale3, _BlockScale3) > 0.001) ? _BlockScale3 : float4(22.0, 1.0, 1.0, 1.0);
+                float rawScale = FetchPacked16(idx, bs0, bs1, bs2, bs3);
+                float scale = max(rawScale, 10.0) * 0.01;
                 float smoothScale = FetchPacked16(idx, _SmoothnessScale0, _SmoothnessScale1, _SmoothnessScale2, _SmoothnessScale3);
+                if (smoothScale < 0.001) smoothScale = 0.35;
                 float metal = FetchPacked16(idx, _MetallicScale0, _MetallicScale1, _MetallicScale2, _MetallicScale3);
 
-                float2 cellUV = float2(col, row) * 0.25 + frac(worldXZ * scale) * _BlockParams.yy + _BlockParams.xx;
+                float2 cellUV = float2(col, row) * 0.25 + frac(worldXZ * scale) * bp.yy + bp.xx;
                 float4 alb = _MainTex.SampleLevel(_MainTexSampler, cellUV, lod);
                 alb.rgb = DecodeColorTexture(alb.rgb, _MainTex_SrgbDecode);
-                alb.a = saturate(alb.a * smoothScale);
+                alb.a = clamp(alb.a * smoothScale, 0.0, 0.65);
                 outAlbedo = alb;
                 outNormal = _BumpMap.SampleLevel(_BumpMapSampler, cellUV, lod);
                 outMetallic = saturate(metal);
@@ -376,7 +395,7 @@ Pass "Forward"
                 float metallic = lerp(lerp(met1, met2, blend.r), met3, blend.g);
 
                 float3 baseColor = albedo.rgb * _Color.rgb;
-                float roughness = clamp(1.0 - albedo.a, 0.04, 1.0);
+                float roughness = clamp(1.0 - albedo.a * 0.45, 0.58, 1.0);
 
                 float3 tsNormal;
                 tsNormal.xy = nrmPack.xy * 2.0 - 1.0;
@@ -394,6 +413,9 @@ Pass "Forward"
                 float3 gi = StandardCalculateGI(input.vWorldPos, worldNormal, input.vUV2, input.vUV0,
                     _LightmapScaleOffset, input.position.xy);
                 if (_GIMode == 1) gi *= lmTint;
+                float hemi = worldNormal.y * 0.5 + 0.5;
+                float3 skyFloor = lerp(float3(0.035, 0.030, 0.026), float3(0.075, 0.065, 0.056), hemi);
+                gi = max(gi, skyFloor);
 
                 float3 diffuseGI = gi * baseColor * (1.0 - metallic);
                 float3 f0 = lerp(0.04.xxx, baseColor, metallic);
@@ -406,7 +428,9 @@ Pass "Forward"
                     0.0, 1.0, 0.0, 0.0, bakedShadowMask);
 
                 float3 color = diffuseGI + specIBL + direct;
-                color = StandardApplyFog(color, input.vWorldPos);
+                float fogDist = length(_WorldSpaceCameraPos - input.vWorldPos);
+                float fogFactor = clamp((fogDist - 85.0) / 420.0, 0.0, 0.55);
+                color = lerp(color, float3(0.68, 0.54, 0.42), fogFactor);
                 return float4(max(color, 0.0.xxx), 1.0);
             }
         }

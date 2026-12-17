@@ -12,7 +12,7 @@ Properties
     _DissolveTex ("Dissolve Noise", Texture2D) = "white"
     _TintColor ("Primary Color", Color) = (1.0, 0.78, 0.25, 1.0)
     _EdgeColor ("Dissolve Edge Color", Color) = (1.0, 0.35, 0.08, 1.0)
-    _Intensity ("HDR Intensity", Float) = 2.8
+    _Intensity ("HDR Intensity", Float) = 1.85
     _DissolveAmount ("Dissolve Amount", Float) = 0.0
     _EdgeWidth ("Edge Width", Float) = 0.12
     _U_Speed ("U Speed", Float) = 1.8
@@ -77,11 +77,20 @@ Pass "Forward"
                 float edgeBand = smoothstep(threshold, threshold + max(_EdgeWidth, 0.01), n);
                 float edge = dissolveMask * (1.0 - edgeBand);
 
-                // Crescent arc mask for quad or ring meshes.
-                float arcFade = sin(clamp(vUV0.x, 0.0, 1.0) * 3.14159265);
-                vec3 baseCol = mix(_TintColor.rgb, _EdgeColor.rgb * 1.4, edge);
-                vec3 col = tex.rgb * baseCol * vColor.rgb * _Intensity;
-                float alpha = clamp(tex.a * _TintColor.a * vColor.a * dissolveMask * (0.25 + 0.75 * arcFade), 0.0, 1.0);
+                // Procedural crescent blade arc so untextured quads render as sharp sweeping slashes, not solid squares.
+                float u = clamp(vUV0.x, 0.0, 1.0);
+                float v = clamp(vUV0.y, 0.0, 1.0);
+                float arcFade = pow(sin(u * 3.14159265), 0.75);
+                float bladeCenter = 0.52 + 0.24 * sin(u * 3.14159265);
+                float bladeHalfWidth = 0.035 + 0.135 * arcFade;
+                float distToBlade = abs(v - bladeCenter) / max(bladeHalfWidth, 0.01);
+                float bladeMask = smoothstep(1.0, 0.22, distToBlade) * arcFade;
+                float hotSpine = smoothstep(0.45, 0.0, distToBlade) * arcFade;
+
+                vec3 baseCol = mix(_TintColor.rgb, _EdgeColor.rgb * 1.35, edge);
+                baseCol = mix(baseCol, vec3(1.0, 0.98, 0.92), hotSpine * 0.28);
+                vec3 col = tex.rgb * baseCol * vColor.rgb * _Intensity * bladeMask;
+                float alpha = clamp(tex.a * _TintColor.a * vColor.a * dissolveMask * bladeMask, 0.0, 1.0);
                 fragColor = vec4(max(col, vec3(0.0)), alpha);
             }
         }
@@ -166,10 +175,19 @@ Pass "Forward"
                 float edgeBand = smoothstep(threshold, threshold + max(_EdgeWidth, 0.01), n);
                 float edge = dissolveMask * (1.0 - edgeBand);
 
-                float arcFade = sin(clamp(input.vUV0.x, 0.0, 1.0) * 3.14159265);
-                float3 baseCol = lerp(_TintColor.rgb, _EdgeColor.rgb * 1.4, edge);
-                float3 col = tex.rgb * baseCol * input.vColor.rgb * _Intensity;
-                float alpha = clamp(tex.a * _TintColor.a * input.vColor.a * dissolveMask * (0.25 + 0.75 * arcFade), 0.0, 1.0);
+                float u = saturate(input.vUV0.x);
+                float v = saturate(input.vUV0.y);
+                float arcFade = pow(sin(u * 3.14159265), 0.75);
+                float bladeCenter = 0.52 + 0.24 * sin(u * 3.14159265);
+                float bladeHalfWidth = 0.035 + 0.135 * arcFade;
+                float distToBlade = abs(v - bladeCenter) / max(bladeHalfWidth, 0.01);
+                float bladeMask = smoothstep(1.0, 0.22, distToBlade) * arcFade;
+                float hotSpine = smoothstep(0.45, 0.0, distToBlade) * arcFade;
+
+                float3 baseCol = lerp(_TintColor.rgb, _EdgeColor.rgb * 1.35, edge);
+                baseCol = lerp(baseCol, float3(1.0, 0.98, 0.92), hotSpine * 0.28);
+                float3 col = tex.rgb * baseCol * input.vColor.rgb * _Intensity * bladeMask;
+                float alpha = clamp(tex.a * _TintColor.a * input.vColor.a * dissolveMask * bladeMask, 0.0, 1.0);
                 return float4(max(col, float3(0.0, 0.0, 0.0)), alpha);
             }
         }

@@ -37,6 +37,10 @@
           "key": "_Cull",
           "value": 2F
         },
+        {
+          "key": "_OcclusionStrength",
+          "value": 0.25F
+        }
       ]
     },
     "_ints": {
@@ -116,7 +120,8 @@
     "$values": [
       "_MainTex",
       "_NormalTex",
-      "_SurfaceTex"
+      "_SurfaceTex",
+      "_OcclusionStrength"
     ]
   },
   "AssetPath": "",

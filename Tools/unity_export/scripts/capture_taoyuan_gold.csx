@@ -15,7 +15,7 @@ if (!string.IsNullOrEmpty("__NAME_FILTER__")) {
 }
 
 string[] FrameNames = new string[] {
-    "close", "mid", "panorama", "waterfall", "village", "boss"
+    "close", "mid", "panorama", "waterfall", "village", "boss", "plaza"
 };
 UnityEngine.Vector3[] FramePositions = new UnityEngine.Vector3[] {
     new UnityEngine.Vector3(38f, 179f, 470f),     // close: courtyard & hero prop cluster
@@ -24,6 +24,7 @@ UnityEngine.Vector3[] FramePositions = new UnityEngine.Vector3[] {
     new UnityEngine.Vector3(78f, 184f, 520f),     // waterfall: river, waterfall & foliage
     new UnityEngine.Vector3(145f, 190f, 560f),    // village: TaoYuan village & flags
     new UnityEngine.Vector3(60f, 182f, 610f),     // boss: arena overlook
+    new UnityEngine.Vector3(118f, 208.2f, 741.8f),// plaza: exact XEngine battle camera
 };
 UnityEngine.Vector3[] FrameTargets = new UnityEngine.Vector3[] {
     new UnityEngine.Vector3(55f, 176f, 545f),
@@ -32,6 +33,7 @@ UnityEngine.Vector3[] FrameTargets = new UnityEngine.Vector3[] {
     new UnityEngine.Vector3(45f, 174f, 580f),
     new UnityEngine.Vector3(95f, 178f, 610f),
     new UnityEngine.Vector3(60f, 176f, 660f),
+    new UnityEngine.Vector3(118f, 205.35f, 734f),
 };
 
 string Q4(UnityEngine.Quaternion q) { return "[" + __F(q.x) + "," + __F(q.y) + "," + __F(q.z) + "," + __F(q.w) + "]"; }
@@ -114,22 +116,13 @@ try {
         }
     }
 
-    // Instantiate real BaseCamera.prefab (PostProcessMain + BloomCB + Tonemapping) or fall back to HDR camera
-    UnityEngine.GameObject camObj = null;
-    UnityEngine.Camera cam = null;
+    // Use a clean HDR camera with full culling mask & Skybox clear flags so Edit-mode
+    // RenderTexture captures don't get blanked by BaseCamera's Play-mode-only PostProcessMain.
+    UnityEngine.GameObject camObj = new UnityEngine.GameObject("Sanguo Gold Capture Camera");
+    UnityEngine.Camera cam = camObj.AddComponent<UnityEngine.Camera>();
     bool usedBaseCamera = false;
-    UnityEngine.GameObject prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(baseCameraPrefabPath);
-    if (prefab != null) {
-        camObj = (UnityEngine.GameObject)UnityEngine.Object.Instantiate(prefab);
-        cam = camObj.GetComponentInChildren<UnityEngine.Camera>(true);
-        if (cam != null) usedBaseCamera = true;
-    }
-    if (cam == null) {
-        camObj = new UnityEngine.GameObject("Sanguo Gold Capture Camera");
-        cam = camObj.AddComponent<UnityEngine.Camera>();
-        cam.clearFlags = UnityEngine.CameraClearFlags.Skybox;
-        cam.allowHDR = true;
-    }
+    cam.clearFlags = UnityEngine.CameraClearFlags.Skybox;
+    cam.cullingMask = ~0;
     cam.fieldOfView = FrameFov;
     cam.nearClipPlane = 0.3f;
     cam.farClipPlane = 4000f;
@@ -205,7 +198,7 @@ try {
             restored = true;
         }
         if (!restored)
-            UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.OpenSceneMode.Single);
+            UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Single);
     } catch (System.Exception e) {
         __EX("restore", e);
     }

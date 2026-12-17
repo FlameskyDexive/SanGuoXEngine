@@ -1,0 +1,58 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
+  "_shader": {
+    "AssetID": "873727bc-51d6-4736-87a1-9fb378b8e00b"
+  },
+  "_properties": {
+    "$id": 2,
+    "_colors": {
+      "$id": 3,
+      "entries": [
+        {
+          "key": "_TintColor",
+          "value": {
+            "R": 1F,
+            "G": 0.42F,
+            "B": 0.08F,
+            "A": 0.92F
+          }
+        }
+      ]
+    },
+    "_vectors2": { "$id": 4, "entries": [] },
+    "_vectors3": { "$id": 5, "entries": [] },
+    "_vectors4": { "$id": 6, "entries": [] },
+    "_floats": {
+      "$id": 7,
+      "entries": [
+        { "key": "_Speed", "value": 1.35F },
+        { "key": "_Distort", "value": 0.08F },
+        { "key": "_Intensity", "value": 2.4F },
+        { "key": "_MainTex_SrgbDecode", "value": 1F }
+      ]
+    },
+    "_ints": { "$id": 8, "entries": [] },
+    "_matrices": { "$id": 9, "entries": [] },
+    "_matrixArr": { "$id": 10, "entries": [] },
+    "_textures": { "$id": 11, "entries": [] },
+    "_textures3D": { "$id": 12, "entries": [] },
+    "_textures2DArray": { "$id": 13, "entries": [] },
+    "_texturesCube": { "$id": 14, "entries": [] },
+    "_buffers": { "$id": 15, "entries": [] },
+    "_bufferBindings": { "$id": 16, "entries": [] }
+  },
+  "_overrides": {
+    "$id": 17,
+    "$values": [
+      "_TintColor",
+      "_Speed",
+      "_Distort",
+      "_Intensity",
+      "_MainTex_SrgbDecode"
+    ]
+  },
+  "AssetPath": "",
+  "AssetID": "00000000-0000-0000-0000-000000000000",
+  "Name": "SanguoVillageFire"
+}

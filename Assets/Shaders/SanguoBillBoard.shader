@@ -9,7 +9,7 @@ Properties
 {
     [MainTexture] _MainTex ("Billboard Atlas", Texture2D) = "white"
     _CutOff ("Alpha Cutoff", Range(0.0, 1.0)) = 0.5
-    _TreePosition ("Tree World Position", Vector4) = (0.0, 0.0, 0.0, 1.0)
+    _TreePosition ("Tree World Position", Vector4) = (0.0, 0.0, 0.0, 0.0)
     _UV_Offset ("UV Offset (uvX, uvY, uvWidth, 0)", Vector4) = (0.0, 0.0, 1.0, 0.0)
     _AddColor ("Add Color (RGB * Weight)", Vector4) = (1.0, 1.0, 1.0, 1.0)
     _MainTex_SrgbDecode ("MainTex sRGB Decode", Float) = 1.0

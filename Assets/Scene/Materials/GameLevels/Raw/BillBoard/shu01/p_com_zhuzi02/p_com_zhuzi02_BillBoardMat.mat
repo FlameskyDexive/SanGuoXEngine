@@ -2,7 +2,7 @@
   "$id": 1,
   "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
   "_shader": {
-    "AssetID": "87bedf66-4e8b-0056-bc2e-4f8c7fc22a5a"
+    "AssetID": "04ec3cb0-2938-4ea4-9266-617095fb4bad"
   },
   "_properties": {
     "$id": 2,
@@ -27,23 +27,45 @@
     "_vectors4": {
       "$id": 6,
       "entries": [
-
+        {
+          "key": "_TreePosition",
+          "value": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 0F,
+            "W": 0F
+          }
+        },
+        {
+          "key": "_UV_Offset",
+          "value": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 1F,
+            "W": 0F
+          }
+        },
+        {
+          "key": "_AddColor",
+          "value": {
+            "X": 1F,
+            "Y": 1F,
+            "Z": 1F,
+            "W": 1F
+          }
+        }
       ]
     },
     "_floats": {
       "$id": 7,
       "entries": [
         {
-          "key": "_AlphaClip",
+          "key": "_CutOff",
+          "value": 0.45F
+        },
+        {
+          "key": "_MainTex_SrgbDecode",
           "value": 1F
-        },
-        {
-          "key": "_AlphaCutoff",
-          "value": 0.5F
-        },
-        {
-          "key": "_Cull",
-          "value": 0F
         }
       ]
     },
@@ -110,10 +132,12 @@
   "_overrides": {
     "$id": 17,
     "$values": [
-      "_AlphaClip",
-      "_AlphaCutoff",
-      "_MainTex",
-      "_Cull"
+      "_CutOff",
+      "_TreePosition",
+      "_UV_Offset",
+      "_AddColor",
+      "_MainTex_SrgbDecode",
+      "_MainTex"
     ]
   },
   "AssetPath": "",

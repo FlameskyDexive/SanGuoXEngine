@@ -2,14 +2,22 @@
   "$id": 1,
   "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
   "_shader": {
-    "AssetID": "87bedf66-4e8b-0056-bc2e-4f8c7fc22a5a"
+    "AssetID": "ed2ca255-358f-4a98-902c-aff5a9d67556"
   },
   "_properties": {
     "$id": 2,
     "_colors": {
       "$id": 3,
       "entries": [
-
+        {
+          "key": "_Color",
+          "value": {
+            "R": 1F,
+            "G": 1F,
+            "B": 1F,
+            "A": 1F
+          }
+        }
       ]
     },
     "_vectors2": {
@@ -27,20 +35,72 @@
     "_vectors4": {
       "$id": 6,
       "entries": [
-
+        {
+          "key": "_BlockParams",
+          "value": {
+            "X": 0.0078125F,
+            "Y": 0.234375F,
+            "Z": 0.25F,
+            "W": 0F
+          }
+        },
+        {
+          "key": "_BlockScale0",
+          "value": {
+            "X": 25F,
+            "Y": 12F,
+            "Z": 18F,
+            "W": 20F
+          }
+        },
+        {
+          "key": "_BlockScale1",
+          "value": {
+            "X": 22F,
+            "Y": 22F,
+            "Z": 20F,
+            "W": 18F
+          }
+        },
+        {
+          "key": "_BlockScale2",
+          "value": {
+            "X": 22F,
+            "Y": 22F,
+            "Z": 12F,
+            "W": 22F
+          }
+        },
+        {
+          "key": "_BlockScale3",
+          "value": {
+            "X": 22F,
+            "Y": 1F,
+            "Z": 1F,
+            "W": 1F
+          }
+        }
       ]
     },
     "_floats": {
       "$id": 7,
       "entries": [
         {
-          "key": "_Cull",
-          "value": 0F
+          "key": "_ReflectionMultiplier",
+          "value": 0.23F
         },
         {
-          "key": "_AlphaClip",
-          "value": 0F
+          "key": "_SpecularRange",
+          "value": 1F
         },
+        {
+          "key": "_SpecularScale",
+          "value": 0.3F
+        },
+        {
+          "key": "_MainTex_SrgbDecode",
+          "value": 1F
+        }
       ]
     },
     "_ints": {
@@ -71,9 +131,21 @@
           }
         },
         {
-          "key": "_NormalTex",
+          "key": "_BumpMap",
           "value": {
             "AssetID": "1929be8c-b9c7-efe6-8ab5-18cce48c9dcf"
+          }
+        },
+        {
+          "key": "_IndexTex",
+          "value": {
+            "AssetID": "909c4a8c-e9cf-52d4-5943-3659e2923cb8"
+          }
+        },
+        {
+          "key": "_BlendTex",
+          "value": {
+            "AssetID": "3e992f7d-9944-51b4-a947-c09c5c882801"
           }
         }
       ]
@@ -112,8 +184,20 @@
   "_overrides": {
     "$id": 17,
     "$values": [
+      "_Color",
+      "_BlockParams",
+      "_BlockScale0",
+      "_BlockScale1",
+      "_BlockScale2",
+      "_BlockScale3",
+      "_ReflectionMultiplier",
+      "_SpecularRange",
+      "_SpecularScale",
+      "_MainTex_SrgbDecode",
       "_MainTex",
-      "_NormalTex"
+      "_BumpMap",
+      "_IndexTex",
+      "_BlendTex"
     ]
   },
   "AssetPath": "",

@@ -679,7 +679,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             Scene.Current.Add(crowdHost);
             TrackRuntimeRoot(crowdHost);
             var crowd = crowdHost.AddComponent<SanguoEnemyCrowdRenderer>();
-            if (crowd.InitializeFromPrefab(templateRig, null))
+            var enemyClips = LoadEnemyCrowdAnimationClips();
+            if (crowd.InitializeFromPrefab(templateRig, enemyClips))
                 _enemyCrowdRenderer = crowd;
         }
         catch (Exception ex)
@@ -690,6 +691,28 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         {
             templateRig.Dispose();
         }
+    }
+
+    private static readonly Guid[] EnemyCrowdClipGuids =
+    [
+        new("0ba633df-ddc0-fb3b-e912-cf2ba854cbf8"), // idle_loop
+        new("92f5e7d4-d35b-1f66-8902-480a123ec10f"), // run_loop
+        new("1d57754d-574d-a40c-d3a5-2d850fe1841f"), // NormalAttack_1
+        new("34319f6c-5672-fded-8d27-62368868ebca"), // hurt
+        new("79479692-9bc9-2790-4417-a83691dac31d"), // die
+    ];
+
+    private static List<AnimationClip> LoadEnemyCrowdAnimationClips()
+    {
+        var clips = new List<AnimationClip>(EnemyCrowdClipGuids.Length);
+        for (int i = 0; i < EnemyCrowdClipGuids.Length; i++)
+        {
+            var clipRef = new AssetRef<AnimationClip>(EnemyCrowdClipGuids[i]);
+            clipRef.EnsureLoaded();
+            if (clipRef.Res != null)
+                clips.Add(clipRef.Res);
+        }
+        return clips;
     }
 
     private Float3 ResolveWorldPosition(Float2 kernelXZ, float yOffset = 0f)
@@ -909,11 +932,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             if (go.GetComponent<DirectionalLight>() is DirectionalLight sun)
             {
                 sun.BakeMode = LightBakeMode.Realtime;
-                sun.Color = new Color(1.0f, 0.84f, 0.62f, 1.0f);
-                sun.Intensity = 2.0f;
+                sun.Color = new Color(1.0f, 0.80f, 0.54f, 1.0f);
+                sun.Intensity = 1.65f;
                 sun.Cascades = (DirectionalLight.CascadeCount)4;
                 sun.ShadowDistance = 160f;
-                sun.ShadowStrength = 0.88f;
+                sun.ShadowStrength = 0.82f;
                 sun.CastShadows = true;
             }
         }
@@ -924,7 +947,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         scene.Gi.Method = GiMethod.SurfaceCache;
         scene.Gi.TraceMode = GiTraceMode.Auto;
         scene.Gi.Quality = GiQuality.High;
-        scene.Gi.Intensity = 0.72f;
+        scene.Gi.Intensity = 0.85f;
         scene.Gi.CacheSize = 200f;
         scene.Gi.CascadeCount = 4;
         scene.Gi.CacheUpdatesPerFrame = 256;
@@ -934,6 +957,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         scene.Ambient.Strength = 0.55f;
         scene.Ambient.SkyColor = new Float4(0.88f, 0.68f, 0.48f, 1.0f);
         scene.Ambient.GroundColor = new Float4(0.22f, 0.16f, 0.12f, 1.0f);
+
+        // Keep close/mid battlefield crystal clear (matching jws2 TaoYuan plaza visibility);
+        // only apply subtle distant sunset haze beyond 90m.
+        scene.Fog.Mode = Scene.FogParams.FogMode.Off;
+        scene.HeightFog.Enabled = false;
     }
 
     private void CreateHitParticles()
@@ -1110,7 +1138,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private void EmitSkillParticles(SanguoFieldActor actor, bool isMusou = false)
     {
         Float3 groundPos = ResolveWorldPosition(actor.Position, 0.08f);
-        _vfxDirector?.SpawnSkillShockwave(groundPos, isMusou: isMusou);
+        _vfxDirector?.SpawnSkillShockwave(groundPos, isMusou: isMusou, heroName: actor.Name);
+        if (isMusou && Scene.Current != null)
+            _vfxDirector?.SpawnGroundCrack(Scene.Current, groundPos, radius: 2.8f, lifetime: 2.6f);
         if (_skillParticles != null)
         {
             Color heroTint = actor.Name switch
@@ -1122,10 +1152,10 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 _ => new Color(1.0f, 0.22f, 0.18f, 1f),
             };
             _skillParticles.Initial.StartColor = new MinMaxGradient(heroTint);
-            _skillParticles.Initial.StartSize = new MinMaxCurve(isMusou ? 0.55f : 0.28f);
-            _skillParticles.Initial.StartSpeed = new MinMaxCurve(isMusou ? 6.5f : 4.5f);
-            _skillParticles.Transform.Position = groundPos + new Float3(0f, 1.2f, 0f);
-            _skillParticles.Emit(isMusou ? 42 : 18);
+            _skillParticles.Initial.StartSize = new MinMaxCurve(isMusou ? 0.13f : 0.08f);
+            _skillParticles.Initial.StartSpeed = new MinMaxCurve(isMusou ? 11.5f : 8.2f);
+            _skillParticles.Transform.Position = groundPos + new Float3(0f, 1.15f, 0f);
+            _skillParticles.Emit(isMusou ? 16 : 8);
         }
     }
 
@@ -1173,6 +1203,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 + ", heroes=" + (_stage?.Heroes.Count ?? -1));
         }
         _updateCount += 1;
+        if (Scene.Current != null && Scene.Current.HeightFog.Enabled)
+            Scene.Current.HeightFog.Enabled = false;
         if (_over && Input.Current.GetKeyDown(KeyCode.R))
         {
             RestartBattle();

@@ -79,8 +79,17 @@ Pass "Forward"
                 fire.rgb = DecodeColorTexture(fire.rgb, _MainTex_SrgbDecode);
                 float mask = texture(_MaskTex, vUV0).r;
 
-                vec3 col = fire.rgb * _TintColor.rgb * vColor.rgb * _Intensity * mask;
-                float alpha = clamp(fire.a * _TintColor.a * vColor.a * mask, 0.0, 1.0);
+                // Procedural flame tongue mask so untextured fire meshes render as warm flickering flames.
+                float sway = sin(vUV0.y * 7.0 - t * 3.5 + vWorldPos.x * 0.35) * 0.14 * vUV0.y;
+                float dx = abs((vUV0.x - 0.5) + sway);
+                float widthAtY = mix(0.42, 0.04, pow(clamp(vUV0.y, 0.0, 1.0), 0.85));
+                float tongue = smoothstep(widthAtY, widthAtY * 0.2, dx) * smoothstep(0.0, 0.15, vUV0.y) * smoothstep(1.0, 0.35, vUV0.y);
+                float flicker = 0.78 + 0.22 * sin(t * 5.2 + vUV0.y * 11.0 + vWorldPos.z * 0.2);
+                float flameMask = mask * tongue * flicker;
+
+                vec3 flameGrad = mix(vec3(1.0, 0.92, 0.45), _TintColor.rgb, smoothstep(0.15, 0.75, vUV0.y));
+                vec3 col = fire.rgb * flameGrad * vColor.rgb * _Intensity * flameMask;
+                float alpha = clamp(fire.a * _TintColor.a * vColor.a * flameMask, 0.0, 1.0);
                 fragColor = vec4(max(col, vec3(0.0)), alpha);
             }
         }
@@ -167,8 +176,16 @@ Pass "Forward"
                 fire.rgb = DecodeColorTexture(fire.rgb, _MainTex_SrgbDecode);
                 float mask = _MaskTex.Sample(_MaskTexSampler, input.vUV0).r;
 
-                float3 col = fire.rgb * _TintColor.rgb * input.vColor.rgb * _Intensity * mask;
-                float alpha = saturate(fire.a * _TintColor.a * input.vColor.a * mask);
+                float sway = sin(input.vUV0.y * 7.0 - t * 3.5 + input.vWorldPos.x * 0.35) * 0.14 * input.vUV0.y;
+                float dx = abs((input.vUV0.x - 0.5) + sway);
+                float widthAtY = lerp(0.42, 0.04, pow(saturate(input.vUV0.y), 0.85));
+                float tongue = smoothstep(widthAtY, widthAtY * 0.2, dx) * smoothstep(0.0, 0.15, input.vUV0.y) * smoothstep(1.0, 0.35, input.vUV0.y);
+                float flicker = 0.78 + 0.22 * sin(t * 5.2 + input.vUV0.y * 11.0 + input.vWorldPos.z * 0.2);
+                float flameMask = mask * tongue * flicker;
+
+                float3 flameGrad = lerp(float3(1.0, 0.92, 0.45), _TintColor.rgb, smoothstep(0.15, 0.75, input.vUV0.y));
+                float3 col = fire.rgb * flameGrad * input.vColor.rgb * _Intensity * flameMask;
+                float alpha = saturate(fire.a * _TintColor.a * input.vColor.a * flameMask);
                 return float4(max(col, 0.0.xxx), alpha);
             }
         }

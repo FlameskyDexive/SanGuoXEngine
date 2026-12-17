@@ -120,7 +120,8 @@ Pass "Forward"
 
                 vec4 albedo = texture(_MainTex, vUV0);
                 albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
-                albedo *= _MainColor;
+                float4 mainCol = (dot(_MainColor.rgb, 1.0.xxx) > 0.001) ? _MainColor : float4(1.0, 1.0, 1.0, 1.0);
+                albedo *= mainCol;
                 if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff)
                     discard;
 
@@ -144,8 +145,9 @@ Pass "Forward"
                 }
 
                 vec3 surf = texture(_SurfaceTex, vUV0).rgb;
-                float ao = clamp(1.0 - (1.0 - surf.r) * _OcclusionStrength, 0.0, 1.0);
-                float roughness = clamp(surf.g, 0.04, 1.0);
+                float rawAo = clamp(1.0 - (1.0 - surf.r) * _OcclusionStrength, 0.0, 1.0);
+                float ao = mix(0.55, 1.0, rawAo);
+                float roughness = clamp(max(surf.g, 0.58), 0.04, 1.0);
                 float metallic = clamp(surf.b, 0.0, 1.0);
 
                 vec3 tsNormal = texture(_NormalTex, vUV0).rgb * 2.0 - 1.0;
@@ -157,6 +159,9 @@ Pass "Forward"
 
                 vec3 gi = CalculateGI(vWorldPos, worldNormal, vUV2, vUV0, _LightmapScaleOffset);
                 if (_GIMode == 1) gi *= lmTint;
+                float hemi = worldNormal.y * 0.5 + 0.5;
+                vec3 skyFloor = mix(vec3(0.035, 0.030, 0.026), vec3(0.075, 0.065, 0.056), hemi);
+                gi = max(gi, skyFloor);
 
                 vec3 diffuseGI = gi * albedo.rgb * (1.0 - metallic) * ao;
                 vec3 specIBL = vec3(0.0);
@@ -176,7 +181,9 @@ Pass "Forward"
                     * _EmissionIntensity * emiTint;
 
                 vec3 color = diffuseGI + specIBL + direct + emission;
-                color = ApplyFog(color, vWorldPos);
+                float fogDist = length(_WorldSpaceCameraPos - vWorldPos);
+                float fogFactor = clamp((fogDist - 85.0) / 420.0, 0.0, 0.55);
+                color = mix(color, vec3(0.68, 0.54, 0.42), fogFactor);
                 fragColor = vec4(max(color, vec3(0.0)), 1.0);
             }
         }
@@ -250,7 +257,8 @@ Pass "Forward"
                 o.vWorldPos = worldPos.xyz;
                 o.position = mul(xengine_MatVP, worldPos);
                 #ifdef HAS_UV
-                    o.vUV0 = input.vertexTexCoord0 * _Tiling + _Offset;
+                    float2 tile = (abs(_Tiling.x) + abs(_Tiling.y) > 0.0001) ? _Tiling : float2(1.0, 1.0);
+                    o.vUV0 = input.vertexTexCoord0 * tile + _Offset;
                 #else
                     o.vUV0 = float2(0.0, 0.0);
                 #endif
@@ -347,7 +355,8 @@ Pass "Forward"
 
                 float4 albedo = _MainTex.Sample(_MainTexSampler, input.vUV0);
                 albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
-                albedo *= _MainColor;
+                float4 mainCol = (dot(_MainColor.rgb, 1.0.xxx) > 0.001) ? _MainColor : float4(1.0, 1.0, 1.0, 1.0);
+                albedo *= mainCol;
                 if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff)
                     discard;
 
@@ -370,8 +379,9 @@ Pass "Forward"
                 }
 
                 float3 surf = _SurfaceTex.Sample(_SurfaceTexSampler, input.vUV0).rgb;
-                float ao = saturate(1.0 - (1.0 - surf.r) * _OcclusionStrength);
-                float roughness = clamp(surf.g, 0.04, 1.0);
+                float rawAo = saturate(1.0 - (1.0 - surf.r) * _OcclusionStrength);
+                float ao = lerp(0.55, 1.0, rawAo);
+                float roughness = clamp(max(surf.g, 0.58), 0.04, 1.0);
                 float metallic = saturate(surf.b);
 
                 float3 tsNormal = _NormalTex.Sample(_NormalTexSampler, input.vUV0).rgb * 2.0 - 1.0;
@@ -386,6 +396,9 @@ Pass "Forward"
                 float3 gi = StandardCalculateGI(input.vWorldPos, worldNormal, input.vUV2, input.vUV0,
                     input.vInstanceLightmapScaleOffset, input.position.xy);
                 if (_GIMode == 1) gi *= lmTint;
+                float hemi = worldNormal.y * 0.5 + 0.5;
+                float3 skyFloor = lerp(float3(0.035, 0.030, 0.026), float3(0.075, 0.065, 0.056), hemi);
+                gi = max(gi, skyFloor);
 
                 float3 diffuseGI = gi * albedo.rgb * (1.0 - metallic) * ao;
                 float3 specIBL = 0.0.xxx;
@@ -405,7 +418,9 @@ Pass "Forward"
                     _EmissionTex_SrgbDecode) * _EmissionIntensity * emiTint;
 
                 float3 color = diffuseGI + specIBL + direct + emission;
-                color = StandardApplyFog(color, input.vWorldPos);
+                float fogDist = length(_WorldSpaceCameraPos - input.vWorldPos);
+                float fogFactor = clamp((fogDist - 85.0) / 420.0, 0.0, 0.55);
+                color = lerp(color, float3(0.68, 0.54, 0.42), fogFactor);
                 return float4(max(color, 0.0.xxx), 1.0);
             }
         }
@@ -497,7 +512,8 @@ Pass "Prepass"
                 float4 worldPos = mul(XENGINE_MATRIX_M, float4(input.vertexPosition, 1.0));
                 o.position = mul(xengine_MatVP, worldPos);
                 #ifdef HAS_UV
-                    o.vUV0 = input.vertexTexCoord0 * _Tiling + _Offset;
+                    float2 tile = (abs(_Tiling.x) + abs(_Tiling.y) > 0.0001) ? _Tiling : float2(1.0, 1.0);
+                    o.vUV0 = input.vertexTexCoord0 * tile + _Offset;
                 #else
                     o.vUV0 = float2(0.0, 0.0);
                 #endif
@@ -626,7 +642,8 @@ Pass "ShadowCaster"
                 float4 worldPos = mul(XENGINE_MATRIX_M, float4(input.vertexPosition, 1.0));
                 o.position = ApplyShadowPancakeClamp(mul(xengine_MatVP, worldPos));
                 #ifdef HAS_UV
-                    o.vUV0 = input.vertexTexCoord0 * _Tiling + _Offset;
+                    float2 tile = (abs(_Tiling.x) + abs(_Tiling.y) > 0.0001) ? _Tiling : float2(1.0, 1.0);
+                    o.vUV0 = input.vertexTexCoord0 * tile + _Offset;
                 #else
                     o.vUV0 = float2(0.0, 0.0);
                 #endif

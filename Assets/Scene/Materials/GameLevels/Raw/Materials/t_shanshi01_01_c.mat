@@ -37,6 +37,10 @@
           "key": "_Cull",
           "value": 2F
         },
+        {
+          "key": "_OcclusionStrength",
+          "value": 0.25F
+        }
       ]
     },
     "_ints": {
@@ -102,7 +106,8 @@
   "_overrides": {
     "$id": 17,
     "$values": [
-      "_MainTex"
+      "_MainTex",
+      "_OcclusionStrength"
     ]
   },
   "AssetPath": "",

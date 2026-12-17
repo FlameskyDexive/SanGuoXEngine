@@ -10,9 +10,9 @@ Properties
 {
     [MainTexture] _MainTex ("Ring Texture", Texture2D) = "white"
     _TintColor ("Shockwave Color", Color) = (1.0, 0.72, 0.28, 1.0)
-    _Intensity ("HDR Intensity", Float) = 2.6
-    _RingRadius ("Ring Radius", Float) = 0.78
-    _RingThickness ("Ring Thickness", Float) = 0.22
+    _Intensity ("HDR Intensity", Float) = 1.9
+    _RingRadius ("Ring Radius", Float) = 0.82
+    _RingThickness ("Ring Thickness", Float) = 0.09
 }
 
 Pass "Forward"
