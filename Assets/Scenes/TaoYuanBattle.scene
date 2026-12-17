@@ -313590,21 +313590,21 @@
                 "$id": 21928,
                 "$type": "XEngine.Runtime.DirectionalLight, XEngine.Runtime",
                 "ShadowResolution": 2048L,
-                "Cascades": 2L,
-                "ShadowDistance": 70F,
+                "Cascades": 4L,
+                "ShadowDistance": 160F,
                 "Color": {
                   "R": 1F,
-                  "G": 0.8909198F,
-                  "B": 0.8254717F,
+                  "G": 0.84F,
+                  "B": 0.62F,
                   "A": 1F
                 },
-                "Intensity": 1.6F,
-                "ShadowStrength": 1F,
+                "Intensity": 2F,
+                "ShadowStrength": 0.88F,
                 "ShadowBias": 0.001F,
                 "ShadowNormalBias": 0F,
                 "CastShadows": true,
                 "ShadowQuality": 1L,
-                "BakeMode": 1L,
+                "BakeMode": 0L,
                 "Cookie": {
                   "AssetID": "00000000-0000-0000-0000-000000000000"
                 },
@@ -338906,29 +338906,37 @@
   },
   "Ambient": {
     "Mode": 1L,
-    "Strength": 1F,
+    "Strength": 0.55F,
     "Color": {
-      "X": 0.43F,
-      "Y": 0.55F,
-      "Z": 0.65F,
+      "X": 0.78F,
+      "Y": 0.60F,
+      "Z": 0.44F,
       "W": 1F
     },
     "SkyColor": {
-      "X": 0.5613208F,
-      "Y": 0.7125895F,
-      "Z": 1F,
+      "X": 0.88F,
+      "Y": 0.68F,
+      "Z": 0.48F,
       "W": 1F
     },
     "GroundColor": {
-      "X": 0.047F,
-      "Y": 0.043F,
-      "Z": 0.035F,
+      "X": 0.22F,
+      "Y": 0.16F,
+      "Z": 0.12F,
       "W": 1F
     }
   },
   "Gi": {
-    "Enable": false,
-    "Intensity": 1F,
+    "Enable": true,
+    "Method": 1B,
+    "TraceMode": 0B,
+    "Quality": 2B,
+    "CacheSize": 200F,
+    "CascadeCount": 4,
+    "CacheCapacity": 65536,
+    "CacheUpdatesPerFrame": 256,
+    "MultiBounce": true,
+    "Intensity": 0.72F,
     "Radius": 2.5F,
     "Resolution": 1,
     "UseTemporal": true,
@@ -338975,12 +338983,7 @@
     "Lightmaps": {
       "$id": 21954,
       "$values": [
-        {
-          "AssetID": "72063c5e-25a5-1bba-9d47-52d384c0b50f"
-        },
-        {
-          "AssetID": "e115784b-f716-2870-8d74-42aa85a36fb4"
-        }
+
       ]
     },
     "ProbePositions": {

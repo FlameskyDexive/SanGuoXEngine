@@ -123,7 +123,7 @@ Pass "Forward"
                     discard;
 
                 vec3 surf = texture(_SurfaceTex, vUV0).rgb;
-                float ao = clamp(1.0 - surf.r * 0.8, 0.0, 1.0);
+                float ao = clamp(1.0 - (1.0 - surf.r) * 0.8, 0.2, 1.0);
                 float roughness = clamp(surf.g, 0.25, 1.0);
                 float metallic = clamp(surf.b, 0.0, 1.0);
 
@@ -314,7 +314,7 @@ Pass "Forward"
                     discard;
 
                 float3 surf = _SurfaceTex.Sample(_SurfaceTexSampler, input.vUV0).rgb;
-                float ao = saturate(1.0 - surf.r * 0.8);
+                float ao = saturate(1.0 - (1.0 - surf.r) * 0.8);
                 float roughness = clamp(surf.g, 0.25, 1.0);
                 float metallic = saturate(surf.b);
 

@@ -434,6 +434,10 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         CreateHitParticles();
         CreateSkillParticles();
 
+        // Configure pure realtime Surface Cache GI (SCGI) + warm jws2 TaoYuan dusk sunset lighting
+        // (no baked lightmaps; eliminates dark/misaligned lightmap patches on stairs & plaza).
+        ConfigureRealtimeScgiLighting(Scene.Current!);
+
         Volume? postVolume = null;
         foreach (GameObject sceneObj in Scene.Current!.AllObjects)
         {
@@ -891,6 +895,45 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         tex.SetData<byte>(pixels);
         _softParticleTexture = tex;
         return tex;
+    }
+
+    private static void ConfigureRealtimeScgiLighting(Scene scene)
+    {
+        // Disable baked lightmaps so every static mesh consumes realtime DirectionalLight + SCGI
+        // instead of stale/dark baked lightmap patches.
+        scene.BakedLighting.Lightmaps.Clear();
+        foreach (GameObject go in scene.AllObjects)
+        {
+            if (go.GetComponent<MeshRenderer>() is MeshRenderer mr && mr.LightmapIndex >= 0)
+                mr.LightmapIndex = -1;
+            if (go.GetComponent<DirectionalLight>() is DirectionalLight sun)
+            {
+                sun.BakeMode = LightBakeMode.Realtime;
+                sun.Color = new Color(1.0f, 0.84f, 0.62f, 1.0f);
+                sun.Intensity = 2.0f;
+                sun.Cascades = (DirectionalLight.CascadeCount)4;
+                sun.ShadowDistance = 160f;
+                sun.ShadowStrength = 0.88f;
+                sun.CastShadows = true;
+            }
+        }
+
+        // Enable Surface Cache GI (SCGI) with balanced multi-bounce so shadows stay rich & warm
+        // (matching jws2 dusk sunset contrast without washing out dark armor or foliage).
+        scene.Gi.Enable = true;
+        scene.Gi.Method = GiMethod.SurfaceCache;
+        scene.Gi.TraceMode = GiTraceMode.Auto;
+        scene.Gi.Quality = GiQuality.High;
+        scene.Gi.Intensity = 0.72f;
+        scene.Gi.CacheSize = 200f;
+        scene.Gi.CascadeCount = 4;
+        scene.Gi.CacheUpdatesPerFrame = 256;
+        scene.Gi.MultiBounce = true;
+
+        // Warm golden dusk hemisphere ambient matching jws2 TaoYuan sunset mood with rich shadow contrast.
+        scene.Ambient.Strength = 0.55f;
+        scene.Ambient.SkyColor = new Float4(0.88f, 0.68f, 0.48f, 1.0f);
+        scene.Ambient.GroundColor = new Float4(0.22f, 0.16f, 0.12f, 1.0f);
     }
 
     private void CreateHitParticles()
