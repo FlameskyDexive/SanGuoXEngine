@@ -68,29 +68,27 @@ Pass "Forward"
 
             void main()
             {
-                vec2 uv = vec2(vUV0.x - _Time.y * _U_Speed, vUV0.y);
+                vec2 uv = vUV0;
                 vec4 tex = texture(_MainTex, uv);
-                float n = texture(_DissolveTex, vUV0 * 1.5).r;
+                float n = texture(_DissolveTex, vUV0 * 1.4 + vec2(_Time.y * 0.3, 0.0)).r;
 
                 float threshold = clamp(_DissolveAmount, 0.0, 1.0);
-                float dissolveMask = smoothstep(threshold - 0.04, threshold + 0.04, n);
-                float edgeBand = smoothstep(threshold, threshold + max(_EdgeWidth, 0.01), n);
+                float dissolveMask = smoothstep(threshold - 0.08, threshold + 0.08, n);
+                float edgeBand = smoothstep(threshold, threshold + max(_EdgeWidth, 0.04), n);
                 float edge = dissolveMask * (1.0 - edgeBand);
 
-                // Procedural crescent blade arc so untextured quads render as sharp sweeping slashes, not solid squares.
-                float u = clamp(vUV0.x, 0.0, 1.0);
-                float v = clamp(vUV0.y, 0.0, 1.0);
-                float arcFade = pow(sin(u * 3.14159265), 0.75);
-                float bladeCenter = 0.52 + 0.24 * sin(u * 3.14159265);
-                float bladeHalfWidth = 0.035 + 0.135 * arcFade;
-                float distToBlade = abs(v - bladeCenter) / max(bladeHalfWidth, 0.01);
-                float bladeMask = smoothstep(1.0, 0.22, distToBlade) * arcFade;
-                float hotSpine = smoothstep(0.45, 0.0, distToBlade) * arcFade;
+                // Support both RGBA painted crescent slash textures (E_Tex_daoguang201, alpha=0 in corners)
+                // and RGB black-bg slash textures (E_Tex_10_daoguang800, alpha=1 with black corners).
+                float lum = dot(tex.rgb, vec3(0.3, 0.59, 0.11));
+                float maskVal = tex.a * lum;
+                float slashMask = maskVal * smoothstep(0.03, 0.14, maskVal);
+                float hotCore = smoothstep(0.45, 0.92, lum);
 
-                vec3 baseCol = mix(_TintColor.rgb, _EdgeColor.rgb * 1.35, edge);
-                baseCol = mix(baseCol, vec3(1.0, 0.98, 0.92), hotSpine * 0.28);
-                vec3 col = tex.rgb * baseCol * vColor.rgb * _Intensity * bladeMask;
-                float alpha = clamp(tex.a * _TintColor.a * vColor.a * dissolveMask * bladeMask, 0.0, 1.0);
+                vec3 baseCol = mix(_EdgeColor.rgb, _TintColor.rgb, smoothstep(0.1, 0.65, lum));
+                baseCol = mix(baseCol, vec3(1.0, 0.98, 0.92), hotCore * 0.55);
+                baseCol += _EdgeColor.rgb * edge * 0.85;
+                vec3 col = baseCol * vColor.rgb * _Intensity * slashMask * dissolveMask;
+                float alpha = clamp(slashMask * _TintColor.a * vColor.a * dissolveMask, 0.0, 1.0);
                 fragColor = vec4(max(col, vec3(0.0)), alpha);
             }
         }
@@ -166,28 +164,25 @@ Pass "Forward"
 
             float4 main(PSInput input) : SV_Target
             {
-                float2 uv = float2(input.vUV0.x - _Time.y * _U_Speed, input.vUV0.y);
+                float2 uv = input.vUV0;
                 float4 tex = _MainTex.Sample(_MainTexSampler, uv);
-                float n = _DissolveTex.Sample(_DissolveTexSampler, input.vUV0 * 1.5).r;
+                float n = _DissolveTex.Sample(_DissolveTexSampler, input.vUV0 * 1.4 + float2(_Time.y * 0.3, 0.0)).r;
 
                 float threshold = clamp(_DissolveAmount, 0.0, 1.0);
-                float dissolveMask = smoothstep(threshold - 0.04, threshold + 0.04, n);
-                float edgeBand = smoothstep(threshold, threshold + max(_EdgeWidth, 0.01), n);
+                float dissolveMask = smoothstep(threshold - 0.08, threshold + 0.08, n);
+                float edgeBand = smoothstep(threshold, threshold + max(_EdgeWidth, 0.04), n);
                 float edge = dissolveMask * (1.0 - edgeBand);
 
-                float u = saturate(input.vUV0.x);
-                float v = saturate(input.vUV0.y);
-                float arcFade = pow(sin(u * 3.14159265), 0.75);
-                float bladeCenter = 0.52 + 0.24 * sin(u * 3.14159265);
-                float bladeHalfWidth = 0.035 + 0.135 * arcFade;
-                float distToBlade = abs(v - bladeCenter) / max(bladeHalfWidth, 0.01);
-                float bladeMask = smoothstep(1.0, 0.22, distToBlade) * arcFade;
-                float hotSpine = smoothstep(0.45, 0.0, distToBlade) * arcFade;
+                float lum = dot(tex.rgb, float3(0.3, 0.59, 0.11));
+                float maskVal = tex.a * lum;
+                float slashMask = maskVal * smoothstep(0.03, 0.14, maskVal);
+                float hotCore = smoothstep(0.45, 0.92, lum);
 
-                float3 baseCol = lerp(_TintColor.rgb, _EdgeColor.rgb * 1.35, edge);
-                baseCol = lerp(baseCol, float3(1.0, 0.98, 0.92), hotSpine * 0.28);
-                float3 col = tex.rgb * baseCol * input.vColor.rgb * _Intensity * bladeMask;
-                float alpha = clamp(tex.a * _TintColor.a * input.vColor.a * dissolveMask * bladeMask, 0.0, 1.0);
+                float3 baseCol = lerp(_EdgeColor.rgb, _TintColor.rgb, smoothstep(0.1, 0.65, lum));
+                baseCol = lerp(baseCol, float3(1.0, 0.98, 0.92), hotCore * 0.55);
+                baseCol += _EdgeColor.rgb * edge * 0.85;
+                float3 col = baseCol * input.vColor.rgb * _Intensity * slashMask * dissolveMask;
+                float alpha = clamp(slashMask * _TintColor.a * input.vColor.a * dissolveMask, 0.0, 1.0);
                 return float4(max(col, float3(0.0, 0.0, 0.0)), alpha);
             }
         }

@@ -13,9 +13,9 @@
           "key": "_TintColor",
           "value": {
             "R": 1F,
-            "G": 0.42F,
-            "B": 0.08F,
-            "A": 0.92F
+            "G": 0.56F,
+            "B": 0.14F,
+            "A": 1F
           }
         }
       ]
@@ -26,16 +26,38 @@
     "_floats": {
       "$id": 7,
       "entries": [
-        { "key": "_Speed", "value": 1.35F },
-        { "key": "_Distort", "value": 0.08F },
-        { "key": "_Intensity", "value": 2.4F },
+        { "key": "_Speed", "value": 1.15F },
+        { "key": "_Distort", "value": 0.10F },
+        { "key": "_Intensity", "value": 4.8F },
         { "key": "_MainTex_SrgbDecode", "value": 1F }
       ]
     },
     "_ints": { "$id": 8, "entries": [] },
     "_matrices": { "$id": 9, "entries": [] },
     "_matrixArr": { "$id": 10, "entries": [] },
-    "_textures": { "$id": 11, "entries": [] },
+    "_textures": {
+      "$id": 11,
+      "entries": [
+        {
+          "key": "_MainTex",
+          "value": {
+            "AssetID": "0691874f-86f9-50f8-99e1-927bb8feac61"
+          }
+        },
+        {
+          "key": "_NoiseTex",
+          "value": {
+            "AssetID": "26bef89f-69ac-5ef6-a549-f51f4a131851"
+          }
+        },
+        {
+          "key": "_MaskTex",
+          "value": {
+            "AssetID": "89bde12c-296d-54d8-aadb-248ee6206235"
+          }
+        }
+      ]
+    },
     "_textures3D": { "$id": 12, "entries": [] },
     "_textures2DArray": { "$id": 13, "entries": [] },
     "_texturesCube": { "$id": 14, "entries": [] },
@@ -49,7 +71,10 @@
       "_Speed",
       "_Distort",
       "_Intensity",
-      "_MainTex_SrgbDecode"
+      "_MainTex_SrgbDecode",
+      "_MainTex",
+      "_NoiseTex",
+      "_MaskTex"
     ]
   },
   "AssetPath": "",

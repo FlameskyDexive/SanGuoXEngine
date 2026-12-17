@@ -1,0 +1,70 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
+  "_shader": {
+    "AssetID": "a69c79b7-7776-480b-a654-fd265fa2cb27"
+  },
+  "_properties": {
+    "$id": 2,
+    "_colors": {
+      "$id": 3,
+      "entries": [
+        { "key": "_Color1", "value": { "R": 0.74F, "G": 0.84F, "B": 0.9F, "A": 1F } },
+        { "key": "_Color2", "value": { "R": 0.24F, "G": 0.32F, "B": 0.38F, "A": 1F } }
+      ]
+    },
+    "_vectors2": {
+      "$id": 4,
+      "entries": [
+        { "key": "_Tex1Scale", "value": { "X": 1.0F, "Y": 2.0F } },
+        { "key": "_Tex2Scale", "value": { "X": 2.0F, "Y": 3.0F } }
+      ]
+    },
+    "_vectors3": { "$id": 5, "entries": [] },
+    "_vectors4": { "$id": 6, "entries": [] },
+    "_floats": {
+      "$id": 7,
+      "entries": [
+        { "key": "_Culled", "value": 0F },
+        { "key": "_U1", "value": 0F },
+        { "key": "_V1", "value": 0.4F },
+        { "key": "_Alpha1", "value": 1.0F },
+        { "key": "_U2", "value": 0F },
+        { "key": "_V2", "value": 0.5F },
+        { "key": "_Alpha2", "value": 0.45F },
+        { "key": "_U_Noise", "value": 0F },
+        { "key": "_V_Noise", "value": 0.5F },
+        { "key": "_Noise_Intensity", "value": 0.04F }
+      ]
+    },
+    "_ints": { "$id": 8, "entries": [] },
+    "_matrices": { "$id": 9, "entries": [] },
+    "_matrixArr": { "$id": 10, "entries": [] },
+    "_textures": {
+      "$id": 11,
+      "entries": [
+        { "key": "_Tex1", "value": { "AssetID": "e2100001-5496-4a02-8101-000000000001" } },
+        { "key": "_Tex2", "value": { "AssetID": "e2100001-5496-4a02-8101-000000000001" } },
+        { "key": "_Tex_Noise", "value": { "AssetID": "e2100004-5496-4a02-8104-000000000004" } },
+        { "key": "_Mask", "value": { "AssetID": "e2100003-5496-4a02-8103-000000000003" } }
+      ]
+    },
+    "_textures3D": { "$id": 12, "entries": [] },
+    "_textures2DArray": { "$id": 13, "entries": [] },
+    "_texturesCube": { "$id": 14, "entries": [] },
+    "_buffers": { "$id": 15, "entries": [] },
+    "_bufferBindings": { "$id": 16, "entries": [] }
+  },
+  "_overrides": {
+    "$id": 17,
+    "$values": [
+      "_Color1", "_Color2", "_Tex1Scale", "_Tex2Scale",
+      "_Culled", "_U1", "_V1", "_Alpha1", "_U2", "_V2", "_Alpha2",
+      "_U_Noise", "_V_Noise", "_Noise_Intensity",
+      "_Tex1", "_Tex2", "_Tex_Noise", "_Mask"
+    ]
+  },
+  "AssetPath": "",
+  "AssetID": "00000000-0000-0000-0000-000000000000",
+  "Name": "E_Mat_WaterFall04"
+}

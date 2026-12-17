@@ -237,6 +237,16 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         ("ZhangFei", new Guid("56834c41-4392-85c8-1d22-dd1a868ee794")),
     ];
 
+    private static readonly Dictionary<string, (Guid RightFbx, Guid LeftFbx, Guid Material)> HeroWeaponAssets = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["GuanYu"] = (new("e1000001-5496-4a01-8001-000000000001"), Guid.Empty, new("e1200001-5496-4a01-8201-000000000001")),
+        ["ZhaoYun"] = (new("e1000002-5496-4a01-8001-000000000002"), Guid.Empty, new("6979ef8c-0b75-50df-c3f4-47c6e2814ba8")),
+        ["LiuBei"] = (new("e1000003-5496-4a01-8001-000000000003"), new("e1000004-5496-4a01-8001-000000000004"), new("e1200003-5496-4a01-8203-000000000001")),
+        ["ZhangFei"] = (new("e1000005-5496-4a01-8001-000000000005"), Guid.Empty, new("e1200005-5496-4a01-8205-000000000001")),
+        ["LvBu"] = (new("e1000006-5496-4a01-8001-000000000006"), Guid.Empty, new("e1200006-5496-4a01-8206-000000000001")),
+        ["Hero_LvBu"] = (new("e1000006-5496-4a01-8001-000000000006"), Guid.Empty, new("e1200006-5496-4a01-8206-000000000001")),
+    };
+
     private readonly Dictionary<int, SanguoSkill> _skills = new();
     private readonly Dictionary<int, SanguoCallBullet> _callBullets = new();
     private readonly Dictionary<int, SanguoMissile> _missiles = new();
@@ -286,6 +296,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private int _comboCount;
     private float _comboResetTimer;
     private readonly List<GameObject> _runtimeRoots = new();
+    private readonly List<Transform> _weaponMeshTransforms = new(8);
     private GameObject? _outcomeCanvas;
     private Text? _outcomeText;
     private long _nextHudId;
@@ -503,6 +514,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             TrackRuntimeRoot(instance);
             instance.Transform.Position = ResolveWorldPosition(heroes[i].Position);
             SanguoHeroRigConfig.ConfigureHeroRig(instance, HeroPrefabs[i].Name);
+            AttachHeroWeapons(instance, HeroPrefabs[i].Name);
             _vfxDirector.AttachHeroWeaponTrail(instance, HeroPrefabs[i].Name);
             BindPresenter(heroes[i], instance);
         }
@@ -758,6 +770,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             if (actor.ID == SanguoBossController.LvBuActorId)
             {
                 SanguoHeroRigConfig.ConfigureHeroRig(enemyInstance, "Hero_LvBu");
+                AttachHeroWeapons(enemyInstance, "Hero_LvBu");
                 _vfxDirector?.AttachHeroWeaponTrail(enemyInstance, "Hero_LvBu");
                 _bossTargetGroup?.AddMember(enemyInstance, weight: 1.2f, radius: 1.8f);
             }
@@ -789,6 +802,70 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         go.Transform.Position = ResolveWorldPosition(position, 1.1f);
         go.Transform.LocalScale = new Float3(1.2f, 2.2f, 1.2f);
         BindPresenter(actor, go);
+    }
+
+    private void AttachHeroWeapons(GameObject heroRoot, string heroName)
+    {
+        if (!HeroWeaponAssets.TryGetValue(heroName, out var spec))
+            return;
+        SanguoHeroRigConfig? rig = heroRoot.GetComponent<SanguoHeroRigConfig>();
+        if (rig == null)
+            return;
+
+        Material? weaponMat = null;
+        if (spec.Material != Guid.Empty)
+        {
+            var matRef = new AssetRef<Material>(spec.Material);
+            matRef.EnsureLoaded();
+            weaponMat = matRef.Res;
+        }
+
+        if (spec.RightFbx != Guid.Empty && rig.RightWeaponSocket != null)
+            AttachWeaponToSocket(spec.RightFbx, weaponMat, rig.RightWeaponSocket, $"{heroName}_Weapon_R");
+        if (spec.LeftFbx != Guid.Empty && rig.LeftWeaponSocket != null)
+            AttachWeaponToSocket(spec.LeftFbx, weaponMat, rig.LeftWeaponSocket, $"{heroName}_Weapon_L");
+    }
+
+    private void AttachWeaponToSocket(Guid fbxGuid, Material? weaponMat, Transform socket, string label)
+    {
+        try
+        {
+            var prefabRef = new AssetRef<PrefabAsset>(fbxGuid);
+            prefabRef.EnsureLoaded();
+            if (prefabRef.Res?.Instantiate() is not GameObject weaponGo)
+                return;
+
+            weaponGo.Name = label;
+            weaponGo.SetParent(socket.GameObject, worldPositionStays: false);
+            weaponGo.Transform.LocalPosition = Float3.Zero;
+            weaponGo.Transform.LocalRotation = Quaternion.Identity;
+            weaponGo.Transform.LocalScale = Float3.One;
+
+            var matAsset = weaponMat != null ? new AssetRef<Material>(weaponMat) : default;
+            foreach (MeshRenderer mr in weaponGo.GetComponentsInChildren<MeshRenderer>(includeInactive: true))
+            {
+                if (weaponMat != null)
+                {
+                    mr.Materials.Clear();
+                    mr.Materials.Add(matAsset);
+                }
+                // Dynamic MeshRenderer caches against Transform.Version (local-only); track child weapon
+                // mesh transforms so LateUpdate invalidates their world-matrix cache as the hero moves.
+                _weaponMeshTransforms.Add(mr.Transform);
+            }
+            if (weaponMat != null)
+            {
+                foreach (SkinnedMeshRenderer smr in weaponGo.GetComponentsInChildren<SkinnedMeshRenderer>(includeInactive: true))
+                {
+                    smr.Materials.Clear();
+                    smr.Materials.Add(matAsset);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"[SanguoBattle] weapon attach skipped for {label}: {ex.Message}");
+        }
     }
 
     private static float MaxPresentationMeshExtent(GameObject instance)
@@ -924,6 +1001,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     {
         // Disable baked lightmaps so every static mesh consumes realtime DirectionalLight + SCGI
         // instead of stale/dark baked lightmap patches.
+        // Keep the scene's exported DirectionalLight orientation (already converted to XEngine -Forward
+        // from jws2's (39.85, 12.66, 0)) and use a single shadow-casting sun so all 4 shadow cascades stay active.
         scene.BakedLighting.Lightmaps.Clear();
         foreach (GameObject go in scene.AllObjects)
         {
@@ -932,31 +1011,29 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             if (go.GetComponent<DirectionalLight>() is DirectionalLight sun)
             {
                 sun.BakeMode = LightBakeMode.Realtime;
-                sun.Color = new Color(1.0f, 0.80f, 0.54f, 1.0f);
+                sun.Color = new Color(1.0f, 0.891f, 0.825f, 1.0f);
                 sun.Intensity = 1.65f;
                 sun.Cascades = (DirectionalLight.CascadeCount)4;
                 sun.ShadowDistance = 160f;
-                sun.ShadowStrength = 0.82f;
+                sun.ShadowStrength = 0.72f;
                 sun.CastShadows = true;
             }
         }
 
-        // Enable Surface Cache GI (SCGI) with balanced multi-bounce so shadows stay rich & warm
-        // (matching jws2 dusk sunset contrast without washing out dark armor or foliage).
+        // Enable Surface Cache GI (SCGI) with multi-bounce + exact jws2 sky-blue hemisphere ambient.
         scene.Gi.Enable = true;
         scene.Gi.Method = GiMethod.SurfaceCache;
         scene.Gi.TraceMode = GiTraceMode.Auto;
         scene.Gi.Quality = GiQuality.High;
-        scene.Gi.Intensity = 0.85f;
+        scene.Gi.Intensity = 1.05f;
         scene.Gi.CacheSize = 200f;
         scene.Gi.CascadeCount = 4;
         scene.Gi.CacheUpdatesPerFrame = 256;
         scene.Gi.MultiBounce = true;
 
-        // Warm golden dusk hemisphere ambient matching jws2 TaoYuan sunset mood with rich shadow contrast.
-        scene.Ambient.Strength = 0.55f;
-        scene.Ambient.SkyColor = new Float4(0.88f, 0.68f, 0.48f, 1.0f);
-        scene.Ambient.GroundColor = new Float4(0.22f, 0.16f, 0.12f, 1.0f);
+        scene.Ambient.Strength = 0.85f;
+        scene.Ambient.SkyColor = new Float4(0.561f, 0.713f, 1.0f, 1.0f);
+        scene.Ambient.GroundColor = new Float4(0.40f, 0.34f, 0.29f, 1.0f);
 
         // Keep close/mid battlefield crystal clear (matching jws2 TaoYuan plaza visibility);
         // only apply subtle distant sunset haze beyond 90m.
@@ -1061,6 +1138,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             root.Dispose();
         }
         _runtimeRoots.Clear();
+        _weaponMeshTransforms.Clear();
 
         foreach (Material variant in _enemyVariantMaterials.Values)
             if (!variant.IsDisposed) variant.Dispose();
@@ -1289,6 +1367,12 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             presenter.SetAnimationFrameInterval(interval);
             if (!presenter.ShouldApplyPresentation(interval)) continue;
             presenter.ApplyKernelPose();
+        }
+        for (int i = 0; i < _weaponMeshTransforms.Count; i++)
+        {
+            Transform weaponTransform = _weaponMeshTransforms[i];
+            if (weaponTransform.GameObject != null && !weaponTransform.GameObject.IsDisposed)
+                weaponTransform.Version++;
         }
         FinishPerformanceProbeFrame();
     }

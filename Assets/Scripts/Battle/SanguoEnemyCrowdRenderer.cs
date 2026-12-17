@@ -73,13 +73,15 @@ public sealed class SanguoEnemyCrowdRenderer : MonoBehaviour
         };
     }
 
+    private static readonly Guid MonsterGpuSkinningShaderGuid = new("38daec60-4e4a-4ce5-9627-53854dc96614");
+
     public static Float4 VariantTint(CrowdVariant variant) => variant switch
     {
-        CrowdVariant.YellowInfantry => new Float4(1.00f, 0.92f, 0.56f, 1.0f),
-        CrowdVariant.RedVanguard => new Float4(1.00f, 0.54f, 0.44f, 1.0f),
-        CrowdVariant.BlueGuard => new Float4(0.56f, 0.74f, 1.00f, 1.0f),
-        CrowdVariant.BrownRogue => new Float4(0.76f, 0.60f, 0.42f, 1.0f),
-        CrowdVariant.EliteCaptain => new Float4(1.05f, 0.85f, 0.38f, 1.0f),
+        CrowdVariant.YellowInfantry => new Float4(0.92f, 0.80f, 0.44f, 1.0f),
+        CrowdVariant.RedVanguard => new Float4(0.88f, 0.42f, 0.34f, 1.0f),
+        CrowdVariant.BlueGuard => new Float4(0.46f, 0.62f, 0.88f, 1.0f),
+        CrowdVariant.BrownRogue => new Float4(0.68f, 0.52f, 0.36f, 1.0f),
+        CrowdVariant.EliteCaptain => new Float4(0.98f, 0.78f, 0.32f, 1.0f),
         _ => new Float4(1f, 1f, 1f, 1f),
     };
 
@@ -159,9 +161,18 @@ public sealed class SanguoEnemyCrowdRenderer : MonoBehaviour
             }
         }
 
-        Shader shader = (!string.IsNullOrEmpty(shaderFullPath) && File.Exists(shaderFullPath))
-            ? Shader.LoadFromFile(shaderFullPath)
-            : GpuAnimationShaderLibrary.LoadBoneSkinningLitShader();
+        Shader? shader = null;
+        if (!string.IsNullOrEmpty(shaderFullPath) && File.Exists(shaderFullPath))
+        {
+            shader = Shader.LoadFromFile(shaderFullPath);
+        }
+        else
+        {
+            var sanguoShaderRef = new AssetRef<Shader>(MonsterGpuSkinningShaderGuid);
+            sanguoShaderRef.EnsureLoaded();
+            shader = sanguoShaderRef.Res;
+        }
+        shader ??= GpuAnimationShaderLibrary.LoadBoneSkinningLitShader();
 
         for (int v = 0; v < VariantCount; v++)
         {
@@ -170,20 +181,20 @@ public sealed class SanguoEnemyCrowdRenderer : MonoBehaviour
             Float4 tint = VariantTint(variant);
             mat.SetColor("_MainColor", new Color(tint.X, tint.Y, tint.Z, 1f));
             mat.SetFloat("_MainTex_SrgbDecode", 1f);
-            mat.SetFloat("_Metallic", 0.08f);
-            mat.SetFloat("_Smoothness", 0.35f);
-            mat.SetColor("_RimColor", new Color(0.32f, 0.22f, 0.12f, 1f));
-            mat.SetFloat("_RimPower", 3.2f);
+            mat.SetFloat("_Metallic", 0.04f);
+            mat.SetFloat("_Smoothness", 0.95f);
+            mat.SetFloat("_DarkFaceIntensity", 0.16f);
+            mat.SetColor("_RimColor", new Color(0.10f, 0.08f, 0.05f, 1f));
+            mat.SetFloat("_RimPower", 3.6f);
             if (albedoTexture != null) mat.SetTexture("_MainTex", albedoTexture);
             if (normalTexture != null) mat.SetTexture("_NormalTex", normalTexture);
             if (surfaceTexture != null)
             {
                 mat.SetTexture("_SurfaceTex", surfaceTexture);
-                mat.SetFloat("_OcclusionStrength", 0.85f);
+                mat.SetFloat("_OcclusionStrength", 0.75f);
             }
             else
             {
-                // Unbound _SurfaceTex samples (0,0,0); keep OcclusionStrength = 0 so AO stays 1.0 instead of blacking out GI/IBL.
                 mat.SetFloat("_OcclusionStrength", 0f);
             }
             _variantMaterials[v] = mat;

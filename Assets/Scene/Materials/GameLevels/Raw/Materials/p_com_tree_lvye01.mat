@@ -9,7 +9,15 @@
     "_colors": {
       "$id": 3,
       "entries": [
-
+        {
+          "key": "_MainColor",
+          "value": {
+            "R": 1.35F,
+            "G": 1.42F,
+            "B": 1.12F,
+            "A": 1F
+          }
+        }
       ]
     },
     "_vectors2": {
@@ -110,6 +118,7 @@
   "_overrides": {
     "$id": 17,
     "$values": [
+      "_MainColor",
       "_AlphaClip",
       "_AlphaCutoff",
       "_MainTex"

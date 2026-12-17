@@ -12,63 +12,33 @@
         {
           "key": "_MainColor",
           "value": {
-            "R": 1F,
-            "G": 1F,
-            "B": 1F,
-            "A": 1F
+            "R": 1.0F,
+            "G": 1.0F,
+            "B": 1.0F,
+            "A": 1.0F
           }
         }
       ]
     },
-    "_vectors2": {
-      "$id": 4,
-      "entries": [
-
-      ]
-    },
-    "_vectors3": {
-      "$id": 5,
-      "entries": [
-
-      ]
-    },
-    "_vectors4": {
-      "$id": 6,
-      "entries": [
-
-      ]
-    },
+    "_vectors2": { "$id": 4, "entries": [] },
+    "_vectors3": { "$id": 5, "entries": [] },
+    "_vectors4": { "$id": 6, "entries": [] },
     "_floats": {
       "$id": 7,
       "entries": [
         {
           "key": "_AlphaClip",
-          "value": 1F
+          "value": 0.0F
         },
         {
-          "key": "_AlphaCutoff",
-          "value": 0.5F
+          "key": "_Cull",
+          "value": 2.0F
         }
       ]
     },
-    "_ints": {
-      "$id": 8,
-      "entries": [
-
-      ]
-    },
-    "_matrices": {
-      "$id": 9,
-      "entries": [
-
-      ]
-    },
-    "_matrixArr": {
-      "$id": 10,
-      "entries": [
-
-      ]
-    },
+    "_ints": { "$id": 8, "entries": [] },
+    "_matrices": { "$id": 9, "entries": [] },
+    "_matrixArr": { "$id": 10, "entries": [] },
     "_textures": {
       "$id": 11,
       "entries": [
@@ -77,47 +47,36 @@
           "value": {
             "AssetID": "9d42083e-1a78-522a-a084-ea32be7ede8a"
           }
+        },
+        {
+          "key": "_NormalTex",
+          "value": {
+            "AssetID": "7cdc9ab0-48ff-4663-a78c-698146d916fe"
+          }
+        },
+        {
+          "key": "_SurfaceTex",
+          "value": {
+            "AssetID": "b1f2a3c4-7d8e-4f90-a1b2-c3d4e5f60701"
+          }
         }
       ]
     },
-    "_textures3D": {
-      "$id": 12,
-      "entries": [
-
-      ]
-    },
-    "_textures2DArray": {
-      "$id": 13,
-      "entries": [
-
-      ]
-    },
-    "_texturesCube": {
-      "$id": 14,
-      "entries": [
-
-      ]
-    },
-    "_buffers": {
-      "$id": 15,
-      "entries": [
-
-      ]
-    },
-    "_bufferBindings": {
-      "$id": 16,
-      "entries": [
-
-      ]
-    }
+    "_textures3D": { "$id": 12, "entries": [] },
+    "_textures2DArray": { "$id": 13, "entries": [] },
+    "_texturesCube": { "$id": 14, "entries": [] },
+    "_buffers": { "$id": 15, "entries": [] },
+    "_bufferBindings": { "$id": 16, "entries": [] }
   },
   "_overrides": {
     "$id": 17,
     "$values": [
       "_MainTex",
+      "_NormalTex",
+      "_SurfaceTex",
       "_MainColor",
       "_AlphaClip",
-      "_AlphaCutoff"
+      "_Cull"
     ]
   },
   "AssetPath": "",

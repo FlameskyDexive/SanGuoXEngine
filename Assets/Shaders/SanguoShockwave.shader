@@ -64,13 +64,13 @@ Pass "Forward"
             {
                 vec2 p = vUV0 * 2.0 - 1.0;
                 float r = length(p);
-                float thickness = max(_RingThickness, 0.02);
-                float band = 1.0 - smoothstep(0.0, thickness, abs(r - _RingRadius));
-                float outerCutoff = smoothstep(1.0, 0.92, r);
+                float outerCutoff = smoothstep(1.0, 0.72, r) * smoothstep(0.18, 0.45, r);
                 vec4 tex = texture(_MainTex, vUV0);
+                float texMask = tex.a * dot(tex.rgb, vec3(0.3, 0.59, 0.11));
+                float wave = texMask * outerCutoff;
 
-                vec3 col = tex.rgb * _TintColor.rgb * vColor.rgb * _Intensity * band * outerCutoff;
-                float alpha = clamp(band * outerCutoff * tex.a * _TintColor.a * vColor.a, 0.0, 1.0);
+                vec3 col = _TintColor.rgb * vColor.rgb * _Intensity * wave;
+                float alpha = clamp(wave * _TintColor.a * vColor.a, 0.0, 1.0);
                 fragColor = vec4(max(col, vec3(0.0)), alpha);
             }
         }
@@ -144,13 +144,13 @@ Pass "Forward"
             {
                 float2 p = input.vUV0 * 2.0 - 1.0;
                 float r = length(p);
-                float thickness = max(_RingThickness, 0.02);
-                float band = 1.0 - smoothstep(0.0, thickness, abs(r - _RingRadius));
-                float outerCutoff = smoothstep(1.0, 0.92, r);
+                float outerCutoff = smoothstep(1.0, 0.72, r) * smoothstep(0.18, 0.45, r);
                 float4 tex = _MainTex.Sample(_MainTexSampler, input.vUV0);
+                float texMask = tex.a * dot(tex.rgb, float3(0.3, 0.59, 0.11));
+                float wave = texMask * outerCutoff;
 
-                float3 col = tex.rgb * _TintColor.rgb * input.vColor.rgb * _Intensity * band * outerCutoff;
-                float alpha = clamp(band * outerCutoff * tex.a * _TintColor.a * input.vColor.a, 0.0, 1.0);
+                float3 col = _TintColor.rgb * input.vColor.rgb * _Intensity * wave;
+                float alpha = clamp(wave * _TintColor.a * input.vColor.a, 0.0, 1.0);
                 return float4(max(col, float3(0.0, 0.0, 0.0)), alpha);
             }
         }

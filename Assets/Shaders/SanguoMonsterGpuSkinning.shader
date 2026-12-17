@@ -182,8 +182,9 @@ Pass "Forward"
                 if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff) discard;
 
                 vec3 surf = texture(_SurfaceTex, vUV0).rgb;
-                float ao = clamp(1.0 - (1.0 - surf.r) * _OcclusionStrength, 0.0, 1.0);
-                float roughness = clamp(surf.g / max(_Smoothness, 0.25), 0.04, 1.0);
+                float ao = clamp(1.0 - surf.r * _OcclusionStrength, 0.0, 1.0);
+                float rawRough = surf.g > 0.01 ? surf.g : 0.82;
+                float roughness = clamp(rawRough / max(_Smoothness, 0.25), 0.45, 1.0);
                 float metallic = clamp(max(surf.b, _Metallic), 0.0, 1.0);
 
                 vec3 tsN = texture(_NormalTex, vUV0).xyz * 2.0 - 1.0;
@@ -437,8 +438,9 @@ Pass "Forward"
                 if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff) discard;
 
                 float3 surf = _SurfaceTex.Sample(_SurfaceTexSampler, input.vUV0).rgb;
-                float ao = saturate(1.0 - (1.0 - surf.r) * _OcclusionStrength);
-                float roughness = clamp(surf.g / max(_Smoothness, 0.25), 0.04, 1.0);
+                float ao = saturate(1.0 - surf.r * _OcclusionStrength);
+                float rawRough = surf.g > 0.01 ? surf.g : 0.82;
+                float roughness = clamp(rawRough / max(_Smoothness, 0.25), 0.45, 1.0);
                 float metallic = saturate(max(surf.b, _Metallic));
 
                 float3 tsN = _NormalTex.Sample(_NormalTexSampler, input.vUV0).xyz * 2.0 - 1.0;

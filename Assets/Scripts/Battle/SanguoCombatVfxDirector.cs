@@ -60,6 +60,15 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
     private Material? _shockwaveBaseMat;
     private Material? _bossAoEDecalBaseMat;
     private Material? _groundCrackBaseMat;
+    private static readonly Guid Jws2SlashPrimaryTexGuid = new("21dbb4d7-45d4-5bf8-9efd-cc882391ca7a"); // E_Tex_10_daoguang800.png
+    private static readonly Guid Jws2SlashSecondaryTexGuid = new("b2299c4f-99ef-54e7-8195-62942d4a4493"); // E_Tex_daoguang201.png
+    private static readonly Guid Jws2NoiseTexGuid = new("26bef89f-69ac-5ef6-a549-f51f4a131851"); // E_Tex_50039.png
+    private static readonly Guid Jws2ShockwaveTexGuid = new("f5f2c64d-dc11-525b-9be9-48c6b611c2c5"); // E_Tex_10_water_blueShockwave.png
+
+    private Texture2D? _slashPrimaryTex;
+    private Texture2D? _slashSecondaryTex;
+    private Texture2D? _noiseTex;
+    private Texture2D? _shockwaveTex;
     private Mesh? _crescentSlashMesh;
     private Mesh? _shockwaveRingMesh;
 
@@ -87,8 +96,12 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         _shockwaveBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoShockwave.shader");
         _bossAoEDecalBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoBossAoEDecal.shader");
         _groundCrackBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoGroundCrackDecal.shader");
-        _crescentSlashMesh = CreateCrescentSlashMesh();
+        _crescentSlashMesh = CreateHorizontalQuadMesh();
         _shockwaveRingMesh = CreateHorizontalQuadMesh();
+        _slashPrimaryTex = LoadTextureByGuid(Jws2SlashPrimaryTexGuid);
+        _slashSecondaryTex = LoadTextureByGuid(Jws2SlashSecondaryTexGuid);
+        _noiseTex = LoadTextureByGuid(Jws2NoiseTexGuid);
+        _shockwaveTex = LoadTextureByGuid(Jws2ShockwaveTexGuid);
 
         _hitSparks = CreateParticlePool(scene, "CombatVfx_HitSparks", "Assets/Shaders/SanguoHitSpark.shader",
             ParticleRenderMode.Billboard, maxParticles: 160, startSize: 0.14f, startLifetime: 0.24f, startSpeed: 10.5f);
@@ -166,52 +179,50 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
     {
         (Color head, Color tail) = HeroTrailColors(heroName ?? string.Empty);
 
-        // Spawn crisp animated 3D crescent slash arcs + ground shockwave rings using MeshRenderer
-        // so hero skills read as sharp sweeping blades rather than blurry particle fog blobs.
+        // Spawn authentic jws2 painted crescent blade slash quads (E_Tex_10_daoguang800 + E_Tex_daoguang201)
+        // + organic ground shockwave (E_Tex_10_water_blueShockwave) instead of untextured neon rings.
         if (_scene != null && _crescentSlashMesh != null && _skillSlashBaseMat != null)
         {
             int slashCount = isMusou ? 3 : 2;
             for (int i = 0; i < slashCount; i++)
             {
-                float yaw = i * (360f / slashCount) - 35f;
-                float pitch = i == 0 ? 12f : (i == 1 ? -14f : 22f);
-                float roll = i == 0 ? 8f : -12f;
+                float yaw = i * 115f - 30f;
+                float pitch = i == 0 ? 10f : (i == 1 ? -16f : 18f);
+                float roll = i == 0 ? 6f : -14f;
                 SpawnAnimatedMeshVfx(
                     $"Vfx_SlashArc_{heroName}_{i}",
                     _crescentSlashMesh,
                     _skillSlashBaseMat,
-                    groundPosition + new Float3(0f, 1.05f + i * 0.18f, 0f),
+                    groundPosition + new Float3(0f, 1.05f + i * 0.24f, 0f),
                     head, tail,
-                    startScale: isMusou ? 0.72f : 0.60f,
-                    endScale: isMusou ? 1.45f + i * 0.16f : 1.15f,
-                    duration: isMusou ? 0.38f : 0.30f,
+                    startScale: isMusou ? 1.85f : 1.45f,
+                    endScale: isMusou ? 3.25f + i * 0.45f : 2.55f,
+                    duration: isMusou ? 0.40f : 0.30f,
                     yawDeg: yaw,
-                    yawSpeedDeg: isMusou ? 320f : 240f,
+                    yawSpeedDeg: isMusou ? 380f : 280f,
                     pitchDeg: pitch,
                     rollDeg: roll,
-                    isSlash: true);
+                    isSlash: true,
+                    useSecondarySlashTex: (i % 2) == 1);
             }
         }
         if (_scene != null && _shockwaveRingMesh != null && _shockwaveBaseMat != null)
         {
-            int ringCount = isMusou ? 2 : 1;
-            for (int i = 0; i < ringCount; i++)
-            {
-                SpawnAnimatedMeshVfx(
-                    $"Vfx_ShockwaveRing_{heroName}_{i}",
-                    _shockwaveRingMesh,
-                    _shockwaveBaseMat,
-                    groundPosition + new Float3(0f, 0.10f + i * 0.04f, 0f),
-                    head, tail,
-                    startScale: 0.65f + i * 0.30f,
-                    endScale: isMusou ? 3.1f + i * 0.65f : 2.2f,
-                    duration: isMusou ? 0.36f : 0.28f,
-                    yawDeg: 0f,
-                    yawSpeedDeg: 0f,
-                    pitchDeg: 0f,
-                    rollDeg: 0f,
-                    isSlash: false);
-            }
+            SpawnAnimatedMeshVfx(
+                $"Vfx_ShockwaveRing_{heroName}_0",
+                _shockwaveRingMesh,
+                _shockwaveBaseMat,
+                groundPosition + new Float3(0f, 0.12f, 0f),
+                head, tail,
+                startScale: 1.1f,
+                endScale: isMusou ? 4.2f : 2.8f,
+                duration: isMusou ? 0.38f : 0.28f,
+                yawDeg: 0f,
+                yawSpeedDeg: 45f,
+                pitchDeg: 0f,
+                rollDeg: 0f,
+                isSlash: false,
+                useSecondarySlashTex: false);
         }
         if (isMusou)
         {
@@ -402,7 +413,7 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
     private void SpawnAnimatedMeshVfx(
         string name, Mesh mesh, Material baseMat, Float3 worldPos,
         Color head, Color tail, float startScale, float endScale, float duration,
-        float yawDeg, float yawSpeedDeg, float pitchDeg, float rollDeg, bool isSlash)
+        float yawDeg, float yawSpeedDeg, float pitchDeg, float rollDeg, bool isSlash, bool useSecondarySlashTex)
     {
         if (_scene == null) return;
         var go = new GameObject(name);
@@ -418,13 +429,17 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         mat.SetVector("_TintColor", new Float4(head.R, head.G, head.B, 0.95f));
         if (isSlash)
         {
+            Texture2D? slashTex = useSecondarySlashTex ? (_slashSecondaryTex ?? _slashPrimaryTex) : (_slashPrimaryTex ?? _slashSecondaryTex);
+            if (slashTex != null) mat.SetTexture("_MainTex", slashTex);
+            if (_noiseTex != null) mat.SetTexture("_DissolveTex", _noiseTex);
             mat.SetVector("_EdgeColor", new Float4(tail.R, tail.G, tail.B, 1.0f));
-            mat.SetFloat("_Intensity", 1.45f);
+            mat.SetFloat("_Intensity", 2.2f);
             mat.SetFloat("_DissolveAmount", 0f);
         }
         else
         {
-            mat.SetFloat("_Intensity", 1.40f);
+            if (_shockwaveTex != null) mat.SetTexture("_MainTex", _shockwaveTex);
+            mat.SetFloat("_Intensity", 1.75f);
             mat.SetFloat("_RingRadius", 0.84f);
             mat.SetFloat("_RingThickness", 0.07f);
         }
@@ -542,6 +557,20 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
 
         _managedParticles.Add(ps);
         return ps;
+    }
+
+    private static Texture2D? LoadTextureByGuid(Guid guid)
+    {
+        try
+        {
+            var r = new AssetRef<Texture2D>(guid);
+            r.EnsureLoaded();
+            return r.Res;
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private static Material? TryCreateMaterialFromShader(string relPath)

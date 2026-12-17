@@ -35,7 +35,7 @@
       "entries": [
         {
           "key": "_AlphaClip",
-          "value": 1F
+          "value": 0F
         },
         {
           "key": "_AlphaCutoff",
@@ -44,7 +44,7 @@
         {
           "key": "_Cull",
           "value": 0F
-        },
+        }
       ]
     },
     "_ints": {

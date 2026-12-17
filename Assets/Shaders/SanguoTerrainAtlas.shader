@@ -54,6 +54,7 @@ Pass "Forward"
             out vec2 vUV0;
             out vec2 vUV2;
             out vec3 vWorldPos;
+            out vec2 vLocalXZ;
             out vec3 vWorldNormal;
             out vec3 vWorldTangent;
             out vec3 vWorldBitangent;
@@ -62,6 +63,7 @@ Pass "Forward"
             {
                 vec4 worldPos = xengine_ObjectToWorld * vec4(vertexPosition, 1.0);
                 vWorldPos = worldPos.xyz;
+                vLocalXZ = vertexPosition.xz;
                 gl_Position = xengine_MatVP * worldPos;
                 vUV0 = vertexTexCoord0;
                 #ifdef HAS_UV2
@@ -91,6 +93,7 @@ Pass "Forward"
             in vec2 vUV0;
             in vec2 vUV2;
             in vec3 vWorldPos;
+            in vec2 vLocalXZ;
             in vec3 vWorldNormal;
             in vec3 vWorldTangent;
             in vec3 vWorldBitangent;
@@ -133,9 +136,11 @@ Pass "Forward"
             void SampleTerrainCell(float rawIdx, vec2 worldXZ, float lod,
                 out vec4 outAlbedo, out vec4 outNormal, out float outMetallic)
             {
-                int idx = clamp(int(rawIdx + 0.5), 0, 15);
+                int idx = clamp(int(rawIdx + 0.5), 0, 12);
                 float col = float(idx & 3);
-                float row = 3.0 - float(idx >> 2);
+                // XEngine Texture2D flips PNG rows on import (v=0 is PNG bottom, matching Unity).
+                // Tile indices 0..3 live in PNG bottom row (v=0..0.25), 12 in PNG top-left (v=0.75..1).
+                float row = float(idx >> 2);
                 vec4 bp = (_BlockParams.y > 0.001) ? _BlockParams : vec4(0.0078125, 0.234375, 0.25, 0.0);
                 vec4 bs0 = (dot(_BlockScale0, _BlockScale0) > 0.001) ? _BlockScale0 : vec4(25.0, 12.0, 18.0, 20.0);
                 vec4 bs1 = (dot(_BlockScale1, _BlockScale1) > 0.001) ? _BlockScale1 : vec4(22.0, 22.0, 20.0, 18.0);
@@ -166,16 +171,16 @@ Pass "Forward"
 
                 vec4 alb1, nrm1, alb2, nrm2, alb3, nrm3;
                 float met1, met2, met3;
-                SampleTerrainCell(idxRgb.r, vWorldPos.xz, lodLevel, alb1, nrm1, met1);
-                SampleTerrainCell(idxRgb.g, vWorldPos.xz, lodLevel, alb2, nrm2, met2);
-                SampleTerrainCell(idxRgb.b, vWorldPos.xz, lodLevel, alb3, nrm3, met3);
+                SampleTerrainCell(idxRgb.r, vLocalXZ, lodLevel, alb1, nrm1, met1);
+                SampleTerrainCell(idxRgb.g, vLocalXZ, lodLevel, alb2, nrm2, met2);
+                SampleTerrainCell(idxRgb.b, vLocalXZ, lodLevel, alb3, nrm3, met3);
 
                 vec4 albedo = mix(mix(alb1, alb2, blend.r), alb3, blend.g);
                 vec4 nrmPack = mix(mix(nrm1, nrm2, blend.r), nrm3, blend.g);
                 float metallic = mix(mix(met1, met2, blend.r), met3, blend.g);
 
                 vec3 baseColor = albedo.rgb * _Color.rgb;
-                float roughness = clamp(1.0 - albedo.a * 0.45, 0.58, 1.0);
+                float roughness = clamp(1.0 - albedo.a * 0.30, 0.76, 1.0);
 
                 // Unpack tangent-space normal (Unity AG/RGB normal map compatible)
                 vec3 tsNormal;
@@ -205,10 +210,7 @@ Pass "Forward"
                     baseColor, metallic, roughness, 1.0,
                     0.0, 1.0, 0.0, 0.0, bakedShadowMask, false);
 
-                vec3 color = diffuseGI + specIBL + direct;
-                float fogDist = length(_WorldSpaceCameraPos - vWorldPos);
-                float fogFactor = clamp((fogDist - 85.0) / 420.0, 0.0, 0.55);
-                color = mix(color, vec3(0.68, 0.54, 0.42), fogFactor);
+                vec3 color = ApplyFog(diffuseGI + specIBL + direct, vWorldPos);
                 fragColor = vec4(max(color, vec3(0.0)), 1.0);
             }
         }
@@ -245,6 +247,7 @@ Pass "Forward"
                 float3 vWorldNormal : TEXCOORD3;
                 float3 vWorldTangent : TEXCOORD4;
                 float3 vWorldBitangent : TEXCOORD5;
+                float2 vLocalXZ : TEXCOORD6;
             };
 
             VSOutput main(VSInput input)
@@ -252,6 +255,7 @@ Pass "Forward"
                 VSOutput o;
                 float4 worldPos = mul(xengine_ObjectToWorld, float4(input.vertexPosition, 1.0));
                 o.vWorldPos = worldPos.xyz;
+                o.vLocalXZ = input.vertexPosition.xz;
                 o.position = mul(xengine_MatVP, worldPos);
                 #ifdef HAS_UV
                     o.vUV0 = input.vertexTexCoord0;
@@ -340,6 +344,7 @@ Pass "Forward"
                 float3 vWorldNormal : TEXCOORD3;
                 float3 vWorldTangent : TEXCOORD4;
                 float3 vWorldBitangent : TEXCOORD5;
+                float2 vLocalXZ : TEXCOORD6;
             };
 
             float FetchPacked16(int idx, float4 v0, float4 v1, float4 v2, float4 v3)
@@ -353,9 +358,9 @@ Pass "Forward"
             void SampleTerrainCell(float rawIdx, float2 worldXZ, float lod,
                 out float4 outAlbedo, out float4 outNormal, out float outMetallic)
             {
-                int idx = clamp((int)floor(rawIdx + 0.5), 0, 15);
+                int idx = clamp((int)floor(rawIdx + 0.5), 0, 12);
                 float col = (float)(idx & 3);
-                float row = 3.0 - (float)(idx >> 2);
+                float row = (float)(idx >> 2);
                 float4 bp = (_BlockParams.y > 0.001) ? _BlockParams : float4(0.0078125, 0.234375, 0.25, 0.0);
                 float4 bs0 = (dot(_BlockScale0, _BlockScale0) > 0.001) ? _BlockScale0 : float4(25.0, 12.0, 18.0, 20.0);
                 float4 bs1 = (dot(_BlockScale1, _BlockScale1) > 0.001) ? _BlockScale1 : float4(22.0, 22.0, 20.0, 18.0);
@@ -386,16 +391,16 @@ Pass "Forward"
 
                 float4 alb1, nrm1, alb2, nrm2, alb3, nrm3;
                 float met1, met2, met3;
-                SampleTerrainCell(idxRgb.r, input.vWorldPos.xz, lodLevel, alb1, nrm1, met1);
-                SampleTerrainCell(idxRgb.g, input.vWorldPos.xz, lodLevel, alb2, nrm2, met2);
-                SampleTerrainCell(idxRgb.b, input.vWorldPos.xz, lodLevel, alb3, nrm3, met3);
+                SampleTerrainCell(idxRgb.r, input.vLocalXZ, lodLevel, alb1, nrm1, met1);
+                SampleTerrainCell(idxRgb.g, input.vLocalXZ, lodLevel, alb2, nrm2, met2);
+                SampleTerrainCell(idxRgb.b, input.vLocalXZ, lodLevel, alb3, nrm3, met3);
 
                 float4 albedo = lerp(lerp(alb1, alb2, blend.r), alb3, blend.g);
                 float4 nrmPack = lerp(lerp(nrm1, nrm2, blend.r), nrm3, blend.g);
                 float metallic = lerp(lerp(met1, met2, blend.r), met3, blend.g);
 
                 float3 baseColor = albedo.rgb * _Color.rgb;
-                float roughness = clamp(1.0 - albedo.a * 0.45, 0.58, 1.0);
+                float roughness = clamp(1.0 - albedo.a * 0.30, 0.76, 1.0);
 
                 float3 tsNormal;
                 tsNormal.xy = nrmPack.xy * 2.0 - 1.0;
@@ -427,10 +432,7 @@ Pass "Forward"
                     baseColor, metallic, roughness, 1.0,
                     0.0, 1.0, 0.0, 0.0, bakedShadowMask);
 
-                float3 color = diffuseGI + specIBL + direct;
-                float fogDist = length(_WorldSpaceCameraPos - input.vWorldPos);
-                float fogFactor = clamp((fogDist - 85.0) / 420.0, 0.0, 0.55);
-                color = lerp(color, float3(0.68, 0.54, 0.42), fogFactor);
+                float3 color = StandardApplyFog(diffuseGI + specIBL + direct, input.vWorldPos);
                 return float4(max(color, 0.0.xxx), 1.0);
             }
         }

@@ -3,6 +3,8 @@ Shader "Sanguo/BillBoard"
 Variants
 {
     Variant("HAS_UV")
+    Variant("HAS_UV", "HAS_NORMALS")
+    Variant("HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
 }
 
 Properties

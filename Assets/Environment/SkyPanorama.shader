@@ -6,9 +6,10 @@ Variants
 
 Properties
 {
-    [MainTexture] _MainTex ("Panorama (equirectangular HDR)", Texture2D) = "white"
+    [MainTexture] _MainTex ("Panorama (equirectangular)", Texture2D) = "white"
     _Tint ("Tint", Color) = (1.0, 1.0, 1.0, 1.0)
-    _Exposure ("Exposure", Float) = -1.25
+    _Exposure ("Exposure", Float) = 0.1
+    _Rotation ("Rotation (Degrees)", Float) = 99.0
 }
 
 Pass "SkyPanorama"
@@ -44,16 +45,20 @@ Pass "SkyPanorama"
             uniform sampler2D _MainTex;
             uniform vec4 _Tint;
             uniform float _Exposure;
+            uniform float _Rotation;
 
             void main()
             {
                 vec3 direction = normalize(vDirection);
-                // Equirectangular mapping: u wraps around Y (Repeat import setting), v spans pole to pole.
-                float u = atan(direction.z, direction.x) * 0.15915494 + 0.5;
-                float v = asin(clamp(direction.y, -1.0, 1.0)) * 0.31830989 + 0.5;
-                vec3 color = texture(_MainTex, vec2(u, v)).rgb;
+                float u = -atan(direction.z, direction.x) * 0.15915494 + 0.5 + _Rotation / 360.0;
+                float rawV = 0.565 + asin(clamp(direction.y, -1.0, 1.0)) * 0.44;
+                float v = clamp(rawV, 0.43, 1.0);
+                vec3 texRgb = texture(_MainTex, vec2(fract(u), v)).rgb;
+                // Convert sRGB sky panorama to linear without double-tonemapping before ACES.
+                vec3 color = pow(max(texRgb, vec3(0.0)), vec3(2.2));
                 color = max(color * _Tint.rgb * exp2(_Exposure), vec3(0.0));
-                color /= vec3(1.0) + color;
+                float belowFade = smoothstep(0.45, 0.30, rawV);
+                color = mix(color, vec3(0.036, 0.020, 0.013), belowFade * 0.65);
                 fragColor = vec4(color, 1.0);
             }
         }
@@ -95,7 +100,8 @@ Pass "SkyPanorama"
             {
                 float4 _Tint;
                 float _Exposure;
-                float3 _SkyPanoramaPadding;
+                float _Rotation;
+                float2 _SkyPanoramaPadding;
             };
 
             struct PSInput
@@ -107,11 +113,14 @@ Pass "SkyPanorama"
             float4 main(PSInput input) : SV_Target
             {
                 float3 direction = normalize(input.vDirection);
-                float u = atan2(direction.z, direction.x) * 0.15915494 + 0.5;
-                float v = asin(clamp(direction.y, -1.0, 1.0)) * 0.31830989 + 0.5;
-                float3 color = _MainTex.Sample(_MainTexSampler, float2(u, v)).rgb;
+                float u = -atan2(direction.z, direction.x) * 0.15915494 + 0.5 + _Rotation / 360.0;
+                float rawV = 0.565 + asin(clamp(direction.y, -1.0, 1.0)) * 0.44;
+                float v = clamp(rawV, 0.43, 1.0);
+                float3 texRgb = _MainTex.Sample(_MainTexSampler, float2(frac(u), v)).rgb;
+                float3 color = pow(max(texRgb, 0.0.xxx), 2.2.xxx);
                 color = max(color * _Tint.rgb * exp2(_Exposure), 0.0.xxx);
-                color /= 1.0.xxx + color;
+                float belowFade = smoothstep(0.45, 0.30, rawV);
+                color = lerp(color, float3(0.036, 0.020, 0.013), belowFade * 0.65);
                 return float4(color, 1.0);
             }
         }
