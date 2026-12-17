@@ -14,6 +14,6 @@
     "generateLightmapUVs": false,
     "skinBoneCount": 4,
     "stripBones": true,
-    "isReadable": false
+    "isReadable": true
   }
 }

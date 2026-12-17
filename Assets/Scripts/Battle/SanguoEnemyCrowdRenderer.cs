@@ -130,6 +130,35 @@ public sealed class SanguoEnemyCrowdRenderer : MonoBehaviour
         _bakedAtlas = baked.Asset;
         _crowdMesh = baked.SkinnedMesh;
 
+        // Auto-extract authored albedo/normal/surface textures from the template SkinnedMeshRenderer
+        // when callers don't pass overrides, so GPU-skinned soldiers display real Yellow Turban armor.
+        if (albedoTexture == null || normalTexture == null || surfaceTexture == null)
+        {
+            SkinnedMeshRenderer? templateSmr = sourceRig.GetComponentInChildren<SkinnedMeshRenderer>(includeInactive: true);
+            Material? templateMat = null;
+            if (templateSmr != null && templateSmr.Materials.Count > 0)
+            {
+                AssetRef<Material> matRef = templateSmr.Materials[0];
+                if (matRef.AssetID != Guid.Empty) matRef.EnsureLoaded();
+                templateMat = matRef.Res;
+            }
+            if (templateMat != null && templateMat._properties != null)
+            {
+                AssetRef<Texture2D> mainRef = templateMat._properties.GetTextureRef("_MainTex");
+                if (mainRef.AssetID != Guid.Empty) mainRef.EnsureLoaded();
+                AssetRef<Texture2D> baseRef = templateMat._properties.GetTextureRef("_BaseMap");
+                if (baseRef.AssetID != Guid.Empty) baseRef.EnsureLoaded();
+                AssetRef<Texture2D> normRef = templateMat._properties.GetTextureRef("_NormalTex");
+                if (normRef.AssetID != Guid.Empty) normRef.EnsureLoaded();
+                AssetRef<Texture2D> surfRef = templateMat._properties.GetTextureRef("_SurfaceTex");
+                if (surfRef.AssetID != Guid.Empty) surfRef.EnsureLoaded();
+
+                albedoTexture ??= mainRef.Res ?? baseRef.Res;
+                normalTexture ??= normRef.Res;
+                surfaceTexture ??= surfRef.Res;
+            }
+        }
+
         Shader shader = (!string.IsNullOrEmpty(shaderFullPath) && File.Exists(shaderFullPath))
             ? Shader.LoadFromFile(shaderFullPath)
             : GpuAnimationShaderLibrary.LoadBoneSkinningLitShader();
@@ -140,9 +169,23 @@ public sealed class SanguoEnemyCrowdRenderer : MonoBehaviour
             var mat = new Material(shader) { Name = $"SanguoCrowd_{variant}" };
             Float4 tint = VariantTint(variant);
             mat.SetColor("_MainColor", new Color(tint.X, tint.Y, tint.Z, 1f));
+            mat.SetFloat("_MainTex_SrgbDecode", 1f);
+            mat.SetFloat("_Metallic", 0.08f);
+            mat.SetFloat("_Smoothness", 0.35f);
+            mat.SetColor("_RimColor", new Color(0.32f, 0.22f, 0.12f, 1f));
+            mat.SetFloat("_RimPower", 3.2f);
             if (albedoTexture != null) mat.SetTexture("_MainTex", albedoTexture);
             if (normalTexture != null) mat.SetTexture("_NormalTex", normalTexture);
-            if (surfaceTexture != null) mat.SetTexture("_SurfaceTex", surfaceTexture);
+            if (surfaceTexture != null)
+            {
+                mat.SetTexture("_SurfaceTex", surfaceTexture);
+                mat.SetFloat("_OcclusionStrength", 0.85f);
+            }
+            else
+            {
+                // Unbound _SurfaceTex samples (0,0,0); keep OcclusionStrength = 0 so AO stays 1.0 instead of blacking out GI/IBL.
+                mat.SetFloat("_OcclusionStrength", 0f);
+            }
             _variantMaterials[v] = mat;
 
             var child = new GameObject($"CrowdBucket_{variant}");

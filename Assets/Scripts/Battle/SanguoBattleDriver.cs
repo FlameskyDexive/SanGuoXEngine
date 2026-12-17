@@ -409,10 +409,24 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _hudManager = HudManager.Init(HudSpriteTable.CreateBundled());
         _hudManager.RenderFrameInterval = 2;
         HudmeshConfig hudConfig = HudmeshConfig.CreateDefault();
-        hudConfig.Blood.BarSize = new XEngine.Vector.Float2(120f, 24f);
-        hudConfig.Blood.FillSize = new XEngine.Vector.Float2(108f, 11f);
-        hudConfig.Blood.FillOffset = new XEngine.Vector.Float2(6f, 7f);
-        hudConfig.SpriteLineGap = 6f;
+        hudConfig.Blood.BarSize = new XEngine.Vector.Float2(72f, 12f);
+        hudConfig.Blood.FillSize = new XEngine.Vector.Float2(64f, 6f);
+        hudConfig.Blood.FillOffset = new XEngine.Vector.Float2(4f, 3f);
+        hudConfig.SpriteLineGap = 4f;
+        if (hudConfig.NumberStyles.Count > 0)
+        {
+            HudNumberStyle dmgStyle = hudConfig.NumberStyles[0];
+            dmgStyle.Mode = HudNumberMode.SdfText;
+            dmgStyle.FontSize = 18;
+            dmgStyle.Color = new Color(1f, 0.88f, 0.28f, 1f);
+            dmgStyle.OutlineWidth = 2f;
+            dmgStyle.ScaleCurve = new XEngine.Runtime.AnimationCurve(
+            [
+                new KeyFrame(0f, 0.42f),
+                new KeyFrame(0.15f, 0.34f),
+                new KeyFrame(0.85f, 0.28f),
+            ]);
+        }
         _hudManager.ChangeConfig(hudConfig);
         if (_hudManager.GameObject.Scene == null)
             Scene.Current!.Add(_hudManager.GameObject);
@@ -461,6 +475,16 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             new[] { HeroFirstSkillId("GuanYu"), HeroFirstSkillId("ZhaoYun"), HeroFirstSkillId("LiuBei"), HeroFirstSkillId("ZhangFei") },
             new[] { "GuanYu", "ZhaoYun", "LiuBei", "ZhangFei" }, heroValues);
 
+        // Position the 4-hero squad on the open TaoYuan plaza facing LvBu & the Yellow Turban vanguard
+        // (avoids the enclosed bamboo pavilion eaves behind the level-entry marker).
+        Float2 plazaSpawn = new(118f, 734f);
+        Float2 plazaForward = new(0f, -1f);
+        for (int i = 0; i < heroes.Count; i++)
+        {
+            heroes[i].Position = plazaSpawn + new Float2((i - 1.5f) * 2.1f, (i % 2) * 0.8f);
+            heroes[i].Motor.FaceTowards(heroes[i].Position + plazaForward * 10f);
+        }
+
         // bind the hero prefabs + commercial cloth/sockets + weapon trails
         for (int i = 0; i < heroes.Count && i < HeroPrefabs.Length; i++)
         {
@@ -499,7 +523,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         Float3 initialTarget = _leader != null
             ? ResolveWorldPosition(_leader.Position, 1.3f)
             : new Float3(111f, 204f, 777f);
-        cameraGo.Transform.Position = initialTarget + new Float3(0f, 6.5f, 11.5f);
+        cameraGo.Transform.Position = initialTarget + new Float3(0f, 4.2f, 7.8f);
         cameraGo.Transform.LookAt(initialTarget, Float3.UnitY);
 
         _battleCamera = cameraGo.AddComponent<Camera>();
@@ -830,12 +854,43 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 : 2.8f;
         Hud hud = _hudManager.CreateHud(++_nextHudId)
             .Init(target, new Float3(0f, damageHeight, 0f));
-        HudRelation relation = actor.Camp == SanguoBattleStage.PlayerCamp
+        bool isPlayerHero = actor.Camp == SanguoBattleStage.PlayerCamp;
+        HudRelation relation = isPlayerHero
             ? HudRelation.Team
             : HudRelation.Enemy;
-        hud.SetBloodVisible(true, relation);
+        // Player squad HP is displayed cleanly in the screen-space CJK HUD; hide world-space
+        // blood bars on heroes so close-up third-person camera framing stays unobstructed.
+        hud.SetBloodVisible(!isPlayerHero, relation);
         _huds[actor] = hud;
         UpdateHud(actor, hud);
+    }
+
+    private Texture2D? _softParticleTexture;
+
+    private Texture2D GetOrCreateSoftParticleTexture()
+    {
+        if (_softParticleTexture != null) return _softParticleTexture;
+        const int size = 64;
+        var tex = new Texture2D((uint)size, (uint)size, generateMipmaps: false, imageFormat: TextureImageFormat.Color4b) { Name = "SanguoSoftGlow64" };
+        byte[] pixels = new byte[size * size * 4];
+        float half = (size - 1) * 0.5f;
+        for (int y = 0; y < size; y++)
+        for (int x = 0; x < size; x++)
+        {
+            float dx = (x - half) / half;
+            float dy = (y - half) / half;
+            float r = MathF.Sqrt(dx * dx + dy * dy);
+            float a = Math.Clamp(1f - r, 0f, 1f);
+            a = a * a * (3f - 2f * a); // smooth radial glow falloff
+            int idx = (y * size + x) * 4;
+            pixels[idx + 0] = 255;
+            pixels[idx + 1] = 255;
+            pixels[idx + 2] = 255;
+            pixels[idx + 3] = (byte)(a * 255f);
+        }
+        tex.SetData<byte>(pixels);
+        _softParticleTexture = tex;
+        return tex;
     }
 
     private void CreateHitParticles()
@@ -849,13 +904,15 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         particles.Duration = 0.35f;
         particles.MaxParticles = 256;
         particles.SimulationSpace = SimulationSpace.World;
-        particles.Material = new AssetRef<Material>(new Material(Shader.LoadDefault(DefaultShader.Particle)));
+        Material hitMat = new(Shader.LoadDefault(DefaultShader.Particle));
+        hitMat.SetTexture("_MainTex", GetOrCreateSoftParticleTexture());
+        particles.Material = new AssetRef<Material>(hitMat);
         particles.Initial.StartLifetime = new MinMaxCurve(0.35f);
-        particles.Initial.StartSpeed = new MinMaxCurve(2.5f);
-        particles.Initial.StartSize = new MinMaxCurve(0.18f);
-        particles.Initial.StartColor = new MinMaxGradient(new Color(1f, 0.75f, 0.15f, 1f));
+        particles.Initial.StartSpeed = new MinMaxCurve(3.2f);
+        particles.Initial.StartSize = new MinMaxCurve(0.24f);
+        particles.Initial.StartColor = new MinMaxGradient(new Color(1f, 0.78f, 0.22f, 1f));
         particles.Emission.Shape = EmissionShape.Sphere;
-        particles.Emission.Radius = 0.2f;
+        particles.Emission.Radius = 0.25f;
         particles.Play();
         _hitParticles = particles;
     }
@@ -868,16 +925,18 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         ParticleSystemComponent particles = vfxObject.AddComponent<ParticleSystemComponent>();
         particles.PlayOnEnable = false;
         particles.Looping = false;
-        particles.Duration = 0.28f;
+        particles.Duration = 0.32f;
         particles.MaxParticles = 384;
         particles.SimulationSpace = SimulationSpace.World;
-        particles.Material = new AssetRef<Material>(new Material(Shader.LoadDefault(DefaultShader.Particle)));
-        particles.Initial.StartLifetime = new MinMaxCurve(0.28f);
-        particles.Initial.StartSpeed = new MinMaxCurve(4.5f);
-        particles.Initial.StartSize = new MinMaxCurve(0.12f);
-        particles.Initial.StartColor = new MinMaxGradient(new Color(0.35f, 0.65f, 1f, 1f));
+        Material skillMat = new(Shader.LoadDefault(DefaultShader.Particle));
+        skillMat.SetTexture("_MainTex", GetOrCreateSoftParticleTexture());
+        particles.Material = new AssetRef<Material>(skillMat);
+        particles.Initial.StartLifetime = new MinMaxCurve(0.32f);
+        particles.Initial.StartSpeed = new MinMaxCurve(5.2f);
+        particles.Initial.StartSize = new MinMaxCurve(0.35f);
+        particles.Initial.StartColor = new MinMaxGradient(new Color(0.35f, 0.75f, 1f, 1f));
         particles.Emission.Shape = EmissionShape.Sphere;
-        particles.Emission.Radius = 0.12f;
+        particles.Emission.Radius = 0.35f;
         particles.Play();
         _skillParticles = particles;
     }
@@ -898,7 +957,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         rect.SizeDelta = new XEngine.Vector.Float2(0f, 0f);
         rect.AnchoredPosition = new XEngine.Vector.Float2(0f, 0f);
         Text text = textObject.AddComponent<Text>();
-        text.TextValue = "战斗进行中  ·  J 攻击  K 闪避  R 重新开始";
+        text.TextValue = string.Empty;
         text.TextColor = Color.White;
         text.Quality = FontQuality.High;
 
@@ -1011,8 +1070,19 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _vfxDirector?.SpawnSkillShockwave(groundPos, isMusou: isMusou);
         if (_skillParticles != null)
         {
+            Color heroTint = actor.Name switch
+            {
+                "GuanYu" => new Color(0.22f, 1.0f, 0.45f, 1f),
+                "ZhaoYun" => new Color(0.32f, 0.82f, 1.0f, 1f),
+                "LiuBei" => new Color(1.0f, 0.84f, 0.24f, 1f),
+                "ZhangFei" => new Color(1.0f, 0.30f, 0.12f, 1f),
+                _ => new Color(1.0f, 0.22f, 0.18f, 1f),
+            };
+            _skillParticles.Initial.StartColor = new MinMaxGradient(heroTint);
+            _skillParticles.Initial.StartSize = new MinMaxCurve(isMusou ? 0.55f : 0.28f);
+            _skillParticles.Initial.StartSpeed = new MinMaxCurve(isMusou ? 6.5f : 4.5f);
             _skillParticles.Transform.Position = groundPos + new Float3(0f, 1.2f, 0f);
-            _skillParticles.Emit(isMusou ? 24 : 10);
+            _skillParticles.Emit(isMusou ? 42 : 18);
         }
     }
 
@@ -1747,11 +1817,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         }
         else
         {
-            // Dynamic ARPG third-person battle framing on real TaoYuan ground (slightly pulled back when LvBu is framed).
+            // Dynamic ARPG third-person battle framing on open TaoYuan plaza (frames full heroes, Boss & crowd).
             float extraZoom = _bossTargetGroup != null && !_bossTargetGroup.IsEmpty
-                ? Math.Clamp((_bossTargetGroup.SphereRadius - 4f) * 0.35f, 0f, 6f)
+                ? Math.Clamp((_bossTargetGroup.SphereRadius - 4f) * 0.25f, 0f, 2.5f)
                 : 0f;
-            desiredOffset = new Float3(0f, 6.2f + extraZoom * 0.35f, 11.2f + extraZoom);
+            desiredOffset = new Float3(0f, 4.2f + extraZoom * 0.25f, 7.8f + extraZoom * 0.7f);
         }
 
         Float3 desiredPosition = target + desiredOffset;
