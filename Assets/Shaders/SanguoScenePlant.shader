@@ -405,9 +405,12 @@ Pass "Prepass"
                 vec3 preWorld = (modelMat * vec4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
-                localPos.x += sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
-                localPos.z += sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
-                gl_Position = TransformClip(localPos);
+                float sx = sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                float sz = sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                localPos.x += sx * _SwayMax;
+                localPos.z += sz * _SwayMax;
+                vec4 worldPos = modelMat * vec4(localPos, 1.0);
+                gl_Position = xengine_MatVP * worldPos;
                 vUV0 = vertexTexCoord0 * _Tiling + _Offset;
             }
         }
@@ -476,9 +479,12 @@ Pass "Prepass"
                 float3 preWorld = mul(objToWorld, float4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
-                localPos.x += sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
-                localPos.z += sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
-                o.position = mul(xengine_MatVP, mul(objToWorld, float4(localPos, 1.0)));
+                float sx = sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                float sz = sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                localPos.x += sx * _SwayMax;
+                localPos.z += sz * _SwayMax;
+                float4 worldPos = mul(objToWorld, float4(localPos, 1.0));
+                o.position = mul(xengine_MatVP, worldPos);
                 #ifdef HAS_UV
                     o.vUV0 = input.vertexTexCoord0 * _Tiling + _Offset;
                 #else

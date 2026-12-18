@@ -459,7 +459,8 @@ Pass "Prepass"
 
             void main()
             {
-                gl_Position = TransformClip(vertexPosition);
+                vec4 worldPos = xengine_ObjectToWorld * vec4(vertexPosition, 1.0);
+                gl_Position = xengine_MatVP * worldPos;
                 #ifdef HAS_NORMALS
                     vec3 wn = mat3(transpose(xengine_WorldToObject)) * vertexNormal;
                 #else
@@ -499,7 +500,8 @@ Pass "Prepass"
             VSOutput main(VSInput input)
             {
                 VSOutput o;
-                o.position = TransformClip(input.vertexPosition);
+                float4 worldPos = mul(xengine_ObjectToWorld, float4(input.vertexPosition, 1.0));
+                o.position = mul(xengine_MatVP, worldPos);
                 #ifdef HAS_NORMALS
                     float3 wn = mul(transpose((float3x3)xengine_WorldToObject), input.vertexNormal);
                 #else
