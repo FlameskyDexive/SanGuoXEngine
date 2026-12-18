@@ -156,4 +156,34 @@ public sealed class SanguoShaderCompilationTests
             }
         }
     }
+
+    [Theory]
+    [InlineData("Shaders/SanguoBillBoard.shader", "Sanguo/BillBoard")]
+    [InlineData("Shaders/SanguoCjFire01.shader", "Sanguo/CjFire01")]
+    public void Sanguo_Environment_Shaders_Compile_GpuInstancing_Variants(string relPath, string expectedName)
+    {
+        string fullPath = Path.Combine(FindAssetsDir(), relPath);
+        using Shader shader = Shader.LoadFromFile(fullPath);
+        Assert.Equal(expectedName, shader.Name);
+
+        string[] defines = ["ENABLE_HEIGHT_FOG", "GPU_INSTANCING", "HAS_UV", "HAS_COLORS"];
+        foreach (ShaderPass pass in shader.Passes)
+        {
+            foreach (GraphicsBackend backend in new[] { GraphicsBackend.Direct3D12, GraphicsBackend.Vulkan })
+            {
+                ShaderCompileResult result = s_compiler.Compile(new ShaderCompileRequest
+                {
+                    TargetBackend = backend,
+                    Language = ShaderLanguage.Hlsl,
+                    ShaderName = expectedName,
+                    PassName = pass.Name,
+                    VertexSource = pass.HlslVertexSource,
+                    FragmentSource = pass.HlslFragmentSource,
+                    ExtraDefines = defines,
+                });
+                Assert.True(result.Success,
+                    $"GPU_INSTANCING compile failed for {expectedName}/{pass.Name} ({backend}): {result.ErrorMessage}\n{result.Diagnostics}");
+            }
+        }
+    }
 }

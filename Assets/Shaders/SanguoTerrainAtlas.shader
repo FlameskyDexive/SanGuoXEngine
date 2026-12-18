@@ -210,7 +210,8 @@ Pass "Forward"
                     baseColor, metallic, roughness, 1.0,
                     0.0, 1.0, 0.0, 0.0, bakedShadowMask, false);
 
-                vec3 color = ApplyFog(diffuseGI + specIBL + direct, vWorldPos);
+                vec3 scgi = SampleScreenSpaceIrradiance(gl_FragCoord.xy) * baseColor * (1.0 - metallic) * 0.45;
+                vec3 color = ApplyFog(diffuseGI + specIBL + direct + scgi, vWorldPos);
                 fragColor = vec4(max(color, vec3(0.0)), 1.0);
             }
         }
@@ -295,6 +296,7 @@ Pass "Forward"
         Fragment
         {
             #include "XEngineCG"
+            #include "ShaderLibrary/GiProbes"
             #include "StandardLighting"
             #include "ShaderLibrary/ImageBasedLighting"
 
@@ -432,7 +434,8 @@ Pass "Forward"
                     baseColor, metallic, roughness, 1.0,
                     0.0, 1.0, 0.0, 0.0, bakedShadowMask);
 
-                float3 color = StandardApplyFog(diffuseGI + specIBL + direct, input.vWorldPos);
+                float3 scgi = SampleScreenSpaceIrradiance(input.position.xy) * baseColor * (1.0 - metallic) * 0.45;
+                float3 color = StandardApplyFog(diffuseGI + specIBL + direct + scgi, input.vWorldPos);
                 return float4(max(color, 0.0.xxx), 1.0);
             }
         }
@@ -452,17 +455,27 @@ Pass "Prepass"
             #include "XEngineCG"
             #include "VertexAttributes"
 
+            out vec3 vViewNormal;
+
             void main()
             {
                 gl_Position = TransformClip(vertexPosition);
+                #ifdef HAS_NORMALS
+                    vec3 wn = mat3(transpose(xengine_WorldToObject)) * vertexNormal;
+                #else
+                    vec3 wn = vec3(0.0, 1.0, 0.0);
+                #endif
+                vec3 vn = mat3(xengine_MatV) * wn;
+                vViewNormal = dot(vn, vn) > 1e-8 ? normalize(vn) : vec3(0.0, 0.0, 1.0);
             }
         }
         Fragment
         {
             layout (location = 0) out vec4 fragColor;
+            in vec3 vViewNormal;
             void main()
             {
-                fragColor = vec4(0.0, 0.0, 0.0, 1.0);
+                fragColor = vec4(normalize(vViewNormal) * 0.5 + 0.5, 1.0);
             }
         }
     ENDGLSL
@@ -471,21 +484,42 @@ Pass "Prepass"
         Vertex
         {
             #include "XEngineCG"
-            struct VSInput { float3 vertexPosition : POSITION; };
-            struct VSOutput { float4 position : SV_Position; };
+            struct VSInput
+            {
+                float3 vertexPosition : POSITION;
+                #ifdef HAS_NORMALS
+                    float3 vertexNormal : NORMAL;
+                #endif
+            };
+            struct VSOutput
+            {
+                float4 position : SV_Position;
+                float3 vViewNormal : TEXCOORD0;
+            };
             VSOutput main(VSInput input)
             {
                 VSOutput o;
                 o.position = TransformClip(input.vertexPosition);
+                #ifdef HAS_NORMALS
+                    float3 wn = mul(transpose((float3x3)xengine_WorldToObject), input.vertexNormal);
+                #else
+                    float3 wn = float3(0.0, 1.0, 0.0);
+                #endif
+                float3 vn = mul((float3x3)xengine_MatV, wn);
+                o.vViewNormal = dot(vn, vn) > 1e-8 ? normalize(vn) : float3(0.0, 0.0, 1.0);
                 return o;
             }
         }
         Fragment
         {
-            struct PSInput { float4 position : SV_Position; };
+            struct PSInput
+            {
+                float4 position : SV_Position;
+                float3 vViewNormal : TEXCOORD0;
+            };
             float4 main(PSInput input) : SV_Target
             {
-                return float4(0.0, 0.0, 0.0, 1.0);
+                return float4(normalize(input.vViewNormal) * 0.5 + 0.5, 1.0);
             }
         }
     ENDSLANG

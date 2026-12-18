@@ -5,6 +5,10 @@ Variants
     Variant("HAS_UV")
     Variant("HAS_UV", "HAS_NORMALS")
     Variant("HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("GPU_INSTANCING")
+    Variant("GPU_INSTANCING", "HAS_UV")
+    Variant("GPU_INSTANCING", "HAS_UV", "HAS_NORMALS")
+    Variant("GPU_INSTANCING", "HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
 }
 
 Properties
@@ -38,7 +42,8 @@ Pass "Forward"
 
             void main()
             {
-                vec3 treePos = _TreePosition.w > 0.5 ? _TreePosition.xyz : xengine_ObjectToWorld[3].xyz;
+                mat4 modelMat = GetModelMatrix();
+                vec3 treePos = _TreePosition.w > 0.5 ? _TreePosition.xyz : modelMat[3].xyz;
                 vec3 dir = _WorldSpaceCameraPos - treePos;
                 dir.y = 0.0;
                 float lenSq = dot(dir, dir);
@@ -48,7 +53,7 @@ Pass "Forward"
 
                 vec3 v = vertexPosition;
                 vec3 rotV = vec3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z);
-                vec4 worldPos = xengine_ObjectToWorld * vec4(rotV, 1.0);
+                vec4 worldPos = modelMat * vec4(rotV, 1.0);
                 vWorldPos = worldPos.xyz;
                 gl_Position = xengine_MatVP * worldPos;
 
@@ -102,6 +107,7 @@ Pass "Forward"
     SLANGPROGRAM
         Vertex
         {
+            #define XENGINE_STANDARD_INSTANCE_VERTEX
             #include "XEngineCG"
 
             cbuffer BillBoardProperties : register(b2)
@@ -119,6 +125,7 @@ Pass "Forward"
 
             struct VSInput
             {
+                XENGINE_INSTANCE_ATTRIBUTES
                 float3 vertexPosition : POSITION;
                 #ifdef HAS_UV
                     float2 vertexTexCoord0 : TEXCOORD0;
@@ -134,8 +141,10 @@ Pass "Forward"
 
             VSOutput main(VSInput input)
             {
+                XENGINE_SETUP_INSTANCE(input);
                 VSOutput o;
-                float3 objOrigin = float3(xengine_ObjectToWorld[0][3], xengine_ObjectToWorld[1][3], xengine_ObjectToWorld[2][3]);
+                float4x4 objToWorld = XENGINE_MATRIX_M;
+                float3 objOrigin = float3(objToWorld[0][3], objToWorld[1][3], objToWorld[2][3]);
                 float3 treePos = _TreePosition.w > 0.5 ? _TreePosition.xyz : objOrigin;
                 float3 dir = _WorldSpaceCameraPos - treePos;
                 dir.y = 0.0;
@@ -146,7 +155,7 @@ Pass "Forward"
 
                 float3 v = input.vertexPosition;
                 float3 rotV = float3(c * v.x + s * v.z, v.y, -s * v.x + c * v.z);
-                float4 worldPos = mul(xengine_ObjectToWorld, float4(rotV, 1.0));
+                float4 worldPos = mul(objToWorld, float4(rotV, 1.0));
                 o.vWorldPos = worldPos.xyz;
                 o.position = mul(xengine_MatVP, worldPos);
 

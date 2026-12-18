@@ -4,6 +4,10 @@ Variants
 {
     Variant("HAS_UV")
     Variant("HAS_UV", "HAS_COLORS")
+    Variant("GPU_INSTANCING")
+    Variant("GPU_INSTANCING", "HAS_UV")
+    Variant("GPU_INSTANCING", "HAS_COLORS")
+    Variant("GPU_INSTANCING", "HAS_UV", "HAS_COLORS")
 }
 
 Properties
@@ -38,12 +42,12 @@ Pass "Forward"
 
             void main()
             {
-                vec4 worldPos = xengine_ObjectToWorld * vec4(vertexPosition, 1.0);
-                vWorldPos = worldPos.xyz;
-                gl_Position = xengine_MatVP * worldPos;
+                vec3 wp = TransformPosition(vertexPosition);
+                vWorldPos = wp;
+                gl_Position = xengine_MatVP * vec4(wp, 1.0);
                 vUV0 = vertexTexCoord0;
                 #ifdef HAS_COLORS
-                    vColor = vertexColor;
+                    vColor = GetInstanceColor();
                 #else
                     vColor = vec4(1.0);
                 #endif
@@ -93,10 +97,12 @@ Pass "Forward"
     SLANGPROGRAM
         Vertex
         {
+            #define XENGINE_STANDARD_INSTANCE_VERTEX
             #include "XEngineCG"
 
             struct VSInput
             {
+                XENGINE_INSTANCE_ATTRIBUTES
                 float3 vertexPosition : POSITION;
                 #ifdef HAS_UV
                     float2 vertexTexCoord0 : TEXCOORD0;
@@ -116,8 +122,9 @@ Pass "Forward"
 
             VSOutput main(VSInput input)
             {
+                XENGINE_SETUP_INSTANCE(input);
                 VSOutput o;
-                float4 worldPos = mul(xengine_ObjectToWorld, float4(input.vertexPosition, 1.0));
+                float4 worldPos = mul(XENGINE_MATRIX_M, float4(input.vertexPosition, 1.0));
                 o.vWorldPos = worldPos.xyz;
                 o.position = mul(xengine_MatVP, worldPos);
                 #ifdef HAS_UV
