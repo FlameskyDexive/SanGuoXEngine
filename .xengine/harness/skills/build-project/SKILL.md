@@ -62,6 +62,6 @@ Use `game-capture` for deterministic PNG frame evidence and optional MP4 encodin
   returns an `io_error` with `retryable: true`.
 - Player shader collect strips ScreenSpace Decal / screen-space shadow variants unless those
   `RendererFeature`s are enabled (M19). Forward / ForwardPlus also strip `Default/DeferredLighting`
-  unless `RendererData.RenderingPath` is Deferred or DeferredPlus (M21 / U17-M1). Universal (default) strips
+  unless `RendererData.RenderingPath` is Deferred or DeferredPlus (M21 / U17-M1). The Common renderer (default) strips
   `Default/SpriteLit` / `Default/Light2D` / `Default/Shadow2D` unless `RendererData.Kind` is
   Renderer2D (M22). Editor import still compiles the full declared set.

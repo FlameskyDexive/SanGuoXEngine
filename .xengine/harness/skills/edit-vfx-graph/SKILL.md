@@ -1,6 +1,6 @@
 ---
 name: edit-vfx-graph
-description: Create, patch, or compile a Visual Effect Graph (.vfx). Journaled Echo text; live preview via runtime_vfx_*.
+description: Create, patch, or compile an Effect Graph (.vfx). Journaled Echo text; live preview via runtime_vfx_*.
 ---
 
 # edit-vfx-graph
