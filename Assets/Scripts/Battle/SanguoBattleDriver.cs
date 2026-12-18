@@ -9,9 +9,9 @@ using SanGuoXEngine.Audio;
 using SanGuoXEngine.UI;
 
 using XEngine.Animation;
-using XEngine.Cinemachine;
+using XEngine.CameraRig;
 using XEngine.Hudmesh;
-using XEngine.MagicaCloth2;
+using XEngine.BoneCloth;
 using XEngine.Runtime;
 using XEngine.Runtime.ParticleSystem;
 using XEngine.Runtime.ParticleSystem.Modules;
@@ -286,10 +286,10 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private SanguoBattleHudController? _battleHud;
     private SanguoCutsceneDirector? _cutsceneDirector;
     private readonly SanguoBossController _bossController = new();
-    private CinemachineBrain? _cinemachineBrain;
-    private CinemachineImpulseSource? _impulseSource;
-    private CinemachineTargetGroup? _bossTargetGroup;
-    private CinemachineCollider? _cameraCollider;
+    private CameraRigBrain? _cameraRigBrain;
+    private CameraRigImpulseSource? _impulseSource;
+    private CameraRigTargetGroup? _bossTargetGroup;
+    private CameraRigCollider? _cameraCollider;
     private float _hitStopRemaining;
     private float _musouGauge = 50f;
     private float _musouCooldown;
@@ -531,7 +531,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 authoringCamera.Enabled = false;
         }
 
-        // Commercial Desktop-High battle camera on real TaoYuan terrain with Cinemachine Impulse,
+        // Commercial Desktop-High battle camera on real TaoYuan terrain with CameraRig Impulse,
         // TargetGroup (Hero + LvBu Boss), SphereCast obstacle pullback, HDR + 4-cascade shadows.
         GameObject cameraGo = new("Battle Camera");
         Scene.Current!.Add(cameraGo);
@@ -554,22 +554,22 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         cameraData.RenderShadows = true;
         cameraData.RenderPostProcessing = true;
 
-        _cinemachineBrain = cameraGo.AddComponent<CinemachineBrain>();
-        _cinemachineBrain.DefaultBlend = BlendDefinition.EaseInOut(0.45f);
-        var listener = cameraGo.AddComponent<CinemachineImpulseListener>();
+        _cameraRigBrain = cameraGo.AddComponent<CameraRigBrain>();
+        _cameraRigBrain.DefaultBlend = BlendDefinition.EaseInOut(0.45f);
+        var listener = cameraGo.AddComponent<CameraRigImpulseListener>();
         listener.Gain = 1f;
         listener.RotationGain = 2.2f;
-        _impulseSource = cameraGo.AddComponent<CinemachineImpulseSource>();
+        _impulseSource = cameraGo.AddComponent<CameraRigImpulseSource>();
         _impulseSource.ImpulseDuration = 0.24f;
         _impulseSource.Frequency = 18f;
-        _cameraCollider = cameraGo.AddComponent<CinemachineCollider>();
+        _cameraCollider = cameraGo.AddComponent<CameraRigCollider>();
         _cameraCollider.CameraRadius = 0.35f;
         _cameraCollider.MinimumDistanceFromTarget = 1.5f;
 
         GameObject targetGroupGo = new("Boss Target Group");
         Scene.Current!.Add(targetGroupGo);
         TrackRuntimeRoot(targetGroupGo);
-        _bossTargetGroup = targetGroupGo.AddComponent<CinemachineTargetGroup>();
+        _bossTargetGroup = targetGroupGo.AddComponent<CameraRigTargetGroup>();
         if (_leader != null && _presenters.TryGetValue(_leader, out SanguoActorPresenter? leaderPres) && leaderPres.GameObject != null)
             _bossTargetGroup.AddMember(leaderPres.GameObject, weight: 3.0f, radius: 1.2f);
 
@@ -1168,7 +1168,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _cutsceneDirector = null;
         _vfxDirector?.ClearAll();
         _vfxDirector = null;
-        _cinemachineBrain = null;
+        _cameraRigBrain = null;
         _impulseSource = null;
         _bossTargetGroup = null;
         _cameraCollider = null;
@@ -1562,7 +1562,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         {
             _bossTargetGroup?.AddMember(nextPres.GameObject, weight: 3.0f, radius: 1.2f);
             // Reset cloth particles on rapid hero swap so capes never stretch across the plaza.
-            foreach (BoneCloth cloth in nextPres.GameObject.GetComponentsInChildren<BoneCloth>(includeInactive: true))
+            foreach (BoneClothComponent cloth in nextPres.GameObject.GetComponentsInChildren<BoneClothComponent>(includeInactive: true))
                 cloth.ResetCloth();
         }
 
@@ -1953,7 +1953,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     {
         if (_battleCamera == null || _leader == null) return;
 
-        CinemachineImpulseManager.Advance(deltaTime);
+        CameraRigImpulseManager.Advance(deltaTime);
         _bossTargetGroup?.DoUpdate();
 
         Float3 heroWorld = ResolveWorldPosition(_leader.Position, 1.35f);
@@ -1985,7 +1985,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
         Float3 desiredPosition = target + desiredOffset;
 
-        // SphereCast obstacle pullback via CinemachineCollider so TaoYuan rocks/pillars never occlude the hero.
+        // SphereCast obstacle pullback via CameraRigCollider so TaoYuan rocks/pillars never occlude the hero.
         if (_cameraCollider != null)
             desiredPosition = _cameraCollider.Correct(target, desiredPosition, deltaTime);
 
@@ -1993,14 +1993,14 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         float blend = Math.Clamp(deltaTime * (_roleFixture != RoleFixtureMode.None ? 12f : 7.5f), 0f, 1f);
         Float3 blendedPos = currentPos + (desiredPosition - currentPos) * blend;
 
-        // Apply CinemachineImpulse shake offset & micro-rotation.
+        // Apply CameraRigImpulse shake offset & micro-rotation.
         var camState = new CameraState
         {
             Position = blendedPos,
             Rotation = Quaternion.LookRotation(target - blendedPos, Float3.UnitY),
             FieldOfView = _battleCamera.FieldOfView,
         };
-        _battleCamera.GameObject?.GetComponent<CinemachineImpulseListener>()?.Apply(ref camState);
+        _battleCamera.GameObject?.GetComponent<CameraRigImpulseListener>()?.Apply(ref camState);
 
         _battleCamera.Transform.Position = camState.Position;
         _battleCamera.Transform.Rotation = camState.Rotation;

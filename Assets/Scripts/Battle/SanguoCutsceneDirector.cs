@@ -10,7 +10,7 @@ namespace SanGuoXEngine.Battle;
 
 /// <summary>
 /// Timeline cutscene orchestrator (Node S5.3): builds and plays Boss Intro and Musou Ultimate
-/// cutscenes using XEngine's upgraded <see cref="PlayableDirector"/>, <see cref="CinemachineShotTrack"/>,
+/// cutscenes using XEngine's upgraded <see cref="PlayableDirector"/>, <see cref="CameraRigShotTrack"/>,
 /// <see cref="VolumeTrack"/>, and <see cref="SignalTrack"/>/<see cref="SignalReceiver"/> (E5.3).
 /// </summary>
 public sealed class SanguoCutsceneDirector : MonoBehaviour
@@ -48,13 +48,13 @@ public sealed class SanguoCutsceneDirector : MonoBehaviour
     {
         var asset = new TimelineAsset { Duration = 3.2 };
 
-        var shots = new CinemachineShotTrack { Name = "BossIntroShots" };
-        shots.Clips.Add(new CinemachineShotClip
+        var shots = new CameraRigShotTrack { Name = "BossIntroShots" };
+        shots.Clips.Add(new CameraRigShotClip
         {
             Schedule = new TimelineClipSchedule { Start = 0.0, Duration = 1.6 },
             VirtualCameraObject = _introWideShot,
         });
-        shots.Clips.Add(new CinemachineShotClip
+        shots.Clips.Add(new CameraRigShotClip
         {
             Schedule = new TimelineClipSchedule { Start = 1.6, Duration = 1.6 },
             VirtualCameraObject = _introCloseShot,

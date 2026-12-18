@@ -46,8 +46,8 @@ public sealed class SanguoPhase4CombatTests
         Assert.Contains("SanguoTerrainHeightField", source);
         Assert.Contains("SanguoCombatVfxDirector", source);
         Assert.Contains("SanguoBossController", source);
-        Assert.Contains("CinemachineImpulseSource", source);
-        Assert.Contains("CinemachineTargetGroup", source);
+        Assert.Contains("CameraRigImpulseSource", source);
+        Assert.Contains("CameraRigTargetGroup", source);
     }
 
     [Fact]

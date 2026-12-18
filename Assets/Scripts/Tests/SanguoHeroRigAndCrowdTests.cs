@@ -5,7 +5,7 @@ using System.IO;
 using SanGuoXEngine.Battle;
 using SanGuoXEngine.Characters;
 
-using XEngine.MagicaCloth2;
+using XEngine.BoneCloth;
 using XEngine.Runtime;
 using XEngine.Runtime.Resources;
 using XEngine.Vector;
@@ -93,7 +93,7 @@ public sealed class SanguoHeroRigAndCrowdTests
     [InlineData("Hero_ZhangFei", "Bone040_toudai01")]
     [InlineData("Hero_ZhaoYun", "Bone056_T_H_1")]
     [InlineData("Hero_LvBu", "Bone02")]
-    public void HeroRigConfig_Attaches_MagicaCloth2_Capsules_Sockets_And_HitFlash(string heroName, string clothRoot)
+    public void HeroRigConfig_Attaches_BoneCloth_Capsules_Sockets_And_HitFlash(string heroName, string clothRoot)
     {
         GameObject hero = BuildSyntheticHeroRig(heroName, clothRoot, chainLength: 4);
         SanguoHeroRigConfig cfg = SanguoHeroRigConfig.ConfigureHeroRig(hero, heroName);

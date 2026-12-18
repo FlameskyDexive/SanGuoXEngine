@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-using XEngine.MagicaCloth2;
+using XEngine.BoneCloth;
 using XEngine.Runtime;
 using XEngine.Vector;
 
@@ -9,7 +9,7 @@ namespace SanGuoXEngine.Characters;
 
 /// <summary>
 /// Commercial hero rig configuration (Node S3.2): binds real weapon/VFX sockets, attaches
-/// hardened MagicaCloth2 <see cref="BoneCloth"/> onto each hero's authored cape/plume/beard/ribbon
+/// hardened Bone Cloth component <see cref="BoneClothComponent"/> onto each hero's authored cape/plume/beard/ribbon
 /// bone chains (LiuBei, GuanYu, ZhangFei, ZhaoYun, LvBu) with thigh/torso capsule colliders and
 /// ground plane contact, and installs <see cref="SanguoHitFlashController"/>.
 /// </summary>
@@ -20,7 +20,7 @@ public sealed class SanguoHeroRigConfig : MonoBehaviour
     public Transform? LeftWeaponSocket;
     public Transform? EffectCenterSocket;
     public Transform? HeadSocket;
-    public BoneCloth? ClothComponent;
+    public BoneClothComponent? ClothComponent;
     public SanguoHitFlashController? HitFlash;
     public int ConfiguredClothRootCount;
 
@@ -55,7 +55,7 @@ public sealed class SanguoHeroRigConfig : MonoBehaviour
 
         if (clothRoots.Count > 0)
         {
-            BoneCloth cloth = heroRoot.GetComponent<BoneCloth>() ?? heroRoot.AddComponent<BoneCloth>();
+            BoneClothComponent cloth = heroRoot.GetComponent<BoneClothComponent>() ?? heroRoot.AddComponent<BoneClothComponent>();
             cloth.FixedTimestep = 1f / 90f;
             cloth.MaxSubsteps = 4;
             cloth.TeleportDistance = 1.5f;

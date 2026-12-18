@@ -276,7 +276,7 @@ public static class SanguoHeroGenerator
             animator.ApplyRootMotion = true;
             animator.Controller = new AssetRef<AnimatorController>(SanguoClipBuilder.StableGuid("hero-controller", name));
 
-            // Attach hardened MagicaCloth2 BoneCloth, thigh/torso capsules, weapon sockets, and MPB HitFlash (Node S3.2).
+            // Attach hardened Bone Cloth component, thigh/torso capsules, weapon sockets, and MPB HitFlash (Node S3.2).
             SanguoHeroRigConfig.ConfigureHeroRig(instance, name);
 
             string enginePath = hero.GetProperty("prefabPath").GetString() ?? "";
