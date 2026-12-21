@@ -550,7 +550,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _battleCamera.NearClipPlane = 0.25f;
         _battleCamera.FarClipPlane = 4000f;
 
-        CommonAdditionalCameraData cameraData = cameraGo.AddComponent<CommonAdditionalCameraData>();
+        StandardAdditionalCameraData cameraData = cameraGo.AddComponent<StandardAdditionalCameraData>();
         cameraData.RenderShadows = true;
         cameraData.RenderPostProcessing = true;
 
