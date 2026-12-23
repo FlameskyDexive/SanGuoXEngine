@@ -97,9 +97,9 @@
           1.0
         ],
         "environmentGroundColor": [
-          1.0,
-          1.0,
-          1.0,
+          0.047,
+          0.043,
+          0.035,
           1.0
         ],
         "enableShaderHeightFog": true,
@@ -240,9 +240,9 @@
           1.0
         ],
         "environmentGroundColor": [
-          1.0,
-          1.0,
-          1.0,
+          0.047,
+          0.043,
+          0.035,
           1.0
         ],
         "enableShaderHeightFog": true,
@@ -381,9 +381,9 @@
           1.0
         ],
         "environmentGroundColor": [
-          1.0,
-          1.0,
-          1.0,
+          0.047,
+          0.043,
+          0.035,
           1.0
         ],
         "enableShaderHeightFog": true,
@@ -525,9 +525,9 @@
           1.0
         ],
         "environmentGroundColor": [
-          1.0,
-          1.0,
-          1.0,
+          0.047,
+          0.043,
+          0.035,
           1.0
         ],
         "enableShaderHeightFog": true,

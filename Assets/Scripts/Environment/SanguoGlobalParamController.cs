@@ -251,7 +251,11 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
         };
 
         Float4 skyAmb = SanguoScenePresetBundle.ToFloat4(preset.EnvironmentAmbientColor, new Float4(0.56f, 0.71f, 1f, 1f));
-        Float4 gndAmb = SanguoScenePresetBundle.ToFloat4(preset.EnvironmentGroundColor, new Float4(0.35f, 0.35f, 0.4f, 1f));
+        Float4 gndAmb = SanguoScenePresetBundle.ToFloat4(preset.EnvironmentGroundColor, new Float4(0.047f, 0.043f, 0.035f, 1f));
+        // Unity RenderSettings.ambientMode == Skybox (environmentSource == 0) keeps ambientGroundColor
+        // at the scene's dark earth tone (0.047, 0.043, 0.035) rather than GlobalParamSetter's unused white placeholder.
+        if (preset.EnvironmentSource == 0 && gndAmb.X >= 0.99f && gndAmb.Y >= 0.99f && gndAmb.Z >= 0.99f)
+            gndAmb = new Float4(0.047f, 0.043f, 0.035f, 1f);
         scene.Ambient.Mode = preset.EnvironmentSource == 3
             ? Scene.AmbientLightParams.AmbientMode.Uniform
             : Scene.AmbientLightParams.AmbientMode.Hemisphere;
@@ -313,6 +317,7 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
             return;
         SkyReflectionProbe = probe;
 
+        probe.BoxProjection = false;
         probe.RotationY = preset.ReflectionProbeRotate * 360f;
         probe.Intensity = preset.ReflectionIntensity;
 
@@ -484,24 +489,36 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
         return current;
     }
 
-    private static string? ResolvePresetPath(string relativeOrAbsolute)
+    public static string? ResolvePresetPath(string relativeOrAbsolute)
     {
         if (string.IsNullOrWhiteSpace(relativeOrAbsolute))
             return null;
         if (Path.IsPathRooted(relativeOrAbsolute))
-            return relativeOrAbsolute;
+            return File.Exists(relativeOrAbsolute) ? relativeOrAbsolute : null;
 
-        string cwdCandidate = Path.GetFullPath(relativeOrAbsolute);
-        if (File.Exists(cwdCandidate))
-            return cwdCandidate;
-
-        string? dir = AppContext.BaseDirectory;
-        for (int depth = 0; depth < 6 && !string.IsNullOrEmpty(dir); depth++)
+        string? asmDir = null;
+        try
         {
-            string probe = Path.Combine(dir, relativeOrAbsolute);
-            if (File.Exists(probe))
-                return probe;
-            dir = Directory.GetParent(dir)?.FullName;
+            string loc = typeof(SanguoGlobalParamController).Assembly.Location;
+            if (!string.IsNullOrEmpty(loc))
+                asmDir = Path.GetDirectoryName(loc);
+        }
+        catch { /* dynamic / in-memory assembly */ }
+
+        string?[] roots = [asmDir, Directory.GetCurrentDirectory(), AppContext.BaseDirectory];
+        for (int r = 0; r < roots.Length; r++)
+        {
+            string? dir = roots[r];
+            for (int depth = 0; depth < 8 && !string.IsNullOrEmpty(dir); depth++)
+            {
+                string direct = Path.Combine(dir, relativeOrAbsolute);
+                if (File.Exists(direct))
+                    return direct;
+                string sub = Path.Combine(dir, "SanGuoXEngine", relativeOrAbsolute);
+                if (File.Exists(sub))
+                    return sub;
+                dir = Directory.GetParent(dir)?.FullName;
+            }
         }
         return null;
     }

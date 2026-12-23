@@ -111,7 +111,16 @@ public sealed class SanguoGlobalParamControllerTests
         Assert.Equal(DirectionalLight.CascadeCount.Four, sun.Cascades);
         Assert.Equal(DirectionalLight.CascadeSplitMode.Custom, sun.SplitMode);
         Assert.Equal(0.06f, sun.Cascade4Splits.X, 4);
+        Assert.False(probe.BoxProjection);
         Assert.Equal(0.3f * 360f, probe.RotationY, 3);
+        Assert.Equal(0.047f, scene.Ambient.GroundColor.X, 3);
+        Assert.Equal(0.043f, scene.Ambient.GroundColor.Y, 3);
+        Assert.Equal(0.035f, scene.Ambient.GroundColor.Z, 3);
+
+        // ResolvePresetPath works even when CWD is outside SanGuoXEngine (e.g. parent XEngine root).
+        string? resolved = SanguoGlobalParamController.ResolvePresetPath(SanguoGlobalParamController.DefaultPresetJsonRelativePath);
+        Assert.NotNull(resolved);
+        Assert.True(File.Exists(resolved));
 
         Assert.Equal(1.5f, ctrl.LastUploadedGlobals.GlobalLightMapColor.X, 4);
         Assert.Equal(1f, ctrl.LastUploadedGlobals.RotateSceneCubeMap.X, 4);

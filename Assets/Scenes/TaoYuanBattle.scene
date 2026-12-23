@@ -47,15 +47,15 @@
             "Intensity": 1F,
             "BlendDistance": 0F,
             "Importance": 1,
-            "BoxProjection": true,
+            "BoxProjection": false,
             "Mode": 0L,
-            "Resolution": 32,
+            "Resolution": 256,
             "RotationY": 108.00001F,
             "HdrDecodeMultiplier": 1F,
             "NearClipPlane": 0.1F,
             "FarClipPlane": 1000F,
             "Texture": {
-              "AssetID": "3b39d3d2-fdf4-25a3-c67c-1fd6f451fdc8"
+              "AssetID": "10227a27-b48d-1d83-b543-d1291bb4855b"
             },
             "_identifier": "50a36440-587d-45b0-9b8a-023af8184fd8",
             "_enabled": true,
@@ -344456,7 +344456,7 @@
             "PresetJsonRelativePath": "Assets/Data/TaoYuan/TaoYuanScenePresets.json",
             "ActivePresetId": 0,
             "LutBlendDuration": 0.5F,
-            "ApplyHeightFog": false,
+            "ApplyHeightFog": true,
             "SunLight": {
               "$id": 22502
             },
@@ -344507,7 +344507,10 @@
               "$id": 22531,
               "array": [
                 {
-                  "AssetID": "3b39d3d2-fdf4-25a3-c67c-1fd6f451fdc8"
+                  "AssetID": "10227a27-b48d-1d83-b543-d1291bb4855b"
+                },
+                {
+                  "AssetID": "d763ab7d-a074-3576-d11f-87be3eb236dd"
                 }
               ]
             },
@@ -357572,7 +357575,7 @@
     "Density": 0.01F
   },
   "HeightFog": {
-    "Enabled": false,
+    "Enabled": true,
     "FogColor": {
       "R": 0.4603317F,
       "G": 0.59622175F,
@@ -357615,9 +357618,9 @@
       "W": 1F
     },
     "GroundColor": {
-      "X": 1F,
-      "Y": 1F,
-      "Z": 1F,
+      "X": 0.047F,
+      "Y": 0.043F,
+      "Z": 0.035F,
       "W": 1F
     }
   },
@@ -357708,11 +357711,11 @@
         }
       ]
     },
-    "MixedLightingMode": 2L,
+    "MixedLightingMode": 1L,
     "SubtractiveShadowColor": {
-      "R": 0.42F,
-      "G": 0.48F,
-      "B": 0.63F,
+      "R": 0.9339623F,
+      "G": 0.892589F,
+      "B": 0.81501424F,
       "A": 1F
     },
     "ProbePositions": {
