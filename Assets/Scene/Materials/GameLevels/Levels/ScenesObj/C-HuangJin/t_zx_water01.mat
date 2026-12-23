@@ -69,6 +69,14 @@
       "$id": 7,
       "entries": [
         {
+          "key": "_HasGradient",
+          "value": 0F
+        },
+        {
+          "key": "_FoamToggle",
+          "value": 0F
+        },
+        {
           "key": "_Gloss",
           "value": 1.26F
         },
@@ -215,6 +223,8 @@
   "_overrides": {
     "$id": 19,
     "$values": [
+      "_HasGradient",
+      "_FoamToggle",
       "_BumpMap",
       "_FoamTex",
       "_WaveTex",

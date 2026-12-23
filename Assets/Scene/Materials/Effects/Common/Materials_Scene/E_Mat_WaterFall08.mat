@@ -32,7 +32,41 @@
     "_vectors2": {
       "$id": 4,
       "entries": [
-
+        {
+          "key": "_Tex1Scale",
+          "value": {
+            "X": 1F,
+            "Y": 1F
+          }
+        },
+        {
+          "key": "_Tex2Scale",
+          "value": {
+            "X": 1F,
+            "Y": 0.5F
+          }
+        },
+        {
+          "key": "_NoiseScale",
+          "value": {
+            "X": 0.5F,
+            "Y": 1F
+          }
+        },
+        {
+          "key": "_MaskScale",
+          "value": {
+            "X": 1F,
+            "Y": 0.6F
+          }
+        },
+        {
+          "key": "_MaskOffset",
+          "value": {
+            "X": 0F,
+            "Y": 0.2F
+          }
+        }
       ]
     },
     "_vectors3": {
@@ -50,6 +84,22 @@
     "_floats": {
       "$id": 7,
       "entries": [
+        {
+          "key": "_Tex2_SrgbDecode",
+          "value": 1F
+        },
+        {
+          "key": "_Tex1_SrgbDecode",
+          "value": 1F
+        },
+        {
+          "key": "_Desaturate2",
+          "value": 0.5F
+        },
+        {
+          "key": "_Desaturate1",
+          "value": 0.5F
+        },
         {
           "key": "_U1",
           "value": 0F
@@ -185,6 +235,15 @@
   "_overrides": {
     "$id": 19,
     "$values": [
+      "_Tex2_SrgbDecode",
+      "_Tex1_SrgbDecode",
+      "_Desaturate2",
+      "_Desaturate1",
+      "_MaskOffset",
+      "_MaskScale",
+      "_NoiseScale",
+      "_Tex2Scale",
+      "_Tex1Scale",
       "_Tex1",
       "_Tex2",
       "_Tex_Noise",

@@ -133,7 +133,7 @@ Pass "Forward"
                 return (c == 0) ? g.x : ((c == 1) ? g.y : ((c == 2) ? g.z : g.w));
             }
 
-            void SampleTerrainCell(float rawIdx, vec2 worldXZ, float lod,
+            void SampleTerrainCell(float rawIdx, vec2 worldXZ,
                 out vec4 outAlbedo, out vec4 outNormal, out float outMetallic)
             {
                 int idx = clamp(int(rawIdx + 0.5), 0, 12);
@@ -147,40 +147,40 @@ Pass "Forward"
                 vec4 bs2 = (dot(_BlockScale2, _BlockScale2) > 0.001) ? _BlockScale2 : vec4(22.0, 22.0, 12.0, 22.0);
                 vec4 bs3 = (dot(_BlockScale3, _BlockScale3) > 0.001) ? _BlockScale3 : vec4(22.0, 1.0, 1.0, 1.0);
                 float rawScale = FetchPacked16(idx, bs0, bs1, bs2, bs3);
-                float scale = max(rawScale, 10.0) * 0.01;
+                float scale = (rawScale > 0.0001 ? rawScale : 1.0) * 0.01;
                 float smoothScale = FetchPacked16(idx, _SmoothnessScale0, _SmoothnessScale1, _SmoothnessScale2, _SmoothnessScale3);
                 if (smoothScale < 0.001) smoothScale = 0.35;
                 float metal = FetchPacked16(idx, _MetallicScale0, _MetallicScale1, _MetallicScale2, _MetallicScale3);
 
-                vec2 cellUV = vec2(col, row) * 0.25 + fract(worldXZ * scale) * bp.yy + bp.xx;
-                vec4 alb = textureLod(_MainTex, cellUV, lod);
+                vec2 tiled = worldXZ * scale;
+                vec2 dx = dFdx(tiled) * bp.y;
+                vec2 dy = dFdy(tiled) * bp.y;
+                vec2 cellUV = vec2(col, row) * 0.25 + fract(tiled) * bp.yy + bp.xx;
+                vec4 alb = textureGrad(_MainTex, cellUV, dx, dy);
                 alb.rgb = DecodeColorTexture(alb.rgb, _MainTex_SrgbDecode);
-                alb.a = clamp(alb.a * smoothScale, 0.0, 0.65);
+                alb.a = clamp(alb.a * smoothScale, 0.0, 1.0);
                 outAlbedo = alb;
-                outNormal = textureLod(_BumpMap, cellUV, lod);
+                outNormal = textureGrad(_BumpMap, cellUV, dx, dy);
                 outMetallic = clamp(metal, 0.0, 1.0);
             }
 
             void main()
             {
-                float viewDist = length(_WorldSpaceCameraPos - vWorldPos);
-                float lodLevel = min(viewDist * 0.05, 3.0) * 0.9;
-
                 vec3 idxRgb = floor(texture(_IndexTex, vUV0).rgb * 16.0 + 0.5) - vec3(1.0);
                 vec3 blend = texture(_BlendTex, vUV0).rgb;
 
                 vec4 alb1, nrm1, alb2, nrm2, alb3, nrm3;
                 float met1, met2, met3;
-                SampleTerrainCell(idxRgb.r, vLocalXZ, lodLevel, alb1, nrm1, met1);
-                SampleTerrainCell(idxRgb.g, vLocalXZ, lodLevel, alb2, nrm2, met2);
-                SampleTerrainCell(idxRgb.b, vLocalXZ, lodLevel, alb3, nrm3, met3);
+                SampleTerrainCell(idxRgb.r, vLocalXZ, alb1, nrm1, met1);
+                SampleTerrainCell(idxRgb.g, vLocalXZ, alb2, nrm2, met2);
+                SampleTerrainCell(idxRgb.b, vLocalXZ, alb3, nrm3, met3);
 
                 vec4 albedo = mix(mix(alb1, alb2, blend.r), alb3, blend.g);
                 vec4 nrmPack = mix(mix(nrm1, nrm2, blend.r), nrm3, blend.g);
                 float metallic = mix(mix(met1, met2, blend.r), met3, blend.g);
 
                 vec3 baseColor = albedo.rgb * _Color.rgb;
-                float roughness = clamp(1.0 - albedo.a * 0.30, 0.76, 1.0);
+                float roughness = clamp(1.0 - albedo.a, 0.04, 1.0);
 
                 // Unpack tangent-space normal (Unity AG/RGB normal map compatible)
                 vec3 tsNormal;
@@ -209,6 +209,12 @@ Pass "Forward"
                     vWorldPos, worldNormal, viewDir,
                     baseColor, metallic, roughness, 1.0,
                     0.0, 1.0, 0.0, 0.0, bakedShadowMask, false);
+                if (_SpecularScale > 0.001)
+                {
+                    float lum = dot(direct, vec3(0.2126, 0.7152, 0.0722));
+                    float bloomGate = smoothstep(max(_SpecularRange * 0.25, 0.1), max(_SpecularRange, 0.5), lum);
+                    direct *= 1.0 + bloomGate * _SpecularScale * 0.25;
+                }
 
                 vec3 scgi = SampleScreenSpaceIrradiance(gl_FragCoord.xy) * baseColor * (1.0 - metallic) * 0.45;
                 vec3 color = ApplyFog(diffuseGI + specIBL + direct + scgi, vWorldPos);
@@ -357,7 +363,7 @@ Pass "Forward"
                 return (c == 0) ? g.x : ((c == 1) ? g.y : ((c == 2) ? g.z : g.w));
             }
 
-            void SampleTerrainCell(float rawIdx, float2 worldXZ, float lod,
+            void SampleTerrainCell(float rawIdx, float2 worldXZ,
                 out float4 outAlbedo, out float4 outNormal, out float outMetallic)
             {
                 int idx = clamp((int)floor(rawIdx + 0.5), 0, 12);
@@ -369,40 +375,40 @@ Pass "Forward"
                 float4 bs2 = (dot(_BlockScale2, _BlockScale2) > 0.001) ? _BlockScale2 : float4(22.0, 22.0, 12.0, 22.0);
                 float4 bs3 = (dot(_BlockScale3, _BlockScale3) > 0.001) ? _BlockScale3 : float4(22.0, 1.0, 1.0, 1.0);
                 float rawScale = FetchPacked16(idx, bs0, bs1, bs2, bs3);
-                float scale = max(rawScale, 10.0) * 0.01;
+                float scale = (rawScale > 0.0001 ? rawScale : 1.0) * 0.01;
                 float smoothScale = FetchPacked16(idx, _SmoothnessScale0, _SmoothnessScale1, _SmoothnessScale2, _SmoothnessScale3);
                 if (smoothScale < 0.001) smoothScale = 0.35;
                 float metal = FetchPacked16(idx, _MetallicScale0, _MetallicScale1, _MetallicScale2, _MetallicScale3);
 
-                float2 cellUV = float2(col, row) * 0.25 + frac(worldXZ * scale) * bp.yy + bp.xx;
-                float4 alb = _MainTex.SampleLevel(_MainTexSampler, cellUV, lod);
+                float2 tiled = worldXZ * scale;
+                float2 dx = ddx(tiled) * bp.y;
+                float2 dy = ddy(tiled) * bp.y;
+                float2 cellUV = float2(col, row) * 0.25 + frac(tiled) * bp.yy + bp.xx;
+                float4 alb = _MainTex.SampleGrad(_MainTexSampler, cellUV, dx, dy);
                 alb.rgb = DecodeColorTexture(alb.rgb, _MainTex_SrgbDecode);
-                alb.a = clamp(alb.a * smoothScale, 0.0, 0.65);
+                alb.a = clamp(alb.a * smoothScale, 0.0, 1.0);
                 outAlbedo = alb;
-                outNormal = _BumpMap.SampleLevel(_BumpMapSampler, cellUV, lod);
+                outNormal = _BumpMap.SampleGrad(_BumpMapSampler, cellUV, dx, dy);
                 outMetallic = saturate(metal);
             }
 
             float4 main(PSInput input) : SV_Target
             {
-                float viewDist = length(_WorldSpaceCameraPos - input.vWorldPos);
-                float lodLevel = min(viewDist * 0.05, 3.0) * 0.9;
-
                 float3 idxRgb = round(_IndexTex.Sample(_IndexTexSampler, input.vUV0).rgb * 16.0) - 1.0.xxx;
                 float3 blend = _BlendTex.Sample(_BlendTexSampler, input.vUV0).rgb;
 
                 float4 alb1, nrm1, alb2, nrm2, alb3, nrm3;
                 float met1, met2, met3;
-                SampleTerrainCell(idxRgb.r, input.vLocalXZ, lodLevel, alb1, nrm1, met1);
-                SampleTerrainCell(idxRgb.g, input.vLocalXZ, lodLevel, alb2, nrm2, met2);
-                SampleTerrainCell(idxRgb.b, input.vLocalXZ, lodLevel, alb3, nrm3, met3);
+                SampleTerrainCell(idxRgb.r, input.vLocalXZ, alb1, nrm1, met1);
+                SampleTerrainCell(idxRgb.g, input.vLocalXZ, alb2, nrm2, met2);
+                SampleTerrainCell(idxRgb.b, input.vLocalXZ, alb3, nrm3, met3);
 
                 float4 albedo = lerp(lerp(alb1, alb2, blend.r), alb3, blend.g);
                 float4 nrmPack = lerp(lerp(nrm1, nrm2, blend.r), nrm3, blend.g);
                 float metallic = lerp(lerp(met1, met2, blend.r), met3, blend.g);
 
                 float3 baseColor = albedo.rgb * _Color.rgb;
-                float roughness = clamp(1.0 - albedo.a * 0.30, 0.76, 1.0);
+                float roughness = clamp(1.0 - albedo.a, 0.04, 1.0);
 
                 float3 tsNormal;
                 tsNormal.xy = nrmPack.xy * 2.0 - 1.0;
@@ -433,6 +439,12 @@ Pass "Forward"
                     input.vWorldPos, worldNormal, viewDir, input.position.xy,
                     baseColor, metallic, roughness, 1.0,
                     0.0, 1.0, 0.0, 0.0, bakedShadowMask);
+                if (_SpecularScale > 0.001)
+                {
+                    float lum = dot(direct, float3(0.2126, 0.7152, 0.0722));
+                    float bloomGate = smoothstep(max(_SpecularRange * 0.25, 0.1), max(_SpecularRange, 0.5), lum);
+                    direct *= 1.0 + bloomGate * _SpecularScale * 0.25;
+                }
 
                 float3 scgi = SampleScreenSpaceIrradiance(input.position.xy) * baseColor * (1.0 - metallic) * 0.45;
                 float3 color = StandardApplyFog(diffuseGI + specIBL + direct + scgi, input.vWorldPos);

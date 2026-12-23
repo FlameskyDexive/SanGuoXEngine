@@ -13,7 +13,7 @@
     "magFilter": 1,
     "wrapMode": 0,
     "npotScale": 0,
-    "anisoLevel": 1,
-    "mipBias": -0.3
+    "anisoLevel": 8,
+    "mipBias": 0.0
   }
 }
