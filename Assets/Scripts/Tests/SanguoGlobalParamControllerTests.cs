@@ -125,7 +125,7 @@ public sealed class SanguoGlobalParamControllerTests
         Assert.Equal(0.8f, bloom.CompositePower, 4);
         Assert.Equal(7.0f, bloom.Diffusion, 4);
         Assert.True(profile.TryGet<TonemapVolumeComponent>(out TonemapVolumeComponent? tonemap));
-        Assert.Equal((int)TonemapperType.ACES, tonemap!.Type);
+        Assert.Equal((int)TonemapperType.ACESSimple, tonemap!.Type);
 
         // Preset 0 hides smoke9 and ptLight11
         Assert.False(smoke9.Enabled);

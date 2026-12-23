@@ -21,7 +21,7 @@ Pass "SkyCubemap"
     Tags { "RenderOrder" = "Opaque" }
     Cull None
     ZWrite Off
-    ZTest Off
+    ZTest LEqual
 
     GLSLPROGRAM
         Vertex
@@ -80,8 +80,9 @@ Pass "SkyCubemap"
             {
                 vec3 dir = normalize(vTexcoord);
                 vec3 c = texture(_Tex, dir).rgb;
-                // jws2 S_Standard_Skybox_Cubed: c * _Tint * ColorSpaceDouble * _Exposure
-                c = c * _Tint.rgb * 2.0 * _Exposure;
+                // jws2 S_Standard_Skybox_Cubed: c * _Tint * unity_ColorSpaceDouble * _Exposure
+                // In Linear color space, unity_ColorSpaceDouble = 4.5947938.
+                c = c * _Tint.rgb * 4.5947938 * _Exposure;
                 c *= clamp(1.0 - _DarkScreen, 0.0, 1.0);
                 #ifdef ENABLE_RAIN
                     c *= (1.0 - clamp(_WetnessParams.x, 0.0, 1.0) * 0.3);
@@ -189,7 +190,8 @@ Pass "SkyCubemap"
             {
                 float3 dir = normalize(input.vTexcoord);
                 float3 c = _Tex.Sample(_TexSampler, dir).rgb;
-                c = c * _Tint.rgb * 2.0 * _Exposure;
+                // In Linear color space, unity_ColorSpaceDouble = 4.5947938.
+                c = c * _Tint.rgb * 4.5947938 * _Exposure;
                 c *= saturate(1.0 - _DarkScreen);
                 #ifdef ENABLE_RAIN
                     c *= (1.0 - saturate(_WetnessParams.x) * 0.3);

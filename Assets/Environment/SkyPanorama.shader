@@ -17,7 +17,7 @@ Pass "SkyPanorama"
     Tags { "RenderOrder" = "Opaque" }
     Cull None
     ZWrite Off
-    ZTest Off
+    ZTest LEqual
 
 	GLSLPROGRAM
         Vertex

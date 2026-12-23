@@ -447,7 +447,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
         // Configure pure realtime Surface Cache GI (SCGI) + warm jws2 TaoYuan dusk sunset lighting
         // (no baked lightmaps; eliminates dark/misaligned lightmap patches on stairs & plaza).
-        ConfigureRealtimeScgiLighting(Scene.Current!);
+        ConfigureSceneLighting(Scene.Current!);
 
         Volume? postVolume = null;
         foreach (GameObject sceneObj in Scene.Current!.AllObjects)
@@ -995,6 +995,36 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         tex.SetData<byte>(pixels);
         _softParticleTexture = tex;
         return tex;
+    }
+
+    /// <summary>Option A dual-mode lighting: false (default) preserves jws2 Baked Directional
+    /// Lightmaps + ShadowMask + HeightFog; true switches to Realtime SCGI.</summary>
+    public bool UseRealtimeScgi = false;
+
+    private void ConfigureSceneLighting(Scene scene)
+    {
+        if (UseRealtimeScgi)
+        {
+            ConfigureRealtimeScgiLighting(scene);
+            return;
+        }
+
+        // Preserve jws2 baked lightmaps, directional lightmaps, shadowmasks, and HeightFog.
+        scene.Gi.Enable = false;
+        foreach (GameObject go in scene.AllObjects)
+        {
+            if (go.GetComponent<DirectionalLight>() is DirectionalLight sun)
+            {
+                sun.BakeMode = LightBakeMode.Mixed;
+                sun.Cascades = DirectionalLight.CascadeCount.Four;
+                sun.SplitMode = DirectionalLight.CascadeSplitMode.Custom;
+                sun.Cascade4Splits = new Float3(0.06f, 0.20f, 0.46f);
+                sun.CascadeBlendWidth = 0.10f;
+                sun.ShadowFadeFraction = 0.15f;
+                sun.ShadowDistance = 120f;
+                sun.CastShadows = true;
+            }
+        }
     }
 
     private static void ConfigureRealtimeScgiLighting(Scene scene)

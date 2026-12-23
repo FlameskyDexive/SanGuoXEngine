@@ -34,6 +34,8 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
     public string PresetJsonRelativePath = DefaultPresetJsonRelativePath;
     public int ActivePresetId = 0;
     public float LutBlendDuration = 0.5f;
+    /// <summary>When false, skips per-frame courtyard height fog (matches jws2 Editor close/mid/panorama views where Preset 0's Height=190/Density2=0.0154 fogs out cameras below y=190).</summary>
+    public bool ApplyHeightFog = true;
 
     /// <summary>Optional direct references (set by SanguoSceneBuilder or auto-discovered in scene).</summary>
     public DirectionalLight? SunLight;
@@ -131,7 +133,7 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
         ActivePresetId = presetId;
         _appliedPresetId = presetId;
 
-        _lastUploadedGlobals = ApplyShaderGlobals(_bundle.GlobalParams.Common, preset);
+        _lastUploadedGlobals = ApplyShaderGlobals(_bundle.GlobalParams.Common, preset, ApplyHeightFog);
         if (scene != null)
         {
             ApplySceneEnvironment(scene, preset);
@@ -156,7 +158,7 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
     };
 
     /// <summary>Uploads all jws2 GlobalParamSetterImpl_BRP shader globals and global keywords.</summary>
-    public static SanguoUploadedGlobals ApplyShaderGlobals(SanguoCommonParams common, SanguoScenePreset preset)
+    public static SanguoUploadedGlobals ApplyShaderGlobals(SanguoCommonParams common, SanguoScenePreset preset, bool applyHeightFog = true)
     {
         Float4 lmColor = SanguoScenePresetBundle.ToFloat4(preset.GlobalLightMapColor, new Float4(1f, 1f, 1f, 1f));
         float lmIntensity = preset.GlobalLightMapIntensity;
@@ -192,7 +194,8 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
         Float4 wetness = new(preset.EnableRain ? rw.Transition : 0f, rw.Level, rw.Emissiveness, rw.Const);
         Shader.SetGlobalVector("_WetnessParams", wetness);
 
-        if (preset.EnableShaderHeightFog)
+        bool enableHf = applyHeightFog && preset.EnableShaderHeightFog;
+        if (enableHf)
             Shader.EnableKeyword("ENABLE_HEIGHT_FOG");
         else
             Shader.DisableKeyword("ENABLE_HEIGHT_FOG");
@@ -224,10 +227,13 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
         scene.Fog.Mode = Scene.FogParams.FogMode.Off;
 
         SanguoHeightFogData hf = preset.HeightFog;
+        Color fogSrgb = SanguoScenePresetBundle.ToColor(hf.Color, new Color(0.7f, 0.79f, 1f, 1f));
+        Color inscatterSrgb = SanguoScenePresetBundle.ToColor(
+            hf.InscatteringColor, new Color(1f, 0.75f, 0.48f, 1f));
         scene.HeightFog = new Scene.HeightFogParams
         {
-            Enabled = preset.EnableShaderHeightFog,
-            FogColor = SanguoScenePresetBundle.ToColor(hf.Color, new Color(0.7f, 0.79f, 1f, 1f)),
+            Enabled = ApplyHeightFog && preset.EnableShaderHeightFog,
+            FogColor = Color.GammaToLinear(fogSrgb),
             FogDensity = hf.Density,
             FogHeightFalloff = hf.Falloff,
             FogHeight = hf.Height,
@@ -238,8 +244,7 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
             FogCutoffDistance = hf.CutoffDistance,
             FogMaxOpacity = hf.MaxOpacity,
             DirectionalInscattering = hf.EnableInscattering,
-            DirectionalInscatteringColor = SanguoScenePresetBundle.ToColor(
-                hf.InscatteringColor, new Color(1f, 0.75f, 0.48f, 1f)),
+            DirectionalInscatteringColor = Color.GammaToLinear(inscatterSrgb),
             DirectionalInscatteringExponent = hf.InscatteringExponent,
             DirectionalInscatteringStartDistance = hf.InscatteringStart,
             DirectionalInscatteringLuminance = hf.InscatteringLuminance,
@@ -367,11 +372,11 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
         bloom.OverrideCompositePower = true;
         bloom.CompositePower = pp.Bloom.CompositePower;
 
-        // 2. ACES Filmic Tonemapping (matching BaseCamera.prefab)
+        // 2. Knarkowicz ACESSimple Filmic Tonemapping (matching BaseCamera.prefab)
         TonemapVolumeComponent tonemap = profile.GetOrAdd<TonemapVolumeComponent>();
         tonemap.Active = pp.Tonemapping.Enabled;
         tonemap.OverrideType = true;
-        tonemap.Type = (int)TonemapperType.ACES;
+        tonemap.Type = (int)TonemapperType.ACESSimple;
         tonemap.OverrideContrast = true;
         tonemap.Contrast = 1.0f;
         tonemap.OverrideSaturation = true;
