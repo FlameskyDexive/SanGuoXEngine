@@ -9,7 +9,15 @@
     "_colors": {
       "$id": 3,
       "entries": [
-
+        {
+          "key": "_EmissionColor",
+          "value": {
+            "R": 3.999999F,
+            "G": 2.625348F,
+            "B": 1.248F,
+            "A": 1F
+          }
+        }
       ]
     },
     "_vectors2": {
@@ -33,6 +41,10 @@
     "_floats": {
       "$id": 7,
       "entries": [
+        {
+          "key": "_CustomEmission",
+          "value": 1F
+        },
         {
           "key": "_AlphaClip",
           "value": 0F
@@ -80,6 +92,12 @@
     "_textures": {
       "$id": 13,
       "entries": [
+        {
+          "key": "_EmissionTex",
+          "value": {
+            "AssetID": "942bf60f-a08a-5d9c-0d79-c71e97d10238"
+          }
+        },
         {
           "key": "_MainTex",
           "value": {

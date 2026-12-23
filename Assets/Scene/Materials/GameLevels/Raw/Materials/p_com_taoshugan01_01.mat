@@ -34,6 +34,10 @@
       "$id": 7,
       "entries": [
         {
+          "key": "_GlossMapScale",
+          "value": 0.46F
+        },
+        {
           "key": "_AlphaClip",
           "value": 0F
         },

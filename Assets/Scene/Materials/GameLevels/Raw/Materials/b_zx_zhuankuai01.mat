@@ -34,6 +34,14 @@
       "$id": 7,
       "entries": [
         {
+          "key": "_LodGlossintensity",
+          "value": 1.24F
+        },
+        {
+          "key": "_SpecularScale",
+          "value": 0.3F
+        },
+        {
           "key": "_AlphaClip",
           "value": 0F
         },

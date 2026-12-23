@@ -26,7 +26,12 @@ Properties
     [NoScaleOffset] _SurfaceTex ("Surface Map (R 1-AO, G Roughness, B Metallic)", Texture2D) = "surface"
     [NoScaleOffset] _EmissionTex ("Emission Map", Texture2D) = "emission"
     _EmissionIntensity ("Emission Intensity", Float) = 0.0
+    _CustomEmission ("Custom Emission Enable", Float) = 0.0
+    _EmissionColor ("Emission Color", Color) = (0.0, 0.0, 0.0, 1.0)
     _OcclusionStrength ("Occlusion Strength", Range(0.0, 1.0)) = 0.8
+    _GlossMapScale ("Smoothness Scale", Range(0.0, 1.0)) = 1.0
+    _LodGlossintensity ("LOD1 Specular Scale", Float) = 1.0
+    _BumpScale ("Normal Scale", Float) = 1.0
     _SceneLodTier ("Scene LOD Tier (0=LOD0, 1=LOD1, 2=LOD2)", Float) = 0.0
     _SpecularRange ("Specular Bloom Range", Float) = 1.0
     _SpecularScale ("Specular Bloom Scale", Float) = 0.0
@@ -132,7 +137,12 @@ Pass "Forward"
             uniform float _AlphaClip;
             uniform float _AlphaCutoff;
             uniform float _EmissionIntensity;
+            uniform float _CustomEmission;
+            uniform vec4 _EmissionColor;
             uniform float _OcclusionStrength;
+            uniform float _GlossMapScale;
+            uniform float _LodGlossintensity;
+            uniform float _BumpScale;
             uniform float _SceneLodTier;
             uniform float _SpecularRange;
             uniform float _SpecularScale;
@@ -143,7 +153,16 @@ Pass "Forward"
             uniform vec4 _ReflectionColor;
             uniform vec4 TK_LOD2Color;
             uniform vec4 _CustomEmissionColor;
+            uniform float _GlobalRef;
+            uniform float _GlobalMetallicRef;
             uniform float _LodFogOpacity;
+
+            float SanguoSpecularTerm(float nh, float lh, float roughness)
+            {
+                float a2 = roughness * roughness;
+                float d = nh * nh * (a2 - 1.0) + 1.00001;
+                return a2 / (max(0.1, lh * lh) * (roughness + 0.5) * (d * d) * 4.0);
+            }
 
             void main()
             {
@@ -176,13 +195,23 @@ Pass "Forward"
                     return;
                 }
 
+                // Exact Unity RayPbrShader MetallicSetup: _SurfaceTex = (1-AO, 1-Smoothness, Metallic)
                 vec3 surf = texture(_SurfaceTex, vUV0).rgb;
-                float rawAo = clamp(1.0 - surf.r * _OcclusionStrength, 0.0, 1.0);
-                float ao = rawAo;
-                float roughness = clamp(surf.g, 0.04, 1.0);
+                float occScale = (_OcclusionStrength > 0.001) ? _OcclusionStrength : 0.8;
+                float ao = clamp(1.0 - surf.r, 0.0, 1.0) * occScale;
+                float glossScale = (_GlossMapScale > 0.001) ? _GlossMapScale : 1.0;
+                float smoothness = clamp((1.0 - surf.g) * glossScale, 0.0, 1.0);
+                float perceptualRoughness = clamp(1.0 - smoothness, 0.04, 1.0);
+                float roughness = perceptualRoughness * perceptualRoughness;
                 float metallic = clamp(surf.b, 0.0, 1.0);
+                float oneMinusReflectivity = 0.96 - metallic * 0.96;
+                vec3 diffColor = albedo.rgb * oneMinusReflectivity;
+                vec3 specColor = mix(vec3(0.04), albedo.rgb, metallic);
 
                 vec3 tsNormal = texture(_NormalTex, vUV0).rgb * 2.0 - 1.0;
+                float bumpScale = (_BumpScale > 0.001) ? _BumpScale : 1.0;
+                tsNormal.xy *= bumpScale;
+                tsNormal.z = sqrt(max(1.0 - clamp(dot(tsNormal.xy, tsNormal.xy), 0.0, 1.0), 0.0));
                 mat3 tbn = mat3(normalize(vWorldTangent), normalize(vWorldBitangent), normalize(vWorldNormal));
                 vec3 worldNormal = normalize(tbn * tsNormal);
 
@@ -191,28 +220,95 @@ Pass "Forward"
 
                 vec3 gi = CalculateGI(vWorldPos, worldNormal, vUV2, vUV0, _LightmapScaleOffset);
                 if (_GIMode == 1) gi *= lmTint;
-                float hemi = worldNormal.y * 0.5 + 0.5;
-                vec3 skyFloor = mix(vec3(0.035, 0.030, 0.026), vec3(0.075, 0.065, 0.056), hemi);
-                gi = max(gi, skyFloor);
+                vec3 diffuseGI = gi * diffColor * ao;
 
-                vec3 diffuseGI = gi * albedo.rgb * (1.0 - metallic) * ao;
+                // Exact Unity Unity_GlossyEnvironment_New + BRDF2 surfaceReduction * FresnelLerpFast
                 vec3 specIBL = vec3(0.0);
                 if (_SceneLodTier < 0.5)
                 {
-                    vec3 f0 = mix(vec3(0.04), albedo.rgb, metallic);
-                    specIBL = MixIndirectSpecular(gi * 0.25, vWorldPos, worldNormal, viewDir, f0, roughness)
-                        * reflTint * ao;
+                    float nv = clamp(abs(dot(worldNormal, viewDir)), 0.0, 1.0);
+                    float surfaceReduction = 1.0 - roughness * perceptualRoughness * (0.6 - 0.08 * perceptualRoughness);
+                    float grazingTerm = clamp(smoothness + (1.0 - oneMinusReflectivity), 0.0, 1.0);
+                    float tPow = 1.0 - nv;
+                    tPow *= tPow;
+                    tPow *= tPow;
+                    vec3 fresnelTerm = mix(specColor, vec3(grazingTerm), tPow);
+
+                    vec3 env = gi * 0.25;
+                    if (_ReflectionProbeCount >= 1)
+                    {
+                        vec3 R = reflect(-viewDir, worldNormal);
+                        vec3 dir0 = R;
+                        if (_Probe0Params.y > 0.5)
+                            dir0 = BoxProjectedCubemapDirection(R, vWorldPos, _Probe0Position, _Probe0BoxMin, _Probe0BoxMax);
+                        dir0 = RotateCubemapDirY(dir0, _Probe0Params.w);
+                        float prMip = perceptualRoughness * (1.7 - 0.7 * perceptualRoughness);
+                        float mip = prMip * max(_Probe0Params.z - 1.0, 0.0);
+                        env = textureLod(_SpecCube0, dir0, mip).rgb * _Probe0Params.x;
+                    }
+                    float globalRef = (_GlobalRef > 0.001) ? _GlobalRef : 0.3;
+                    float globalMetalRef = (_GlobalMetallicRef > 0.001) ? _GlobalMetallicRef : 0.5;
+                    float refScale = mix(globalRef, globalMetalRef, step(0.01, metallic));
+                    specIBL = surfaceReduction * (env * reflTint * refScale * ao) * fresnelTerm;
                 }
 
-                vec3 direct = CalculateForwardLightingWithShadowMask(
+                // Exact Unity BRDF2_Unity_PBS_New direct sun + _BLOOM dual-lobe specular (AO never darkens direct light)
+                vec3 directSun = vec3(0.0);
+                if (_DirectionalLightEnabled != 0 && LightAffectsObject(_DirectionalLightRenderingLayers)
+                    && !(_GIMode == 1 && XEngineGetMixedLightingMode(_BakedLightingFlags) == 3))
+                {
+                    vec3 lightDir = normalize(_DirectionalLightDirection);
+                    float nl = clamp(dot(worldNormal, lightDir), 0.0, 1.0);
+                    if (nl > 0.0)
+                    {
+                        float shadow = (_DirectionalLightShadowEnabled != 0)
+                            ? SampleDirectionalShadow(vWorldPos, worldNormal) : 0.0;
+                        float shadowFade = ComputeShadowFade(vWorldPos);
+                        float mixedAtten = XEngineMixRealtimeAndBakedShadow(shadow, bakedShadowMask, shadowFade, _BakedLightingFlags);
+                        float shadowFactor = ApplyScreenSpaceShadows(mixedAtten);
+
+                        vec3 lightColLinear = pow(max(_DirectionalLightColor, vec3(0.0)), vec3(2.2))
+                            * pow(max(_DirectionalLightIntensity, 0.0), 2.2)
+                            * SampleMainLightCookie(vWorldPos);
+                        vec3 radiance = lightColLinear * nl * shadowFactor;
+
+                        vec3 halfDir = normalize(lightDir + viewDir);
+                        float nh = clamp(dot(worldNormal, halfDir), 0.0, 1.0);
+                        float lh = clamp(dot(lightDir, halfDir), 0.0, 1.0);
+                        float specTerm = SanguoSpecularTerm(nh, lh, roughness);
+                        float lodSpecMult = (_SceneLodTier > 0.5 && _LodGlossintensity > 0.001) ? _LodGlossintensity : 1.0;
+                        directSun = (diffColor + specTerm * specColor * lodSpecMult) * radiance;
+
+                        if (_SceneLodTier < 0.5 && _SpecularScale > 0.001)
+                        {
+                            float specRange = (_SpecularRange > 0.001) ? _SpecularRange : 1.0;
+                            float pr2 = 1.0 - clamp(smoothness * specRange, 0.0, 1.0);
+                            float r2 = pr2 * pr2;
+                            float specTerm2 = SanguoSpecularTerm(nh, lh, r2);
+                            directSun += specTerm2 * specColor * _SpecularScale * radiance;
+                        }
+                    }
+                }
+
+                // Local lights only (suppress directional to avoid double counting; AO = 1.0 for direct light)
+                vec3 localLights = CalculateForwardLightingWithShadowMask(
                     vWorldPos, worldNormal, viewDir,
-                    albedo.rgb, metallic, roughness, ao,
-                    0.0, 1.0, 0.0, 0.0, bakedShadowMask, false);
+                    albedo.rgb, metallic, perceptualRoughness, 1.0,
+                    0.0, 1.0, 0.0, 0.0, bakedShadowMask, true);
 
-                vec3 emission = DecodeColorTexture(texture(_EmissionTex, vUV0).rgb, _EmissionTex_SrgbDecode)
-                    * _EmissionIntensity * emiTint;
+                vec3 emission = vec3(0.0);
+                if (_CustomEmission > 0.5)
+                {
+                    float emiMask = texture(_EmissionTex, vUV0).b;
+                    emission = diffColor * emiMask * _EmissionColor.rgb * emiTint;
+                }
+                else if (_EmissionIntensity > 0.001)
+                {
+                    emission = DecodeColorTexture(texture(_EmissionTex, vUV0).rgb, _EmissionTex_SrgbDecode)
+                        * _EmissionIntensity * emiTint;
+                }
 
-                vec3 color = diffuseGI + specIBL + direct + emission;
+                vec3 color = clamp(diffuseGI + specIBL + directSun + localLights + emission, vec3(0.0), vec3(10.0));
                 color = ApplyFog(color, vWorldPos);
                 fragColor = vec4(max(color, vec3(0.0)), 1.0);
             }
@@ -230,10 +326,15 @@ Pass "Forward"
                 float2 _Tiling;
                 float2 _Offset;
                 float4 _MainColor;
+                float4 _EmissionColor;
                 float _AlphaClip;
                 float _AlphaCutoff;
                 float _EmissionIntensity;
+                float _CustomEmission;
                 float _OcclusionStrength;
+                float _GlossMapScale;
+                float _LodGlossintensity;
+                float _BumpScale;
                 float _SceneLodTier;
                 float _SpecularRange;
                 float _SpecularScale;
@@ -241,7 +342,9 @@ Pass "Forward"
                 float _EmissionTex_SrgbDecode;
                 float _Cull;
                 float _LodFogOpacity;
-                float _Pad0;
+                float _GlobalRef;
+                float _GlobalMetallicRef;
+                float3 _Pad0;
                 float4 _GlobalLightMapColor;
                 float4 _ReflectionColor;
                 float4 TK_LOD2Color;
@@ -348,10 +451,15 @@ Pass "Forward"
                 float2 _Tiling;
                 float2 _Offset;
                 float4 _MainColor;
+                float4 _EmissionColor;
                 float _AlphaClip;
                 float _AlphaCutoff;
                 float _EmissionIntensity;
+                float _CustomEmission;
                 float _OcclusionStrength;
+                float _GlossMapScale;
+                float _LodGlossintensity;
+                float _BumpScale;
                 float _SceneLodTier;
                 float _SpecularRange;
                 float _SpecularScale;
@@ -359,7 +467,9 @@ Pass "Forward"
                 float _EmissionTex_SrgbDecode;
                 float _Cull;
                 float _LodFogOpacity;
-                float _Pad0;
+                float _GlobalRef;
+                float _GlobalMetallicRef;
+                float3 _Pad0;
                 float4 _GlobalLightMapColor;
                 float4 _ReflectionColor;
                 float4 TK_LOD2Color;
@@ -377,6 +487,57 @@ Pass "Forward"
                 float3 vWorldBitangent : TEXCOORD5;
                 float4 vInstanceLightmapScaleOffset : TEXCOORD6;
             };
+
+            float SanguoSpecularTerm(float nh, float lh, float roughness)
+            {
+                float a2 = roughness * roughness;
+                float d = nh * nh * (a2 - 1.0) + 1.00001;
+                return a2 / (max(0.1, lh * lh) * (roughness + 0.5) * (d * d) * 4.0);
+            }
+
+            float3 SanguoEvaluateLocalLights(
+                float3 worldPosition, float3 worldNormal, float3 viewDirection, float2 screenPosition,
+                float3 albedo, float metallic, float roughness)
+            {
+                float3 result = StandardEvaluateSecondaryDirectional(worldNormal, viewDirection, albedo, metallic, roughness, 1.0, 0.0, 1.0, 0.0, 0.0);
+            #ifdef XENGINE_CLUSTERED_LIGHTS
+                if (_ClusterGridParams.w > 0.5)
+                {
+                    int2 header = StandardClusterHeader(worldPosition);
+                    for (int i = 0; i < header.y; i++)
+                    {
+                        StandardLightSample light = StandardClusterFetchLight(header.x + i);
+                        result += StandardEvaluateLight(light, worldPosition, worldNormal, viewDirection, screenPosition, albedo, metallic, roughness, 1.0, 0.0, 1.0, 0.0, 0.0);
+                    }
+                    return result;
+                }
+            #endif
+                if (_StandardLightFlags.y >= 0 && _StandardStaticLightMeta.x > 0 && _StandardStaticLightMeta.z > 0)
+                {
+                    int current = _StandardLightFlags.y;
+                    int slot;
+                    while ((slot = StandardBvhNext(current, _StaticLightNodes, _StandardStaticLightMeta.z,
+                                                   _StandardStaticLightMeta.w, worldPosition)) >= 0)
+                    {
+                        StandardLightSample light = StandardFetchLight(_StaticLightData, _StandardStaticLightMeta.x,
+                                                                       _StandardStaticLightMeta.y, slot);
+                        result += StandardEvaluateLight(light, worldPosition, worldNormal, viewDirection, screenPosition, albedo, metallic, roughness, 1.0, 0.0, 1.0, 0.0, 0.0);
+                    }
+                }
+                if (_StandardLightFlags.z >= 0 && _StandardDynamicLightMeta.x > 0 && _StandardDynamicLightMeta.z > 0)
+                {
+                    int current = _StandardLightFlags.z;
+                    int slot;
+                    while ((slot = StandardBvhNext(current, _DynamicLightNodes, _StandardDynamicLightMeta.z,
+                                                   _StandardDynamicLightMeta.w, worldPosition)) >= 0)
+                    {
+                        StandardLightSample light = StandardFetchLight(_DynamicLightData, _StandardDynamicLightMeta.x,
+                                                                       _StandardDynamicLightMeta.y, slot);
+                        result += StandardEvaluateLight(light, worldPosition, worldNormal, viewDirection, screenPosition, albedo, metallic, roughness, 1.0, 0.0, 1.0, 0.0, 0.0);
+                    }
+                }
+                return result;
+            }
 
             float4 main(PSInput input) : SV_Target
             {
@@ -408,13 +569,23 @@ Pass "Forward"
                     return float4(max(col, 0.0.xxx), 1.0);
                 }
 
+                // Exact Unity RayPbrShader MetallicSetup: _SurfaceTex = (1-AO, 1-Smoothness, Metallic)
                 float3 surf = _SurfaceTex.Sample(_SurfaceTexSampler, input.vUV0).rgb;
-                float rawAo = saturate(1.0 - surf.r * _OcclusionStrength);
-                float ao = rawAo;
-                float roughness = clamp(surf.g, 0.04, 1.0);
+                float occScale = (_OcclusionStrength > 0.001) ? _OcclusionStrength : 0.8;
+                float ao = saturate(1.0 - surf.r) * occScale;
+                float glossScale = (_GlossMapScale > 0.001) ? _GlossMapScale : 1.0;
+                float smoothness = saturate((1.0 - surf.g) * glossScale);
+                float perceptualRoughness = clamp(1.0 - smoothness, 0.04, 1.0);
+                float roughness = perceptualRoughness * perceptualRoughness;
                 float metallic = saturate(surf.b);
+                float oneMinusReflectivity = 0.96 - metallic * 0.96;
+                float3 diffColor = albedo.rgb * oneMinusReflectivity;
+                float3 specColor = lerp(0.04.xxx, albedo.rgb, metallic);
 
                 float3 tsNormal = _NormalTex.Sample(_NormalTexSampler, input.vUV0).rgb * 2.0 - 1.0;
+                float bumpScale = (_BumpScale > 0.001) ? _BumpScale : 1.0;
+                tsNormal.xy *= bumpScale;
+                tsNormal.z = sqrt(max(1.0 - saturate(dot(tsNormal.xy, tsNormal.xy)), 0.0));
                 float3 nW = normalize(input.vWorldNormal);
                 float3 tW = normalize(input.vWorldTangent);
                 float3 bW = normalize(input.vWorldBitangent);
@@ -426,28 +597,93 @@ Pass "Forward"
                 float3 gi = StandardCalculateGI(input.vWorldPos, worldNormal, input.vUV2, input.vUV0,
                     input.vInstanceLightmapScaleOffset, input.position.xy);
                 if (_GIMode == 1) gi *= lmTint;
-                float hemi = worldNormal.y * 0.5 + 0.5;
-                float3 skyFloor = lerp(float3(0.035, 0.030, 0.026), float3(0.075, 0.065, 0.056), hemi);
-                gi = max(gi, skyFloor);
+                float3 diffuseGI = gi * diffColor * ao;
 
-                float3 diffuseGI = gi * albedo.rgb * (1.0 - metallic) * ao;
+                // Exact Unity Unity_GlossyEnvironment_New + BRDF2 surfaceReduction * FresnelLerpFast
                 float3 specIBL = 0.0.xxx;
                 if (_SceneLodTier < 0.5)
                 {
-                    float3 f0 = lerp(0.04.xxx, albedo.rgb, metallic);
-                    specIBL = MixIndirectSpecular(gi * 0.25, input.vWorldPos, worldNormal, viewDir, f0, roughness)
-                        * reflTint * ao;
+                    float nv = saturate(abs(dot(worldNormal, viewDir)));
+                    float surfaceReduction = 1.0 - roughness * perceptualRoughness * (0.6 - 0.08 * perceptualRoughness);
+                    float grazingTerm = saturate(smoothness + (1.0 - oneMinusReflectivity));
+                    float tPow = 1.0 - nv;
+                    tPow *= tPow;
+                    tPow *= tPow;
+                    float3 fresnelTerm = lerp(specColor, grazingTerm.xxx, tPow);
+
+                    float3 env = gi * 0.25;
+                    if (_ProbeCountWeights.x > 0.5)
+                    {
+                        float3 R = reflect(-viewDir, worldNormal);
+                        float3 dir0 = R;
+                        if (_Probe0BoxMinProjection.w > 0.5)
+                            dir0 = BoxProjectedCubemapDirection(R, input.vWorldPos, _Probe0PositionIntensity.xyz, _Probe0BoxMinProjection.xyz, _Probe0BoxMaxMips.xyz);
+                        dir0 = RotateCubemapDirY(dir0, _ProbeCountWeights.w);
+                        float prMip = perceptualRoughness * (1.7 - 0.7 * perceptualRoughness);
+                        float mip = prMip * max(_Probe0BoxMaxMips.w - 1.0, 0.0);
+                        env = _SpecCube0.SampleLevel(_SpecCube0Sampler, dir0, mip).rgb * _Probe0PositionIntensity.w;
+                    }
+                    float globalRef = (_GlobalRef > 0.001) ? _GlobalRef : 0.3;
+                    float globalMetalRef = (_GlobalMetallicRef > 0.001) ? _GlobalMetallicRef : 0.5;
+                    float refScale = lerp(globalRef, globalMetalRef, step(0.01, metallic));
+                    specIBL = surfaceReduction * (env * reflTint * refScale * ao) * fresnelTerm;
                 }
 
-                float3 direct = StandardCalculateLightingWithShadowMask(
+                // Exact Unity BRDF2_Unity_PBS_New direct sun + _BLOOM dual-lobe specular (AO never darkens direct light)
+                float3 directSun = 0.0.xxx;
+                if (_StandardLightFlags.x != 0 && LightAffectsObject(_StandardLightFlags.w)
+                    && !(_GIMode == 1 && XEngineGetMixedLightingMode(_BakedLightingFlags) == 3))
+                {
+                    float3 lightDir = normalize(_StandardDirectionalDirectionIntensity.xyz);
+                    float nl = saturate(dot(worldNormal, lightDir));
+                    if (nl > 0.0)
+                    {
+                        float shadow = (_ShadowParams0.x != 0.0)
+                            ? StandardSampleDirectionalShadow(input.vWorldPos, worldNormal, input.position.xy) : 0.0;
+                        float shadowFade = StandardComputeShadowFade(input.vWorldPos);
+                        float mixedAtten = XEngineMixRealtimeAndBakedShadow(shadow, bakedShadowMask, shadowFade, _BakedLightingFlags);
+                        float shadowFactor = StandardApplyScreenSpaceShadows(mixedAtten, input.position.xy);
+
+                        float3 lightColLinear = pow(max(_StandardDirectionalColor.rgb, 0.0.xxx), 2.2)
+                            * pow(max(_StandardDirectionalDirectionIntensity.w, 0.0), 2.2)
+                            * SampleMainLightCookie(input.vWorldPos);
+                        float3 radiance = lightColLinear * nl * shadowFactor;
+
+                        float3 halfDir = normalize(lightDir + viewDir);
+                        float nh = saturate(dot(worldNormal, halfDir));
+                        float lh = saturate(dot(lightDir, halfDir));
+                        float specTerm = SanguoSpecularTerm(nh, lh, roughness);
+                        float lodSpecMult = (_SceneLodTier > 0.5 && _LodGlossintensity > 0.001) ? _LodGlossintensity : 1.0;
+                        directSun = (diffColor + specTerm * specColor * lodSpecMult) * radiance;
+
+                        if (_SceneLodTier < 0.5 && _SpecularScale > 0.001)
+                        {
+                            float specRange = (_SpecularRange > 0.001) ? _SpecularRange : 1.0;
+                            float pr2 = 1.0 - saturate(smoothness * specRange);
+                            float r2 = pr2 * pr2;
+                            float specTerm2 = SanguoSpecularTerm(nh, lh, r2);
+                            directSun += specTerm2 * specColor * _SpecularScale * radiance;
+                        }
+                    }
+                }
+
+                float3 localLights = SanguoEvaluateLocalLights(
                     input.vWorldPos, worldNormal, viewDir, input.position.xy,
-                    albedo.rgb, metallic, roughness, ao,
-                    0.0, 1.0, 0.0, 0.0, bakedShadowMask);
+                    albedo.rgb, metallic, perceptualRoughness);
 
-                float3 emission = DecodeColorTexture(_EmissionTex.Sample(_EmissionTexSampler, input.vUV0).rgb,
-                    _EmissionTex_SrgbDecode) * _EmissionIntensity * emiTint;
+                float3 emission = 0.0.xxx;
+                if (_CustomEmission > 0.5)
+                {
+                    float emiMask = _EmissionTex.Sample(_EmissionTexSampler, input.vUV0).b;
+                    emission = diffColor * emiMask * _EmissionColor.rgb * emiTint;
+                }
+                else if (_EmissionIntensity > 0.001)
+                {
+                    emission = DecodeColorTexture(_EmissionTex.Sample(_EmissionTexSampler, input.vUV0).rgb,
+                        _EmissionTex_SrgbDecode) * _EmissionIntensity * emiTint;
+                }
 
-                float3 color = diffuseGI + specIBL + direct + emission;
+                float3 color = clamp(diffuseGI + specIBL + directSun + localLights + emission, 0.0.xxx, 10.0.xxx);
                 color = StandardApplyFog(color, input.vWorldPos);
                 return float4(max(color, 0.0.xxx), 1.0);
             }

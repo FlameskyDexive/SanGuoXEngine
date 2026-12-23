@@ -22,6 +22,7 @@ Properties
     [HideInInspector] _Tiling ("Tiling", Vector2) = (1.0, 1.0)
     [HideInInspector] _Offset ("Offset", Vector2) = (0.0, 0.0)
     [MainColor] _MainColor ("Base Color", Color) = (1.0, 1.0, 1.0, 1.0)
+    _EmissionColor ("Grass Emission Color", Color) = (0.0, 0.0, 0.0, 1.0)
     [Normal][NoScaleOffset] _NormalTex ("Normal Map", Texture2D) = "normal"
     [NoScaleOffset] _SurfaceTex ("Surface Map (R 1-AO, G Roughness, B Metallic)", Texture2D) = "surface"
     _Speed ("Wind Speed", Float) = 20.0
@@ -137,6 +138,7 @@ Pass "Forward"
             uniform sampler2D _SurfaceTex;
 
             uniform vec4 _MainColor;
+            uniform vec4 _EmissionColor;
             uniform float _AlphaClip;
             uniform float _AlphaCutoff;
             uniform float _MainTex_SrgbDecode;
@@ -149,33 +151,49 @@ Pass "Forward"
 
                 vec4 albedo = texture(_MainTex, vUV0);
                 albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
-                albedo *= _MainColor;
+                vec4 mainCol = (dot(_MainColor.rgb, vec3(1.0)) > 0.001) ? _MainColor : vec4(1.0, 1.0, 1.0, 1.0);
+                albedo *= mainCol;
                 if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff)
                     discard;
 
                 vec3 surf = texture(_SurfaceTex, vUV0).rgb;
-                float ao = clamp(1.0 - surf.r * 0.8, 0.2, 1.0);
-                float roughness = clamp(surf.g, 0.25, 1.0);
                 float metallic = clamp(surf.b, 0.0, 1.0);
+                vec3 diffColor = albedo.rgb * (0.96 - metallic * 0.96);
 
                 vec3 tsNormal = texture(_NormalTex, vUV0).rgb * 2.0 - 1.0;
                 mat3 tbn = mat3(normalize(vWorldTangent), normalize(vWorldBitangent), normalize(vWorldNormal));
                 vec3 worldNormal = normalize(tbn * tsNormal);
                 if (!gl_FrontFacing) worldNormal = -worldNormal;
 
-                vec3 viewDir = normalize(_WorldSpaceCameraPos - vWorldPos);
                 float bakedShadowMask = SampleBakedShadowMask(vUV2, vUV0, _LightmapScaleOffset);
                 vec3 lmTint = length(_GlobalLightMapColor.rgb) > 0.001 ? _GlobalLightMapColor.rgb : vec3(1.0);
 
+                // Exact Unity _GRASS / _PLANT: occlusion = 1.0, diffuse-only BRDF3 + s.diffColor * _EmissionColor
                 vec3 gi = CalculateGI(vWorldPos, worldNormal, vUV2, vUV0, _LightmapScaleOffset);
                 if (_GIMode == 1) gi *= lmTint;
 
-                vec3 direct = CalculateForwardLightingWithShadowMask(
-                    vWorldPos, worldNormal, viewDir,
-                    albedo.rgb, metallic, roughness, ao,
-                    0.25, 2.0, 0.3, 0.5, bakedShadowMask, false);
+                vec3 direct = vec3(0.0);
+                if (_DirectionalLightEnabled != 0 && LightAffectsObject(_DirectionalLightRenderingLayers)
+                    && !(_GIMode == 1 && XEngineGetMixedLightingMode(_BakedLightingFlags) == 3))
+                {
+                    vec3 lightDir = normalize(_DirectionalLightDirection);
+                    float nl = clamp(dot(worldNormal, lightDir), 0.0, 1.0);
+                    if (nl > 0.0)
+                    {
+                        float shadow = (_DirectionalLightShadowEnabled != 0)
+                            ? SampleDirectionalShadow(vWorldPos, worldNormal) : 0.0;
+                        float shadowFade = ComputeShadowFade(vWorldPos);
+                        float mixedAtten = XEngineMixRealtimeAndBakedShadow(shadow, bakedShadowMask, shadowFade, _BakedLightingFlags);
+                        float shadowFactor = ApplyScreenSpaceShadows(mixedAtten);
+                        vec3 lightColLinear = pow(max(_DirectionalLightColor, vec3(0.0)), vec3(2.2))
+                            * pow(max(_DirectionalLightIntensity, 0.0), 2.2)
+                            * SampleMainLightCookie(vWorldPos);
+                        direct = diffColor * lightColLinear * nl * shadowFactor;
+                    }
+                }
 
-                vec3 color = gi * albedo.rgb * (1.0 - metallic) * ao + direct;
+                vec3 emission = diffColor * _EmissionColor.rgb;
+                vec3 color = clamp(gi * diffColor + direct + emission, vec3(0.0), vec3(10.0));
                 color = ApplyFog(color, vWorldPos);
                 fragColor = vec4(max(color, vec3(0.0)), 1.0);
             }
@@ -193,6 +211,7 @@ Pass "Forward"
                 float2 _Tiling;
                 float2 _Offset;
                 float4 _MainColor;
+                float4 _EmissionColor;
                 float _AlphaClip;
                 float _AlphaCutoff;
                 float _Speed;
@@ -310,6 +329,7 @@ Pass "Forward"
                 float2 _Tiling;
                 float2 _Offset;
                 float4 _MainColor;
+                float4 _EmissionColor;
                 float _AlphaClip;
                 float _AlphaCutoff;
                 float _Speed;
@@ -340,14 +360,14 @@ Pass "Forward"
 
                 float4 albedo = _MainTex.Sample(_MainTexSampler, input.vUV0);
                 albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
-                albedo *= _MainColor;
+                float4 mainCol = (dot(_MainColor.rgb, 1.0.xxx) > 0.001) ? _MainColor : float4(1.0, 1.0, 1.0, 1.0);
+                albedo *= mainCol;
                 if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff)
                     discard;
 
                 float3 surf = _SurfaceTex.Sample(_SurfaceTexSampler, input.vUV0).rgb;
-                float ao = saturate(1.0 - surf.r * 0.8);
-                float roughness = clamp(surf.g, 0.25, 1.0);
                 float metallic = saturate(surf.b);
+                float3 diffColor = albedo.rgb * (0.96 - metallic * 0.96);
 
                 float3 tsNormal = _NormalTex.Sample(_NormalTexSampler, input.vUV0).rgb * 2.0 - 1.0;
                 float3 nW = normalize(input.vWorldNormal);
@@ -356,20 +376,36 @@ Pass "Forward"
                 float3 worldNormal = normalize(tW * tsNormal.x + bW * tsNormal.y + nW * tsNormal.z);
                 if (!isFrontFace) worldNormal = -worldNormal;
 
-                float3 viewDir = normalize(_WorldSpaceCameraPos - input.vWorldPos);
                 float bakedShadowMask = StandardSampleBakedShadowMask(input.vUV2, input.vUV0, input.vInstanceLightmapScaleOffset);
                 float3 lmTint = length(_GlobalLightMapColor.rgb) > 0.001 ? _GlobalLightMapColor.rgb : 1.0.xxx;
 
+                // Exact Unity _GRASS / _PLANT: occlusion = 1.0, diffuse-only BRDF3 + s.diffColor * _EmissionColor
                 float3 gi = StandardCalculateGI(input.vWorldPos, worldNormal, input.vUV2, input.vUV0,
                     input.vInstanceLightmapScaleOffset, input.position.xy);
                 if (_GIMode == 1) gi *= lmTint;
 
-                float3 direct = StandardCalculateLightingWithShadowMask(
-                    input.vWorldPos, worldNormal, viewDir, input.position.xy,
-                    albedo.rgb, metallic, roughness, ao,
-                    0.25, 2.0, 0.3, 0.5, bakedShadowMask);
+                float3 direct = 0.0.xxx;
+                if (_StandardLightFlags.x != 0 && LightAffectsObject(_StandardLightFlags.w)
+                    && !(_GIMode == 1 && XEngineGetMixedLightingMode(_BakedLightingFlags) == 3))
+                {
+                    float3 lightDir = normalize(_StandardDirectionalDirectionIntensity.xyz);
+                    float nl = saturate(dot(worldNormal, lightDir));
+                    if (nl > 0.0)
+                    {
+                        float shadow = (_ShadowParams0.x != 0.0)
+                            ? StandardSampleDirectionalShadow(input.vWorldPos, worldNormal, input.position.xy) : 0.0;
+                        float shadowFade = StandardComputeShadowFade(input.vWorldPos);
+                        float mixedAtten = XEngineMixRealtimeAndBakedShadow(shadow, bakedShadowMask, shadowFade, _BakedLightingFlags);
+                        float shadowFactor = StandardApplyScreenSpaceShadows(mixedAtten, input.position.xy);
+                        float3 lightColLinear = pow(max(_StandardDirectionalColor.rgb, 0.0.xxx), 2.2)
+                            * pow(max(_StandardDirectionalDirectionIntensity.w, 0.0), 2.2)
+                            * SampleMainLightCookie(input.vWorldPos);
+                        direct = diffColor * lightColLinear * nl * shadowFactor;
+                    }
+                }
 
-                float3 color = gi * albedo.rgb * (1.0 - metallic) * ao + direct;
+                float3 emission = diffColor * _EmissionColor.rgb;
+                float3 color = clamp(gi * diffColor + direct + emission, 0.0.xxx, 10.0.xxx);
                 color = StandardApplyFog(color, input.vWorldPos);
                 return float4(max(color, 0.0.xxx), 1.0);
             }

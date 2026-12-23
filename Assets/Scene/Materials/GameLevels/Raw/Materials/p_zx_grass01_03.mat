@@ -9,7 +9,15 @@
     "_colors": {
       "$id": 3,
       "entries": [
-
+        {
+          "key": "_EmissionColor",
+          "value": {
+            "R": 1F,
+            "G": 1F,
+            "B": 1F,
+            "A": 1F
+          }
+        }
       ]
     },
     "_vectors2": {
