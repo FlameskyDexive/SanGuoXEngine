@@ -64,12 +64,19 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
     private static readonly Guid Jws2SlashSecondaryTexGuid = new("b2299c4f-99ef-54e7-8195-62942d4a4493"); // E_Tex_daoguang201.png
     private static readonly Guid Jws2NoiseTexGuid = new("26bef89f-69ac-5ef6-a549-f51f4a131851"); // E_Tex_50039.png
     private static readonly Guid Jws2ShockwaveTexGuid = new("f5f2c64d-dc11-525b-9be9-48c6b611c2c5"); // E_Tex_10_water_blueShockwave.png
+    // Authentic jws2 3D VFX FBX meshes imported under Assets/Effects/Meshes/
+    private static readonly Guid Jws2SlashArcMeshGuid = new("e8be9b96-587c-51a2-bec2-9f11011abaaf"); // E_Mesh_daoguang_04b.FBX
+    private static readonly Guid Jws2SlashWideMeshGuid = new("7379a6bb-9481-5f76-b06d-03887696fb48"); // E_Mesh_daoguang_bigx.FBX
+    private static readonly Guid Jws2SlashWideAltMeshGuid = new("0c9a56ea-4a2a-55a3-837f-91b980022fc3"); // E_Mesh_daoguang_bigx02.FBX
+    private static readonly Guid Jws2ShockwaveMeshGuid = new("51eaf97c-0164-5627-8679-ace1d20a3245"); // E_Mesh_ringqilang.FBX
 
     private Texture2D? _slashPrimaryTex;
     private Texture2D? _slashSecondaryTex;
     private Texture2D? _noiseTex;
     private Texture2D? _shockwaveTex;
     private Mesh? _crescentSlashMesh;
+    private Mesh? _wideSlashMesh;
+    private Mesh? _wideSlashAltMesh;
     private Mesh? _shockwaveRingMesh;
 
     private float _musouFlashTimer;
@@ -96,8 +103,10 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         _shockwaveBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoShockwave.shader");
         _bossAoEDecalBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoBossAoEDecal.shader");
         _groundCrackBaseMat = TryCreateMaterialFromShader("Assets/Shaders/SanguoGroundCrackDecal.shader");
-        _crescentSlashMesh = CreateHorizontalQuadMesh();
-        _shockwaveRingMesh = CreateHorizontalQuadMesh();
+        _crescentSlashMesh = LoadFirstMeshFromModelGuid(Jws2SlashArcMeshGuid) ?? CreateCrescentSlashMesh();
+        _wideSlashMesh = LoadFirstMeshFromModelGuid(Jws2SlashWideMeshGuid) ?? _crescentSlashMesh;
+        _wideSlashAltMesh = LoadFirstMeshFromModelGuid(Jws2SlashWideAltMeshGuid) ?? _wideSlashMesh;
+        _shockwaveRingMesh = LoadFirstMeshFromModelGuid(Jws2ShockwaveMeshGuid) ?? CreateHorizontalQuadMesh();
         _slashPrimaryTex = LoadTextureByGuid(Jws2SlashPrimaryTexGuid);
         _slashSecondaryTex = LoadTextureByGuid(Jws2SlashSecondaryTexGuid);
         _noiseTex = LoadTextureByGuid(Jws2NoiseTexGuid);
@@ -179,8 +188,8 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
     {
         (Color head, Color tail) = HeroTrailColors(heroName ?? string.Empty);
 
-        // Spawn authentic jws2 painted crescent blade slash quads (E_Tex_10_daoguang800 + E_Tex_daoguang201)
-        // + organic ground shockwave (E_Tex_10_water_blueShockwave) instead of untextured neon rings.
+        // Spawn authentic jws2 3D blade slash meshes (E_Mesh_daoguang_04b / E_Mesh_daoguang_bigx)
+        // + organic 3D ground shockwave (E_Mesh_ringqilang) + GuanYu dragon burst on musou.
         if (_scene != null && _crescentSlashMesh != null && _skillSlashBaseMat != null)
         {
             int slashCount = isMusou ? 3 : 2;
@@ -189,9 +198,10 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
                 float yaw = i * 115f - 30f;
                 float pitch = i == 0 ? 10f : (i == 1 ? -16f : 18f);
                 float roll = i == 0 ? 6f : -14f;
+                Mesh slashMesh = (isMusou && i == 2 && _wideSlashMesh != null) ? _wideSlashMesh : _crescentSlashMesh;
                 SpawnAnimatedMeshVfx(
                     $"Vfx_SlashArc_{heroName}_{i}",
-                    _crescentSlashMesh,
+                    slashMesh,
                     _skillSlashBaseMat,
                     groundPosition + new Float3(0f, 1.05f + i * 0.24f, 0f),
                     head, tail,
@@ -204,6 +214,24 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
                     rollDeg: roll,
                     isSlash: true,
                     useSecondarySlashTex: (i % 2) == 1);
+            }
+            if (isMusou && _wideSlashAltMesh != null)
+            {
+                SpawnAnimatedMeshVfx(
+                    $"Vfx_MusouWideArc_{heroName}",
+                    _wideSlashAltMesh,
+                    _skillSlashBaseMat,
+                    groundPosition + new Float3(0f, 1.45f, 0f),
+                    head, tail,
+                    startScale: 2.0f,
+                    endScale: 3.8f,
+                    duration: 0.46f,
+                    yawDeg: 45f,
+                    yawSpeedDeg: 420f,
+                    pitchDeg: -22f,
+                    rollDeg: 18f,
+                    isSlash: true,
+                    useSecondarySlashTex: true);
             }
         }
         if (_scene != null && _shockwaveRingMesh != null && _shockwaveBaseMat != null)
@@ -557,6 +585,46 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
 
         _managedParticles.Add(ps);
         return ps;
+    }
+
+    private static Mesh? LoadFirstMeshFromModelGuid(Guid guid)
+    {
+        try
+        {
+            var meshRef = new AssetRef<Mesh>(guid);
+            meshRef.EnsureLoaded();
+            if (meshRef.Res != null)
+                return meshRef.Res;
+        }
+        catch { }
+        try
+        {
+            var prefabRef = new AssetRef<PrefabAsset>(guid);
+            prefabRef.EnsureLoaded();
+            if (prefabRef.Res != null)
+            {
+                using GameObject? temp = prefabRef.Res.Instantiate();
+                if (temp != null)
+                {
+                    MeshRenderer? mr = temp.GetComponentInChildren<MeshRenderer>(includeInactive: true);
+                    if (mr != null)
+                    {
+                        if (mr.Mesh.AssetID != Guid.Empty) mr.Mesh.EnsureLoaded();
+                        if (mr.Mesh.Res != null)
+                            return mr.Mesh.Res;
+                    }
+                    SkinnedMeshRenderer? smr = temp.GetComponentInChildren<SkinnedMeshRenderer>(includeInactive: true);
+                    if (smr != null)
+                    {
+                        if (smr.SharedMesh.AssetID != Guid.Empty) smr.SharedMesh.EnsureLoaded();
+                        if (smr.SharedMesh.Res != null)
+                            return smr.SharedMesh.Res;
+                    }
+                }
+            }
+        }
+        catch { }
+        return null;
     }
 
     private static Texture2D? LoadTextureByGuid(Guid guid)

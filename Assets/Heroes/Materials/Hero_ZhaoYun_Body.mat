@@ -42,6 +42,14 @@
       "$id": 7,
       "entries": [
         {
+          "key": "_CubeStrength",
+          "value": 2.51F
+        },
+        {
+          "key": "_HasSpecCube",
+          "value": 1F
+        },
+        {
           "key": "_AlphaClip",
           "value": 0F
         },
@@ -145,6 +153,12 @@
     "_texturesCube": {
       "$id": 16,
       "entries": [
+        {
+          "key": "_Unity_SpecCube",
+          "value": {
+            "AssetID": "97e8f890-8920-510a-9e19-0782eb9cada9"
+          }
+        }
 
       ]
     },
@@ -164,6 +178,9 @@
   "_overrides": {
     "$id": 19,
     "$values": [
+      "_CubeStrength",
+      "_HasSpecCube",
+      "_Unity_SpecCube",
       "_MainTex",
       "_NormalTex",
       "_SurfaceTex",

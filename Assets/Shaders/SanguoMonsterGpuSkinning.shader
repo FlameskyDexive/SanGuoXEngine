@@ -184,7 +184,7 @@ Pass "Forward"
                 vec3 surf = texture(_SurfaceTex, vUV0).rgb;
                 float ao = clamp(1.0 - surf.r * _OcclusionStrength, 0.0, 1.0);
                 float rawRough = surf.g > 0.01 ? surf.g : 0.82;
-                float roughness = clamp(rawRough / max(_Smoothness, 0.25), 0.45, 1.0);
+                float roughness = clamp(rawRough / max(_Smoothness, 0.25), 0.04, 1.0);
                 float metallic = clamp(max(surf.b, _Metallic), 0.0, 1.0);
 
                 vec3 tsN = texture(_NormalTex, vUV0).xyz * 2.0 - 1.0;
@@ -195,14 +195,19 @@ Pass "Forward"
 
                 vec3 gi = CalculateGI(vWorldPos, N, vec2(0.0), vUV0, vec4(1.0, 1.0, 0.0, 0.0));
                 vec3 lmTint = dot(_GlobalLightMapColor.rgb, vec3(1.0)) > 0.001 ? _GlobalLightMapColor.rgb : vec3(1.0);
-                vec3 diffuseGI = gi * albedo.rgb * (1.0 - metallic) * lmTint * ao + albedo.rgb * _DarkFaceIntensity * 0.14 * ao;
+                vec3 mainL = _DirectionalLightEnabled != 0 ? normalize(_DirectionalLightDirection) : normalize(vec3(0.45, 0.75, 0.45));
+                vec3 mainRadiance = _DirectionalLightEnabled != 0 ? _DirectionalLightColor * (_DirectionalLightIntensity * 8.0) : vec3(0.0);
+                float mainNl = clamp(dot(N, mainL), 0.0, 1.0);
+                float darkLift = max(mix(_DarkFaceIntensity, 1.0, mainNl) - mainNl, 0.0);
+                vec3 diffuseGI = gi * albedo.rgb * (1.0 - metallic) * lmTint * ao
+                               + albedo.rgb * (1.0 - metallic) * min(mainRadiance * 0.045, vec3(0.55)) * darkLift * ao;
                 vec3 f0 = mix(vec3(0.04), albedo.rgb, metallic);
                 vec3 reflTint = dot(_ReflectionColor.rgb, vec3(1.0)) > 0.001 ? _ReflectionColor.rgb : vec3(1.0);
                 vec3 specIBL = MixIndirectSpecular(gi * 0.25, vWorldPos, N, V, f0, roughness) * reflTint * ao;
                 vec3 direct = CalculateForwardLightingWithShadowMask(
                     vWorldPos, N, V,
                     albedo.rgb, metallic, roughness, ao,
-                    0.0, 1.0, 0.0, 0.0, 1.0, false);
+                    0.0, 1.0, 0.0, 0.0, 1.0, false) * 0.45;
 
                 float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), max(_RimPower, 0.5));
                 vec3 rim = _RimColor.rgb * fresnel * 0.22;
@@ -440,7 +445,7 @@ Pass "Forward"
                 float3 surf = _SurfaceTex.Sample(_SurfaceTexSampler, input.vUV0).rgb;
                 float ao = saturate(1.0 - surf.r * _OcclusionStrength);
                 float rawRough = surf.g > 0.01 ? surf.g : 0.82;
-                float roughness = clamp(rawRough / max(_Smoothness, 0.25), 0.45, 1.0);
+                float roughness = clamp(rawRough / max(_Smoothness, 0.25), 0.04, 1.0);
                 float metallic = saturate(max(surf.b, _Metallic));
 
                 float3 tsN = _NormalTex.Sample(_NormalTexSampler, input.vUV0).xyz * 2.0 - 1.0;
@@ -451,14 +456,19 @@ Pass "Forward"
 
                 float3 gi = StandardCalculateGI(input.vWorldPos, N, float2(0.0, 0.0), input.vUV0, float4(1.0, 1.0, 0.0, 0.0), input.position.xy);
                 float3 lmTint = dot(_GlobalLightMapColor.rgb, float3(1.0, 1.0, 1.0)) > 0.001 ? _GlobalLightMapColor.rgb : float3(1.0, 1.0, 1.0);
-                float3 diffuseGI = gi * albedo.rgb * (1.0 - metallic) * lmTint * ao + albedo.rgb * _DarkFaceIntensity * 0.14 * ao;
+                float3 mainL = _StandardLightFlags.x != 0 ? normalize(_StandardDirectionalDirectionIntensity.xyz) : normalize(float3(0.45, 0.75, 0.45));
+                float3 mainRadiance = _StandardLightFlags.x != 0 ? _StandardDirectionalColor.rgb * (_StandardDirectionalDirectionIntensity.w * 8.0) : float3(0.0, 0.0, 0.0);
+                float mainNl = saturate(dot(N, mainL));
+                float darkLift = max(lerp(_DarkFaceIntensity, 1.0, mainNl) - mainNl, 0.0);
+                float3 diffuseGI = gi * albedo.rgb * (1.0 - metallic) * lmTint * ao
+                                 + albedo.rgb * (1.0 - metallic) * min(mainRadiance * 0.045, float3(0.55, 0.55, 0.55)) * darkLift * ao;
                 float3 f0 = lerp(float3(0.04, 0.04, 0.04), albedo.rgb, metallic);
                 float3 reflTint = dot(_ReflectionColor.rgb, float3(1.0, 1.0, 1.0)) > 0.001 ? _ReflectionColor.rgb : float3(1.0, 1.0, 1.0);
                 float3 specIBL = MixIndirectSpecular(gi * 0.25, input.vWorldPos, N, V, f0, roughness) * reflTint * ao;
                 float3 direct = StandardCalculateLightingWithShadowMask(
                     input.vWorldPos, N, V, input.position.xy,
                     albedo.rgb, metallic, roughness, ao,
-                    0.0, 1.0, 0.0, 0.0, 1.0);
+                    0.0, 1.0, 0.0, 0.0, 1.0) * 0.45;
 
                 float fresnel = pow(1.0 - saturate(dot(N, V)), max(_RimPower, 0.5));
                 float3 rim = _RimColor.rgb * fresnel * 0.22;

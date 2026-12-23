@@ -120,13 +120,20 @@ Pass "Forward"
                     N = normalize(normalize(vWorldTangent) * tsN.x + normalize(vWorldBitangent) * tsN.y + N * max(tsN.z, 0.01));
                 vec3 V = normalize(_WorldSpaceCameraPos - vWorldPos);
 
-                // Pre-integrated SSS wrap + warm subsurface scattering across the terminator
-                vec3 sunDir = normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : vec3(0.45, 0.75, 0.45));
-                float ndotl = dot(N, sunDir);
-                float wrapU = clamp(ndotl * 0.5 + 0.5 + _SkinNl * 0.15, 0.01, 0.99);
-                vec3 lutSample = texture(_SSSLUT, vec2(wrapU, 0.5)).rgb;
-                float terminator = smoothstep(-0.35, 0.35, ndotl) * (1.0 - smoothstep(0.0, 0.75, ndotl));
-                vec3 sssTint = mix(vec3(1.0, 0.72, 0.58), vec3(1.0), clamp(ndotl + 0.35, 0.0, 1.0)) * lutSample;
+                // jws2 RayPbrShader.cginc:222,229 — sample _SSSLUT at v=1.0, nlNew = lerp(_BackColor, 1, lut)
+                vec3 sunDir = _DirectionalLightEnabled != 0
+                    ? normalize(_DirectionalLightDirection)
+                    : normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : vec3(0.45, 0.75, 0.45));
+                vec3 mainRadiance = _DirectionalLightEnabled != 0
+                    ? _DirectionalLightColor * (_DirectionalLightIntensity * 8.0)
+                    : vec3(2.2);
+                float ndotl = dot(N, sunDir) + _SkinNl;
+                float nl = clamp(ndotl, 0.0, 1.0);
+                float wrapU = clamp(ndotl * 0.5 + 0.5, 0.01, 0.99);
+                vec3 lutSample = texture(_SSSLUT, vec2(wrapU, 0.99)).rgb;
+                vec3 backLin = gammaToLinearSpace(_BackColor.rgb);
+                vec3 nlNew = mix(backLin, vec3(1.0), lutSample);
+                vec3 sssWrap = max(nlNew - vec3(nl), vec3(0.0)) * albedo * min(mainRadiance * 0.045, vec3(0.45)) * _SkinLightScale * ao;
 
                 vec3 gi = CalculateGI(vWorldPos, N, vec2(0.0), vUV0, vec4(1.0, 1.0, 0.0, 0.0));
                 vec3 lmTint = dot(_GlobalLightMapColor.rgb, vec3(1.0)) > 0.001 ? _GlobalLightMapColor.rgb : vec3(1.0);
@@ -139,14 +146,13 @@ Pass "Forward"
                 vec3 direct = CalculateForwardLightingWithShadowMask(
                     vWorldPos, N, V,
                     albedo, 0.0, roughness, ao,
-                    0.0, 1.0, 0.0, 0.0, 1.0, false) * _SkinLightScale * sssTint;
+                    0.0, 1.0, 0.0, 0.0, 1.0, false) * (_SkinLightScale * 0.38);
 
-                vec3 sssFill = albedo * _BackColor.rgb * (0.25 + terminator * 0.65) * ao;
                 float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), max(_RimPower, 0.5));
-                vec3 rim = _RimColor.rgb * fresnel * 0.18;
+                vec3 rim = _RimColor.rgb * fresnel * 0.14;
                 vec3 hitFlash = _HitFlashColor.rgb * (_HitFlashIntensity + max(vColor.a - 1.0, 0.0));
 
-                vec3 color = diffuseGI + specIBL + direct + sssFill + rim + hitFlash;
+                vec3 color = diffuseGI + specIBL + direct + sssWrap + rim + hitFlash;
                 color = ApplyFog(color, vWorldPos);
                 fragColor = vec4(max(color, vec3(0.0)), tex.a * _MainColor.a);
             }
@@ -321,12 +327,20 @@ Pass "Forward"
                     N = normalize(normalize(input.vWorldTangent) * tsN.x + normalize(input.vWorldBitangent) * tsN.y + N * max(tsN.z, 0.01));
                 float3 V = normalize(_WorldSpaceCameraPos - input.vWorldPos);
 
-                float3 sunDir = normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : float3(0.45, 0.75, 0.45));
-                float ndotl = dot(N, sunDir);
-                float wrapU = clamp(ndotl * 0.5 + 0.5 + _SkinNl * 0.15, 0.01, 0.99);
-                float3 lutSample = _SSSLUT.Sample(_SSSLUTSampler, float2(wrapU, 0.5)).rgb;
-                float terminator = smoothstep(-0.35, 0.35, ndotl) * (1.0 - smoothstep(0.0, 0.75, ndotl));
-                float3 sssTint = lerp(float3(1.0, 0.72, 0.58), float3(1.0, 1.0, 1.0), saturate(ndotl + 0.35)) * lutSample;
+                // jws2 RayPbrShader.cginc:222,229 — sample _SSSLUT at v=1.0, nlNew = lerp(_BackColor, 1, lut)
+                float3 sunDir = _StandardLightFlags.x != 0
+                    ? normalize(_StandardDirectionalDirectionIntensity.xyz)
+                    : normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : float3(0.45, 0.75, 0.45));
+                float3 mainRadiance = _StandardLightFlags.x != 0
+                    ? _StandardDirectionalColor.rgb * (_StandardDirectionalDirectionIntensity.w * 8.0)
+                    : float3(2.2, 2.2, 2.2);
+                float ndotl = dot(N, sunDir) + _SkinNl;
+                float nl = saturate(ndotl);
+                float wrapU = clamp(ndotl * 0.5 + 0.5, 0.01, 0.99);
+                float3 lutSample = _SSSLUT.Sample(_SSSLUTSampler, float2(wrapU, 0.99)).rgb;
+                float3 backLin = gammaToLinearSpace(_BackColor.rgb);
+                float3 nlNew = lerp(backLin, float3(1.0, 1.0, 1.0), lutSample);
+                float3 sssWrap = max(nlNew - float3(nl, nl, nl), float3(0.0, 0.0, 0.0)) * albedo * min(mainRadiance * 0.045, float3(0.45, 0.45, 0.45)) * _SkinLightScale * ao;
 
                 float3 gi = StandardCalculateGI(input.vWorldPos, N, float2(0.0, 0.0), input.vUV0, float4(1.0, 1.0, 0.0, 0.0), input.position.xy);
                 float3 lmTint = dot(_GlobalLightMapColor.rgb, float3(1.0, 1.0, 1.0)) > 0.001 ? _GlobalLightMapColor.rgb : float3(1.0, 1.0, 1.0);
@@ -339,14 +353,13 @@ Pass "Forward"
                 float3 direct = StandardCalculateLightingWithShadowMask(
                     input.vWorldPos, N, V, input.position.xy,
                     albedo, 0.0, roughness, ao,
-                    0.0, 1.0, 0.0, 0.0, 1.0) * _SkinLightScale * sssTint;
+                    0.0, 1.0, 0.0, 0.0, 1.0) * (_SkinLightScale * 0.38);
 
-                float3 sssFill = albedo * _BackColor.rgb * (0.25 + terminator * 0.65) * ao;
                 float fresnel = pow(1.0 - saturate(dot(N, V)), max(_RimPower, 0.5));
-                float3 rim = _RimColor.rgb * fresnel * 0.18;
+                float3 rim = _RimColor.rgb * fresnel * 0.14;
                 float3 hitFlash = _HitFlashColor.rgb * (_HitFlashIntensity + max(input.vColor.a - 1.0, 0.0));
 
-                float3 color = diffuseGI + specIBL + direct + sssFill + rim + hitFlash;
+                float3 color = diffuseGI + specIBL + direct + sssWrap + rim + hitFlash;
                 color = StandardApplyFog(color, input.vWorldPos);
                 return float4(max(color, float3(0.0, 0.0, 0.0)), tex.a * _MainColor.a);
             }

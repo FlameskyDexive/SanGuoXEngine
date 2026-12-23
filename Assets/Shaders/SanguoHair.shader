@@ -112,7 +112,9 @@ Pass "HairCutoutCore"
                 float dotTH = dot(T, H);
                 float sinTH = sqrt(max(0.0, 1.0 - dotTH * dotTH));
                 float dirAtten = smoothstep(-1.0, 0.0, dotTH);
-                return dirAtten * pow(sinTH, max(expPower, 1.0));
+                // jws2 RayPbrShader.cginc:103 multiplies authored _HighlightExponent by 1000
+                float scaledExp = clamp(expPower <= 10.0 ? expPower * 1000.0 : expPower, 1.0, 512.0);
+                return dirAtten * pow(sinTH, scaledExp);
             }
 
             void main()
@@ -127,16 +129,21 @@ Pass "HairCutoutCore"
                 vec3 N = normalize(vWorldNormal);
                 vec3 B = normalize(vWorldBitangent);
                 vec3 V = normalize(_WorldSpaceCameraPos - vWorldPos);
-                vec3 L = normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : vec3(0.45, 0.75, 0.45));
+                vec3 L = _DirectionalLightEnabled != 0
+                    ? normalize(_DirectionalLightDirection)
+                    : normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : vec3(0.45, 0.75, 0.45));
+                float nl = clamp(dot(N, L), 0.0, 1.0);
+                float specMask = nl * nl * nl;
 
                 vec3 t1 = normalize(B + N * (_HighlightPosition + shiftNoise));
                 vec3 t2 = normalize(B + N * (_HighlightPosition2 + shiftNoise * 0.7));
-                vec3 anisoSpec = _SpecularColor1.rgb * KajiyaStrand(t1, V, L, _HighlightExponent) * _HighlightStrength
-                               + _SpecularColor2.rgb * KajiyaStrand(t2, V, L, _HighlightExponent2) * _HighlightStrength2;
+                vec3 anisoSpec = (_SpecularColor1.rgb * KajiyaStrand(t1, V, L, _HighlightExponent) * _HighlightStrength
+                                + _SpecularColor2.rgb * KajiyaStrand(t2, V, L, _HighlightExponent2) * _HighlightStrength2) * specMask;
 
                 vec3 gi = CalculateGI(vWorldPos, N, vec2(0.0), vUV0, vec4(1.0, 1.0, 0.0, 0.0));
-                float diff = clamp(dot(N, L) * 0.5 + 0.5, 0.0, 1.0);
-                vec3 color = albedo * (gi + vec3(diff * 0.75 + _DarkFaceIntensity * 0.25)) * ao + anisoSpec * ao;
+                float nlNew = mix(_DarkFaceIntensity, 1.0, nl);
+                vec3 mainRadiance = _DirectionalLightEnabled != 0 ? _DirectionalLightColor * (_DirectionalLightIntensity * 8.0) : vec3(1.5);
+                vec3 color = albedo * (gi + min(mainRadiance * 0.08, vec3(0.9)) * nlNew) * ao + anisoSpec * ao;
                 float fresnel = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.0);
                 color += _RimLightColor.rgb * fresnel * _RimWidth * 0.35;
                 color = ApplyFog(color, vWorldPos);
@@ -302,7 +309,9 @@ Pass "HairCutoutCore"
                 float dotTH = dot(T, H);
                 float sinTH = sqrt(max(0.0, 1.0 - dotTH * dotTH));
                 float dirAtten = smoothstep(-1.0, 0.0, dotTH);
-                return dirAtten * pow(sinTH, max(expPower, 1.0));
+                // jws2 RayPbrShader.cginc:103 multiplies authored _HighlightExponent by 1000
+                float scaledExp = clamp(expPower <= 10.0 ? expPower * 1000.0 : expPower, 1.0, 512.0);
+                return dirAtten * pow(sinTH, scaledExp);
             }
 
             float4 main(PSInput input) : SV_Target
@@ -317,16 +326,21 @@ Pass "HairCutoutCore"
                 float3 N = normalize(input.vWorldNormal);
                 float3 B = normalize(input.vWorldBitangent);
                 float3 V = normalize(_WorldSpaceCameraPos - input.vWorldPos);
-                float3 L = normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : float3(0.45, 0.75, 0.45));
+                float3 L = _StandardLightFlags.x != 0
+                    ? normalize(_StandardDirectionalDirectionIntensity.xyz)
+                    : normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : float3(0.45, 0.75, 0.45));
+                float nl = saturate(dot(N, L));
+                float specMask = nl * nl * nl;
 
                 float3 t1 = normalize(B + N * (_HighlightPosition + shiftNoise));
                 float3 t2 = normalize(B + N * (_HighlightPosition2 + shiftNoise * 0.7));
-                float3 anisoSpec = _SpecularColor1.rgb * KajiyaStrand(t1, V, L, _HighlightExponent) * _HighlightStrength
-                                 + _SpecularColor2.rgb * KajiyaStrand(t2, V, L, _HighlightExponent2) * _HighlightStrength2;
+                float3 anisoSpec = (_SpecularColor1.rgb * KajiyaStrand(t1, V, L, _HighlightExponent) * _HighlightStrength
+                                  + _SpecularColor2.rgb * KajiyaStrand(t2, V, L, _HighlightExponent2) * _HighlightStrength2) * specMask;
 
                 float3 gi = StandardCalculateGI(input.vWorldPos, N, float2(0.0, 0.0), input.vUV0, float4(1.0, 1.0, 0.0, 0.0), input.position.xy);
-                float diff = saturate(dot(N, L) * 0.5 + 0.5);
-                float3 color = albedo * (gi + float3(diff * 0.75 + _DarkFaceIntensity * 0.25, diff * 0.75 + _DarkFaceIntensity * 0.25, diff * 0.75 + _DarkFaceIntensity * 0.25)) * ao + anisoSpec * ao;
+                float nlNew = lerp(_DarkFaceIntensity, 1.0, nl);
+                float3 mainRadiance = _StandardLightFlags.x != 0 ? _StandardDirectionalColor.rgb * (_StandardDirectionalDirectionIntensity.w * 8.0) : float3(1.5, 1.5, 1.5);
+                float3 color = albedo * (gi + min(mainRadiance * 0.08, float3(0.9, 0.9, 0.9)) * nlNew) * ao + anisoSpec * ao;
                 float fresnel = pow(1.0 - saturate(dot(N, V)), 3.0);
                 color += _RimLightColor.rgb * fresnel * _RimWidth * 0.35;
                 color = StandardApplyFog(color, input.vWorldPos);
@@ -569,14 +583,20 @@ Pass "HairAlphaFront"
                 vec3 albedo = (_MainTex_SrgbDecode > 0.5 ? gammaToLinearSpace(tex.rgb) : tex.rgb) * _MainColor.rgb;
                 vec3 N = normalize(vWorldNormal);
                 vec3 V = normalize(_WorldSpaceCameraPos - vWorldPos);
-                vec3 L = normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : vec3(0.45, 0.75, 0.45));
+                vec3 L = _DirectionalLightEnabled != 0
+                    ? normalize(_DirectionalLightDirection)
+                    : normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : vec3(0.45, 0.75, 0.45));
                 vec3 T = normalize(normalize(vWorldBitangent) + N * _HighlightPosition);
                 vec3 H = normalize(L + V);
                 float dotTH = dot(T, H);
                 float sinTH = sqrt(max(0.0, 1.0 - dotTH * dotTH));
-                vec3 spec = _SpecularColor1.rgb * pow(sinTH, max(_HighlightExponent, 1.0)) * _HighlightStrength * 0.75;
+                float nl = clamp(dot(N, L), 0.0, 1.0);
+                float scaledExp = clamp(_HighlightExponent <= 10.0 ? _HighlightExponent * 1000.0 : _HighlightExponent, 1.0, 512.0);
+                vec3 spec = _SpecularColor1.rgb * pow(sinTH, scaledExp) * _HighlightStrength * 0.75 * (nl * nl * nl);
                 vec3 gi = CalculateGI(vWorldPos, N, vec2(0.0), vUV0, vec4(1.0, 1.0, 0.0, 0.0));
-                vec3 color = albedo * (gi + vec3(0.45 + _DarkFaceIntensity * 0.25)) + spec;
+                float nlNew = mix(_DarkFaceIntensity, 1.0, nl);
+                vec3 mainRadiance = _DirectionalLightEnabled != 0 ? _DirectionalLightColor * (_DirectionalLightIntensity * 8.0) : vec3(1.5);
+                vec3 color = albedo * (gi + min(mainRadiance * 0.08, vec3(0.9)) * nlNew) + spec;
                 color = ApplyFog(color, vWorldPos);
                 fragColor = vec4(max(color, vec3(0.0)), alpha);
             }
@@ -716,15 +736,20 @@ Pass "HairAlphaFront"
                 float3 albedo = (_MainTex_SrgbDecode > 0.5 ? gammaToLinearSpace(tex.rgb) : tex.rgb) * _MainColor.rgb;
                 float3 N = normalize(input.vWorldNormal);
                 float3 V = normalize(_WorldSpaceCameraPos - input.vWorldPos);
-                float3 L = normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : float3(0.45, 0.75, 0.45));
+                float3 L = _StandardLightFlags.x != 0
+                    ? normalize(_StandardDirectionalDirectionIntensity.xyz)
+                    : normalize(length(_SunDirection.xyz) > 0.01 ? _SunDirection.xyz : float3(0.45, 0.75, 0.45));
                 float3 T = normalize(normalize(input.vWorldBitangent) + N * _HighlightPosition);
                 float3 H = normalize(L + V);
                 float dotTH = dot(T, H);
                 float sinTH = sqrt(max(0.0, 1.0 - dotTH * dotTH));
-                float3 spec = _SpecularColor1.rgb * pow(sinTH, max(_HighlightExponent, 1.0)) * _HighlightStrength * 0.75;
+                float nl = saturate(dot(N, L));
+                float scaledExp = clamp(_HighlightExponent <= 10.0 ? _HighlightExponent * 1000.0 : _HighlightExponent, 1.0, 512.0);
+                float3 spec = _SpecularColor1.rgb * pow(sinTH, scaledExp) * _HighlightStrength * 0.75 * (nl * nl * nl);
                 float3 gi = StandardCalculateGI(input.vWorldPos, N, float2(0.0, 0.0), input.vUV0, float4(1.0, 1.0, 0.0, 0.0), input.position.xy);
-                float lift = 0.45 + _DarkFaceIntensity * 0.25;
-                float3 color = albedo * (gi + float3(lift, lift, lift)) + spec;
+                float nlNew = lerp(_DarkFaceIntensity, 1.0, nl);
+                float3 mainRadiance = _StandardLightFlags.x != 0 ? _StandardDirectionalColor.rgb * (_StandardDirectionalDirectionIntensity.w * 8.0) : float3(1.5, 1.5, 1.5);
+                float3 color = albedo * (gi + min(mainRadiance * 0.08, float3(0.9, 0.9, 0.9)) * nlNew) + spec;
                 color = StandardApplyFog(color, input.vWorldPos);
                 return float4(max(color, float3(0.0, 0.0, 0.0)), alpha);
             }

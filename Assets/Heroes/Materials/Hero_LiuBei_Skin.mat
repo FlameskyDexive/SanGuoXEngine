@@ -10,6 +10,15 @@
       "$id": 3,
       "entries": [
         {
+          "key": "_BackColor",
+          "value": {
+            "R": 0.590068F,
+            "G": 0.624814F,
+            "B": 0.641509F,
+            "A": 1F
+          }
+        },
+        {
           "key": "_MainColor",
           "value": {
             "R": 0.9576138F,
@@ -144,6 +153,7 @@
   "_overrides": {
     "$id": 19,
     "$values": [
+      "_BackColor",
       "_MainTex",
       "_MainColor",
       "_NormalTex",

@@ -25,6 +25,9 @@ Properties
     _Smoothness ("Smoothness Scale", Range(0.0, 2.0)) = 1.0
     _OcclusionStrength ("Occlusion Strength", Range(0.0, 1.0)) = 1.0
     _DarkFaceIntensity ("Dark Face Lift", Range(0.0, 1.0)) = 0.3
+    _Unity_SpecCube ("Env Cube", Cube) = "white"
+    _CubeStrength ("Env Cube Blur", Range(0.0, 5.0)) = 3.0
+    _HasSpecCube ("Has Env Cube", Float) = 0.0
     _RimColor ("Fresnel Rim Color", Color) = (1.0, 0.92, 0.78, 1.0)
     _RimPower ("Fresnel Rim Power", Range(0.0, 8.0)) = 3.5
     _RimLightColor ("Directional Rim Color", Color) = (0.0, 0.0, 0.0, 1.0)
@@ -102,6 +105,7 @@ Pass "Forward"
             uniform sampler2D _NormalTex;
             uniform sampler2D _SurfaceTex;
             uniform sampler2D _EmissionTex;
+            uniform samplerCube _Unity_SpecCube;
 
             uniform vec4 _MainColor;
             uniform float _AlphaClip;
@@ -110,6 +114,8 @@ Pass "Forward"
             uniform float _Smoothness;
             uniform float _OcclusionStrength;
             uniform float _DarkFaceIntensity;
+            uniform float _CubeStrength;
+            uniform float _HasSpecCube;
             uniform vec4 _RimColor;
             uniform float _RimPower;
             uniform vec4 _RimLightColor;
@@ -152,16 +158,40 @@ Pass "Forward"
                 vec3 gi = CalculateGI(vWorldPos, N, vec2(0.0), vUV0, vec4(1.0, 1.0, 0.0, 0.0));
                 vec3 lmTint = dot(_GlobalLightMapColor.rgb, vec3(1.0)) > 0.001 ? _GlobalLightMapColor.rgb : vec3(1.0);
                 vec3 diffuseGI = gi * albedo.rgb * (1.0 - metallic) * lmTint * ao;
-                diffuseGI += albedo.rgb * _DarkFaceIntensity * 0.14 * ao;
+
+                // jws2 RayPbrShader.cginc:231 — nlNew = lerp(_DarkFaceIntensity, 1.0, nl)
+                // Scaled to XEngine's 8x directional radiance convention so shadows lift cleanly without bloom blow-out.
+                vec3 mainL = _DirectionalLightEnabled != 0 ? normalize(_DirectionalLightDirection) : normalize(vec3(0.45, 0.75, 0.45));
+                vec3 mainRadiance = _DirectionalLightEnabled != 0 ? _DirectionalLightColor * (_DirectionalLightIntensity * 8.0) : vec3(0.0);
+                float mainNl = clamp(dot(N, mainL), 0.0, 1.0);
+                float darkLift = max(mix(_DarkFaceIntensity, 1.0, mainNl) - mainNl, 0.0);
+                vec3 darkFaceFill = albedo.rgb * (1.0 - metallic) * min(mainRadiance * 0.045, vec3(0.55)) * darkLift * ao;
+                diffuseGI += darkFaceFill;
 
                 vec3 f0 = mix(vec3(0.04), albedo.rgb, metallic);
                 vec3 reflTint = dot(_ReflectionColor.rgb, vec3(1.0)) > 0.001 ? _ReflectionColor.rgb : vec3(1.0);
-                vec3 specIBL = MixIndirectSpecular(gi * 0.3, vWorldPos, N, V, f0, roughness) * reflTint * ao;
+                vec3 specIBL;
+                if (_HasSpecCube > 0.5)
+                {
+                    float cubeRough = clamp(roughness * max(_CubeStrength, 0.25) * 0.38, 0.0, 1.0);
+                    cubeRough = cubeRough * (1.7 - 0.7 * cubeRough);
+                    float mip = clamp(cubeRough * 6.0, 0.0, 6.0);
+                    vec3 R = reflect(-V, N);
+                    vec3 envRaw = max(textureLod(_Unity_SpecCube, R, mip).rgb, vec3(0.0));
+                    vec3 env = envRaw / (vec3(1.0) + envRaw * 0.75);
+                    float ndotvIbl = clamp(dot(N, V), 0.0, 1.0);
+                    vec3 fresnelIbl = f0 + (max(vec3(1.0 - roughness), f0) - f0) * pow(1.0 - ndotvIbl, 5.0);
+                    specIBL = env * fresnelIbl * mix(0.04, 0.85, metallic) * reflTint * ao;
+                }
+                else
+                {
+                    specIBL = MixIndirectSpecular(gi * 0.3, vWorldPos, N, V, f0, roughness) * reflTint * ao;
+                }
 
                 vec3 direct = CalculateForwardLightingWithShadowMask(
                     vWorldPos, N, V,
                     albedo.rgb, metallic, roughness, ao,
-                    0.0, 1.0, 0.0, 0.0, 1.0, false);
+                    0.0, 1.0, 0.0, 0.0, 1.0, false) * 0.38;
 
                 float ndotv = clamp(dot(N, V), 0.0, 1.0);
                 float fresnel = pow(1.0 - ndotv, max(_RimPower, 0.5));
@@ -213,6 +243,8 @@ Pass "Forward"
                 float _Smoothness;
                 float _OcclusionStrength;
                 float _DarkFaceIntensity;
+                float _CubeStrength;
+                float _HasSpecCube;
                 float _RimPower;
                 float _RimWidth;
                 float _RimShadeWidth;
@@ -222,6 +254,7 @@ Pass "Forward"
                 float _FlowIntensity;
                 float _MainTex_SrgbDecode;
                 float _EmissionTex_SrgbDecode;
+                float2 _Pad0;
             };
 
             struct VSInput
@@ -322,6 +355,8 @@ Pass "Forward"
             SamplerState _SurfaceTexSampler : register(s2);
             Texture2D _EmissionTex : register(t3);
             SamplerState _EmissionTexSampler : register(s3);
+            TextureCube _Unity_SpecCube : register(t12);
+            SamplerState _Unity_SpecCubeSampler : register(s12);
 
             cbuffer SanguoHeroProperties : register(b2)
             {
@@ -342,6 +377,8 @@ Pass "Forward"
                 float _Smoothness;
                 float _OcclusionStrength;
                 float _DarkFaceIntensity;
+                float _CubeStrength;
+                float _HasSpecCube;
                 float _RimPower;
                 float _RimWidth;
                 float _RimShadeWidth;
@@ -351,6 +388,7 @@ Pass "Forward"
                 float _FlowIntensity;
                 float _MainTex_SrgbDecode;
                 float _EmissionTex_SrgbDecode;
+                float2 _Pad0;
             };
 
             struct PSInput
@@ -386,16 +424,40 @@ Pass "Forward"
                 float3 gi = StandardCalculateGI(input.vWorldPos, N, float2(0.0, 0.0), input.vUV0, float4(1.0, 1.0, 0.0, 0.0), input.position.xy);
                 float3 lmTint = dot(_GlobalLightMapColor.rgb, float3(1.0, 1.0, 1.0)) > 0.001 ? _GlobalLightMapColor.rgb : float3(1.0, 1.0, 1.0);
                 float3 diffuseGI = gi * albedo.rgb * (1.0 - metallic) * lmTint * ao;
-                diffuseGI += albedo.rgb * _DarkFaceIntensity * 0.14 * ao;
+
+                // jws2 RayPbrShader.cginc:231 — nlNew = lerp(_DarkFaceIntensity, 1.0, nl)
+                // Scaled to XEngine's 8x directional radiance convention so shadows lift cleanly without bloom blow-out.
+                float3 mainL = _StandardLightFlags.x != 0 ? normalize(_StandardDirectionalDirectionIntensity.xyz) : normalize(float3(0.45, 0.75, 0.45));
+                float3 mainRadiance = _StandardLightFlags.x != 0 ? _StandardDirectionalColor.rgb * (_StandardDirectionalDirectionIntensity.w * 8.0) : float3(0.0, 0.0, 0.0);
+                float mainNl = saturate(dot(N, mainL));
+                float darkLift = max(lerp(_DarkFaceIntensity, 1.0, mainNl) - mainNl, 0.0);
+                float3 darkFaceFill = albedo.rgb * (1.0 - metallic) * min(mainRadiance * 0.045, float3(0.55, 0.55, 0.55)) * darkLift * ao;
+                diffuseGI += darkFaceFill;
 
                 float3 f0 = lerp(float3(0.04, 0.04, 0.04), albedo.rgb, metallic);
                 float3 reflTint = dot(_ReflectionColor.rgb, float3(1.0, 1.0, 1.0)) > 0.001 ? _ReflectionColor.rgb : float3(1.0, 1.0, 1.0);
-                float3 specIBL = MixIndirectSpecular(gi * 0.3, input.vWorldPos, N, V, f0, roughness) * reflTint * ao;
+                float3 specIBL;
+                if (_HasSpecCube > 0.5)
+                {
+                    float cubeRough = saturate(roughness * max(_CubeStrength, 0.25) * 0.38);
+                    cubeRough = cubeRough * (1.7 - 0.7 * cubeRough);
+                    float mip = clamp(cubeRough * 6.0, 0.0, 6.0);
+                    float3 R = reflect(-V, N);
+                    float3 envRaw = max(_Unity_SpecCube.SampleLevel(_Unity_SpecCubeSampler, R, mip).rgb, float3(0.0, 0.0, 0.0));
+                    float3 env = envRaw / (float3(1.0, 1.0, 1.0) + envRaw * 0.75);
+                    float ndotvIbl = saturate(dot(N, V));
+                    float3 fresnelIbl = f0 + (max(float3(1.0 - roughness, 1.0 - roughness, 1.0 - roughness), f0) - f0) * pow(1.0 - ndotvIbl, 5.0);
+                    specIBL = env * fresnelIbl * lerp(0.04, 0.85, metallic) * reflTint * ao;
+                }
+                else
+                {
+                    specIBL = MixIndirectSpecular(gi * 0.3, input.vWorldPos, N, V, f0, roughness) * reflTint * ao;
+                }
 
                 float3 direct = StandardCalculateLightingWithShadowMask(
                     input.vWorldPos, N, V, input.position.xy,
                     albedo.rgb, metallic, roughness, ao,
-                    0.0, 1.0, 0.0, 0.0, 1.0);
+                    0.0, 1.0, 0.0, 0.0, 1.0) * 0.38;
 
                 float ndotv = saturate(dot(N, V));
                 float fresnel = pow(1.0 - ndotv, max(_RimPower, 0.5));
