@@ -125,6 +125,13 @@ Pass "Forward"
             uniform vec4 _GlobalLightMapColor;
             uniform vec4 _ReflectionColor;
 
+            float SanguoTerrainSpecularTerm(float nh, float lh, float roughness)
+            {
+                float a2 = roughness * roughness;
+                float d = nh * nh * (a2 - 1.0) + 1.00001;
+                return a2 / (max(0.1, lh * lh) * (roughness + 0.5) * (d * d) * 4.0);
+            }
+
             float FetchPacked16(int idx, vec4 v0, vec4 v1, vec4 v2, vec4 v3)
             {
                 int i = clamp(idx, 0, 15);
@@ -149,12 +156,12 @@ Pass "Forward"
                 float rawScale = FetchPacked16(idx, bs0, bs1, bs2, bs3);
                 float scale = (rawScale > 0.0001 ? rawScale : 1.0) * 0.01;
                 float smoothScale = FetchPacked16(idx, _SmoothnessScale0, _SmoothnessScale1, _SmoothnessScale2, _SmoothnessScale3);
-                if (smoothScale < 0.001) smoothScale = 0.35;
+                if (smoothScale < 0.001) smoothScale = 1.0;
                 float metal = FetchPacked16(idx, _MetallicScale0, _MetallicScale1, _MetallicScale2, _MetallicScale3);
 
                 vec2 tiled = worldXZ * scale;
-                vec2 dx = dFdx(tiled) * bp.y;
-                vec2 dy = dFdy(tiled) * bp.y;
+                vec2 dx = dFdx(tiled) * bp.y * 0.85;
+                vec2 dy = dFdy(tiled) * bp.y * 0.85;
                 vec2 cellUV = vec2(col, row) * 0.25 + fract(tiled) * bp.yy + bp.xx;
                 vec4 alb = textureGrad(_MainTex, cellUV, dx, dy);
                 alb.rgb = DecodeColorTexture(alb.rgb, _MainTex_SrgbDecode);
@@ -180,12 +187,16 @@ Pass "Forward"
                 float metallic = mix(mix(met1, met2, blend.r), met3, blend.g);
 
                 vec3 baseColor = albedo.rgb * _Color.rgb;
-                float roughness = clamp(1.0 - albedo.a, 0.04, 1.0);
+                float smoothness = clamp(albedo.a, 0.0, 1.0);
+                float perceptualRoughness = clamp(1.0 - smoothness, 0.04, 1.0);
+                float roughness = perceptualRoughness * perceptualRoughness;
+                float oneMinusReflectivity = 0.96 - metallic * 0.96;
+                vec3 diffColor = baseColor * oneMinusReflectivity;
+                vec3 specColor = mix(vec3(0.04), baseColor, metallic);
 
-                // Unpack tangent-space normal (Unity AG/RGB normal map compatible)
                 vec3 tsNormal;
                 tsNormal.xy = nrmPack.xy * 2.0 - 1.0;
-                tsNormal.z = sqrt(max(1.0 - dot(tsNormal.xy, tsNormal.xy), 0.0));
+                tsNormal.z = sqrt(max(1.0 - clamp(dot(tsNormal.xy, tsNormal.xy), 0.0, 1.0), 0.0));
                 mat3 tbn = mat3(normalize(vWorldTangent), normalize(vWorldBitangent), normalize(vWorldNormal));
                 vec3 worldNormal = normalize(tbn * tsNormal);
 
@@ -194,30 +205,78 @@ Pass "Forward"
                 vec3 lmTint = length(_GlobalLightMapColor.rgb) > 0.001 ? _GlobalLightMapColor.rgb : vec3(1.0);
                 vec3 reflTint = length(_ReflectionColor.rgb) > 0.001 ? _ReflectionColor.rgb : vec3(1.0);
 
+                // Exact Unity _TERRAIN GI: occlusion = 1.0, lightmap * _GlobalLightMapColor
                 vec3 gi = CalculateGI(vWorldPos, worldNormal, vUV2, vUV0, _LightmapScaleOffset);
                 if (_GIMode == 1) gi *= lmTint;
-                float hemi = worldNormal.y * 0.5 + 0.5;
-                vec3 skyFloor = mix(vec3(0.035, 0.030, 0.026), vec3(0.075, 0.065, 0.056), hemi);
-                gi = max(gi, skyFloor);
+                vec3 diffuseGI = gi * diffColor;
 
-                vec3 diffuseGI = gi * baseColor * (1.0 - metallic);
-                vec3 f0 = mix(vec3(0.04), baseColor, metallic);
-                vec3 specIBL = MixIndirectSpecular(gi * 0.25, vWorldPos, worldNormal, viewDir, f0, roughness)
-                    * reflTint * _ReflectionMultiplier;
+                // Exact Unity Unity_GlossyEnvironment_New (_TERRAIN -> * _ReflectionMultiplier) + BRDF2 surfaceReduction
+                float nv = clamp(abs(dot(worldNormal, viewDir)), 0.0, 1.0);
+                float surfaceReduction = 1.0 - roughness * perceptualRoughness * (0.6 - 0.08 * perceptualRoughness);
+                float grazingTerm = clamp(smoothness + (1.0 - oneMinusReflectivity), 0.0, 1.0);
+                float tPow = 1.0 - nv;
+                tPow *= tPow;
+                tPow *= tPow;
+                vec3 fresnelTerm = mix(specColor, vec3(grazingTerm), tPow);
 
-                vec3 direct = CalculateForwardLightingWithShadowMask(
-                    vWorldPos, worldNormal, viewDir,
-                    baseColor, metallic, roughness, 1.0,
-                    0.0, 1.0, 0.0, 0.0, bakedShadowMask, false);
-                if (_SpecularScale > 0.001)
+                vec3 env = gi * 0.25;
+                if (_ReflectionProbeCount >= 1)
                 {
-                    float lum = dot(direct, vec3(0.2126, 0.7152, 0.0722));
-                    float bloomGate = smoothstep(max(_SpecularRange * 0.25, 0.1), max(_SpecularRange, 0.5), lum);
-                    direct *= 1.0 + bloomGate * _SpecularScale * 0.25;
+                    vec3 R = reflect(-viewDir, worldNormal);
+                    vec3 dir0 = R;
+                    if (_Probe0Params.y > 0.5)
+                        dir0 = BoxProjectedCubemapDirection(R, vWorldPos, _Probe0Position, _Probe0BoxMin, _Probe0BoxMax);
+                    dir0 = RotateCubemapDirY(dir0, _Probe0Params.w);
+                    float prMip = perceptualRoughness * (1.7 - 0.7 * perceptualRoughness);
+                    float mip = prMip * max(_Probe0Params.z - 1.0, 0.0);
+                    env = textureLod(_SpecCube0, dir0, mip).rgb * _Probe0Params.x;
+                }
+                vec3 specIBL = surfaceReduction * (env * reflTint * _ReflectionMultiplier) * fresnelTerm;
+
+                // Exact Unity BRDF2_Unity_PBS_New direct sun + _BLOOM dual-lobe specular
+                vec3 directSun = vec3(0.0);
+                if (_DirectionalLightEnabled != 0 && LightAffectsObject(_DirectionalLightRenderingLayers)
+                    && !(_GIMode == 1 && XEngineGetMixedLightingMode(_BakedLightingFlags) == 3))
+                {
+                    vec3 lightDir = normalize(_DirectionalLightDirection);
+                    float nl = clamp(dot(worldNormal, lightDir), 0.0, 1.0);
+                    if (nl > 0.0)
+                    {
+                        float shadow = (_DirectionalLightShadowEnabled != 0)
+                            ? SampleDirectionalShadow(vWorldPos, worldNormal) : 0.0;
+                        float shadowFade = ComputeShadowFade(vWorldPos);
+                        float mixedAtten = XEngineMixRealtimeAndBakedShadow(shadow, bakedShadowMask, shadowFade, _BakedLightingFlags);
+                        float shadowFactor = ApplyScreenSpaceShadows(mixedAtten);
+
+                        vec3 lightColLinear = pow(max(_DirectionalLightColor, vec3(0.0)), vec3(2.2))
+                            * pow(max(_DirectionalLightIntensity, 0.0), 2.2)
+                            * SampleMainLightCookie(vWorldPos);
+                        vec3 radiance = lightColLinear * nl * shadowFactor;
+
+                        vec3 halfDir = normalize(lightDir + viewDir);
+                        float nh = clamp(dot(worldNormal, halfDir), 0.0, 1.0);
+                        float lh = clamp(dot(lightDir, halfDir), 0.0, 1.0);
+                        float specTerm = SanguoTerrainSpecularTerm(nh, lh, roughness);
+                        directSun = (diffColor + specTerm * specColor) * radiance;
+
+                        if (_SpecularScale > 0.001)
+                        {
+                            float specRange = (_SpecularRange > 0.001) ? _SpecularRange : 1.0;
+                            float pr2 = 1.0 - clamp(smoothness * specRange, 0.0, 1.0);
+                            float r2 = pr2 * pr2;
+                            float specTerm2 = SanguoTerrainSpecularTerm(nh, lh, r2);
+                            directSun += specTerm2 * specColor * _SpecularScale * radiance;
+                        }
+                    }
                 }
 
-                vec3 scgi = SampleScreenSpaceIrradiance(gl_FragCoord.xy) * baseColor * (1.0 - metallic) * 0.45;
-                vec3 color = ApplyFog(diffuseGI + specIBL + direct + scgi, vWorldPos);
+                vec3 localLights = CalculateForwardLightingWithShadowMask(
+                    vWorldPos, worldNormal, viewDir,
+                    baseColor, metallic, perceptualRoughness, 1.0,
+                    0.0, 1.0, 0.0, 0.0, bakedShadowMask, true);
+
+                vec3 color = clamp(diffuseGI + specIBL + directSun + localLights, vec3(0.0), vec3(10.0));
+                color = ApplyFog(color, vWorldPos);
                 fragColor = vec4(max(color, vec3(0.0)), 1.0);
             }
         }
@@ -355,6 +414,57 @@ Pass "Forward"
                 float2 vLocalXZ : TEXCOORD6;
             };
 
+            float SanguoTerrainSpecularTerm(float nh, float lh, float roughness)
+            {
+                float a2 = roughness * roughness;
+                float d = nh * nh * (a2 - 1.0) + 1.00001;
+                return a2 / (max(0.1, lh * lh) * (roughness + 0.5) * (d * d) * 4.0);
+            }
+
+            float3 SanguoTerrainEvaluateLocalLights(
+                float3 worldPosition, float3 worldNormal, float3 viewDirection, float2 screenPosition,
+                float3 albedo, float metallic, float roughness)
+            {
+                float3 result = StandardEvaluateSecondaryDirectional(worldNormal, viewDirection, albedo, metallic, roughness, 1.0, 0.0, 1.0, 0.0, 0.0);
+            #ifdef XENGINE_CLUSTERED_LIGHTS
+                if (_ClusterGridParams.w > 0.5)
+                {
+                    int2 header = StandardClusterHeader(worldPosition);
+                    for (int i = 0; i < header.y; i++)
+                    {
+                        StandardLightSample light = StandardClusterFetchLight(header.x + i);
+                        result += StandardEvaluateLight(light, worldPosition, worldNormal, viewDirection, screenPosition, albedo, metallic, roughness, 1.0, 0.0, 1.0, 0.0, 0.0);
+                    }
+                    return result;
+                }
+            #endif
+                if (_StandardLightFlags.y >= 0 && _StandardStaticLightMeta.x > 0 && _StandardStaticLightMeta.z > 0)
+                {
+                    int current = _StandardLightFlags.y;
+                    int slot;
+                    while ((slot = StandardBvhNext(current, _StaticLightNodes, _StandardStaticLightMeta.z,
+                                                   _StandardStaticLightMeta.w, worldPosition)) >= 0)
+                    {
+                        StandardLightSample light = StandardFetchLight(_StaticLightData, _StandardStaticLightMeta.x,
+                                                                       _StandardStaticLightMeta.y, slot);
+                        result += StandardEvaluateLight(light, worldPosition, worldNormal, viewDirection, screenPosition, albedo, metallic, roughness, 1.0, 0.0, 1.0, 0.0, 0.0);
+                    }
+                }
+                if (_StandardLightFlags.z >= 0 && _StandardDynamicLightMeta.x > 0 && _StandardDynamicLightMeta.z > 0)
+                {
+                    int current = _StandardLightFlags.z;
+                    int slot;
+                    while ((slot = StandardBvhNext(current, _DynamicLightNodes, _StandardDynamicLightMeta.z,
+                                                   _StandardDynamicLightMeta.w, worldPosition)) >= 0)
+                    {
+                        StandardLightSample light = StandardFetchLight(_DynamicLightData, _StandardDynamicLightMeta.x,
+                                                                       _StandardDynamicLightMeta.y, slot);
+                        result += StandardEvaluateLight(light, worldPosition, worldNormal, viewDirection, screenPosition, albedo, metallic, roughness, 1.0, 0.0, 1.0, 0.0, 0.0);
+                    }
+                }
+                return result;
+            }
+
             float FetchPacked16(int idx, float4 v0, float4 v1, float4 v2, float4 v3)
             {
                 int i = clamp(idx, 0, 15);
@@ -377,12 +487,12 @@ Pass "Forward"
                 float rawScale = FetchPacked16(idx, bs0, bs1, bs2, bs3);
                 float scale = (rawScale > 0.0001 ? rawScale : 1.0) * 0.01;
                 float smoothScale = FetchPacked16(idx, _SmoothnessScale0, _SmoothnessScale1, _SmoothnessScale2, _SmoothnessScale3);
-                if (smoothScale < 0.001) smoothScale = 0.35;
+                if (smoothScale < 0.001) smoothScale = 1.0;
                 float metal = FetchPacked16(idx, _MetallicScale0, _MetallicScale1, _MetallicScale2, _MetallicScale3);
 
                 float2 tiled = worldXZ * scale;
-                float2 dx = ddx(tiled) * bp.y;
-                float2 dy = ddy(tiled) * bp.y;
+                float2 dx = ddx(tiled) * bp.y * 0.85;
+                float2 dy = ddy(tiled) * bp.y * 0.85;
                 float2 cellUV = float2(col, row) * 0.25 + frac(tiled) * bp.yy + bp.xx;
                 float4 alb = _MainTex.SampleGrad(_MainTexSampler, cellUV, dx, dy);
                 alb.rgb = DecodeColorTexture(alb.rgb, _MainTex_SrgbDecode);
@@ -408,11 +518,16 @@ Pass "Forward"
                 float metallic = lerp(lerp(met1, met2, blend.r), met3, blend.g);
 
                 float3 baseColor = albedo.rgb * _Color.rgb;
-                float roughness = clamp(1.0 - albedo.a, 0.04, 1.0);
+                float smoothness = saturate(albedo.a);
+                float perceptualRoughness = clamp(1.0 - smoothness, 0.04, 1.0);
+                float roughness = perceptualRoughness * perceptualRoughness;
+                float oneMinusReflectivity = 0.96 - metallic * 0.96;
+                float3 diffColor = baseColor * oneMinusReflectivity;
+                float3 specColor = lerp(0.04.xxx, baseColor, metallic);
 
                 float3 tsNormal;
                 tsNormal.xy = nrmPack.xy * 2.0 - 1.0;
-                tsNormal.z = sqrt(max(1.0 - dot(tsNormal.xy, tsNormal.xy), 0.0));
+                tsNormal.z = sqrt(max(1.0 - saturate(dot(tsNormal.xy, tsNormal.xy)), 0.0));
                 float3 nW = normalize(input.vWorldNormal);
                 float3 tW = normalize(input.vWorldTangent);
                 float3 bW = normalize(input.vWorldBitangent);
@@ -423,31 +538,78 @@ Pass "Forward"
                 float3 lmTint = length(_GlobalLightMapColor.rgb) > 0.001 ? _GlobalLightMapColor.rgb : 1.0.xxx;
                 float3 reflTint = length(_ReflectionColor.rgb) > 0.001 ? _ReflectionColor.rgb : 1.0.xxx;
 
+                // Exact Unity _TERRAIN GI: occlusion = 1.0, lightmap * _GlobalLightMapColor
                 float3 gi = StandardCalculateGI(input.vWorldPos, worldNormal, input.vUV2, input.vUV0,
                     _LightmapScaleOffset, input.position.xy);
                 if (_GIMode == 1) gi *= lmTint;
-                float hemi = worldNormal.y * 0.5 + 0.5;
-                float3 skyFloor = lerp(float3(0.035, 0.030, 0.026), float3(0.075, 0.065, 0.056), hemi);
-                gi = max(gi, skyFloor);
+                float3 diffuseGI = gi * diffColor;
 
-                float3 diffuseGI = gi * baseColor * (1.0 - metallic);
-                float3 f0 = lerp(0.04.xxx, baseColor, metallic);
-                float3 specIBL = MixIndirectSpecular(gi * 0.25, input.vWorldPos, worldNormal, viewDir, f0, roughness)
-                    * reflTint * _ReflectionMultiplier;
+                // Exact Unity Unity_GlossyEnvironment_New (_TERRAIN -> * _ReflectionMultiplier) + BRDF2 surfaceReduction
+                float nv = saturate(abs(dot(worldNormal, viewDir)));
+                float surfaceReduction = 1.0 - roughness * perceptualRoughness * (0.6 - 0.08 * perceptualRoughness);
+                float grazingTerm = saturate(smoothness + (1.0 - oneMinusReflectivity));
+                float tPow = 1.0 - nv;
+                tPow *= tPow;
+                tPow *= tPow;
+                float3 fresnelTerm = lerp(specColor, grazingTerm.xxx, tPow);
 
-                float3 direct = StandardCalculateLightingWithShadowMask(
-                    input.vWorldPos, worldNormal, viewDir, input.position.xy,
-                    baseColor, metallic, roughness, 1.0,
-                    0.0, 1.0, 0.0, 0.0, bakedShadowMask);
-                if (_SpecularScale > 0.001)
+                float3 env = gi * 0.25;
+                if (_ProbeCountWeights.x > 0.5)
                 {
-                    float lum = dot(direct, float3(0.2126, 0.7152, 0.0722));
-                    float bloomGate = smoothstep(max(_SpecularRange * 0.25, 0.1), max(_SpecularRange, 0.5), lum);
-                    direct *= 1.0 + bloomGate * _SpecularScale * 0.25;
+                    float3 R = reflect(-viewDir, worldNormal);
+                    float3 dir0 = R;
+                    if (_Probe0BoxMinProjection.w > 0.5)
+                        dir0 = BoxProjectedCubemapDirection(R, input.vWorldPos, _Probe0PositionIntensity.xyz, _Probe0BoxMinProjection.xyz, _Probe0BoxMaxMips.xyz);
+                    dir0 = RotateCubemapDirY(dir0, _ProbeCountWeights.w);
+                    float prMip = perceptualRoughness * (1.7 - 0.7 * perceptualRoughness);
+                    float mip = prMip * max(_Probe0BoxMaxMips.w - 1.0, 0.0);
+                    env = _SpecCube0.SampleLevel(_SpecCube0Sampler, dir0, mip).rgb * _Probe0PositionIntensity.w;
+                }
+                float3 specIBL = surfaceReduction * (env * reflTint * _ReflectionMultiplier) * fresnelTerm;
+
+                // Exact Unity BRDF2_Unity_PBS_New direct sun + _BLOOM dual-lobe specular
+                float3 directSun = 0.0.xxx;
+                if (_StandardLightFlags.x != 0 && LightAffectsObject(_StandardLightFlags.w)
+                    && !(_GIMode == 1 && XEngineGetMixedLightingMode(_BakedLightingFlags) == 3))
+                {
+                    float3 lightDir = normalize(_StandardDirectionalDirectionIntensity.xyz);
+                    float nl = saturate(dot(worldNormal, lightDir));
+                    if (nl > 0.0)
+                    {
+                        float shadow = (_ShadowParams0.x != 0.0)
+                            ? StandardSampleDirectionalShadow(input.vWorldPos, worldNormal, input.position.xy) : 0.0;
+                        float shadowFade = StandardComputeShadowFade(input.vWorldPos);
+                        float mixedAtten = XEngineMixRealtimeAndBakedShadow(shadow, bakedShadowMask, shadowFade, _BakedLightingFlags);
+                        float shadowFactor = StandardApplyScreenSpaceShadows(mixedAtten, input.position.xy);
+
+                        float3 lightColLinear = pow(max(_StandardDirectionalColor.rgb, 0.0.xxx), 2.2)
+                            * pow(max(_StandardDirectionalDirectionIntensity.w, 0.0), 2.2)
+                            * SampleMainLightCookie(input.vWorldPos);
+                        float3 radiance = lightColLinear * nl * shadowFactor;
+
+                        float3 halfDir = normalize(lightDir + viewDir);
+                        float nh = saturate(dot(worldNormal, halfDir));
+                        float lh = saturate(dot(lightDir, halfDir));
+                        float specTerm = SanguoTerrainSpecularTerm(nh, lh, roughness);
+                        directSun = (diffColor + specTerm * specColor) * radiance;
+
+                        if (_SpecularScale > 0.001)
+                        {
+                            float specRange = (_SpecularRange > 0.001) ? _SpecularRange : 1.0;
+                            float pr2 = 1.0 - saturate(smoothness * specRange);
+                            float r2 = pr2 * pr2;
+                            float specTerm2 = SanguoTerrainSpecularTerm(nh, lh, r2);
+                            directSun += specTerm2 * specColor * _SpecularScale * radiance;
+                        }
+                    }
                 }
 
-                float3 scgi = SampleScreenSpaceIrradiance(input.position.xy) * baseColor * (1.0 - metallic) * 0.45;
-                float3 color = StandardApplyFog(diffuseGI + specIBL + direct + scgi, input.vWorldPos);
+                float3 localLights = SanguoTerrainEvaluateLocalLights(
+                    input.vWorldPos, worldNormal, viewDir, input.position.xy,
+                    baseColor, metallic, perceptualRoughness);
+
+                float3 color = clamp(diffuseGI + specIBL + directSun + localLights, 0.0.xxx, 10.0.xxx);
+                color = StandardApplyFog(color, input.vWorldPos);
                 return float4(max(color, 0.0.xxx), 1.0);
             }
         }

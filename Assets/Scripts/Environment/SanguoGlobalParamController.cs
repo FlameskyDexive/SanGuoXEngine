@@ -302,6 +302,7 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
         Shader.SetGlobalVector("_SunDirection", new Float4(towardSun.X, towardSun.Y, towardSun.Z, 0f));
 
         // Locked Desktop High shadow configuration (4 cascades, custom jws2 splits, smooth cascade & distance fade).
+        light.ShadowStrength = 1.0f;
         light.Cascades = DirectionalLight.CascadeCount.Four;
         light.SplitMode = DirectionalLight.CascadeSplitMode.Custom;
         light.Cascade4Splits = new Float3(0.06f, 0.20f, 0.46f);

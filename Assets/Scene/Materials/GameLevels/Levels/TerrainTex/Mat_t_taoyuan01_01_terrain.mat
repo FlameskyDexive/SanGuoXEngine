@@ -43,6 +43,70 @@
             "Z": 0.25F,
             "W": 0F
           }
+        },
+        {
+          "key": "_BlockScale0",
+          "value": { "X": 25F, "Y": 12F, "Z": 18F, "W": 20F }
+        },
+        {
+          "key": "_BlockScale1",
+          "value": { "X": 22F, "Y": 22F, "Z": 20F, "W": 18F }
+        },
+        {
+          "key": "_BlockScale2",
+          "value": { "X": 22F, "Y": 22F, "Z": 12F, "W": 22F }
+        },
+        {
+          "key": "_BlockScale3",
+          "value": { "X": 22F, "Y": 1F, "Z": 1F, "W": 1F }
+        },
+        {
+          "key": "_SmoothnessScale0",
+          "value": { "X": 1F, "Y": 1F, "Z": 1F, "W": 1F }
+        },
+        {
+          "key": "_SmoothnessScale1",
+          "value": { "X": 1F, "Y": 1F, "Z": 1F, "W": 1F }
+        },
+        {
+          "key": "_SmoothnessScale2",
+          "value": { "X": 1F, "Y": 1F, "Z": 1F, "W": 1F }
+        },
+        {
+          "key": "_SmoothnessScale3",
+          "value": { "X": 1F, "Y": 1F, "Z": 1F, "W": 1F }
+        },
+        {
+          "key": "_MetallicScale0",
+          "value": { "X": 0F, "Y": 0F, "Z": 0F, "W": 0F }
+        },
+        {
+          "key": "_MetallicScale1",
+          "value": { "X": 0F, "Y": 0F, "Z": 0F, "W": 0F }
+        },
+        {
+          "key": "_MetallicScale2",
+          "value": { "X": 0F, "Y": 0F, "Z": 0F, "W": 0F }
+        },
+        {
+          "key": "_MetallicScale3",
+          "value": { "X": 0F, "Y": 0F, "Z": 0F, "W": 0F }
+        },
+        {
+          "key": "_SpecularScale0",
+          "value": { "X": 1F, "Y": 1F, "Z": 1F, "W": 1F }
+        },
+        {
+          "key": "_SpecularScale1",
+          "value": { "X": 1F, "Y": 1F, "Z": 1F, "W": 1F }
+        },
+        {
+          "key": "_SpecularScale2",
+          "value": { "X": 1F, "Y": 1F, "Z": 1F, "W": 1F }
+        },
+        {
+          "key": "_SpecularScale3",
+          "value": { "X": 1F, "Y": 1F, "Z": 1F, "W": 1F }
         }
       ]
     },
