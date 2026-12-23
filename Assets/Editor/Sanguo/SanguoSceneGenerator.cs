@@ -68,10 +68,20 @@ public static class SanguoSceneGenerator
             string relPath = pathEl.GetString()!;
             if (!shaderCache.TryGetValue(relPath, out Shader? loaded))
             {
-                string fullPath = Path.Combine(assetsPath, relPath);
-                loaded = File.Exists(fullPath)
-                    ? Shader.LoadFromFile(fullPath)
-                    : throw new FileNotFoundException($"Custom Sanguo shader not found: {fullPath}");
+                AssetEntry? entry = EditorAssetBackend.Instance.GetEntry(relPath);
+                if (entry != null)
+                {
+                    AssetRef<Shader> shaderRef = new(entry.Guid);
+                    shaderRef.EnsureLoaded();
+                    loaded = shaderRef.Res;
+                }
+                if (loaded == null)
+                {
+                    string fullPath = Path.Combine(assetsPath, relPath);
+                    loaded = File.Exists(fullPath)
+                        ? Shader.LoadFromFile(fullPath)
+                        : throw new FileNotFoundException($"Custom Sanguo shader not found: {fullPath}");
+                }
                 shaderCache[relPath] = loaded;
             }
             return loaded;

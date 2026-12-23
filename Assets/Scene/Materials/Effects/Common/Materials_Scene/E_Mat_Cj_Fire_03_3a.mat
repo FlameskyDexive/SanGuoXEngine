@@ -1,0 +1,147 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
+  "_shader": {
+    "AssetID": "873727bc-51d6-4736-87a1-9fb378b8e00b"
+  },
+  "_properties": {
+    "$id": 2,
+    "_colors": {
+      "$id": 3,
+      "entries": [
+        {
+          "key": "_TintColor",
+          "value": {
+            "R": 22895.332F,
+            "G": 4645.462F,
+            "B": 142.8011F,
+            "A": 1F
+          }
+        }
+      ]
+    },
+    "_vectors2": {
+      "$id": 4,
+      "entries": [
+
+      ]
+    },
+    "_vectors3": {
+      "$id": 5,
+      "entries": [
+
+      ]
+    },
+    "_vectors4": {
+      "$id": 6,
+      "entries": [
+
+      ]
+    },
+    "_floats": {
+      "$id": 7,
+      "entries": [
+        {
+          "key": "_Distort",
+          "value": -0.63F
+        }
+      ]
+    },
+    "_ints": {
+      "$id": 8,
+      "entries": [
+
+      ]
+    },
+    "_matrices": {
+      "$id": 9,
+      "entries": [
+
+      ]
+    },
+    "_matrixArr": {
+      "$id": 10,
+      "entries": [
+
+      ]
+    },
+    "_floatArr": {
+      "$id": 11,
+      "entries": [
+
+      ]
+    },
+    "_vector4Arr": {
+      "$id": 12,
+      "entries": [
+
+      ]
+    },
+    "_textures": {
+      "$id": 13,
+      "entries": [
+        {
+          "key": "_MainTex",
+          "value": {
+            "AssetID": "51430145-1d22-4c1a-7d64-d881d11740ff"
+          }
+        },
+        {
+          "key": "_NoiseTex",
+          "value": {
+            "AssetID": "9ce60d80-c842-afda-dbdb-d62ad3b42824"
+          }
+        },
+        {
+          "key": "_MaskTex",
+          "value": {
+            "AssetID": "6963b22c-7b7f-1fe7-4b88-ee6049cb7b57"
+          }
+        }
+      ]
+    },
+    "_textures3D": {
+      "$id": 14,
+      "entries": [
+
+      ]
+    },
+    "_textures2DArray": {
+      "$id": 15,
+      "entries": [
+
+      ]
+    },
+    "_texturesCube": {
+      "$id": 16,
+      "entries": [
+
+      ]
+    },
+    "_buffers": {
+      "$id": 17,
+      "entries": [
+
+      ]
+    },
+    "_bufferBindings": {
+      "$id": 18,
+      "entries": [
+
+      ]
+    }
+  },
+  "_overrides": {
+    "$id": 19,
+    "$values": [
+      "_MainTex",
+      "_NoiseTex",
+      "_MaskTex",
+      "_TintColor",
+      "_Distort"
+    ]
+  },
+  "AssetPath": "",
+  "AssetID": "00000000-0000-0000-0000-000000000000",
+  "Name": "E_Mat_Cj_Fire_03_3a"
+}

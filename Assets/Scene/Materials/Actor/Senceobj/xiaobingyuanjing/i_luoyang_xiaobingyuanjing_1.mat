@@ -2,7 +2,7 @@
   "$id": 1,
   "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
   "_shader": {
-    "AssetID": "87bedf66-4e8b-0056-bc2e-4f8c7fc22a5a"
+    "AssetID": "51de6842-0f3b-4c33-929d-ec2ec05393cb"
   },
   "_properties": {
     "$id": 2,
@@ -34,17 +34,29 @@
       "$id": 7,
       "entries": [
         {
-          "key": "_AlphaClip",
-          "value": 1F
+          "key": "_Width",
+          "value": 5F
         },
         {
-          "key": "_AlphaCutoff",
-          "value": 0.5F
+          "key": "_Height",
+          "value": 5F
         },
         {
-          "key": "_Cull",
+          "key": "_StartIndex",
           "value": 0F
         },
+        {
+          "key": "_EndIndex",
+          "value": 24F
+        },
+        {
+          "key": "_Speed",
+          "value": 13F
+        },
+        {
+          "key": "_Offset",
+          "value": 0F
+        }
       ]
     },
     "_ints": {
@@ -65,54 +77,70 @@
 
       ]
     },
-    "_textures": {
+    "_floatArr": {
       "$id": 11,
       "entries": [
-        {
-          "key": "_MainTex",
-          "value": {
-            "AssetID": "4ca151ce-b814-6ae8-958e-4f5634cd186d"
-          }
-        }
+
       ]
     },
-    "_textures3D": {
+    "_vector4Arr": {
       "$id": 12,
       "entries": [
 
       ]
     },
-    "_textures2DArray": {
+    "_textures": {
       "$id": 13,
       "entries": [
-
+        {
+          "key": "_MainTex",
+          "value": {
+            "AssetID": "76614416-7a7e-cedd-c48c-ad1c27efca89"
+          }
+        }
       ]
     },
-    "_texturesCube": {
+    "_textures3D": {
       "$id": 14,
       "entries": [
 
       ]
     },
-    "_buffers": {
+    "_textures2DArray": {
       "$id": 15,
       "entries": [
 
       ]
     },
-    "_bufferBindings": {
+    "_texturesCube": {
       "$id": 16,
+      "entries": [
+
+      ]
+    },
+    "_buffers": {
+      "$id": 17,
+      "entries": [
+
+      ]
+    },
+    "_bufferBindings": {
+      "$id": 18,
       "entries": [
 
       ]
     }
   },
   "_overrides": {
-    "$id": 17,
+    "$id": 19,
     "$values": [
-      "_AlphaClip",
-      "_AlphaCutoff",
-      "_MainTex"
+      "_MainTex",
+      "_Width",
+      "_Height",
+      "_StartIndex",
+      "_EndIndex",
+      "_Speed",
+      "_Offset"
     ]
   },
   "AssetPath": "",

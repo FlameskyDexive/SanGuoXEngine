@@ -126,7 +126,7 @@ Pass "Forward"
                     if (diffD < 0.08) dissolveGlow = _DissolveEdgeColor.rgb * (1.0 - diffD / 0.08) * 2.5;
                 }
 
-                float ao = clamp(1.0 - (1.0 - surf.r) * _OcclusionStrength, 0.0, 1.0);
+                float ao = clamp(1.0 - surf.r * _OcclusionStrength, 0.0, 1.0);
                 float roughness = clamp(surf.g / max(_Smoothness, 0.25), 0.04, 1.0);
                 float metallic = clamp(max(surf.b, _Metallic), 0.0, 1.0);
 
@@ -331,7 +331,7 @@ Pass "Forward"
                     if (diffD < 0.08) dissolveGlow = _DissolveEdgeColor.rgb * (1.0 - diffD / 0.08) * 2.5;
                 }
 
-                float ao = saturate(1.0 - (1.0 - surf.r) * _OcclusionStrength);
+                float ao = saturate(1.0 - surf.r * _OcclusionStrength);
                 float roughness = clamp(surf.g / max(_Smoothness, 0.25), 0.04, 1.0);
                 float metallic = saturate(max(surf.b, _Metallic));
 

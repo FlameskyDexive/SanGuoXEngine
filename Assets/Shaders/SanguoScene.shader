@@ -177,9 +177,9 @@ Pass "Forward"
                 }
 
                 vec3 surf = texture(_SurfaceTex, vUV0).rgb;
-                float rawAo = clamp(1.0 - (1.0 - surf.r) * _OcclusionStrength, 0.0, 1.0);
-                float ao = mix(0.55, 1.0, rawAo);
-                float roughness = clamp(max(surf.g, 0.58), 0.04, 1.0);
+                float rawAo = clamp(1.0 - surf.r * _OcclusionStrength, 0.0, 1.0);
+                float ao = rawAo;
+                float roughness = clamp(surf.g, 0.04, 1.0);
                 float metallic = clamp(surf.b, 0.0, 1.0);
 
                 vec3 tsNormal = texture(_NormalTex, vUV0).rgb * 2.0 - 1.0;
@@ -213,9 +213,7 @@ Pass "Forward"
                     * _EmissionIntensity * emiTint;
 
                 vec3 color = diffuseGI + specIBL + direct + emission;
-                float fogDist = length(_WorldSpaceCameraPos - vWorldPos);
-                float fogFactor = clamp((fogDist - 85.0) / 420.0, 0.0, 0.55);
-                color = mix(color, vec3(0.68, 0.54, 0.42), fogFactor);
+                color = ApplyFog(color, vWorldPos);
                 fragColor = vec4(max(color, vec3(0.0)), 1.0);
             }
         }
@@ -411,9 +409,9 @@ Pass "Forward"
                 }
 
                 float3 surf = _SurfaceTex.Sample(_SurfaceTexSampler, input.vUV0).rgb;
-                float rawAo = saturate(1.0 - (1.0 - surf.r) * _OcclusionStrength);
-                float ao = lerp(0.55, 1.0, rawAo);
-                float roughness = clamp(max(surf.g, 0.58), 0.04, 1.0);
+                float rawAo = saturate(1.0 - surf.r * _OcclusionStrength);
+                float ao = rawAo;
+                float roughness = clamp(surf.g, 0.04, 1.0);
                 float metallic = saturate(surf.b);
 
                 float3 tsNormal = _NormalTex.Sample(_NormalTexSampler, input.vUV0).rgb * 2.0 - 1.0;
@@ -450,9 +448,7 @@ Pass "Forward"
                     _EmissionTex_SrgbDecode) * _EmissionIntensity * emiTint;
 
                 float3 color = diffuseGI + specIBL + direct + emission;
-                float fogDist = length(_WorldSpaceCameraPos - input.vWorldPos);
-                float fogFactor = clamp((fogDist - 85.0) / 420.0, 0.0, 0.55);
-                color = lerp(color, float3(0.68, 0.54, 0.42), fogFactor);
+                color = StandardApplyFog(color, input.vWorldPos);
                 return float4(max(color, 0.0.xxx), 1.0);
             }
         }

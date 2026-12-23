@@ -2,7 +2,7 @@
   "$id": 1,
   "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
   "_shader": {
-    "AssetID": "87bedf66-4e8b-0056-bc2e-4f8c7fc22a5a"
+    "AssetID": "61526b28-d3d2-475a-8c64-0ebd6d43bf6b"
   },
   "_properties": {
     "$id": 2,
@@ -10,73 +10,232 @@
       "$id": 3,
       "entries": [
         {
-          "key": "_MainColor",
+          "key": "_Color",
           "value": {
-            "R": 0.76F,
-            "G": 0.9F,
-            "B": 0.88F,
-            "A": 1.0F
+            "R": 0F,
+            "G": 0.13335334F,
+            "B": 0.2054128F,
+            "A": 0.9529412F
+          }
+        },
+        {
+          "key": "_LOD0Color",
+          "value": {
+            "R": 0F,
+            "G": 0.07711197F,
+            "B": 0.0802198F,
+            "A": 0.4627451F
+          }
+        },
+        {
+          "key": "_FoamColor",
+          "value": {
+            "R": 0.25118843F,
+            "G": 0.31447154F,
+            "B": 0.32296908F,
+            "A": 1F
+          }
+        },
+        {
+          "key": "_Specular",
+          "value": {
+            "R": 0.10461649F,
+            "G": 0.09754021F,
+            "B": 0.05286065F,
+            "A": 1F
           }
         }
       ]
     },
-    "_vectors2": { "$id": 4, "entries": [] },
-    "_vectors3": { "$id": 5, "entries": [] },
-    "_vectors4": { "$id": 6, "entries": [] },
+    "_vectors2": {
+      "$id": 4,
+      "entries": [
+
+      ]
+    },
+    "_vectors3": {
+      "$id": 5,
+      "entries": [
+
+      ]
+    },
+    "_vectors4": {
+      "$id": 6,
+      "entries": [
+
+      ]
+    },
     "_floats": {
       "$id": 7,
       "entries": [
         {
-          "key": "_AlphaClip",
-          "value": 0.0F
+          "key": "_Gloss",
+          "value": 1.26F
         },
         {
-          "key": "_Cull",
-          "value": 0.0F
+          "key": "_WaveRefraction",
+          "value": 1.42F
+        },
+        {
+          "key": "_WavesTiling",
+          "value": 100F
+        },
+        {
+          "key": "_LargeWavesSpeed",
+          "value": -10F
+        },
+        {
+          "key": "_MediumWavesSpeed",
+          "value": 10F
+        },
+        {
+          "key": "_BumpScale2",
+          "value": 0.1F
+        },
+        {
+          "key": "_CubeBlur",
+          "value": 1F
+        },
+        {
+          "key": "_ReflectionIntensity",
+          "value": 0F
+        },
+        {
+          "key": "_ReflectionPow",
+          "value": 6F
+        },
+        {
+          "key": "_DepthValue",
+          "value": 0.547F
+        },
+        {
+          "key": "_DepthValueFade",
+          "value": 1F
+        },
+        {
+          "key": "_InterSectionFoamDepth",
+          "value": 1F
+        },
+        {
+          "key": "_InterSectionWaveSpeed",
+          "value": 10F
         }
       ]
     },
-    "_ints": { "$id": 8, "entries": [] },
-    "_matrices": { "$id": 9, "entries": [] },
-    "_matrixArr": { "$id": 10, "entries": [] },
-    "_textures": {
+    "_ints": {
+      "$id": 8,
+      "entries": [
+
+      ]
+    },
+    "_matrices": {
+      "$id": 9,
+      "entries": [
+
+      ]
+    },
+    "_matrixArr": {
+      "$id": 10,
+      "entries": [
+
+      ]
+    },
+    "_floatArr": {
       "$id": 11,
       "entries": [
+
+      ]
+    },
+    "_vector4Arr": {
+      "$id": 12,
+      "entries": [
+
+      ]
+    },
+    "_textures": {
+      "$id": 13,
+      "entries": [
         {
-          "key": "_MainTex",
-          "value": {
-            "AssetID": "e2200001-5496-4a03-8201-000000000001"
-          }
-        },
-        {
-          "key": "_NormalTex",
+          "key": "_BumpMap",
           "value": {
             "AssetID": "64c6001a-6207-6e05-0a66-87fd37a01398"
           }
         },
         {
-          "key": "_SurfaceTex",
+          "key": "_FoamTex",
           "value": {
-            "AssetID": "e2200002-5496-4a03-8202-000000000002"
+            "AssetID": "a5f85f20-0295-7485-19cf-5c0d1643b6c1"
+          }
+        },
+        {
+          "key": "_WaveTex",
+          "value": {
+            "AssetID": "57ce4ec4-8f1e-441f-b684-a40dd1c9e6d0"
+          }
+        },
+        {
+          "key": "_DepthTex",
+          "value": {
+            "AssetID": "b3f51def-d2b0-4b5e-0a5f-3167ba3b2be2"
           }
         }
       ]
     },
-    "_textures3D": { "$id": 12, "entries": [] },
-    "_textures2DArray": { "$id": 13, "entries": [] },
-    "_texturesCube": { "$id": 14, "entries": [] },
-    "_buffers": { "$id": 15, "entries": [] },
-    "_bufferBindings": { "$id": 16, "entries": [] }
+    "_textures3D": {
+      "$id": 14,
+      "entries": [
+
+      ]
+    },
+    "_textures2DArray": {
+      "$id": 15,
+      "entries": [
+
+      ]
+    },
+    "_texturesCube": {
+      "$id": 16,
+      "entries": [
+
+      ]
+    },
+    "_buffers": {
+      "$id": 17,
+      "entries": [
+
+      ]
+    },
+    "_bufferBindings": {
+      "$id": 18,
+      "entries": [
+
+      ]
+    }
   },
   "_overrides": {
-    "$id": 17,
+    "$id": 19,
     "$values": [
-      "_MainTex",
-      "_NormalTex",
-      "_SurfaceTex",
-      "_MainColor",
-      "_AlphaClip",
-      "_Cull"
+      "_BumpMap",
+      "_FoamTex",
+      "_WaveTex",
+      "_DepthTex",
+      "_Color",
+      "_LOD0Color",
+      "_FoamColor",
+      "_Specular",
+      "_Gloss",
+      "_WaveRefraction",
+      "_WavesTiling",
+      "_LargeWavesSpeed",
+      "_MediumWavesSpeed",
+      "_BumpScale2",
+      "_CubeBlur",
+      "_ReflectionIntensity",
+      "_ReflectionPow",
+      "_DepthValue",
+      "_DepthValueFade",
+      "_InterSectionFoamDepth",
+      "_InterSectionWaveSpeed"
     ]
   },
   "AssetPath": "",

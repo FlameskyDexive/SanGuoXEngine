@@ -121,7 +121,7 @@ Pass "HairCutoutCore"
                 if (tex.a < _Cutoff) discard;
                 vec3 albedo = (_MainTex_SrgbDecode > 0.5 ? gammaToLinearSpace(tex.rgb) : tex.rgb) * _MainColor.rgb;
                 vec3 surf = texture(_SurfaceTex, vUV0).rgb;
-                float ao = clamp(surf.r, 0.25, 1.0);
+                float ao = clamp(1.0 - surf.r, 0.25, 1.0);
                 float shiftNoise = (surf.b - 0.5) * _Noise;
 
                 vec3 N = normalize(vWorldNormal);
@@ -311,7 +311,7 @@ Pass "HairCutoutCore"
                 if (tex.a < _Cutoff) discard;
                 float3 albedo = (_MainTex_SrgbDecode > 0.5 ? gammaToLinearSpace(tex.rgb) : tex.rgb) * _MainColor.rgb;
                 float3 surf = _SurfaceTex.Sample(_SurfaceTexSampler, input.vUV0).rgb;
-                float ao = clamp(surf.r, 0.25, 1.0);
+                float ao = clamp(1.0 - surf.r, 0.25, 1.0);
                 float shiftNoise = (surf.b - 0.5) * _Noise;
 
                 float3 N = normalize(input.vWorldNormal);

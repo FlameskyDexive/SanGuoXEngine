@@ -1,0 +1,123 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
+  "_shader": {
+    "AssetID": "28afae49-cdf6-4597-a9ea-0ec59643b851"
+  },
+  "_properties": {
+    "$id": 2,
+    "_colors": {
+      "$id": 3,
+      "entries": [
+        {
+          "key": "_TintColor",
+          "value": {
+            "R": 4.618322F,
+            "G": 0.11417832F,
+            "B": 0F,
+            "A": 1F
+          }
+        }
+      ]
+    },
+    "_vectors2": {
+      "$id": 4,
+      "entries": [
+
+      ]
+    },
+    "_vectors3": {
+      "$id": 5,
+      "entries": [
+
+      ]
+    },
+    "_vectors4": {
+      "$id": 6,
+      "entries": [
+
+      ]
+    },
+    "_floats": {
+      "$id": 7,
+      "entries": [
+
+      ]
+    },
+    "_ints": {
+      "$id": 8,
+      "entries": [
+
+      ]
+    },
+    "_matrices": {
+      "$id": 9,
+      "entries": [
+
+      ]
+    },
+    "_matrixArr": {
+      "$id": 10,
+      "entries": [
+
+      ]
+    },
+    "_floatArr": {
+      "$id": 11,
+      "entries": [
+
+      ]
+    },
+    "_vector4Arr": {
+      "$id": 12,
+      "entries": [
+
+      ]
+    },
+    "_textures": {
+      "$id": 13,
+      "entries": [
+
+      ]
+    },
+    "_textures3D": {
+      "$id": 14,
+      "entries": [
+
+      ]
+    },
+    "_textures2DArray": {
+      "$id": 15,
+      "entries": [
+
+      ]
+    },
+    "_texturesCube": {
+      "$id": 16,
+      "entries": [
+
+      ]
+    },
+    "_buffers": {
+      "$id": 17,
+      "entries": [
+
+      ]
+    },
+    "_bufferBindings": {
+      "$id": 18,
+      "entries": [
+
+      ]
+    }
+  },
+  "_overrides": {
+    "$id": 19,
+    "$values": [
+      "_TintColor"
+    ]
+  },
+  "AssetPath": "",
+  "AssetID": "00000000-0000-0000-0000-000000000000",
+  "Name": "E_Mat_Point_01"
+}

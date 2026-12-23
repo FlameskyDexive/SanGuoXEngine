@@ -138,17 +138,29 @@ public static class SanguoHeroGenerator
         return report.ToString();
     }
 
+    private static Shader LoadShaderByAssetPath(string assetsPath, string relPath)
+    {
+        AssetEntry? entry = EditorAssetBackend.Instance.GetEntry(relPath);
+        if (entry != null)
+        {
+            AssetRef<Shader> shaderRef = new(entry.Guid);
+            shaderRef.EnsureLoaded();
+            if (shaderRef.Res != null)
+                return shaderRef.Res;
+        }
+        string fullPath = Path.Combine(assetsPath, relPath);
+        return File.Exists(fullPath)
+            ? Shader.LoadFromFile(fullPath)
+            : throw new FileNotFoundException($"Custom Sanguo shader not found: {fullPath}");
+    }
+
     private static Shader ResolveHeroShader(JsonElement material, string assetsPath)
     {
         if (material.TryGetProperty("shaderPath", out JsonElement sp) && sp.ValueKind == JsonValueKind.String)
         {
             string? relPath = sp.GetString();
-            if (!string.IsNullOrEmpty(relPath))
-            {
-                string fullPath = Path.Combine(assetsPath, relPath);
-                if (File.Exists(fullPath))
-                    return Shader.LoadFromFile(fullPath);
-            }
+            if (!string.IsNullOrEmpty(relPath) && File.Exists(Path.Combine(assetsPath, relPath)))
+                return LoadShaderByAssetPath(assetsPath, relPath);
         }
         string shaderName = material.GetProperty("shader").GetString() ?? "Standard";
         string? mappedPath = shaderName switch
@@ -160,12 +172,8 @@ public static class SanguoHeroGenerator
             "Sanguo/MonsterGpuSkinning" => "Shaders/SanguoMonsterGpuSkinning.shader",
             _ => null,
         };
-        if (mappedPath != null)
-        {
-            string fullPath = Path.Combine(assetsPath, mappedPath);
-            if (File.Exists(fullPath))
-                return Shader.LoadFromFile(fullPath);
-        }
+        if (mappedPath != null && File.Exists(Path.Combine(assetsPath, mappedPath)))
+            return LoadShaderByAssetPath(assetsPath, mappedPath);
         return Shader.LoadDefault(shaderName == "StandardAnisotropic" ? DefaultShader.StandardAnisotropic : DefaultShader.Standard);
     }
 

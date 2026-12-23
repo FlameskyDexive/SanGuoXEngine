@@ -1,0 +1,140 @@
+{
+  "$id": 1,
+  "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
+  "_shader": {
+    "AssetID": "02eda8e3-641a-4fc5-8034-88492aede1d6"
+  },
+  "_properties": {
+    "$id": 2,
+    "_colors": {
+      "$id": 3,
+      "entries": [
+        {
+          "key": "_TintColor",
+          "value": {
+            "R": 1F,
+            "G": 1F,
+            "B": 1F,
+            "A": 1F
+          }
+        }
+      ]
+    },
+    "_vectors2": {
+      "$id": 4,
+      "entries": [
+
+      ]
+    },
+    "_vectors3": {
+      "$id": 5,
+      "entries": [
+
+      ]
+    },
+    "_vectors4": {
+      "$id": 6,
+      "entries": [
+
+      ]
+    },
+    "_floats": {
+      "$id": 7,
+      "entries": [
+        {
+          "key": "_Distort",
+          "value": 0.1F
+        }
+      ]
+    },
+    "_ints": {
+      "$id": 8,
+      "entries": [
+
+      ]
+    },
+    "_matrices": {
+      "$id": 9,
+      "entries": [
+
+      ]
+    },
+    "_matrixArr": {
+      "$id": 10,
+      "entries": [
+
+      ]
+    },
+    "_floatArr": {
+      "$id": 11,
+      "entries": [
+
+      ]
+    },
+    "_vector4Arr": {
+      "$id": 12,
+      "entries": [
+
+      ]
+    },
+    "_textures": {
+      "$id": 13,
+      "entries": [
+        {
+          "key": "_MainTex",
+          "value": {
+            "AssetID": "53391e58-2cf8-6820-e14b-55b2a40635ea"
+          }
+        },
+        {
+          "key": "_NoiseTex",
+          "value": {
+            "AssetID": "f44758ac-480d-3938-971d-b2c9cddeb83f"
+          }
+        }
+      ]
+    },
+    "_textures3D": {
+      "$id": 14,
+      "entries": [
+
+      ]
+    },
+    "_textures2DArray": {
+      "$id": 15,
+      "entries": [
+
+      ]
+    },
+    "_texturesCube": {
+      "$id": 16,
+      "entries": [
+
+      ]
+    },
+    "_buffers": {
+      "$id": 17,
+      "entries": [
+
+      ]
+    },
+    "_bufferBindings": {
+      "$id": 18,
+      "entries": [
+
+      ]
+    }
+  },
+  "_overrides": {
+    "$id": 19,
+    "$values": [
+      "_MainTex",
+      "_NoiseTex",
+      "_TintColor",
+      "_Distort"
+    ]
+  },
+  "AssetPath": "",
+  "AssetID": "00000000-0000-0000-0000-000000000000",
+  "Name": "E_Mat_Smoke_A05a"
+}

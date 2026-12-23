@@ -43,42 +43,6 @@
             "Z": 0.25F,
             "W": 0F
           }
-        },
-        {
-          "key": "_BlockScale0",
-          "value": {
-            "X": 25F,
-            "Y": 12F,
-            "Z": 18F,
-            "W": 20F
-          }
-        },
-        {
-          "key": "_BlockScale1",
-          "value": {
-            "X": 22F,
-            "Y": 22F,
-            "Z": 20F,
-            "W": 18F
-          }
-        },
-        {
-          "key": "_BlockScale2",
-          "value": {
-            "X": 22F,
-            "Y": 22F,
-            "Z": 12F,
-            "W": 22F
-          }
-        },
-        {
-          "key": "_BlockScale3",
-          "value": {
-            "X": 22F,
-            "Y": 1F,
-            "Z": 1F,
-            "W": 1F
-          }
         }
       ]
     },
@@ -96,10 +60,6 @@
         {
           "key": "_SpecularScale",
           "value": 0.3F
-        },
-        {
-          "key": "_MainTex_SrgbDecode",
-          "value": 1F
         }
       ]
     },
@@ -121,8 +81,20 @@
 
       ]
     },
-    "_textures": {
+    "_floatArr": {
       "$id": 11,
+      "entries": [
+
+      ]
+    },
+    "_vector4Arr": {
+      "$id": 12,
+      "entries": [
+
+      ]
+    },
+    "_textures": {
+      "$id": 13,
       "entries": [
         {
           "key": "_MainTex",
@@ -139,65 +111,60 @@
         {
           "key": "_IndexTex",
           "value": {
-            "AssetID": "909c4a8c-e9cf-52d4-5943-3659e2923cb8"
+            "AssetID": "fccf6fa5-bfd4-479d-8f72-01cd84cc4a7a"
           }
         },
         {
           "key": "_BlendTex",
           "value": {
-            "AssetID": "3e992f7d-9944-51b4-a947-c09c5c882801"
+            "AssetID": "5fae1ce3-7500-e20e-9fe8-9f73e42c3dd4"
           }
         }
       ]
     },
     "_textures3D": {
-      "$id": 12,
-      "entries": [
-
-      ]
-    },
-    "_textures2DArray": {
-      "$id": 13,
-      "entries": [
-
-      ]
-    },
-    "_texturesCube": {
       "$id": 14,
       "entries": [
 
       ]
     },
-    "_buffers": {
+    "_textures2DArray": {
       "$id": 15,
       "entries": [
 
       ]
     },
-    "_bufferBindings": {
+    "_texturesCube": {
       "$id": 16,
+      "entries": [
+
+      ]
+    },
+    "_buffers": {
+      "$id": 17,
+      "entries": [
+
+      ]
+    },
+    "_bufferBindings": {
+      "$id": 18,
       "entries": [
 
       ]
     }
   },
   "_overrides": {
-    "$id": 17,
+    "$id": 19,
     "$values": [
-      "_Color",
-      "_BlockParams",
-      "_BlockScale0",
-      "_BlockScale1",
-      "_BlockScale2",
-      "_BlockScale3",
-      "_ReflectionMultiplier",
-      "_SpecularRange",
-      "_SpecularScale",
-      "_MainTex_SrgbDecode",
       "_MainTex",
       "_BumpMap",
       "_IndexTex",
-      "_BlendTex"
+      "_BlendTex",
+      "_Color",
+      "_BlockParams",
+      "_ReflectionMultiplier",
+      "_SpecularRange",
+      "_SpecularScale"
     ]
   },
   "AssetPath": "",

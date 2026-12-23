@@ -27,33 +27,7 @@
     "_vectors4": {
       "$id": 6,
       "entries": [
-        {
-          "key": "_TreePosition",
-          "value": {
-            "X": 0F,
-            "Y": 0F,
-            "Z": 0F,
-            "W": 0F
-          }
-        },
-        {
-          "key": "_UV_Offset",
-          "value": {
-            "X": 0F,
-            "Y": 0F,
-            "Z": 1F,
-            "W": 0F
-          }
-        },
-        {
-          "key": "_AddColor",
-          "value": {
-            "X": 1F,
-            "Y": 1F,
-            "Z": 1F,
-            "W": 1F
-          }
-        }
+
       ]
     },
     "_floats": {
@@ -61,11 +35,7 @@
       "entries": [
         {
           "key": "_CutOff",
-          "value": 0.45F
-        },
-        {
-          "key": "_MainTex_SrgbDecode",
-          "value": 1F
+          "value": 0.5F
         }
       ]
     },
@@ -87,8 +57,20 @@
 
       ]
     },
-    "_textures": {
+    "_floatArr": {
       "$id": 11,
+      "entries": [
+
+      ]
+    },
+    "_vector4Arr": {
+      "$id": 12,
+      "entries": [
+
+      ]
+    },
+    "_textures": {
+      "$id": 13,
       "entries": [
         {
           "key": "_MainTex",
@@ -99,45 +81,41 @@
       ]
     },
     "_textures3D": {
-      "$id": 12,
-      "entries": [
-
-      ]
-    },
-    "_textures2DArray": {
-      "$id": 13,
-      "entries": [
-
-      ]
-    },
-    "_texturesCube": {
       "$id": 14,
       "entries": [
 
       ]
     },
-    "_buffers": {
+    "_textures2DArray": {
       "$id": 15,
       "entries": [
 
       ]
     },
-    "_bufferBindings": {
+    "_texturesCube": {
       "$id": 16,
+      "entries": [
+
+      ]
+    },
+    "_buffers": {
+      "$id": 17,
+      "entries": [
+
+      ]
+    },
+    "_bufferBindings": {
+      "$id": 18,
       "entries": [
 
       ]
     }
   },
   "_overrides": {
-    "$id": 17,
+    "$id": 19,
     "$values": [
-      "_CutOff",
-      "_TreePosition",
-      "_UV_Offset",
-      "_AddColor",
-      "_MainTex_SrgbDecode",
-      "_MainTex"
+      "_MainTex",
+      "_CutOff"
     ]
   },
   "AssetPath": "",

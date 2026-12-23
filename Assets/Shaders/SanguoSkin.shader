@@ -111,7 +111,7 @@ Pass "Forward"
                 vec3 albedo = baseRgb * _MainColor.rgb * vColor.rgb;
 
                 vec3 surf = texture(_SurfaceTex, vUV0).rgb;
-                float ao = clamp(surf.r, 0.25, 1.0);
+                float ao = clamp(1.0 - surf.r, 0.25, 1.0);
                 float roughness = clamp(max(surf.g, 0.35), 0.18, 0.92);
 
                 vec3 tsN = texture(_NormalTex, vUV0).xyz * 2.0 - 1.0;
@@ -312,7 +312,7 @@ Pass "Forward"
                 float3 albedo = baseRgb * _MainColor.rgb * input.vColor.rgb;
 
                 float3 surf = _SurfaceTex.Sample(_SurfaceTexSampler, input.vUV0).rgb;
-                float ao = clamp(surf.r, 0.25, 1.0);
+                float ao = clamp(1.0 - surf.r, 0.25, 1.0);
                 float roughness = clamp(max(surf.g, 0.35), 0.18, 0.92);
 
                 float3 tsN = _NormalTex.Sample(_NormalTexSampler, input.vUV0).xyz * 2.0 - 1.0;

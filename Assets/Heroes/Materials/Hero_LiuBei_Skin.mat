@@ -2,7 +2,7 @@
   "$id": 1,
   "$type": "XEngine.Runtime.Resources.Material, XEngine.Runtime",
   "_shader": {
-    "AssetID": "87bedf66-4e8b-0056-bc2e-4f8c7fc22a5a"
+    "AssetID": "1abc7082-b53e-41c2-ac77-b0cf450ee867"
   },
   "_properties": {
     "$id": 2,
@@ -42,7 +42,11 @@
       "$id": 7,
       "entries": [
         {
-          "key": "_AlphaClip",
+          "key": "_SkinLightScale",
+          "value": 0.8F
+        },
+        {
+          "key": "_SkinNl",
           "value": 0F
         }
       ]
@@ -65,8 +69,20 @@
 
       ]
     },
-    "_textures": {
+    "_floatArr": {
       "$id": 11,
+      "entries": [
+
+      ]
+    },
+    "_vector4Arr": {
+      "$id": 12,
+      "entries": [
+
+      ]
+    },
+    "_textures": {
+      "$id": 13,
       "entries": [
         {
           "key": "_MainTex",
@@ -85,48 +101,56 @@
           "value": {
             "AssetID": "30192254-b7d8-4bae-0b90-4a1fffb217f5"
           }
+        },
+        {
+          "key": "_SSSLUT",
+          "value": {
+            "AssetID": "b77051ff-31a2-500e-bfb4-ce49304237c4"
+          }
         }
       ]
     },
     "_textures3D": {
-      "$id": 12,
-      "entries": [
-
-      ]
-    },
-    "_textures2DArray": {
-      "$id": 13,
-      "entries": [
-
-      ]
-    },
-    "_texturesCube": {
       "$id": 14,
       "entries": [
 
       ]
     },
-    "_buffers": {
+    "_textures2DArray": {
       "$id": 15,
       "entries": [
 
       ]
     },
-    "_bufferBindings": {
+    "_texturesCube": {
       "$id": 16,
+      "entries": [
+
+      ]
+    },
+    "_buffers": {
+      "$id": 17,
+      "entries": [
+
+      ]
+    },
+    "_bufferBindings": {
+      "$id": 18,
       "entries": [
 
       ]
     }
   },
   "_overrides": {
-    "$id": 17,
+    "$id": 19,
     "$values": [
       "_MainTex",
       "_MainColor",
       "_NormalTex",
       "_SurfaceTex",
-      "_AlphaClip"
+      "_SSSLUT",
+      "_SkinLightScale",
+      "_SkinNl"
     ]
   },
   "AssetPath": "",
