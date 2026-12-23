@@ -69,6 +69,16 @@ public sealed class SanguoScenePresetBundle
     }
 
     /// <summary>
+    /// Exact jws2 <c>BloomCB.cs</c> diffusion mapping:
+    /// <c>Mathf.Min(bloomToggle ? 1.93f : diffusion, 10f)</c>.
+    /// </summary>
+    public static float ComputeKinoBloomDiffusion(float jws2Diffusion, bool useToggleCap = true)
+    {
+        float raw = useToggleCap ? 1.93f : jws2Diffusion;
+        return Math.Clamp(raw, 1f, 10f);
+    }
+
+    /// <summary>
     /// Converts Unity directional light Euler angles (degrees, +Z light forward, ZXY intrinsic order)
     /// into XEngine's directional light rotation (where light shines along -Z).
     /// </summary>

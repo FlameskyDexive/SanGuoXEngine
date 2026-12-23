@@ -12,9 +12,9 @@
         {
           "key": "_Tint",
           "value": {
-            "R": 0.280999F,
-            "G": 0.280999F,
-            "B": 0.280999F,
+            "R": 0.2856F,
+            "G": 0.2856F,
+            "B": 0.2856F,
             "A": 0.5F
           }
         }
@@ -22,13 +22,26 @@
     },
     "_vectors2": { "$id": 4, "entries": [] },
     "_vectors3": { "$id": 5, "entries": [] },
-    "_vectors4": { "$id": 6, "entries": [] },
+    "_vectors4": {
+      "$id": 6,
+      "entries": [
+        {
+          "key": "_SkyCenter",
+          "value": {
+            "X": 0F,
+            "Y": 90.71F,
+            "Z": 595F,
+            "W": 1F
+          }
+        }
+      ]
+    },
     "_floats": {
       "$id": 7,
       "entries": [
         { "key": "_Exposure", "value": 1F },
-        { "key": "_Rotation", "value": 99F },
-        { "key": "_SkyFogDistance", "value": 2000F }
+        { "key": "_Rotation", "value": 279F },
+        { "key": "_SkyFogDistance", "value": 525.43F }
       ]
     },
     "_ints": { "$id": 8, "entries": [] },
@@ -58,6 +71,7 @@
       "_Exposure",
       "_Rotation",
       "_SkyFogDistance",
+      "_SkyCenter",
       "_Tex"
     ]
   },

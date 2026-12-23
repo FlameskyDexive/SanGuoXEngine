@@ -24,7 +24,7 @@
       },
       "tonemapping": {
         "enabled": true,
-        "mode": "ACES",
+        "mode": "None",
         "exposure": 1.0
       }
     },

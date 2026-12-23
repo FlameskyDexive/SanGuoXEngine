@@ -9,7 +9,33 @@
     "_colors": {
       "$id": 3,
       "entries": [
-
+        {
+          "key": "_SpecularColor",
+          "value": {
+            "R": 0.697687F,
+            "G": 0.676785F,
+            "B": 0.22599F,
+            "A": 1.0F
+          }
+        },
+        {
+          "key": "_EmissionColor",
+          "value": {
+            "R": 0.0F,
+            "G": 0.0F,
+            "B": 0.0F,
+            "A": 1.0F
+          }
+        },
+        {
+          "key": "_MainColor",
+          "value": {
+            "R": 1.0F,
+            "G": 1.0F,
+            "B": 1.0F,
+            "A": 1.0F
+          }
+        }
       ]
     },
     "_vectors2": {
@@ -33,6 +59,22 @@
     "_floats": {
       "$id": 7,
       "entries": [
+        {
+          "key": "_GrassRigidness",
+          "value": 1.0F
+        },
+        {
+          "key": "_SpecularScale",
+          "value": 8.5F
+        },
+        {
+          "key": "_SpecularRange",
+          "value": 1.5F
+        },
+        {
+          "key": "_PlantMode",
+          "value": 0.0F
+        },
         {
           "key": "_AlphaClip",
           "value": 1F
@@ -138,6 +180,13 @@
   "_overrides": {
     "$id": 19,
     "$values": [
+      "_GrassRigidness",
+      "_SpecularScale",
+      "_SpecularRange",
+      "_PlantMode",
+      "_SpecularColor",
+      "_EmissionColor",
+      "_MainColor",
       "_AlphaClip",
       "_AlphaCutoff",
       "_MainTex",

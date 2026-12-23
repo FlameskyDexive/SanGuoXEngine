@@ -370,7 +370,7 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
         bloom.OverrideSoftKnee = true;
         bloom.SoftKnee = pp.Bloom.SoftKnee;
         bloom.OverrideDiffusion = true;
-        bloom.Diffusion = pp.Bloom.Diffusion;
+        bloom.Diffusion = SanguoScenePresetBundle.ComputeKinoBloomDiffusion(pp.Bloom.Diffusion, useToggleCap: true);
         bloom.OverrideIntensity = true;
         bloom.Intensity = SanguoScenePresetBundle.ComputeKinoBloomIntensity(pp.Bloom.Intensity, useToggleCap: true);
         bloom.OverrideClamp = true;
@@ -378,11 +378,11 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
         bloom.OverrideCompositePower = true;
         bloom.CompositePower = pp.Bloom.CompositePower;
 
-        // 2. Knarkowicz ACESSimple Filmic Tonemapping (matching BaseCamera.prefab)
+        // 2. Tonemapping (jws2 PostEffectFinalPass comments out TONEMAPPING_ACES, so Preset default is None/clamp)
         TonemapVolumeComponent tonemap = profile.GetOrAdd<TonemapVolumeComponent>();
         tonemap.Active = pp.Tonemapping.Enabled;
         tonemap.OverrideType = true;
-        tonemap.Type = (int)TonemapperType.ACESSimple;
+        tonemap.Type = (int)ParseTonemapperType(pp.Tonemapping.Mode);
         tonemap.OverrideContrast = true;
         tonemap.Contrast = 1.0f;
         tonemap.OverrideSaturation = true;
@@ -417,6 +417,15 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
             }
         }
     }
+
+    private static TonemapperType ParseTonemapperType(string? mode) =>
+        string.IsNullOrWhiteSpace(mode) ? TonemapperType.None :
+        mode.Equals("None", StringComparison.OrdinalIgnoreCase) ? TonemapperType.None :
+        mode.Equals("ACES", StringComparison.OrdinalIgnoreCase) || mode.Equals("ACESSimple", StringComparison.OrdinalIgnoreCase) ? TonemapperType.ACESSimple :
+        mode.Equals("ACESFitted", StringComparison.OrdinalIgnoreCase) ? TonemapperType.ACES :
+        mode.Equals("AgX", StringComparison.OrdinalIgnoreCase) ? TonemapperType.AgX :
+        mode.Equals("Melon", StringComparison.OrdinalIgnoreCase) ? TonemapperType.Melon :
+        TonemapperType.None;
 
     private VolumeProfile? ResolveVolumeProfile()
     {

@@ -12,109 +12,44 @@
         {
           "key": "_TintColor",
           "value": {
-            "R": 4.618322F,
-            "G": 0.11417832F,
+            "R": 2.0046487F,
+            "G": 0.3721486F,
             "B": 0F,
             "A": 1F
           }
         }
       ]
     },
-    "_vectors2": {
-      "$id": 4,
-      "entries": [
-
-      ]
-    },
-    "_vectors3": {
-      "$id": 5,
-      "entries": [
-
-      ]
-    },
-    "_vectors4": {
-      "$id": 6,
-      "entries": [
-
-      ]
-    },
+    "_vectors2": { "$id": 4, "entries": [] },
+    "_vectors3": { "$id": 5, "entries": [] },
+    "_vectors4": { "$id": 6, "entries": [] },
     "_floats": {
       "$id": 7,
       "entries": [
-
+        { "key": "_CircleMaskPower", "value": 7.53F },
+        { "key": "_CircleMaskLight", "value": 0.92F },
+        { "key": "_Intensity", "value": 1F }
       ]
     },
-    "_ints": {
-      "$id": 8,
-      "entries": [
-
-      ]
-    },
-    "_matrices": {
-      "$id": 9,
-      "entries": [
-
-      ]
-    },
-    "_matrixArr": {
-      "$id": 10,
-      "entries": [
-
-      ]
-    },
-    "_floatArr": {
-      "$id": 11,
-      "entries": [
-
-      ]
-    },
-    "_vector4Arr": {
-      "$id": 12,
-      "entries": [
-
-      ]
-    },
-    "_textures": {
-      "$id": 13,
-      "entries": [
-
-      ]
-    },
-    "_textures3D": {
-      "$id": 14,
-      "entries": [
-
-      ]
-    },
-    "_textures2DArray": {
-      "$id": 15,
-      "entries": [
-
-      ]
-    },
-    "_texturesCube": {
-      "$id": 16,
-      "entries": [
-
-      ]
-    },
-    "_buffers": {
-      "$id": 17,
-      "entries": [
-
-      ]
-    },
-    "_bufferBindings": {
-      "$id": 18,
-      "entries": [
-
-      ]
-    }
+    "_ints": { "$id": 8, "entries": [] },
+    "_matrices": { "$id": 9, "entries": [] },
+    "_matrixArr": { "$id": 10, "entries": [] },
+    "_floatArr": { "$id": 11, "entries": [] },
+    "_vector4Arr": { "$id": 12, "entries": [] },
+    "_textures": { "$id": 13, "entries": [] },
+    "_textures3D": { "$id": 14, "entries": [] },
+    "_textures2DArray": { "$id": 15, "entries": [] },
+    "_texturesCube": { "$id": 16, "entries": [] },
+    "_buffers": { "$id": 17, "entries": [] },
+    "_bufferBindings": { "$id": 18, "entries": [] }
   },
   "_overrides": {
     "$id": 19,
     "$values": [
-      "_TintColor"
+      "_TintColor",
+      "_CircleMaskPower",
+      "_CircleMaskLight",
+      "_Intensity"
     ]
   },
   "AssetPath": "",

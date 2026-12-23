@@ -12,9 +12,9 @@
         {
           "key": "_TintColor",
           "value": {
-            "R": 1F,
-            "G": 0.56F,
-            "B": 0.14F,
+            "R": 95.87451F,
+            "G": 40.156864F,
+            "B": 9.537255F,
             "A": 1F
           }
         }
@@ -22,57 +22,58 @@
     },
     "_vectors2": { "$id": 4, "entries": [] },
     "_vectors3": { "$id": 5, "entries": [] },
-    "_vectors4": { "$id": 6, "entries": [] },
+    "_vectors4": {
+      "$id": 6,
+      "entries": [
+        { "key": "_Tex1ST", "value": { "X": 1F, "Y": 0.82F, "Z": 0.19F, "W": 0.21F } },
+        { "key": "_Tex2ST", "value": { "X": 2F, "Y": 1F, "Z": 0F, "W": 0F } },
+        { "key": "_NoiseST", "value": { "X": 0.5F, "Y": 0.3F, "Z": 0F, "W": 0F } },
+        { "key": "_ScrollUV", "value": { "X": 0F, "Y": 0F, "Z": 0.1F, "W": -0.6F } },
+        { "key": "_NoiseScroll", "value": { "X": 0F, "Y": -0.3F, "Z": -0.33F, "W": 0.5F } }
+      ]
+    },
     "_floats": {
       "$id": 7,
       "entries": [
-        { "key": "_Speed", "value": 1.15F },
-        { "key": "_Distort", "value": 0.10F },
-        { "key": "_Intensity", "value": 4.8F },
+        { "key": "_Distort", "value": -0.33F },
+        { "key": "_Desaturate", "value": 0.5F },
         { "key": "_MainTex_SrgbDecode", "value": 1F }
       ]
     },
     "_ints": { "$id": 8, "entries": [] },
     "_matrices": { "$id": 9, "entries": [] },
     "_matrixArr": { "$id": 10, "entries": [] },
+    "_floatArr": { "$id": 11, "entries": [] },
+    "_vector4Arr": { "$id": 12, "entries": [] },
     "_textures": {
-      "$id": 11,
+      "$id": 13,
       "entries": [
-        {
-          "key": "_MainTex",
-          "value": {
-            "AssetID": "0691874f-86f9-50f8-99e1-927bb8feac61"
-          }
-        },
-        {
-          "key": "_NoiseTex",
-          "value": {
-            "AssetID": "26bef89f-69ac-5ef6-a549-f51f4a131851"
-          }
-        },
-        {
-          "key": "_MaskTex",
-          "value": {
-            "AssetID": "89bde12c-296d-54d8-aadb-248ee6206235"
-          }
-        }
+        { "key": "_MainTex", "value": { "AssetID": "c8e37453-cc57-782f-0269-0c7c0fffcf19" } },
+        { "key": "_Tex2", "value": { "AssetID": "a02f1e02-6e2a-4854-91af-2834694783ee" } },
+        { "key": "_NoiseTex", "value": { "AssetID": "9ce60d80-c842-afda-dbdb-d62ad3b42824" } },
+        { "key": "_MaskTex", "value": { "AssetID": "6963b22c-7b7f-1fe7-4b88-ee6049cb7b57" } }
       ]
     },
-    "_textures3D": { "$id": 12, "entries": [] },
-    "_textures2DArray": { "$id": 13, "entries": [] },
-    "_texturesCube": { "$id": 14, "entries": [] },
-    "_buffers": { "$id": 15, "entries": [] },
-    "_bufferBindings": { "$id": 16, "entries": [] }
+    "_textures3D": { "$id": 14, "entries": [] },
+    "_textures2DArray": { "$id": 15, "entries": [] },
+    "_texturesCube": { "$id": 16, "entries": [] },
+    "_buffers": { "$id": 17, "entries": [] },
+    "_bufferBindings": { "$id": 18, "entries": [] }
   },
   "_overrides": {
-    "$id": 17,
+    "$id": 19,
     "$values": [
       "_TintColor",
-      "_Speed",
+      "_Tex1ST",
+      "_Tex2ST",
+      "_NoiseST",
+      "_ScrollUV",
+      "_NoiseScroll",
       "_Distort",
-      "_Intensity",
+      "_Desaturate",
       "_MainTex_SrgbDecode",
       "_MainTex",
+      "_Tex2",
       "_NoiseTex",
       "_MaskTex"
     ]

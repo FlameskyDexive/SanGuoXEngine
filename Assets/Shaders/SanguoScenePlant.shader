@@ -23,6 +23,11 @@ Properties
     [HideInInspector] _Offset ("Offset", Vector2) = (0.0, 0.0)
     [MainColor] _MainColor ("Base Color", Color) = (1.0, 1.0, 1.0, 1.0)
     _EmissionColor ("Grass Emission Color", Color) = (0.0, 0.0, 0.0, 1.0)
+    _SpecularColor ("Plant Indirect Tint", Color) = (1.0, 1.0, 1.0, 1.0)
+    _PlantMode ("Plant Mode (0=Plant, 1=Grass)", Float) = 0.0
+    _SpecularRange ("Plant Direct Scale", Float) = 1.5
+    _SpecularScale ("Plant Indirect Scale", Float) = 1.0
+    _GrassRigidness ("Grass Indirect Scale", Float) = 1.0
     [Normal][NoScaleOffset] _NormalTex ("Normal Map", Texture2D) = "normal"
     [NoScaleOffset] _SurfaceTex ("Surface Map (R 1-AO, G Roughness, B Metallic)", Texture2D) = "surface"
     _Speed ("Wind Speed", Float) = 20.0
@@ -139,6 +144,11 @@ Pass "Forward"
 
             uniform vec4 _MainColor;
             uniform vec4 _EmissionColor;
+            uniform vec4 _SpecularColor;
+            uniform float _PlantMode;
+            uniform float _SpecularRange;
+            uniform float _SpecularScale;
+            uniform float _GrassRigidness;
             uniform float _AlphaClip;
             uniform float _AlphaCutoff;
             uniform float _MainTex_SrgbDecode;
@@ -163,12 +173,13 @@ Pass "Forward"
                 vec3 tsNormal = texture(_NormalTex, vUV0).rgb * 2.0 - 1.0;
                 mat3 tbn = mat3(normalize(vWorldTangent), normalize(vWorldBitangent), normalize(vWorldNormal));
                 vec3 worldNormal = normalize(tbn * tsNormal);
-                if (!gl_FrontFacing) worldNormal = -worldNormal;
 
                 float bakedShadowMask = SampleBakedShadowMask(vUV2, vUV0, _LightmapScaleOffset);
                 vec3 lmTint = length(_GlobalLightMapColor.rgb) > 0.001 ? _GlobalLightMapColor.rgb : vec3(1.0);
 
-                // Exact Unity _GRASS / _PLANT: occlusion = 1.0, diffuse-only BRDF3 + s.diffColor * _EmissionColor
+                // Exact Unity RayPbrShader BRDF3_Unity_PBS_New:
+                // _GRASS (_PlantMode > 0.5): direct = diffColor * lightCol, indirect = gi * diffColor * _grassRigidness, + diffColor * _EmissionColor
+                // _PLANT (_PlantMode <= 0.5): direct = diffColor * lightCol * _SpecularRange * nl, indirect = gi * diffColor * _SpecularScale * _SpecularColor
                 vec3 gi = CalculateGI(vWorldPos, worldNormal, vUV2, vUV0, _LightmapScaleOffset);
                 if (_GIMode == 1) gi *= lmTint;
 
@@ -178,22 +189,33 @@ Pass "Forward"
                 {
                     vec3 lightDir = normalize(_DirectionalLightDirection);
                     float nl = clamp(dot(worldNormal, lightDir), 0.0, 1.0);
-                    if (nl > 0.0)
+                    float directMask = (_PlantMode > 0.5) ? 1.0 : ((_SpecularRange > 0.001 ? _SpecularRange : 1.5) * nl);
+                    if (directMask > 0.0)
                     {
-                        float shadow = (_DirectionalLightShadowEnabled != 0)
-                            ? SampleDirectionalShadow(vWorldPos, worldNormal) : 0.0;
-                        float shadowFade = ComputeShadowFade(vWorldPos);
-                        float mixedAtten = XEngineMixRealtimeAndBakedShadow(shadow, bakedShadowMask, shadowFade, _BakedLightingFlags);
-                        float shadowFactor = ApplyScreenSpaceShadows(mixedAtten);
+                        float shadowFactor = 1.0;
+                        if (_ReceiveShadows > 0.5)
+                        {
+                            float shadow = (_DirectionalLightShadowEnabled != 0)
+                                ? SampleDirectionalShadow(vWorldPos, worldNormal) : 0.0;
+                            float shadowFade = ComputeShadowFade(vWorldPos);
+                            float mixedAtten = XEngineMixRealtimeAndBakedShadow(shadow, bakedShadowMask, shadowFade, _BakedLightingFlags);
+                            shadowFactor = ApplyScreenSpaceShadows(mixedAtten);
+                        }
                         vec3 lightColLinear = pow(max(_DirectionalLightColor, vec3(0.0)), vec3(2.2))
                             * pow(max(_DirectionalLightIntensity, 0.0), 2.2)
                             * SampleMainLightCookie(vWorldPos);
-                        direct = diffColor * lightColLinear * nl * shadowFactor;
+                        direct = diffColor * lightColLinear * directMask * shadowFactor;
                     }
                 }
 
-                vec3 emission = diffColor * _EmissionColor.rgb;
-                vec3 color = clamp(gi * diffColor + direct + emission, vec3(0.0), vec3(10.0));
+                vec3 specCol = (dot(_SpecularColor.rgb, vec3(1.0)) > 0.001) ? _SpecularColor.rgb : vec3(1.0);
+                float plantIndScale = (_SpecularScale > 0.001) ? _SpecularScale : 1.0;
+                float grassIndScale = (_GrassRigidness > 0.001) ? _GrassRigidness : 1.0;
+                vec3 indirect = (_PlantMode > 0.5)
+                    ? (gi * diffColor * grassIndScale)
+                    : (gi * diffColor * plantIndScale * specCol);
+                vec3 emission = (_PlantMode > 0.5) ? (diffColor * _EmissionColor.rgb) : vec3(0.0);
+                vec3 color = clamp(indirect + direct + emission, vec3(0.0), vec3(10.0));
                 color = ApplyFog(color, vWorldPos);
                 fragColor = vec4(max(color, vec3(0.0)), 1.0);
             }
@@ -212,6 +234,7 @@ Pass "Forward"
                 float2 _Offset;
                 float4 _MainColor;
                 float4 _EmissionColor;
+                float4 _SpecularColor;
                 float _AlphaClip;
                 float _AlphaCutoff;
                 float _Speed;
@@ -220,6 +243,10 @@ Pass "Forward"
                 float _YOffset;
                 float _MainTex_SrgbDecode;
                 float _Cull;
+                float _PlantMode;
+                float _SpecularRange;
+                float _SpecularScale;
+                float _GrassRigidness;
                 float4 _GlobalLightMapColor;
             };
 
@@ -330,6 +357,7 @@ Pass "Forward"
                 float2 _Offset;
                 float4 _MainColor;
                 float4 _EmissionColor;
+                float4 _SpecularColor;
                 float _AlphaClip;
                 float _AlphaCutoff;
                 float _Speed;
@@ -338,6 +366,10 @@ Pass "Forward"
                 float _YOffset;
                 float _MainTex_SrgbDecode;
                 float _Cull;
+                float _PlantMode;
+                float _SpecularRange;
+                float _SpecularScale;
+                float _GrassRigidness;
                 float4 _GlobalLightMapColor;
             };
 
@@ -374,12 +406,11 @@ Pass "Forward"
                 float3 tW = normalize(input.vWorldTangent);
                 float3 bW = normalize(input.vWorldBitangent);
                 float3 worldNormal = normalize(tW * tsNormal.x + bW * tsNormal.y + nW * tsNormal.z);
-                if (!isFrontFace) worldNormal = -worldNormal;
 
                 float bakedShadowMask = StandardSampleBakedShadowMask(input.vUV2, input.vUV0, input.vInstanceLightmapScaleOffset);
                 float3 lmTint = length(_GlobalLightMapColor.rgb) > 0.001 ? _GlobalLightMapColor.rgb : 1.0.xxx;
 
-                // Exact Unity _GRASS / _PLANT: occlusion = 1.0, diffuse-only BRDF3 + s.diffColor * _EmissionColor
+                // Exact Unity RayPbrShader BRDF3_Unity_PBS_New (_GRASS vs _PLANT)
                 float3 gi = StandardCalculateGI(input.vWorldPos, worldNormal, input.vUV2, input.vUV0,
                     input.vInstanceLightmapScaleOffset, input.position.xy);
                 if (_GIMode == 1) gi *= lmTint;
@@ -390,22 +421,33 @@ Pass "Forward"
                 {
                     float3 lightDir = normalize(_StandardDirectionalDirectionIntensity.xyz);
                     float nl = saturate(dot(worldNormal, lightDir));
-                    if (nl > 0.0)
+                    float directMask = (_PlantMode > 0.5) ? 1.0 : ((_SpecularRange > 0.001 ? _SpecularRange : 1.5) * nl);
+                    if (directMask > 0.0)
                     {
-                        float shadow = (_ShadowParams0.x != 0.0)
-                            ? StandardSampleDirectionalShadow(input.vWorldPos, worldNormal, input.position.xy) : 0.0;
-                        float shadowFade = StandardComputeShadowFade(input.vWorldPos);
-                        float mixedAtten = XEngineMixRealtimeAndBakedShadow(shadow, bakedShadowMask, shadowFade, _BakedLightingFlags);
-                        float shadowFactor = StandardApplyScreenSpaceShadows(mixedAtten, input.position.xy);
+                        float shadowFactor = 1.0;
+                        if (_ReceiveShadows > 0.5)
+                        {
+                            float shadow = (_ShadowParams0.x != 0.0)
+                                ? StandardSampleDirectionalShadow(input.vWorldPos, worldNormal, input.position.xy) : 0.0;
+                            float shadowFade = StandardComputeShadowFade(input.vWorldPos);
+                            float mixedAtten = XEngineMixRealtimeAndBakedShadow(shadow, bakedShadowMask, shadowFade, _BakedLightingFlags);
+                            shadowFactor = StandardApplyScreenSpaceShadows(mixedAtten, input.position.xy);
+                        }
                         float3 lightColLinear = pow(max(_StandardDirectionalColor.rgb, 0.0.xxx), 2.2)
                             * pow(max(_StandardDirectionalDirectionIntensity.w, 0.0), 2.2)
                             * SampleMainLightCookie(input.vWorldPos);
-                        direct = diffColor * lightColLinear * nl * shadowFactor;
+                        direct = diffColor * lightColLinear * directMask * shadowFactor;
                     }
                 }
 
-                float3 emission = diffColor * _EmissionColor.rgb;
-                float3 color = clamp(gi * diffColor + direct + emission, 0.0.xxx, 10.0.xxx);
+                float3 specCol = (dot(_SpecularColor.rgb, 1.0.xxx) > 0.001) ? _SpecularColor.rgb : 1.0.xxx;
+                float plantIndScale = (_SpecularScale > 0.001) ? _SpecularScale : 1.0;
+                float grassIndScale = (_GrassRigidness > 0.001) ? _GrassRigidness : 1.0;
+                float3 indirect = (_PlantMode > 0.5)
+                    ? (gi * diffColor * grassIndScale)
+                    : (gi * diffColor * plantIndScale * specCol);
+                float3 emission = (_PlantMode > 0.5) ? (diffColor * _EmissionColor.rgb) : 0.0.xxx;
+                float3 color = clamp(indirect + direct + emission, 0.0.xxx, 10.0.xxx);
                 color = StandardApplyFog(color, input.vWorldPos);
                 return float4(max(color, 0.0.xxx), 1.0);
             }

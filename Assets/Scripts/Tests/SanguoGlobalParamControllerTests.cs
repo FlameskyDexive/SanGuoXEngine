@@ -44,9 +44,11 @@ public sealed class SanguoGlobalParamControllerTests
         Assert.True(p0.HeightFog.EnableInscattering);
         Assert.Equal(5f, p0.HeightFog.InscatteringLuminance, 3);
 
-        // Kino Bloom intensity matches BloomCB.cs: Exp2(3/10) - 1
+        // Kino Bloom intensity & diffusion match BloomCB.cs (bloomToggle = true)
         float expectedKino = MathF.Pow(2f, 0.3f) - 1f;
         Assert.Equal(expectedKino, SanguoScenePresetBundle.ComputeKinoBloomIntensity(4.0f, true), 5);
+        Assert.Equal(1.93f, SanguoScenePresetBundle.ComputeKinoBloomDiffusion(7.0f, true), 4);
+        Assert.Equal(7.0f, SanguoScenePresetBundle.ComputeKinoBloomDiffusion(7.0f, false), 4);
     }
 
     [Fact]
@@ -132,9 +134,9 @@ public sealed class SanguoGlobalParamControllerTests
         Assert.True(profile.TryGet<BloomVolumeComponent>(out BloomVolumeComponent? bloom));
         Assert.True(bloom!.Active);
         Assert.Equal(0.8f, bloom.CompositePower, 4);
-        Assert.Equal(7.0f, bloom.Diffusion, 4);
+        Assert.Equal(1.93f, bloom.Diffusion, 4);
         Assert.True(profile.TryGet<TonemapVolumeComponent>(out TonemapVolumeComponent? tonemap));
-        Assert.Equal((int)TonemapperType.ACESSimple, tonemap!.Type);
+        Assert.Equal((int)TonemapperType.None, tonemap!.Type);
 
         // Preset 0 hides smoke9 and ptLight11
         Assert.False(smoke9.Enabled);
