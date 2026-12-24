@@ -82,12 +82,12 @@ Pass "Forward"
                 float lum = dot(tex.rgb, vec3(0.3, 0.59, 0.11));
                 float maskVal = tex.a * lum;
                 float slashMask = maskVal * smoothstep(0.03, 0.14, maskVal);
-                float hotCore = smoothstep(0.45, 0.92, lum);
+                float hotCore = smoothstep(0.68, 0.98, lum);
 
-                vec3 baseCol = mix(_EdgeColor.rgb, _TintColor.rgb, smoothstep(0.1, 0.65, lum));
-                baseCol = mix(baseCol, vec3(1.0, 0.98, 0.92), hotCore * 0.55);
-                baseCol += _EdgeColor.rgb * edge * 0.85;
-                vec3 col = baseCol * vColor.rgb * _Intensity * slashMask * dissolveMask;
+                vec3 baseCol = mix(_EdgeColor.rgb, _TintColor.rgb, smoothstep(0.08, 0.60, lum));
+                baseCol = mix(baseCol, mix(_TintColor.rgb, vec3(1.0), 0.28), hotCore * 0.35);
+                baseCol += _EdgeColor.rgb * edge * 0.55;
+                vec3 col = baseCol * vColor.rgb * min(_Intensity, 1.35) * slashMask * dissolveMask;
                 float alpha = clamp(slashMask * _TintColor.a * vColor.a * dissolveMask, 0.0, 1.0);
                 fragColor = vec4(max(col, vec3(0.0)), alpha);
             }
@@ -176,12 +176,12 @@ Pass "Forward"
                 float lum = dot(tex.rgb, float3(0.3, 0.59, 0.11));
                 float maskVal = tex.a * lum;
                 float slashMask = maskVal * smoothstep(0.03, 0.14, maskVal);
-                float hotCore = smoothstep(0.45, 0.92, lum);
+                float hotCore = smoothstep(0.68, 0.98, lum);
 
-                float3 baseCol = lerp(_EdgeColor.rgb, _TintColor.rgb, smoothstep(0.1, 0.65, lum));
-                baseCol = lerp(baseCol, float3(1.0, 0.98, 0.92), hotCore * 0.55);
-                baseCol += _EdgeColor.rgb * edge * 0.85;
-                float3 col = baseCol * input.vColor.rgb * _Intensity * slashMask * dissolveMask;
+                float3 baseCol = lerp(_EdgeColor.rgb, _TintColor.rgb, smoothstep(0.08, 0.60, lum));
+                baseCol = lerp(baseCol, lerp(_TintColor.rgb, float3(1.0, 1.0, 1.0), 0.28), hotCore * 0.35);
+                baseCol += _EdgeColor.rgb * edge * 0.55;
+                float3 col = baseCol * input.vColor.rgb * min(_Intensity, 1.35) * slashMask * dissolveMask;
                 float alpha = clamp(slashMask * _TintColor.a * input.vColor.a * dissolveMask, 0.0, 1.0);
                 return float4(max(col, float3(0.0, 0.0, 0.0)), alpha);
             }

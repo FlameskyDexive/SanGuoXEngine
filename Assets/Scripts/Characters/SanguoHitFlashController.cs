@@ -14,8 +14,8 @@ namespace SanGuoXEngine.Characters;
 public sealed class SanguoHitFlashController : MonoBehaviour
 {
     public Float4 FlashColor = new(1.0f, 0.94f, 0.85f, 1.0f);
-    public float DefaultDuration = 0.12f;
-    public float DefaultIntensity = 1.6f;
+    public float DefaultDuration = 0.08f;
+    public float DefaultIntensity = 0.55f;
 
     private readonly List<SkinnedMeshRenderer> _skinnedRenderers = new(8);
     private readonly List<MeshRenderer> _meshRenderers = new(8);
