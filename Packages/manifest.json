@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.xengine.ai.navigation": "0.1.0",
     "com.xengine.camerarig": "0.1.1",
     "com.xengine.gpu-animation": "0.1.1",
     "com.xengine.hudmesh": "0.1.0",

@@ -1,0 +1,2041 @@
+{
+  "sourceScene": "Assets/GameLevels/Scenes/C-Huangjin/Map/ZhuoXian_TaoYuan.unity",
+  "unityBuildSettings": {
+    "agentRadius": 0.13,
+    "agentHeight": 3.02,
+    "agentMaxSlope": 60.0,
+    "agentMaxClimb": 1.75,
+    "cellSize": 0.043333333
+  },
+  "meshColliders": [
+    {
+      "unityFileId": "855428209",
+      "enabled": true,
+      "meshFileId": "4300004",
+      "meshGuid": "5705c045d5dce66429dc219f68f8774c"
+    },
+    {
+      "unityFileId": "3842027615406432581",
+      "enabled": true,
+      "meshFileId": "4300002",
+      "meshGuid": "5705c045d5dce66429dc219f68f8774c"
+    }
+  ],
+  "airWalls": [
+    {
+      "name": "Cube",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        100.36,
+        205.77,
+        744.66
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        12.68084,
+        7.6295,
+        2.725
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (1)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        121.53,
+        205.77,
+        744.66
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        12.68084,
+        7.6295,
+        2.725
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (10)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        92.38,
+        200.75,
+        684.38
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        11.82058,
+        5.79441,
+        13.25749
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (11)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        100.15,
+        204.57,
+        652.05
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        11.82058,
+        5.79441,
+        13.25749
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (12)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        130.15,
+        204.57,
+        650.94
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        12.10545,
+        5.93406,
+        18.53124
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (13)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        139.0,
+        201.97,
+        722.11
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        11.82058,
+        5.79441,
+        21.30611
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (14)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        135.61,
+        201.97,
+        677.39
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        15.97619,
+        5.79441,
+        21.30611
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (15)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -42.36,
+        154.48,
+        523.72
+      ],
+      "worldRotation": [
+        0.0,
+        -0.305419,
+        0.0,
+        0.952218
+      ],
+      "worldScale": [
+        6.99182,
+        2.53587,
+        9.32441
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (16)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -51.6,
+        150.72,
+        519.38
+      ],
+      "worldRotation": [
+        -0.079048,
+        -0.295012,
+        0.246452,
+        0.919772
+      ],
+      "worldScale": [
+        16.35177,
+        2.53587,
+        4.46765
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (17)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -40.86,
+        156.62,
+        531.88
+      ],
+      "worldRotation": [
+        0.0,
+        -0.449419,
+        0.0,
+        0.893321
+      ],
+      "worldScale": [
+        6.99182,
+        22.36688,
+        31.64195
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (18)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -29.45,
+        163.16,
+        510.14
+      ],
+      "worldRotation": [
+        0.0,
+        0.459783,
+        0.0,
+        0.888031
+      ],
+      "worldScale": [
+        5.7851,
+        0.69036,
+        12.65298
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (19)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -37.63,
+        159.19,
+        515.41
+      ],
+      "worldRotation": [
+        -0.084696,
+        0.915012,
+        0.26656,
+        0.290732
+      ],
+      "worldScale": [
+        4.46164,
+        0.69036,
+        14.99379
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (2)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        91.03,
+        201.65,
+        706.38
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        3.82419,
+        5.79441,
+        3.63007
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (20)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -36.64,
+        170.18,
+        525.76
+      ],
+      "worldRotation": [
+        0.0,
+        0.51055,
+        0.0,
+        0.859848
+      ],
+      "worldScale": [
+        8.54633,
+        0.69036,
+        6.33484
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (21)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -32.5,
+        166.83,
+        516.7
+      ],
+      "worldRotation": [
+        -0.142064,
+        0.490386,
+        -0.239259,
+        0.82589
+      ],
+      "worldScale": [
+        13.88181,
+        0.69036,
+        4.66929
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (22)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -24.2,
+        163.37,
+        515.26
+      ],
+      "worldRotation": [
+        0.0,
+        0.634615,
+        0.0,
+        0.772828
+      ],
+      "worldScale": [
+        26.75473,
+        13.86569,
+        6.33484
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (23)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -25.06,
+        152.86,
+        497.25
+      ],
+      "worldRotation": [
+        0.0,
+        0.590744,
+        0.0,
+        0.806859
+      ],
+      "worldScale": [
+        24.36366,
+        19.83625,
+        6.33484
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (24)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -25.68,
+        152.86,
+        481.77
+      ],
+      "worldRotation": [
+        0.0,
+        0.800218,
+        0.0,
+        0.599709
+      ],
+      "worldScale": [
+        24.36366,
+        19.83625,
+        6.33484
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (25)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -64.384,
+        152.86,
+        536.47
+      ],
+      "worldRotation": [
+        0.0,
+        -0.005176,
+        0.0,
+        0.999987
+      ],
+      "worldScale": [
+        35.32487,
+        33.04125,
+        6.33484
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (26)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -94.47,
+        152.86,
+        546.04
+      ],
+      "worldRotation": [
+        0.0,
+        0.307929,
+        0.0,
+        0.951409
+      ],
+      "worldScale": [
+        35.32487,
+        33.04125,
+        6.33484
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (27)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -119.64,
+        152.86,
+        554.43
+      ],
+      "worldRotation": [
+        0.0,
+        -0.005176,
+        0.0,
+        0.999987
+      ],
+      "worldScale": [
+        35.32487,
+        33.04125,
+        6.33484
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (28)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -114.52,
+        153.1,
+        540.77
+      ],
+      "worldRotation": [
+        0.0,
+        -0.005176,
+        0.0,
+        0.999987
+      ],
+      "worldScale": [
+        5.98439,
+        18.83847,
+        6.33484
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (29)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -138.8,
+        153.1,
+        510.11
+      ],
+      "worldRotation": [
+        0.0,
+        -0.167393,
+        0.0,
+        0.98589
+      ],
+      "worldScale": [
+        5.98439,
+        33.95822,
+        39.3784
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (3)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        90.424,
+        199.16,
+        712.34
+      ],
+      "worldRotation": [
+        0.286036,
+        0.0,
+        0.0,
+        0.958219
+      ],
+      "worldScale": [
+        5.03531,
+        4.46135,
+        12.8339
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (30)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -27.95,
+        178.3,
+        539.35
+      ],
+      "worldRotation": [
+        0.0,
+        0.51055,
+        0.0,
+        0.859848
+      ],
+      "worldScale": [
+        12.58533,
+        22.39726,
+        5.12261
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (31)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -19.07,
+        178.3,
+        522.14
+      ],
+      "worldRotation": [
+        0.0,
+        0.51055,
+        0.0,
+        0.859848
+      ],
+      "worldScale": [
+        12.58533,
+        22.39726,
+        4.1197
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (32)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        6.32,
+        172.02,
+        526.91
+      ],
+      "worldRotation": [
+        0.0,
+        0.615475,
+        0.0,
+        0.788156
+      ],
+      "worldScale": [
+        17.9429,
+        22.39726,
+        8.81829
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (33)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -2.3611,
+        172.02,
+        524.8
+      ],
+      "worldRotation": [
+        0.0,
+        0.902795,
+        0.0,
+        0.43007
+      ],
+      "worldScale": [
+        17.9429,
+        22.39726,
+        8.81829
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (34)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        13.4,
+        172.02,
+        519.0
+      ],
+      "worldRotation": [
+        0.0,
+        0.401163,
+        0.0,
+        0.916006
+      ],
+      "worldScale": [
+        25.96573,
+        22.39726,
+        8.81829
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (35)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        52.78,
+        172.02,
+        540.66
+      ],
+      "worldRotation": [
+        0.0,
+        0.600928,
+        0.0,
+        0.799304
+      ],
+      "worldScale": [
+        25.96573,
+        22.39726,
+        14.60132
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (36)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        55.61,
+        172.02,
+        521.61
+      ],
+      "worldRotation": [
+        0.0,
+        0.803843,
+        0.0,
+        0.594842
+      ],
+      "worldScale": [
+        25.96573,
+        22.39726,
+        14.60132
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (37)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        25.75,
+        172.02,
+        586.37
+      ],
+      "worldRotation": [
+        0.0,
+        -0.241221,
+        0.0,
+        0.97047
+      ],
+      "worldScale": [
+        25.96573,
+        22.39726,
+        10.92602
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (38)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        29.29,
+        172.02,
+        600.18
+      ],
+      "worldRotation": [
+        0.0,
+        -0.241221,
+        0.0,
+        0.97047
+      ],
+      "worldScale": [
+        25.96573,
+        22.39726,
+        14.75013
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (39)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -3.91,
+        172.02,
+        565.61
+      ],
+      "worldRotation": [
+        0.0,
+        -0.258408,
+        0.0,
+        0.966036
+      ],
+      "worldScale": [
+        25.96573,
+        22.39726,
+        16.18027
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (4)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        88.72,
+        201.65,
+        720.26
+      ],
+      "worldRotation": [
+        0.0,
+        0.031014,
+        0.0,
+        0.999519
+      ],
+      "worldScale": [
+        3.82419,
+        5.79441,
+        25.06889
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (40)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -22.22,
+        172.02,
+        555.87
+      ],
+      "worldRotation": [
+        0.0,
+        -0.258408,
+        0.0,
+        0.966036
+      ],
+      "worldScale": [
+        25.96573,
+        22.39726,
+        16.18027
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (41)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        -16.016,
+        172.02,
+        553.11
+      ],
+      "worldRotation": [
+        0.0,
+        0.022476,
+        0.0,
+        0.999747
+      ],
+      "worldScale": [
+        9.87113,
+        22.39726,
+        1.53526
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (42)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        41.6,
+        166.61,
+        589.0
+      ],
+      "worldRotation": [
+        0.0,
+        -0.170572,
+        0.0,
+        0.985345
+      ],
+      "worldScale": [
+        25.96573,
+        22.39726,
+        10.92602
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (43)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        28.55,
+        161.92,
+        584.28
+      ],
+      "worldRotation": [
+        -0.066643,
+        -0.248714,
+        0.250092,
+        0.933356
+      ],
+      "worldScale": [
+        25.96573,
+        22.39726,
+        10.92602
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (44)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        141.39,
+        208.43,
+        634.01
+      ],
+      "worldRotation": [
+        0.0,
+        -0.118451,
+        0.0,
+        0.99296
+      ],
+      "worldScale": [
+        12.10545,
+        9.76838,
+        18.53124
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (45)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        137.77,
+        208.43,
+        620.12
+      ],
+      "worldRotation": [
+        0.0,
+        0.618371,
+        0.0,
+        0.785886
+      ],
+      "worldScale": [
+        12.10545,
+        9.76838,
+        18.53124
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (46)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        111.02,
+        212.95,
+        745.48
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        10.53923,
+        7.6295,
+        12.25003
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (47)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        105.66,
+        207.28,
+        745.48
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        3.30236,
+        7.6295,
+        12.25003
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (48)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        116.28,
+        207.28,
+        745.48
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        3.30236,
+        7.6295,
+        12.25003
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (49)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        111.02,
+        212.95,
+        782.55
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        10.53923,
+        7.6295,
+        13.77761
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (5)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        122.49,
+        205.01,
+        652.94
+      ],
+      "worldRotation": [
+        0.0,
+        -0.999999,
+        0.0,
+        0.00172
+      ],
+      "worldScale": [
+        3.33853,
+        4.47422,
+        2.80299
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (50)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        116.23,
+        207.42,
+        781.15
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        4.01736,
+        7.6295,
+        12.67733
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (51)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        105.12,
+        207.42,
+        781.57
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        4.40716,
+        7.6295,
+        14.26073
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (52)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        102.94,
+        207.42,
+        796.05
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        2.29027,
+        7.6295,
+        24.78498
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (53)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        126.41,
+        207.42,
+        796.05
+      ],
+      "worldRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "worldScale": [
+        2.29027,
+        7.6295,
+        24.78498
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (54)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        111.03,
+        207.56,
+        811.54
+      ],
+      "worldRotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "worldScale": [
+        2.29027,
+        7.6295,
+        10.21852
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (55)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        118.6,
+        207.17,
+        787.9
+      ],
+      "worldRotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "worldScale": [
+        2.29027,
+        7.6295,
+        2.70586
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (56)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        104.85,
+        207.17,
+        787.9
+      ],
+      "worldRotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "worldScale": [
+        2.29027,
+        7.6295,
+        2.70586
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (57)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        117.02,
+        206.46,
+        754.14
+      ],
+      "worldRotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "worldScale": [
+        2.29027,
+        7.6295,
+        2.70586
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (58)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        105.04,
+        206.46,
+        754.14
+      ],
+      "worldRotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "worldScale": [
+        2.29027,
+        7.6295,
+        2.70586
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (59)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        118.08,
+        206.46,
+        740.16
+      ],
+      "worldRotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "worldScale": [
+        2.29027,
+        8.587,
+        2.70586
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (6)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        123.0041,
+        203.09,
+        648.3385
+      ],
+      "worldRotation": [
+        0.000492,
+        -0.958217,
+        0.286036,
+        0.001648
+      ],
+      "worldScale": [
+        4.39584,
+        3.44488,
+        9.90982
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (60)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        104.12,
+        206.46,
+        740.16
+      ],
+      "worldRotation": [
+        0.0,
+        0.707107,
+        0.0,
+        0.707107
+      ],
+      "worldScale": [
+        2.29027,
+        8.587,
+        2.70586
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (61)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        100.23,
+        200.47,
+        688.11
+      ],
+      "worldRotation": [
+        -0.033731,
+        0.374845,
+        -0.095378,
+        0.921551
+      ],
+      "worldScale": [
+        7.39509,
+        3.2938,
+        5.35084
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (62)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        93.93,
+        201.01,
+        701.66
+      ],
+      "worldRotation": [
+        0.343729,
+        0.599987,
+        -0.336056,
+        0.639478
+      ],
+      "worldScale": [
+        24.55328,
+        2.68261,
+        6.03682
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (63)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        135.17,
+        200.65,
+        700.09
+      ],
+      "worldRotation": [
+        -0.315303,
+        0.329962,
+        0.004066,
+        0.889771
+      ],
+      "worldScale": [
+        3.76765,
+        9.06356,
+        3.18102
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (64)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        129.23,
+        199.92,
+        703.52
+      ],
+      "worldRotation": [
+        -0.018762,
+        0.326912,
+        -0.004415,
+        0.944858
+      ],
+      "worldScale": [
+        3.20593,
+        2.10718,
+        2.70676
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (7)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        128.82,
+        200.88,
+        728.58
+      ],
+      "worldRotation": [
+        0.0,
+        -0.352834,
+        0.0,
+        0.935686
+      ],
+      "worldScale": [
+        3.82419,
+        5.79441,
+        2.70505
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (8)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        122.0,
+        199.53,
+        673.0
+      ],
+      "worldRotation": [
+        0.034145,
+        -0.519177,
+        -0.056043,
+        0.852144
+      ],
+      "worldScale": [
+        14.7652,
+        5.79441,
+        10.67603
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Cube (9)",
+      "enabled": true,
+      "isTrigger": false,
+      "worldPosition": [
+        97.19,
+        201.77,
+        666.72
+      ],
+      "worldRotation": [
+        0.023849,
+        -0.659823,
+        -0.061139,
+        0.74855
+      ],
+      "worldScale": [
+        14.7652,
+        5.79441,
+        10.67603
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}
