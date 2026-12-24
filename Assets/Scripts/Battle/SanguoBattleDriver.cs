@@ -2158,7 +2158,10 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private void TickBossLvBu(SanguoFieldActor boss, float deltaTime)
     {
         SanguoFieldActor? target = FindNearestHero(boss);
-        SanguoBossController.BossStepOutput step = _bossController.Tick(boss, target, deltaTime);
+        SanguoNavMotor bossMotor = GetOrCreateNavMotor(boss, boss.ShoveRadius > 0f ? boss.ShoveRadius : 0.85f);
+        SanguoBossController.BossStepOutput step = _bossController.Tick(boss, target, deltaTime, bossMotor, _heightField);
+        if (step.StartedTelegraph || _bossController.IsStaggered)
+            bossMotor.ClearPath();
         _vfxDirector?.SetWeaponTrailEmitting("Hero_LvBu", _bossController.IsTelegraphing || step.TriggeredImpact);
 
         if (step.EnteredPhase2)
@@ -2239,15 +2242,26 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             float elapsed = entry.elapsedMs + deltaMs;
             int frame = (int)(elapsed / 1000f * 30f);
             SanguoMissile missile = entry.missile;
-            if (missile.TotalTime > 0 && elapsed > missile.TotalTime)
+            if ((missile.TotalTime > 0 && elapsed > missile.TotalTime)
+                || (missile.TotalTime <= 0 && missile.DamageEndFrame <= 0 && elapsed > 4000f))
             {
                 ReleaseHitSet(entry.hit);
                 _liveBullets.RemoveAt(i);
                 continue;
             }
-            if (!SanguoSkillRules.MissileLandsThisFrame(missile, frame)) continue;
             SanguoFieldActor owner = entry.owner;
-            if (owner.Dead || _stage == null) continue;
+            if (owner.Dead || _stage == null)
+            {
+                ReleaseHitSet(entry.hit);
+                _liveBullets.RemoveAt(i);
+                continue;
+            }
+            if (!SanguoSkillRules.MissileLandsThisFrame(missile, frame))
+            {
+                entry.elapsedMs = elapsed;
+                _liveBullets[i] = entry;
+                continue;
+            }
             var alreadyHit = entry.hit;
             _spatialHash.CollectNearby(owner.Position, 5f, SanguoBattleStage.EnemyCamp, _nearbyScratch);
             for (int candidateIndex = 0; candidateIndex < _nearbyScratch.Count; candidateIndex++)
@@ -2289,6 +2303,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             {
                 ReleaseHitSet(entry.hit);
                 _liveBullets.RemoveAt(i);
+            }
+            else
+            {
+                entry.elapsedMs = elapsed;
+                _liveBullets[i] = entry;
             }
         }
     }

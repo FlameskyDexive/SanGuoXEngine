@@ -79,7 +79,12 @@ public sealed class SanguoBossController
         public bool EnteredPhase2 { get; init; }
     }
 
-    public BossStepOutput Tick(SanguoFieldActor boss, SanguoFieldActor? target, float deltaTime)
+    public BossStepOutput Tick(
+        SanguoFieldActor boss,
+        SanguoFieldActor? target,
+        float deltaTime,
+        SanguoNavMotor? navMotor = null,
+        SanguoTerrainHeightField? heightField = null)
     {
         bool enteredPhase2 = false;
         if (!IsEnraged && boss.Health.MaxHp > 0 && boss.Health.Hp <= boss.Health.MaxHp * 0.5f)
@@ -116,7 +121,19 @@ public sealed class SanguoBossController
                     Float2 delta = center - boss.Position;
                     float len = Float2.Length(delta);
                     if (len > 0.1f)
-                        boss.Position = center - delta * (MathF.Min(1.5f, len) / len);
+                    {
+                        Float2 stopOffset = delta * (MathF.Min(1.5f, len) / len);
+                        Float2 goal = center - stopOffset;
+                        if (navMotor != null)
+                        {
+                            Float2 moveDelta = goal - boss.Position;
+                            navMotor.ApplyRootDisplacement(boss, new Float3(moveDelta.X, 0f, moveDelta.Y), heightField);
+                        }
+                        else
+                        {
+                            boss.Position = goal;
+                        }
+                    }
                 }
 
                 return new BossStepOutput
@@ -183,7 +200,17 @@ public sealed class SanguoBossController
 
         if (dist > 3.2f)
         {
-            boss.Motor.MoveTo(target.Position);
+            if (navMotor != null)
+            {
+                float targetY = heightField?.SampleHeight(target.Position.X, target.Position.Y, SanguoTerrainHeightField.DefaultFallbackY)
+                    ?? SanguoTerrainHeightField.DefaultFallbackY;
+                boss.Motor.Stop();
+                navMotor.TickAiChase(boss, target.Position, targetY, boss.Motor.Speed, 3.0f, deltaTime, heightField);
+            }
+            else
+            {
+                boss.Motor.MoveTo(target.Position);
+            }
             boss.StateMachine.TryRun();
         }
         else

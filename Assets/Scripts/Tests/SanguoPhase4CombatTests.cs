@@ -140,4 +140,36 @@ public sealed class SanguoPhase4CombatTests
         Assert.True(enrage.EnteredPhase2);
         Assert.True(ctrl.IsEnraged);
     }
+
+    [Fact]
+    public void BossController_WithNavMotor_AdvancesChaseWithoutDirectTeleport()
+    {
+        SanguoTerrainHeightField? grid = SanguoTerrainHeightField.TryLoadDefault();
+        Assert.NotNull(grid);
+        var ctrl = new SanguoBossController();
+        var nav = new SanguoNavMotor();
+        var boss = new SanguoFieldActor
+        {
+            ID = SanguoBossController.LvBuActorId,
+            Name = "LvBu",
+            Camp = SanguoBattleStage.EnemyCamp,
+            Position = new BattleFloat2(118f, 728f),
+            Health = new SanguoHealth(5000, 180, 80),
+        };
+        boss.Motor.Speed = 6f;
+        var hero = new SanguoFieldActor
+        {
+            ID = 1,
+            Name = "GuanYu",
+            Camp = SanguoBattleStage.PlayerCamp,
+            Position = new BattleFloat2(118f, 712f),
+            Health = new SanguoHealth(1200, 120, 20),
+        };
+
+        // Farther than 12m attack range -> Boss chases toward hero through SanguoNavMotor.
+        float startZ = boss.Position.Y;
+        ctrl.Tick(boss, hero, 0.1f, nav, grid);
+        Assert.True(boss.Position.Y < startZ, $"Expected LvBu to advance toward hero, got {boss.Position.Y} vs {startZ}");
+        Assert.True(grid!.IsWalkable(boss.Position.X, boss.Position.Y));
+    }
 }
