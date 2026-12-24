@@ -106,22 +106,7 @@ public sealed class SanguoTerrainHeightField
     }
 
     public static string? FindDefaultGridPath()
-    {
-        string[] roots = [Directory.GetCurrentDirectory(), AppContext.BaseDirectory];
-        for (int r = 0; r < roots.Length; r++)
-        {
-            string? dir = roots[r];
-            for (int depth = 0; depth < 8 && !string.IsNullOrEmpty(dir); depth++)
-            {
-                string direct = Path.Combine(dir, "Assets", "Data", "TaoYuan", "TaoYuanTerrainGrid.bytes");
-                if (File.Exists(direct)) return direct;
-                string sub = Path.Combine(dir, "SanGuoXEngine", "Assets", "Data", "TaoYuan", "TaoYuanTerrainGrid.bytes");
-                if (File.Exists(sub)) return sub;
-                dir = Directory.GetParent(dir)?.FullName;
-            }
-        }
-        return null;
-    }
+        => SanGuoXEngine.Data.SanguoProjectPaths.ResolveFile("Assets/Data/TaoYuan/TaoYuanTerrainGrid.bytes");
 
     /// <summary>Grid index uses verified X-outer, Z-inner layout (<c>x * ZMax + z</c>).</summary>
     private int CellIndex(int gx, int gz) => gx * ZMax + gz;

@@ -1375,22 +1375,7 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
     }
 
     private static string? ResolveAssetPath(string relPath)
-    {
-        string[] roots = [Directory.GetCurrentDirectory(), AppContext.BaseDirectory];
-        for (int r = 0; r < roots.Length; r++)
-        {
-            string? dir = roots[r];
-            for (int depth = 0; depth < 8 && !string.IsNullOrEmpty(dir); depth++)
-            {
-                string direct = Path.Combine(dir, relPath);
-                if (File.Exists(direct)) return direct;
-                string sub = Path.Combine(dir, "SanGuoXEngine", relPath);
-                if (File.Exists(sub)) return sub;
-                dir = Directory.GetParent(dir)?.FullName;
-            }
-        }
-        return null;
-    }
+        => SanGuoXEngine.Data.SanguoProjectPaths.ResolveFile(relPath);
 
     private static (Color Head, Color Tail) HeroTrailColors(string heroName) => heroName switch
     {

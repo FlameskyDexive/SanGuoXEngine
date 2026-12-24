@@ -499,28 +499,5 @@ public sealed class SanguoHudMeshBridge
     }
 
     public static string? FindManifestPath()
-    {
-        const string rel = "Assets/Data/TaoYuan/SanguoHudMeshManifest.json";
-        string[] roots =
-        [
-            Environment.CurrentDirectory,
-            AppContext.BaseDirectory,
-            Path.Combine(Environment.CurrentDirectory, "SanGuoXEngine"),
-        ];
-        for (int i = 0; i < roots.Length; i++)
-        {
-            string? dir = roots[i];
-            for (int depth = 0; depth < 6 && !string.IsNullOrEmpty(dir); depth++)
-            {
-                string candidate = Path.Combine(dir, rel.Replace('/', Path.DirectorySeparatorChar));
-                if (File.Exists(candidate))
-                    return candidate;
-                string subCandidate = Path.Combine(dir, "SanGuoXEngine", rel.Replace('/', Path.DirectorySeparatorChar));
-                if (File.Exists(subCandidate))
-                    return subCandidate;
-                dir = Directory.GetParent(dir)?.FullName;
-            }
-        }
-        return null;
-    }
+        => SanGuoXEngine.Data.SanguoProjectPaths.ResolveFile("Assets/Data/TaoYuan/SanguoHudMeshManifest.json");
 }

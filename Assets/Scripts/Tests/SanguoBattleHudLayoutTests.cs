@@ -153,4 +153,26 @@ public sealed class SanguoBattleHudLayoutTests
         Assert.True(ctrl.CurrentFlashIntensity > 0.10f);
         go.Dispose();
     }
+
+    [Fact]
+    public void ProjectPaths_ResolvesCoreManifestsAndTerrainGrid_RegardlessOfWorkingDirectory()
+    {
+        string prevCwd = Directory.GetCurrentDirectory();
+        try
+        {
+            Directory.SetCurrentDirectory(Path.GetTempPath());
+            Assert.NotNull(SanGuoXEngine.Data.SanguoProjectPaths.ResolveFile("Assets/Data/TaoYuan/SanguoBattleUiManifest.json"));
+            Assert.NotNull(SanGuoXEngine.Data.SanguoProjectPaths.ResolveFile("Assets/Data/TaoYuan/SanguoHudMeshManifest.json"));
+            Assert.NotNull(SanGuoXEngine.Data.SanguoProjectPaths.ResolveFile("Assets/Data/TaoYuan/SanguoHeroSkillVfx.json"));
+            Assert.NotNull(SanGuoXEngine.Data.SanguoProjectPaths.ResolveFile("Assets/Data/TaoYuan/TaoYuanTerrainGrid.bytes"));
+
+            var grid = SanGuoXEngine.Battle.SanguoTerrainHeightField.TryLoadDefault();
+            Assert.NotNull(grid);
+            Assert.InRange(grid!.SampleHeight(118f, 734f), 202.0f, 204.0f);
+        }
+        finally
+        {
+            Directory.SetCurrentDirectory(prevCwd);
+        }
+    }
 }

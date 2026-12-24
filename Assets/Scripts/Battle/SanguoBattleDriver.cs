@@ -808,9 +808,19 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     }
 
     private Float3 ResolveWorldPosition(Float2 kernelXZ, float yOffset = 0f)
-        => _heightField != null
-            ? _heightField.ResolveWorldPosition(kernelXZ.X, kernelXZ.Y, yOffset)
-            : new Float3(kernelXZ.X, SanguoTerrainHeightField.DefaultFallbackY + yOffset, kernelXZ.Y);
+    {
+        if (_heightField != null)
+            return _heightField.ResolveWorldPosition(kernelXZ.X, kernelXZ.Y, yOffset);
+        if (XEngine.Runtime.Navigation.NavMesh.HasNavMesh
+            && XEngine.Runtime.Navigation.NavMesh.SamplePosition(
+                new Float3(kernelXZ.X, SanguoTerrainHeightField.DefaultFallbackY + 2f, kernelXZ.Y),
+                out XEngine.Runtime.Navigation.NavMeshHit hit,
+                10f))
+        {
+            return new Float3(kernelXZ.X, hit.Position.Y + yOffset, kernelXZ.Y);
+        }
+        return new Float3(kernelXZ.X, SanguoTerrainHeightField.DefaultFallbackY + yOffset, kernelXZ.Y);
+    }
 
     private Float3 ResolveActorWorldPosition(SanguoFieldActor actor)
         => ResolveWorldPosition(actor.Position);

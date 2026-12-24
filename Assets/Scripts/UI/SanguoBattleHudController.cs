@@ -619,20 +619,36 @@ public sealed class SanguoBattleHudController : MonoBehaviour
     {
         _sprites.Clear();
         string? manifestPath = ResolveAssetPath("Assets/Data/TaoYuan/SanguoBattleUiManifest.json");
-        if (manifestPath == null || !File.Exists(manifestPath)) return;
+        if (manifestPath == null || !File.Exists(manifestPath))
+        {
+            Debug.LogWarning("[SanguoHUD] SanguoBattleUiManifest.json not found! Check Project.Current.RootPath / Application.DataPath.");
+            return;
+        }
         try
         {
+            string projectRoot = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(manifestPath)!, "..", "..", ".."));
             string json = File.ReadAllText(manifestPath);
             var map = JsonSerializer.Deserialize<Dictionary<string, BattleUiSpriteEntry>>(json);
             if (map == null) return;
             foreach (KeyValuePair<string, BattleUiSpriteEntry> kv in map)
             {
-                if (!Guid.TryParse(kv.Value.Guid, out Guid g)) continue;
-                var texRef = new AssetRef<Texture2D>(g);
-                texRef.EnsureLoaded();
-                if (texRef.Res != null)
-                    _sprites[kv.Key] = Sprite.CreateFullTexture(texRef.Res, 100f);
+                Texture2D? tex = null;
+                if (Guid.TryParse(kv.Value.Guid, out Guid g))
+                {
+                    var texRef = new AssetRef<Texture2D>(g);
+                    texRef.EnsureLoaded();
+                    tex = texRef.Res;
+                }
+                if (tex == null && !string.IsNullOrEmpty(kv.Value.Path))
+                {
+                    string abs = Path.Combine(projectRoot, kv.Value.Path.Replace('/', Path.DirectorySeparatorChar));
+                    if (File.Exists(abs))
+                        tex = Texture2D.FromFile(abs, generateMipmaps: false, srgbSampling: false);
+                }
+                if (tex != null)
+                    _sprites[kv.Key] = Sprite.CreateFullTexture(tex, 100f);
             }
+            Debug.Log($"[SanguoHUD] loaded {_sprites.Count}/{map.Count} UI sprites from {manifestPath}");
         }
         catch (Exception ex)
         {
@@ -762,22 +778,7 @@ public sealed class SanguoBattleHudController : MonoBehaviour
     }
 
     private static string? ResolveAssetPath(string relPath)
-    {
-        string[] roots = [Directory.GetCurrentDirectory(), AppContext.BaseDirectory];
-        for (int r = 0; r < roots.Length; r++)
-        {
-            string? dir = roots[r];
-            for (int depth = 0; depth < 8 && !string.IsNullOrEmpty(dir); depth++)
-            {
-                string direct = Path.Combine(dir, relPath);
-                if (File.Exists(direct)) return direct;
-                string sub = Path.Combine(dir, "SanGuoXEngine", relPath);
-                if (File.Exists(sub)) return sub;
-                dir = Directory.GetParent(dir)?.FullName;
-            }
-        }
-        return null;
-    }
+        => SanGuoXEngine.Data.SanguoProjectPaths.ResolveFile(relPath);
 
     public static string LocalizedHeroName(string codeName) => codeName switch
     {

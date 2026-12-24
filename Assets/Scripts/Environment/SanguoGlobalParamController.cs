@@ -506,31 +506,7 @@ public sealed class SanguoGlobalParamController : MonoBehaviour
         if (Path.IsPathRooted(relativeOrAbsolute))
             return File.Exists(relativeOrAbsolute) ? relativeOrAbsolute : null;
 
-        string? asmDir = null;
-        try
-        {
-            string loc = typeof(SanguoGlobalParamController).Assembly.Location;
-            if (!string.IsNullOrEmpty(loc))
-                asmDir = Path.GetDirectoryName(loc);
-        }
-        catch { /* dynamic / in-memory assembly */ }
-
-        string?[] roots = [asmDir, Directory.GetCurrentDirectory(), AppContext.BaseDirectory];
-        for (int r = 0; r < roots.Length; r++)
-        {
-            string? dir = roots[r];
-            for (int depth = 0; depth < 8 && !string.IsNullOrEmpty(dir); depth++)
-            {
-                string direct = Path.Combine(dir, relativeOrAbsolute);
-                if (File.Exists(direct))
-                    return direct;
-                string sub = Path.Combine(dir, "SanGuoXEngine", relativeOrAbsolute);
-                if (File.Exists(sub))
-                    return sub;
-                dir = Directory.GetParent(dir)?.FullName;
-            }
-        }
-        return null;
+        return SanGuoXEngine.Data.SanguoProjectPaths.ResolveFile(relativeOrAbsolute);
     }
 }
 

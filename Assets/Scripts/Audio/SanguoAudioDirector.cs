@@ -177,19 +177,8 @@ public sealed class SanguoAudioDirector : MonoBehaviour
 
     private static AudioClip? TryLoadAssetClip(string relPath)
     {
-        string[] roots = [Directory.GetCurrentDirectory(), AppContext.BaseDirectory];
-        for (int r = 0; r < roots.Length; r++)
-        {
-            string? dir = roots[r];
-            for (int depth = 0; depth < 6 && !string.IsNullOrEmpty(dir); depth++)
-            {
-                string full = Path.Combine(dir, relPath);
-                if (File.Exists(full))
-                    return new AudioClip(full, streamFromDisk: false);
-                dir = Directory.GetParent(dir)?.FullName;
-            }
-        }
-        return null;
+        string? full = SanGuoXEngine.Data.SanguoProjectPaths.ResolveFile(relPath);
+        return full != null ? new AudioClip(full, streamFromDisk: false) : null;
     }
 
     private static AudioClip CreateBladeImpactClip(string name, float baseFreq, float seconds)
