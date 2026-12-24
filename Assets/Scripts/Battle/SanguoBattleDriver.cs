@@ -503,6 +503,27 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         TrackRuntimeRoot(hudHost);
         _battleHud = hudHost.AddComponent<SanguoBattleHudController>();
         _battleHud.Initialize(Scene.Current!);
+        _battleHud.AttackClicked += () =>
+        {
+            if (_leader == null) return;
+            GetOrCreateNavMotor(_leader, 0.45f).ClearPath();
+            StartLeaderAttack();
+        };
+        _battleHud.SkillSlotClicked += slot =>
+        {
+            if (_leader == null) return;
+            GetOrCreateNavMotor(_leader, 0.45f).ClearPath();
+            StartLeaderSkillSlot(slot);
+        };
+        _battleHud.DodgeClicked += () => TriggerLeaderDodge(XEngine.Vector.Float2.Zero);
+        _battleHud.MusouClicked += () =>
+        {
+            if (_leader == null) return;
+            GetOrCreateNavMotor(_leader, 0.45f).ClearPath();
+            TriggerLeaderMusou();
+        };
+        _battleHud.SwitchHeroClicked += idx => SwitchLeader(idx);
+        _battleHud.ToggleCameraClicked += () => _rpgCamera.ToggleMode();
 
         GameObject cutsceneHost = new("Sanguo Cutscene Director");
         Scene.Current!.Add(cutsceneHost);
@@ -1660,13 +1681,16 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             return;
         }
 
-        // Camera-relative WASD sliding on DotRecast NavMesh (cancels click-to-move path).
+        // Camera-relative WASD + on-screen Virtual Joystick sliding on DotRecast NavMesh.
         float moveX = 0f, moveY = 0f;
         if (input.GetKey(KeyCode.W)) moveY += 1f;
         if (input.GetKey(KeyCode.S)) moveY -= 1f;
         if (input.GetKey(KeyCode.A)) moveX -= 1f;
         if (input.GetKey(KeyCode.D)) moveX += 1f;
-        var move = new Float2(moveX, moveY);
+        var keyMove = new Float2(moveX, moveY);
+        XEngine.Vector.Float2 joyMove = _battleHud?.VirtualMoveInput ?? XEngine.Vector.Float2.Zero;
+        Float2 move = XEngine.Vector.Float2.LengthSquared(joyMove) > 0.0001f ? new Float2(joyMove.X, joyMove.Y) : keyMove;
+        _battleHud?.SetJoystickVisual(new XEngine.Vector.Float2(keyMove.X, keyMove.Y));
         if (Float2.LengthSquared(move) > 0.0001f && leader.StateMachine.CanMove)
         {
             Float3 worldDir = _rpgCamera.ProjectMoveInput(move);
@@ -1710,19 +1734,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         if (input.GetKeyDown(KeyCode.E)) { leaderMotor.ClearPath(); StartLeaderSkillSlot(1); }
         if (input.GetKeyDown(KeyCode.R)) { leaderMotor.ClearPath(); StartLeaderSkillSlot(2); }
         if (input.GetKeyDown(KeyCode.K) || input.GetKeyDown(KeyCode.Space))
-        {
-            if (leader.StateMachine.TryDodge())
-            {
-                leaderMotor.ClearPath();
-                _casts.Remove(leader);
-                Float3 dashDir = Float2.LengthSquared(move) > 0.0001f
-                    ? _rpgCamera.ProjectMoveInput(move)
-                    : new Float3(leader.Facing.X, 0f, leader.Facing.Y);
-                float len = MathF.Sqrt(dashDir.X * dashDir.X + dashDir.Z * dashDir.Z);
-                _dodgeDirection = len > 1e-4f ? new Float3(dashDir.X / len, 0f, dashDir.Z / len) : new Float3(0f, 0f, -1f);
-                _dodgeRemaining = DodgeDuration;
-            }
-        }
+            TriggerLeaderDodge(new XEngine.Vector.Float2(move.X, move.Y));
         if (input.GetKeyDown(KeyCode.U) || input.GetKeyDown(KeyCode.F) || input.GetKeyDown(KeyCode.L))
         {
             leaderMotor.ClearPath();
@@ -1776,6 +1788,22 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _moveTargetRing.Transform.Position = worldPos + new Float3(0f, 0.08f, 0f);
         _moveTargetRing.Transform.LocalScale = new Float3(0.95f, 0.04f, 0.95f);
         _moveTargetRingTimer = 0.75f;
+    }
+
+    public bool TriggerLeaderDodge(XEngine.Vector.Float2 move)
+    {
+        if (_leader == null || _leader.Dead || !_leader.StateMachine.TryDodge())
+            return false;
+        SanguoFieldActor leader = _leader;
+        GetOrCreateNavMotor(leader, 0.45f).ClearPath();
+        _casts.Remove(leader);
+        Float3 dashDir = XEngine.Vector.Float2.LengthSquared(move) > 0.0001f
+            ? _rpgCamera.ProjectMoveInput(new Float2(move.X, move.Y))
+            : new Float3(leader.Facing.X, 0f, leader.Facing.Y);
+        float len = MathF.Sqrt(dashDir.X * dashDir.X + dashDir.Z * dashDir.Z);
+        _dodgeDirection = len > 1e-4f ? new Float3(dashDir.X / len, 0f, dashDir.Z / len) : new Float3(0f, 0f, -1f);
+        _dodgeRemaining = DodgeDuration;
+        return true;
     }
 
     public bool StartLeaderSkillSlot(int slotIndex)
@@ -2302,6 +2330,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _battleCamera.Transform.Position = camState.Position;
         _battleCamera.Transform.Rotation = camState.Rotation;
         _battleCamera.FieldOfView = camState.FieldOfView;
+        if (_vfxDirector != null)
+            _vfxDirector.BillboardCameraOverride = camState.Position;
     }
 
     private void OnCutsceneSignal(string signalName)

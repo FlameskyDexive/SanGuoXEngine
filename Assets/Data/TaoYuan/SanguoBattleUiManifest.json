@@ -1,0 +1,198 @@
+{
+  "zd_btn_jnygd": {
+    "guid": "7e567355-85cb-5afa-bf47-df6ec3d2fdfd",
+    "path": "Assets/UI/Joystick/zd_btn_jnygd.png"
+  },
+  "zd_btn_jnyg": {
+    "guid": "4c22ef3c-7c6b-50cf-8f0a-29d76a75d817",
+    "path": "Assets/UI/Joystick/zd_btn_jnyg.png"
+  },
+  "HomeRockerBg01": {
+    "guid": "ee0b87b3-e345-5bd9-bbde-3612d0ed5333",
+    "path": "Assets/UI/Joystick/HomeRockerBg01.png"
+  },
+  "zd_bg_05": {
+    "guid": "a9908a44-33cf-5323-88ba-9dc143def66b",
+    "path": "Assets/UI/Buttons/zd_bg_05.png"
+  },
+  "zd_bg_05_1": {
+    "guid": "ae3b6824-5040-52b8-9144-681033eedcf9",
+    "path": "Assets/UI/Buttons/zd_bg_05_1.png"
+  },
+  "zd_bg_06": {
+    "guid": "a355fdf8-b620-59ad-8271-1b74846df0a2",
+    "path": "Assets/UI/Buttons/zd_bg_06.png"
+  },
+  "zd_icon_pg": {
+    "guid": "73b5c2f8-314e-5642-a34e-b270beaab7f4",
+    "path": "Assets/UI/Buttons/zd_icon_pg.png"
+  },
+  "zd_icon_sb": {
+    "guid": "2c41f9eb-8bfa-5d91-bf98-718497bccc3e",
+    "path": "Assets/UI/Buttons/zd_icon_sb.png"
+  },
+  "zd_kuang_wsjn": {
+    "guid": "6a755544-1a14-5849-ac4e-09c130b6db27",
+    "path": "Assets/UI/Buttons/zd_kuang_wsjn.png"
+  },
+  "Battle_Camera_Target": {
+    "guid": "ef82ed95-c19e-5411-96c7-963ae477eeab",
+    "path": "Assets/UI/Buttons/Battle_Camera_Target.png"
+  },
+  "SkillCDMask": {
+    "guid": "d6e5ac5a-da6a-5f30-b76d-d08bba44d4dd",
+    "path": "Assets/UI/Buttons/SkillCDMask.png"
+  },
+  "zd_bg_38": {
+    "guid": "81110db6-9d4e-5f45-8819-ba063bc4c311",
+    "path": "Assets/UI/Buttons/zd_bg_38.png"
+  },
+  "zd_bg_tx04": {
+    "guid": "1bfdf49a-dbee-5f1e-adba-3caf1ffd1c57",
+    "path": "Assets/UI/Bars/zd_bg_tx04.png"
+  },
+  "zd_bg_tx03": {
+    "guid": "c4d7cf57-16c8-5e94-8c57-74ac83786efe",
+    "path": "Assets/UI/Bars/zd_bg_tx03.png"
+  },
+  "zd_bg_tx01": {
+    "guid": "c71b8e02-a0b7-585b-8276-a3afafebdbcf",
+    "path": "Assets/UI/Bars/zd_bg_tx01.png"
+  },
+  "zd_bg_xtdi": {
+    "guid": "f4f0c3a5-cf4d-562d-8aa8-851721588aac",
+    "path": "Assets/UI/Bars/zd_bg_xtdi.png"
+  },
+  "zd_bg_jd11": {
+    "guid": "0d4ab02f-1e3b-5025-9d05-6cde9eca989d",
+    "path": "Assets/UI/Bars/zd_bg_jd11.png"
+  },
+  "zd_bg_jd12": {
+    "guid": "b08c1267-8908-5aa8-81c3-2e7b47b941a6",
+    "path": "Assets/UI/Bars/zd_bg_jd12.png"
+  },
+  "zd_bg_jd13": {
+    "guid": "d3fdb72f-9095-5e68-86c5-b15d56fc8ff5",
+    "path": "Assets/UI/Bars/zd_bg_jd13.png"
+  },
+  "zd_bg_jd03": {
+    "guid": "519011ba-87f4-5e32-82fd-0aa4e1740cbd",
+    "path": "Assets/UI/Bars/zd_bg_jd03.png"
+  },
+  "zd_bg_jd02": {
+    "guid": "1e622c94-23e0-547b-b705-41eb4c3c8ce3",
+    "path": "Assets/UI/Bars/zd_bg_jd02.png"
+  },
+  "zd_bg_bh": {
+    "guid": "05f12f22-ab91-5e0b-8b28-d2f29efd8379",
+    "path": "Assets/UI/Bars/zd_bg_bh.png"
+  },
+  "zd_msz_zhan": {
+    "guid": "f1180f26-b178-58f3-b564-e47ec33f4511",
+    "path": "Assets/UI/Bars/zd_msz_zhan.png"
+  },
+  "wj_bslh_guanyu": {
+    "guid": "9b76b7b5-bd51-5d1f-9e2d-240731fee745",
+    "path": "Assets/UI/Portraits/wj_bslh_guanyu.png"
+  },
+  "wj_bslh_zhaoyun": {
+    "guid": "5fb24a27-f81a-537c-86e3-7a5a5e919e0c",
+    "path": "Assets/UI/Portraits/wj_bslh_zhaoyun.png"
+  },
+  "wj_bslh_liubei": {
+    "guid": "4d2d30d6-8493-57f7-9914-1b874eb72a0b",
+    "path": "Assets/UI/Portraits/wj_bslh_liubei.png"
+  },
+  "wj_bslh_zhangfei": {
+    "guid": "08889c16-2ab0-5236-9e05-b018959b3508",
+    "path": "Assets/UI/Portraits/wj_bslh_zhangfei.png"
+  },
+  "wj_bslh_lvbu": {
+    "guid": "b37d02b8-fd11-5fc4-a548-eb18ba9a5e0a",
+    "path": "Assets/UI/Portraits/wj_bslh_lvbu.png"
+  },
+  "SkillIcon_GuanYu_Skill1": {
+    "guid": "ddd61024-65f8-5b46-bfa8-71dfdf67b300",
+    "path": "Assets/UI/SkillIcons/SkillIcon_GuanYu_Skill1.png"
+  },
+  "SkillIcon_GuanYu_Skill2": {
+    "guid": "652d3530-e403-5ed3-b1f0-33665a6d8878",
+    "path": "Assets/UI/SkillIcons/SkillIcon_GuanYu_Skill2.png"
+  },
+  "SkillIcon_GuanYu_Beidong": {
+    "guid": "365578d9-d6f1-51c3-8c17-aa342a3b2f54",
+    "path": "Assets/UI/SkillIcons/SkillIcon_GuanYu_Beidong.png"
+  },
+  "SkillIcon_GuanYu_Musou": {
+    "guid": "be9c1929-2d7a-52f8-859f-da4afb2091b2",
+    "path": "Assets/UI/SkillIcons/SkillIcon_GuanYu_Musou.png"
+  },
+  "SkillIcon_ZhaoYun_Skill1": {
+    "guid": "0f436b28-0d46-5ea7-ae3a-bff97bf5db39",
+    "path": "Assets/UI/SkillIcons/SkillIcon_ZhaoYun_Skill1.png"
+  },
+  "SkillIcon_ZhaoYun_Skill2": {
+    "guid": "333cb0a7-bacd-59a8-8951-0e7fdd02fddb",
+    "path": "Assets/UI/SkillIcons/SkillIcon_ZhaoYun_Skill2.png"
+  },
+  "SkillIcon_ZhaoYun_Beidong": {
+    "guid": "4c272f8b-a9f9-5396-a332-43bc4626804c",
+    "path": "Assets/UI/SkillIcons/SkillIcon_ZhaoYun_Beidong.png"
+  },
+  "SkillIcon_ZhaoYun_Musou": {
+    "guid": "6c73861d-0a1f-5c9b-8873-0837c0cf972c",
+    "path": "Assets/UI/SkillIcons/SkillIcon_ZhaoYun_Musou.png"
+  },
+  "SkillIcon_LiuBei_Skill1": {
+    "guid": "62ed97b1-8d6d-5a8f-bda4-f5c7dbc2384d",
+    "path": "Assets/UI/SkillIcons/SkillIcon_LiuBei_Skill1.png"
+  },
+  "SkillIcon_LiuBei_Skill2": {
+    "guid": "c516e52e-9e1a-5e2c-bf3a-1f58948a19aa",
+    "path": "Assets/UI/SkillIcons/SkillIcon_LiuBei_Skill2.png"
+  },
+  "SkillIcon_LiuBei_Beidong": {
+    "guid": "d68f8137-5a53-5a97-8a34-c73284afed80",
+    "path": "Assets/UI/SkillIcons/SkillIcon_LiuBei_Beidong.png"
+  },
+  "SkillIcon_LiuBei_Musou": {
+    "guid": "5610c496-8d3f-5d3e-bb73-36c791f1de84",
+    "path": "Assets/UI/SkillIcons/SkillIcon_LiuBei_Musou.png"
+  },
+  "SkillIcon_ZhangFei_Skill1": {
+    "guid": "e50f63e2-e55b-5b94-8176-cd86a7d30cc6",
+    "path": "Assets/UI/SkillIcons/SkillIcon_ZhangFei_Skill1.png"
+  },
+  "SkillIcon_ZhangFei_Skill2": {
+    "guid": "47f10921-61a7-5ded-9ee6-f5b632a90b12",
+    "path": "Assets/UI/SkillIcons/SkillIcon_ZhangFei_Skill2.png"
+  },
+  "SkillIcon_ZhangFei_Beidong": {
+    "guid": "05f653c4-b84e-5934-8a31-505c1097c767",
+    "path": "Assets/UI/SkillIcons/SkillIcon_ZhangFei_Beidong.png"
+  },
+  "SkillIcon_ZhangFei_Musou": {
+    "guid": "d219cf23-d355-5e10-8091-9f60db6464c6",
+    "path": "Assets/UI/SkillIcons/SkillIcon_ZhangFei_Musou.png"
+  },
+  "head_guanyu": {
+    "guid": "d46d95bd-9211-5628-8cfd-54e076fa4804",
+    "path": "Assets/UI/Portraits/head_guanyu.png"
+  },
+  "head_zhaoyun": {
+    "guid": "5a7344b2-4fcd-5740-a37c-2da61118dc74",
+    "path": "Assets/UI/Portraits/head_zhaoyun.png"
+  },
+  "head_liubei": {
+    "guid": "c1440a99-3d62-55f7-a033-3334d5fe8bb3",
+    "path": "Assets/UI/Portraits/head_liubei.png"
+  },
+  "head_zhangfei": {
+    "guid": "bdddffab-3e4c-50ca-9938-d5c190a5b2de",
+    "path": "Assets/UI/Portraits/head_zhangfei.png"
+  },
+  "head_lvbu": {
+    "guid": "783f2628-3b08-5ff6-be03-627a1d0b9f03",
+    "path": "Assets/UI/Portraits/head_lvbu.png"
+  }
+}
