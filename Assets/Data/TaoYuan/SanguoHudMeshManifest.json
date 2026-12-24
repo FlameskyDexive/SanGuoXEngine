@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "sprites": {
+    "Battle_HpBg_General": {
+      "guid": "1b626a94-d763-5a0c-b88d-9bb3953555d9",
+      "path": "Assets/UI/HudMesh/Battle_HpBg_General.png"
+    },
+    "Battle_NormalBg_Small": {
+      "guid": "f829ed8c-7517-535b-a190-a9a4d4fe2599",
+      "path": "Assets/UI/HudMesh/Battle_NormalBg_Small.png"
+    },
+    "Battle_Strip_Orange_Small": {
+      "guid": "03feb315-e9cc-5763-912d-183b8a1533b6",
+      "path": "Assets/UI/HudMesh/Battle_Strip_Orange_Small.png"
+    },
+    "Battle_Strip_Red_Small": {
+      "guid": "797f5123-af54-502b-98dd-1ecda6af4377",
+      "path": "Assets/UI/HudMesh/Battle_Strip_Red_Small.png"
+    },
+    "Battle_Strip_Green_Small": {
+      "guid": "029495bd-3b2e-5f6b-8e85-67dd7e2ff5c6",
+      "path": "Assets/UI/HudMesh/Battle_Strip_Green_Small.png"
+    },
+    "Battle_Strip_Blue_Small": {
+      "guid": "ffab3e7b-a598-58b9-8949-6da4e92b258a",
+      "path": "Assets/UI/HudMesh/Battle_Strip_Blue_Small.png"
+    },
+    "Battle_ArmorFg_General": {
+      "guid": "89d4a1db-e932-5ec9-b32a-5dac9387fd39",
+      "path": "Assets/UI/HudMesh/Battle_ArmorFg_General.png"
+    },
+    "Point_Enemy_General": {
+      "guid": "f44e8dbc-c245-556e-81d9-6ac8661f0f25",
+      "path": "Assets/UI/HudMesh/Point_Enemy_General.png"
+    },
+    "NewHurtText_0": {
+      "guid": "2f75b7dc-5a44-5ac1-860a-6e3052f98b2c",
+      "path": "Assets/UI/HudMesh/NewHurtText_0.png"
+    }
+  },
+  "hurtFontAtlasSprite": "NewHurtText_0",
+  "hurtFontIndex": "# Auto-converted from jws2 Simplified_China NewHurtText.fnt (bottom-up pixel rects)\nsprite j+ 309 346 38 44\nsprite j- 348 346 38 44\nsprite j0 113 388 48 59\nsprite j1 162 388 48 59\nsprite j2 211 391 48 59\nsprite j3 260 391 48 59\nsprite j4 309 391 48 59\nsprite j5 358 391 48 59\nsprite j6 407 392 48 59\nsprite j7 456 392 48 59\nsprite j8 0 322 48 59\nsprite j9 49 322 48 59\nsprite jws_A 368 452 114 60\nsprite jws_B 304 451 63 61\nsprite jws_C 0 443 61 69\nsprite jws_H 0 382 112 60\nsprite jws_I 62 448 142 64\nsprite jws_M 205 331 103 56\nsprite jws_S 98 323 106 58\nsprite jws_T 205 451 98 61"
+}

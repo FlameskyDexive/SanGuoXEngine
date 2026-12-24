@@ -209,7 +209,7 @@ Pass "Forward"
                 vec3 flow = _FlowColor.rgb * pow(flowWave, 3.0) * fresnel * _FlowIntensity;
 
                 float flash = _HitFlashIntensity + max(vColor.a - 1.0, 0.0);
-                vec3 hitFlash = _HitFlashColor.rgb * flash;
+                vec3 hitFlash = _HitFlashColor.rgb * flash * (0.18 + 1.15 * fresnel);
 
                 vec3 color = diffuseGI + specIBL + direct + rim + emission + flow + hitFlash;
                 color = ApplyFog(color, vWorldPos);
@@ -475,7 +475,7 @@ Pass "Forward"
                 float3 flow = _FlowColor.rgb * pow(flowWave, 3.0) * fresnel * _FlowIntensity;
 
                 float flash = _HitFlashIntensity + max(input.vColor.a - 1.0, 0.0);
-                float3 hitFlash = _HitFlashColor.rgb * flash;
+                float3 hitFlash = _HitFlashColor.rgb * flash * (0.18 + 1.15 * fresnel);
 
                 float3 color = diffuseGI + specIBL + direct + rim + emission + flow + hitFlash;
                 color = StandardApplyFog(color, input.vWorldPos);

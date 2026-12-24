@@ -75,4 +75,82 @@ public sealed class SanguoBattleHudLayoutTests
         Assert.DoesNotContain(".lua", src, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("LuaInterface", src, StringComparison.OrdinalIgnoreCase);
     }
+
+    [Fact]
+    public void HudMeshManifest_ContainsAuthenticJws2BarsAnd20CalligraphicHurtGlyphs()
+    {
+        string root = FindProjectRoot();
+        string manifestPath = Path.Combine(root, "Assets", "Data", "TaoYuan", "SanguoHudMeshManifest.json");
+        Assert.True(File.Exists(manifestPath), $"Missing {manifestPath}");
+
+        using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(manifestPath));
+        JsonElement sprites = doc.RootElement.GetProperty("sprites");
+        string[] expectedSprites =
+        [
+            "Battle_HpBg_General", "Battle_NormalBg_Small",
+            "Battle_Strip_Orange_Small", "Battle_Strip_Red_Small",
+            "Battle_Strip_Green_Small", "Battle_Strip_Blue_Small",
+            "Battle_ArmorFg_General", "Point_Enemy_General", "NewHurtText_0",
+        ];
+        for (int i = 0; i < expectedSprites.Length; i++)
+        {
+            Assert.True(sprites.TryGetProperty(expectedSprites[i], out JsonElement item), $"Missing HUDMesh sprite {expectedSprites[i]}");
+            string relPath = item.GetProperty("path").GetString() ?? "";
+            Assert.True(File.Exists(Path.Combine(root, relPath)), $"Missing HUDMesh PNG on disk: {relPath}");
+        }
+
+        string hurtIndex = doc.RootElement.GetProperty("hurtFontIndex").GetString() ?? "";
+        var dummyAtlas = new XEngine.Runtime.Resources.Texture2D(512, 512, false, XEngine.Runtime.TextureImageFormat.Color4b);
+        var table = new XEngine.Hudmesh.HudSpriteTable();
+        int registered = table.RegisterAtlas(dummyAtlas, hurtIndex);
+        Assert.Equal(20, registered);
+        for (char d = '0'; d <= '9'; d++)
+            Assert.NotNull(table.Get("j" + d));
+        Assert.NotNull(table.Get("j+"));
+        Assert.NotNull(table.Get("j-"));
+        Assert.NotNull(table.Get("jws_C"));
+    }
+
+    [Fact]
+    public void HudMeshBridgeConfig_ProvidesFourJws2DigitAtlasStylesAndGeneralBarProportions()
+    {
+        XEngine.Hudmesh.HudmeshConfig cfg = SanguoHudMeshBridge.BuildConfig();
+        Assert.Equal(new Float2(108f, 16f), cfg.Blood.BarSize);
+        Assert.Equal(new Float2(98f, 9f), cfg.Blood.FillSize);
+        Assert.Equal(4, cfg.NumberStyles.Count);
+
+        for (int i = 0; i < 4; i++)
+        {
+            Assert.Equal(XEngine.Hudmesh.HudNumberMode.DigitAtlas, cfg.NumberStyles[i].Mode);
+            Assert.Equal('j', cfg.NumberStyles[i].Prefix);
+            Assert.True(cfg.NumberStyles[i].BottomColor.A > 0f, $"Style {i} should define a vertical gradient BottomColor");
+        }
+        Assert.Equal("jws_C", cfg.NumberStyles[SanguoHudMeshBridge.StyleCritHit].PrefixGlyph);
+        Assert.True(cfg.NumberStyles[SanguoHudMeshBridge.StyleHeroHurt].Sign);
+        Assert.True(cfg.NumberStyles[SanguoHudMeshBridge.StyleHeal].Sign);
+    }
+
+    [Fact]
+    public void HitFlashController_ThrottlesRapidHitsToPreventBossWhiteWashout()
+    {
+        var go = new XEngine.Runtime.GameObject("LvBuFlashTest");
+        var ctrl = go.AddComponent<SanGuoXEngine.Characters.SanguoHitFlashController>();
+        Assert.True(ctrl.DefaultIntensity <= 0.25f);
+        Assert.True(ctrl.MinFlashCooldown >= 0.25f);
+
+        ctrl.TriggerFlash();
+        Assert.True(ctrl.CurrentFlashIntensity > 0.10f);
+        ctrl.Step(0.08f);
+        Assert.Equal(0f, ctrl.CurrentFlashIntensity, 4);
+
+        // Second rapid hit inside cooldown must NOT re-flash solid white.
+        ctrl.TriggerFlash();
+        Assert.Equal(0f, ctrl.CurrentFlashIntensity, 4);
+
+        // After cooldown elapses, flash is allowed again.
+        ctrl.Step(0.30f);
+        ctrl.TriggerFlash();
+        Assert.True(ctrl.CurrentFlashIntensity > 0.10f);
+        go.Dispose();
+    }
 }

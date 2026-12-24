@@ -282,6 +282,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private PrefabAsset? _enemyViewPrefab;
     private PrefabAsset? _bossViewPrefab;
     private HudManager? _hudManager;
+    private SanguoHudMeshBridge? _hudMeshBridge;
     private ParticleSystemComponent? _hitParticles;
     private ParticleSystemComponent? _skillParticles;
     private SanguoAudioDirector? _audioDirector;
@@ -448,28 +449,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _bossController.Reset();
         _stage = new SanguoBattleStage(layout, monsters, values);
         _stage.ActorSpawned += SpawnActorView;
-        _hudManager = HudManager.Init(HudSpriteTable.CreateBundled());
-        _hudManager.RenderFrameInterval = 2;
-        HudmeshConfig hudConfig = HudmeshConfig.CreateDefault();
-        hudConfig.Blood.BarSize = new XEngine.Vector.Float2(72f, 12f);
-        hudConfig.Blood.FillSize = new XEngine.Vector.Float2(64f, 6f);
-        hudConfig.Blood.FillOffset = new XEngine.Vector.Float2(4f, 3f);
-        hudConfig.SpriteLineGap = 4f;
-        if (hudConfig.NumberStyles.Count > 0)
-        {
-            HudNumberStyle dmgStyle = hudConfig.NumberStyles[0];
-            dmgStyle.Mode = HudNumberMode.SdfText;
-            dmgStyle.FontSize = 18;
-            dmgStyle.Color = new Color(1f, 0.88f, 0.28f, 1f);
-            dmgStyle.OutlineWidth = 2f;
-            dmgStyle.ScaleCurve = new XEngine.Runtime.AnimationCurve(
-            [
-                new KeyFrame(0f, 0.42f),
-                new KeyFrame(0.15f, 0.34f),
-                new KeyFrame(0.85f, 0.28f),
-            ]);
-        }
-        _hudManager.ChangeConfig(hudConfig);
+        _hudMeshBridge = new SanguoHudMeshBridge();
+        _hudManager = _hudMeshBridge.InitializeHudManager();
         if (_hudManager.GameObject.Scene == null)
             Scene.Current!.Add(_hudManager.GameObject);
         TrackRuntimeRoot(_hudManager.GameObject);
@@ -578,6 +559,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         }
         _leader = heroes.Count > 0 ? heroes[0] : null;
         _leaderIndex = 0;
+        RefreshHeroNameplates();
 
         // TaoYuanBattle contains the authoring camera used by the scene capture workflow. Keep
         // that camera available in edit mode, but do not render it alongside the battle camera
@@ -1047,25 +1029,43 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         };
     }
 
+    private float ResolveDamageHeight(SanguoFieldActor actor)
+    {
+        if (actor.ID == SanguoBossController.LvBuActorId)
+            return 3.15f;
+        if (actor.Camp == SanguoBattleStage.PlayerCamp)
+            return 2.45f;
+        if (_monsterDamageHeights.TryGetValue(actor.ID, out float authoredHeight) && authoredHeight > 0.5f)
+            return Math.Clamp(authoredHeight, 1.9f, 3.4f);
+        if (_monsterModelsById.TryGetValue(actor.ModelID, out SanguoMonsterModel? model) && model.DmgNumHeight > 0.5f)
+            return Math.Clamp(model.DmgNumHeight, 1.9f, 3.4f);
+        return 2.25f;
+    }
+
     private void EnsureHud(SanguoFieldActor actor, Transform target)
     {
         if (_hudManager == null || _huds.ContainsKey(actor)) return;
-        float damageHeight = _monsterDamageHeights.TryGetValue(actor.ID, out float authoredHeight)
-            ? authoredHeight
-            : _monsterModelsById.TryGetValue(actor.ModelID, out SanguoMonsterModel? model)
-                ? model.DmgNumHeight
-                : 2.8f;
+        float damageHeight = ResolveDamageHeight(actor);
         Hud hud = _hudManager.CreateHud(++_nextHudId)
             .Init(target, new Float3(0f, damageHeight, 0f));
-        bool isPlayerHero = actor.Camp == SanguoBattleStage.PlayerCamp;
-        HudRelation relation = isPlayerHero
-            ? HudRelation.Team
-            : HudRelation.Enemy;
-        // Player squad HP is displayed cleanly in the screen-space CJK HUD; hide world-space
-        // blood bars on heroes so close-up third-person camera framing stays unobstructed.
-        hud.SetBloodVisible(!isPlayerHero, relation);
+        SanguoHudMeshBridge.ConfigureActorNameplate(hud, actor, ReferenceEquals(actor, _leader));
         _huds[actor] = hud;
         UpdateHud(actor, hud);
+    }
+
+    private void RefreshHeroNameplates()
+    {
+        if (_stage == null) return;
+        for (int i = 0; i < _stage.Heroes.Count; i++)
+        {
+            SanguoFieldActor hero = _stage.Heroes[i];
+            if (_huds.TryGetValue(hero, out Hud? hud))
+            {
+                SanguoHudMeshBridge.ConfigureActorNameplate(hud, hero, ReferenceEquals(hero, _leader));
+                _hudBloodPercents.Remove(hero);
+                UpdateHud(hero, hud);
+            }
+        }
     }
 
     private Texture2D? _softParticleTexture;
@@ -1316,6 +1316,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _comboResetTimer = 0f;
         _enemyCrowdRenderer?.ReleaseResources();
         _enemyCrowdRenderer = null;
+        _hudMeshBridge?.Reset();
+        _hudMeshBridge = null;
         _hudManager = null;
         _hitParticles = null;
         _skillParticles = null;
@@ -1383,10 +1385,14 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             hud.SetBloodPercent(percent);
         }
         if (actor.Health.Dead)
+        {
             hud.SetSlotVisible(HudSlot.Blood, false);
+            hud.SetSlotVisible(HudSlot.Name, false);
+            hud.SetSlotVisible(HudSlot.GuildIcon, false);
+        }
     }
 
-    private void PopHudNumber(SanguoFieldActor actor, int damage)
+    private void PopHudNumber(SanguoFieldActor actor, int damage, bool isCrit = false)
     {
         if (damage <= 0) return;
         _audioDirector?.PlayHit();
@@ -1394,10 +1400,20 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             presenter.GameObject?.GetComponent<SanguoHitFlashController>()?.TriggerFlash();
         else
             _enemyCrowdRenderer?.TriggerEnemyHitFeedback(actor.ID);
-        if (!_huds.TryGetValue(actor, out Hud? hud)) return;
-        hud.PopNumber(0, damage, new Float3(0f, 0.5f, 0f));
-        EmitHitParticles(actor);
-        UpdateHud(actor, hud);
+
+        if (_hudMeshBridge != null)
+        {
+            Float3 worldAnchor = ResolveWorldPosition(actor.Position, ResolveDamageHeight(actor) * 0.86f);
+            _hudMeshBridge.PopDamageNumber(actor, worldAnchor, damage, isCrit);
+        }
+        else if (_huds.TryGetValue(actor, out Hud? fallbackHud))
+        {
+            fallbackHud.PopNumber(0, damage, new Float3(0f, 0.5f, 0f));
+        }
+
+        EmitHitParticles(actor, heavy: isCrit);
+        if (_huds.TryGetValue(actor, out Hud? hud))
+            UpdateHud(actor, hud);
     }
 
     private bool _updateLogged;
@@ -1588,6 +1604,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         {
             foreach (KeyValuePair<SanguoFieldActor, Hud> pair in _huds)
                 UpdateHud(pair.Key, pair.Value);
+            _hudMeshBridge?.SyncCrowdBloodBars(_stage.Enemies, _leader, ResolveActorWorldPosition, ResolveDamageHeight);
         }
         // Sync commercial CJK Battle HUD (Node S5.1)
         if (_battleHud != null)
@@ -1862,6 +1879,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
 
         _leaderIndex = index;
         _leader = next;
+        RefreshHeroNameplates();
 
         if (_presenters.TryGetValue(next, out SanguoActorPresenter? nextPres) && nextPres.GameObject != null)
         {
@@ -1919,7 +1937,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             landedAny = true;
             if (enemy.ID == SanguoBossController.LvBuActorId)
                 _bossController.ApplyPoiseDamage(120f);
-            PopHudNumber(enemy, dmg);
+            PopHudNumber(enemy, dmg, isCrit: true);
         }
 
         if (landedAny)
@@ -2262,8 +2280,9 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                 }
                 var targetPresenter = _presenters.GetValueOrDefault(candidate);
                 targetPresenter?.PlayHurt();
-                PopHudNumber(candidate, damage);
-                if (_comboCount % 3 == 0 || candidate.ID == SanguoBossController.LvBuActorId)
+                bool isCritHit = (_comboCount % 3 == 0) || candidate.ID == SanguoBossController.LvBuActorId;
+                PopHudNumber(candidate, damage, isCrit: isCritHit);
+                if (isCritHit)
                     TriggerHitStop(0.055f);
             }
             if (missile.DamageEndFrame > 0 && frame >= missile.DamageEndFrame)

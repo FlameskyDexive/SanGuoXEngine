@@ -13,9 +13,11 @@ namespace SanGuoXEngine.Characters;
 /// </summary>
 public sealed class SanguoHitFlashController : MonoBehaviour
 {
-    public Float4 FlashColor = new(1.0f, 0.94f, 0.85f, 1.0f);
-    public float DefaultDuration = 0.08f;
-    public float DefaultIntensity = 0.55f;
+    public Float4 FlashColor = new(1.0f, 0.84f, 0.58f, 1.0f);
+    public float DefaultDuration = 0.065f;
+    public float DefaultIntensity = 0.14f;
+    /// <summary>Minimum interval between full flashes so rapid 4-hero hits never wash Boss LvBu solid white.</summary>
+    public float MinFlashCooldown = 0.32f;
 
     private readonly List<SkinnedMeshRenderer> _skinnedRenderers = new(8);
     private readonly List<MeshRenderer> _meshRenderers = new(8);
@@ -23,6 +25,7 @@ public sealed class SanguoHitFlashController : MonoBehaviour
     private float _remaining;
     private float _duration;
     private float _peakIntensity;
+    private float _cooldownRemaining;
     private float _flowIntensity;
     private bool _renderersCached;
     private bool _dirty;
@@ -58,9 +61,12 @@ public sealed class SanguoHitFlashController : MonoBehaviour
 
     public void TriggerFlash(float duration = -1f, float intensity = -1f, Float4? color = null)
     {
+        if (_cooldownRemaining > 0f && intensity <= 0f)
+            return;
         _duration = duration > 0f ? duration : DefaultDuration;
         _remaining = _duration;
         _peakIntensity = intensity > 0f ? intensity : DefaultIntensity;
+        _cooldownRemaining = MinFlashCooldown;
         if (color.HasValue)
             FlashColor = color.Value;
         _dirty = true;
@@ -74,9 +80,12 @@ public sealed class SanguoHitFlashController : MonoBehaviour
 
     public void Step(float deltaTime)
     {
+        float dt = MathF.Max(0f, deltaTime);
+        if (_cooldownRemaining > 0f)
+            _cooldownRemaining = MathF.Max(0f, _cooldownRemaining - dt);
         if (_remaining > 0f)
         {
-            _remaining = MathF.Max(0f, _remaining - MathF.Max(0f, deltaTime));
+            _remaining = MathF.Max(0f, _remaining - dt);
             _dirty = true;
         }
         if (_dirty)
