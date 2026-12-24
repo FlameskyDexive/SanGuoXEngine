@@ -498,8 +498,11 @@ Pass "ShadowCaster"
             #include "XEngineCG"
             #include "VertexAttributes"
 
+            out vec2 vUV0;
+
             void main()
             {
+                vUV0 = vertexTexCoord0;
                 gl_Position = ApplyShadowPancakeClamp(TransformClip(vertexPosition));
             }
         }
@@ -508,8 +511,15 @@ Pass "ShadowCaster"
         {
             #include "XEngineCG"
 
+            in vec2 vUV0;
+            uniform sampler2D _MainTex;
+            uniform float _AlphaClip;
+            uniform float _AlphaCutoff;
+
             void main()
             {
+                if (_AlphaClip > 0.5 && texture(_MainTex, vUV0).a < _AlphaCutoff)
+                    discard;
                 gl_FragDepth = gl_FragCoord.z;
             }
         }
@@ -525,6 +535,9 @@ Pass "ShadowCaster"
             {
                 XENGINE_INSTANCE_ATTRIBUTES
                 float3 vertexPosition : POSITION;
+            #ifdef HAS_UV
+                float2 vertexTexCoord0 : TEXCOORD0;
+            #endif
             #ifdef HAS_BONEINDICES
                 uint4 vertexBoneIndices : BLENDINDICES;
             #endif
@@ -536,6 +549,7 @@ Pass "ShadowCaster"
             struct VSOutput
             {
                 float4 position : SV_Position;
+                float2 vUV0 : TEXCOORD0;
             };
 
             VSOutput main(VSInput input)
@@ -547,6 +561,11 @@ Pass "ShadowCaster"
             #endif
                 VSOutput o;
                 o.position = ApplyShadowPancakeClamp(mul(XENGINE_MATRIX_VP, mul(XENGINE_MATRIX_M, float4(localPos, 1.0))));
+            #ifdef HAS_UV
+                o.vUV0 = input.vertexTexCoord0;
+            #else
+                o.vUV0 = float2(0.0, 0.0);
+            #endif
                 return o;
             }
         }
@@ -555,13 +574,26 @@ Pass "ShadowCaster"
         {
             #include "XEngineCG"
 
+            Texture2D _MainTex : register(t0);
+            SamplerState _MainTexSampler : register(s0);
+
+            cbuffer SanguoHeroShadowProperties : register(b2)
+            {
+                float _AlphaClip;
+                float _AlphaCutoff;
+                float2 _ShadowPad0;
+            };
+
             struct PSInput
             {
                 float4 position : SV_Position;
+                float2 vUV0 : TEXCOORD0;
             };
 
             void main(PSInput input)
             {
+                if (_AlphaClip > 0.5 && _MainTex.Sample(_MainTexSampler, input.vUV0).a < _AlphaCutoff)
+                    discard;
             }
         }
     ENDSLANG

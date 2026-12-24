@@ -12,27 +12,27 @@
         {
           "key": "_SpecularColor1",
           "value": {
-            "R": 0.85629904F,
-            "G": 0.8276923F,
-            "B": 0.7253418F,
+            "R": 0.933962F,
+            "G": 0.92006F,
+            "B": 0.86788F,
             "A": 1F
           }
         },
         {
           "key": "_SpecularColor2",
           "value": {
-            "R": 0.97867286F,
-            "G": 0.66964203F,
-            "B": 0.5407979F,
+            "R": 0.990566F,
+            "G": 0.837662F,
+            "B": 0.761614F,
             "A": 1F
           }
         },
         {
           "key": "_RimLightColor",
           "value": {
-            "R": 0.5754441F,
-            "G": 0.3877237F,
-            "B": 0.23378278F,
+            "R": 0.783019F,
+            "G": 0.655892F,
+            "B": 0.520781F,
             "A": 1F
           }
         }
@@ -40,21 +40,15 @@
     },
     "_vectors2": {
       "$id": 4,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vectors3": {
       "$id": 5,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vectors4": {
       "$id": 6,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_floats": {
       "$id": 7,
@@ -111,33 +105,23 @@
     },
     "_ints": {
       "$id": 8,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_matrices": {
       "$id": 9,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_matrixArr": {
       "$id": 10,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_floatArr": {
       "$id": 11,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vector4Arr": {
       "$id": 12,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_textures": {
       "$id": 13,
@@ -164,15 +148,11 @@
     },
     "_textures3D": {
       "$id": 14,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_textures2DArray": {
       "$id": 15,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_texturesCube": {
       "$id": 16,
@@ -182,23 +162,19 @@
     },
     "_buffers": {
       "$id": 17,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_bufferBindings": {
       "$id": 18,
-      "entries": [
-
-      ]
+      "entries": []
     }
   },
   "_overrides": {
     "$id": 19,
     "$values": [
-      "_MainTex",
-      "_NormalTex",
-      "_SurfaceTex",
+      "_SpecularColor1",
+      "_SpecularColor2",
+      "_RimLightColor",
       "_Cutoff",
       "_Cull",
       "_DarkFaceIntensity",
@@ -209,11 +185,11 @@
       "_HighlightStrength2",
       "_HighlightExponent2",
       "_Noise",
-      "_SpecularColor1",
-      "_SpecularColor2",
       "_RimWidth",
       "_RimShadeWidth",
-      "_RimLightColor"
+      "_MainTex",
+      "_NormalTex",
+      "_SurfaceTex"
     ]
   },
   "AssetPath": "",

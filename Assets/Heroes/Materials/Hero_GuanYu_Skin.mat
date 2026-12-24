@@ -21,9 +21,18 @@
         {
           "key": "_MainColor",
           "value": {
-            "R": 0.65837485F,
-            "G": 0.65837485F,
-            "B": 0.65837485F,
+            "R": 0.658375F,
+            "G": 0.658375F,
+            "B": 0.658375F,
+            "A": 1F
+          }
+        },
+        {
+          "key": "_RimLightColor",
+          "value": {
+            "R": 0.475305F,
+            "G": 0.462745F,
+            "B": 0.65098F,
             "A": 1F
           }
         }
@@ -31,21 +40,15 @@
     },
     "_vectors2": {
       "$id": 4,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vectors3": {
       "$id": 5,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vectors4": {
       "$id": 6,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_floats": {
       "$id": 7,
@@ -62,33 +65,23 @@
     },
     "_ints": {
       "$id": 8,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_matrices": {
       "$id": 9,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_matrixArr": {
       "$id": 10,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_floatArr": {
       "$id": 11,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vector4Arr": {
       "$id": 12,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_textures": {
       "$id": 13,
@@ -121,15 +114,11 @@
     },
     "_textures3D": {
       "$id": 14,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_textures2DArray": {
       "$id": 15,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_texturesCube": {
       "$id": 16,
@@ -139,28 +128,25 @@
     },
     "_buffers": {
       "$id": 17,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_bufferBindings": {
       "$id": 18,
-      "entries": [
-
-      ]
+      "entries": []
     }
   },
   "_overrides": {
     "$id": 19,
     "$values": [
       "_BackColor",
-      "_MainTex",
       "_MainColor",
+      "_RimLightColor",
+      "_SkinLightScale",
+      "_SkinNl",
+      "_MainTex",
       "_NormalTex",
       "_SurfaceTex",
-      "_SSSLUT",
-      "_SkinLightScale",
-      "_SkinNl"
+      "_SSSLUT"
     ]
   },
   "AssetPath": "",

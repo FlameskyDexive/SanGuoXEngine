@@ -17,26 +17,38 @@
             "B": 0F,
             "A": 1F
           }
+        },
+        {
+          "key": "_EmissionColor",
+          "value": {
+            "R": 0F,
+            "G": 1.225874F,
+            "B": 3.029659F,
+            "A": 1F
+          }
+        },
+        {
+          "key": "_MainColor",
+          "value": {
+            "R": 1F,
+            "G": 1F,
+            "B": 1F,
+            "A": 1F
+          }
         }
       ]
     },
     "_vectors2": {
       "$id": 4,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vectors3": {
       "$id": 5,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vectors4": {
       "$id": 6,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_floats": {
       "$id": 7,
@@ -71,43 +83,37 @@
         },
         {
           "key": "_EmissionIntensity",
-          "value": 3.4370637F
+          "value": 3.437064F
         },
         {
           "key": "_EmissionScale",
           "value": 0.3F
+        },
+        {
+          "key": "_AlphaCutoff",
+          "value": 0.5F
         }
       ]
     },
     "_ints": {
       "$id": 8,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_matrices": {
       "$id": 9,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_matrixArr": {
       "$id": 10,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_floatArr": {
       "$id": 11,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vector4Arr": {
       "$id": 12,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_textures": {
       "$id": 13,
@@ -140,15 +146,11 @@
     },
     "_textures3D": {
       "$id": 14,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_textures2DArray": {
       "$id": 15,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_texturesCube": {
       "$id": 16,
@@ -159,40 +161,38 @@
             "AssetID": "52ac02db-9a4b-5322-958b-e2fcd4ff8d85"
           }
         }
-
       ]
     },
     "_buffers": {
       "$id": 17,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_bufferBindings": {
       "$id": 18,
-      "entries": [
-
-      ]
+      "entries": []
     }
   },
   "_overrides": {
     "$id": 19,
     "$values": [
+      "_RimLightColor",
+      "_EmissionColor",
+      "_MainColor",
       "_CubeStrength",
       "_HasSpecCube",
-      "_Unity_SpecCube",
-      "_MainTex",
-      "_NormalTex",
-      "_SurfaceTex",
       "_AlphaClip",
       "_Cull",
       "_DarkFaceIntensity",
       "_RimWidth",
       "_RimShadeWidth",
-      "_RimLightColor",
       "_EmissionIntensity",
       "_EmissionScale",
-      "_EmissionTex"
+      "_AlphaCutoff",
+      "_MainTex",
+      "_NormalTex",
+      "_SurfaceTex",
+      "_EmissionTex",
+      "_Unity_SpecCube"
     ]
   },
   "AssetPath": "",

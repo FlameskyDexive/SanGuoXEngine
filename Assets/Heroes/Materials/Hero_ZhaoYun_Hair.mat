@@ -26,26 +26,29 @@
             "B": 1F,
             "A": 1F
           }
+        },
+        {
+          "key": "_RimLightColor",
+          "value": {
+            "R": 0.358491F,
+            "G": 0.358491F,
+            "B": 0.358491F,
+            "A": 1F
+          }
         }
       ]
     },
     "_vectors2": {
       "$id": 4,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vectors3": {
       "$id": 5,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vectors4": {
       "$id": 6,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_floats": {
       "$id": 7,
@@ -89,38 +92,32 @@
         {
           "key": "_Noise",
           "value": 1F
+        },
+        {
+          "key": "_RimWidth",
+          "value": 1F
         }
       ]
     },
     "_ints": {
       "$id": 8,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_matrices": {
       "$id": 9,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_matrixArr": {
       "$id": 10,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_floatArr": {
       "$id": 11,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_vector4Arr": {
       "$id": 12,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_textures": {
       "$id": 13,
@@ -147,15 +144,11 @@
     },
     "_textures3D": {
       "$id": 14,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_textures2DArray": {
       "$id": 15,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_texturesCube": {
       "$id": 16,
@@ -165,23 +158,19 @@
     },
     "_buffers": {
       "$id": 17,
-      "entries": [
-
-      ]
+      "entries": []
     },
     "_bufferBindings": {
       "$id": 18,
-      "entries": [
-
-      ]
+      "entries": []
     }
   },
   "_overrides": {
     "$id": 19,
     "$values": [
-      "_MainTex",
-      "_NormalTex",
-      "_SurfaceTex",
+      "_SpecularColor1",
+      "_SpecularColor2",
+      "_RimLightColor",
       "_Cutoff",
       "_Cull",
       "_DarkFaceIntensity",
@@ -192,8 +181,10 @@
       "_HighlightStrength2",
       "_HighlightExponent2",
       "_Noise",
-      "_SpecularColor1",
-      "_SpecularColor2"
+      "_RimWidth",
+      "_MainTex",
+      "_NormalTex",
+      "_SurfaceTex"
     ]
   },
   "AssetPath": "",
