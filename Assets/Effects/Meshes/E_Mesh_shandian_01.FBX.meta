@@ -1,0 +1,49 @@
+{
+  "guid": "e4f8f37e-97b8-4d63-97cc-fd3862f390ad",
+  "importer": "EditorModelImporter",
+  "importerVersion": 53,
+  "settings": {
+    "importBlendShapes": true,
+    "importBlendShapeDeformPercent": false,
+    "generateNormals": true,
+    "generateSmoothNormals": true,
+    "recalculateNormals": false,
+    "calculateTangents": true,
+    "flipUVs": true,
+    "indexFormat": 0,
+    "meshCompression": 0,
+    "isReadable": false,
+    "addColliders": false,
+    "preBakeConvexCollisionMesh": false,
+    "preBakeTriangleCollisionMesh": false,
+    "importCameras": true,
+    "importVisibility": true,
+    "importLights": true,
+    "sortHierarchyByName": true,
+    "preserveHierarchy": false,
+    "unitScale": 1F,
+    "convertFileUnits": true,
+    "generateLightmapUVs": false,
+    "importAnimation": true,
+    "resampleCurves": true,
+    "animationType": 0,
+    "avatarDefinition": 2,
+    "skinBoneCount": 4,
+    "stripBones": true,
+    "virtualGeometry": {
+      "enabled": false,
+      "clusterTriangles": 128,
+      "simplifyRatio": 0.5F,
+      "maxLodLevels": 16
+    },
+    "sdf": {
+      "enabled": false,
+      "resolution": 64,
+      "padding": 0.1F,
+      "maxDistance": 0.25F
+    },
+    "bakeAxisConversion": false,
+    "xengineMeshOptimizationPolicyVersion": 1,
+    "meshOptimizationFlags": -1
+  }
+}

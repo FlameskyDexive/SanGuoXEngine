@@ -1803,9 +1803,21 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _skillCooldowns[slotIndex] = skill.SkillCD > 0 ? Math.Clamp(skill.SkillCD / 1000f, 2f, 18f) : 4f + slotIndex * 2f;
         _casts[leader] = new SanguoCastState(skill);
         _audioDirector?.PlaySkill();
-        TriggerCameraShake(0.24f + slotIndex * 0.05f, 0.16f);
-        _rpgCamera.TriggerFovPunch(-4f - slotIndex * 1.5f, 0.30f);
-        EmitSkillParticles(leader);
+        Float3 skillGround = ResolveWorldPosition(leader.Position);
+        if (_vfxDirector != null)
+        {
+            SanguoVfxFeedback fb = _vfxDirector.PlayHeroSkillRecipe(
+                leader.Name, $"Skill{slotIndex + 1}",
+                skillGround, new Float3(leader.Facing.X, 0f, leader.Facing.Y), skillGround.Y);
+            if (fb.ShakeAmp > 0f) TriggerCameraShake(fb.ShakeAmp, MathF.Max(0.12f, fb.ShakeDuration));
+            if (MathF.Abs(fb.FovPunchDeg) > 0.1f) _rpgCamera.TriggerFovPunch(fb.FovPunchDeg, MathF.Max(0.15f, fb.FovPunchDuration));
+        }
+        else
+        {
+            TriggerCameraShake(0.24f + slotIndex * 0.05f, 0.16f);
+            _rpgCamera.TriggerFovPunch(-4f - slotIndex * 1.5f, 0.30f);
+            EmitSkillParticles(leader);
+        }
         var presenter = _presenters.GetValueOrDefault(leader);
         _ = presenter != null && (presenter.PlaySkillClip(skill.AnimName) || presenter.PlaySkillClip($"SkillAttack_{slotIndex + 1}"));
         return true;
@@ -1846,10 +1858,22 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         leader.StateMachine.TryStartAttack(0.85f);
         _audioDirector?.PlayMusou();
         _cutsceneDirector?.PlayMusouCutscene();
-        _rpgCamera.TriggerFovPunch(-8f, 0.55f);
         _battleHud?.ShowBanner($"无双乱舞 · {SanguoBattleHudController.LocalizedHeroName(leader.Name)}!", 1.4f);
-        EmitSkillParticles(leader, isMusou: true);
-        TriggerCameraShake(0.45f, 0.30f);
+        Float3 musouGround = ResolveWorldPosition(leader.Position);
+        if (_vfxDirector != null)
+        {
+            SanguoVfxFeedback fb = _vfxDirector.PlayHeroSkillRecipe(
+                leader.Name, "Musou", musouGround,
+                new Float3(leader.Facing.X, 0f, leader.Facing.Y), musouGround.Y);
+            _rpgCamera.TriggerFovPunch(fb.FovPunchDeg != 0f ? fb.FovPunchDeg : -8f, fb.FovPunchDuration > 0f ? fb.FovPunchDuration : 0.55f);
+            TriggerCameraShake(fb.ShakeAmp > 0f ? fb.ShakeAmp : 0.45f, fb.ShakeDuration > 0f ? fb.ShakeDuration : 0.30f);
+        }
+        else
+        {
+            _rpgCamera.TriggerFovPunch(-8f, 0.55f);
+            EmitSkillParticles(leader, isMusou: true);
+            TriggerCameraShake(0.45f, 0.30f);
+        }
 
         if (Scene.Current != null)
             _vfxDirector?.SpawnGroundCrack(Scene.Current, ResolveWorldPosition(leader.Position), 6.5f, 4.0f);
@@ -2002,8 +2026,19 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         if (!leader.StateMachine.TryStartAttack(MathF.Max(0.3f, skill.SwitchAllTime / 1000f))) return;
         _casts[leader] = new SanguoCastState(skill);
         _audioDirector?.PlaySkill();
-        TriggerCameraShake(0.18f, 0.12f);
-        EmitSkillParticles(leader);
+        Float3 atkGround = ResolveWorldPosition(leader.Position);
+        if (_vfxDirector != null)
+        {
+            SanguoVfxFeedback fb = _vfxDirector.PlayHeroSkillRecipe(
+                leader.Name, "NormalAttack", atkGround,
+                new Float3(leader.Facing.X, 0f, leader.Facing.Y), atkGround.Y);
+            TriggerCameraShake(fb.ShakeAmp > 0f ? fb.ShakeAmp : 0.14f, fb.ShakeDuration > 0f ? fb.ShakeDuration : 0.10f);
+        }
+        else
+        {
+            TriggerCameraShake(0.18f, 0.12f);
+            EmitSkillParticles(leader);
+        }
         var presenter = _presenters.GetValueOrDefault(leader);
         _ = presenter != null && presenter.PlaySkillClip(skill.AnimName);
     }

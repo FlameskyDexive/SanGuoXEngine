@@ -1,0 +1,2165 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "heroName": "GuanYu",
+      "skillSlot": "NormalAttack",
+      "skillId": 100001,
+      "animName": "n1",
+      "headColor": [
+        0.14,
+        0.96,
+        0.42,
+        1.0
+      ],
+      "tailColor": [
+        0.96,
+        0.8,
+        0.16,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 6,
+      "feedback": {
+        "fovPunchDeg": 0.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.1,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.04
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "5bbcfaa2-2177-426d-b152-e8b63f3b9840",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.35,
+          "endScale": 2.45,
+          "yOffset": 1.12,
+          "yawDeg": -25.0,
+          "yawSpeedDeg": 320.0,
+          "pitchDeg": 12.0,
+          "rollDeg": 8.0,
+          "duration": 0.32,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "GuanYu",
+      "skillSlot": "Skill1",
+      "skillId": 100007,
+      "animName": "s2",
+      "headColor": [
+        0.14,
+        0.96,
+        0.42,
+        1.0
+      ],
+      "tailColor": [
+        0.96,
+        0.8,
+        0.16,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -3.5,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.18,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.05
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "5bbcfaa2-2177-426d-b152-e8b63f3b9840",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.42,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "d531775d-cebf-4163-9653-1c8b6c74f272",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.42,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.3864,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "GuanYu",
+      "skillSlot": "Skill2",
+      "skillId": 100005,
+      "animName": "s1_1",
+      "headColor": [
+        0.14,
+        0.96,
+        0.42,
+        1.0
+      ],
+      "tailColor": [
+        0.96,
+        0.8,
+        0.16,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -5.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.22,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.06
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "5bbcfaa2-2177-426d-b152-e8b63f3b9840",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.48,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "d531775d-cebf-4163-9653-1c8b6c74f272",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.48,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": true,
+          "projectileSpeed": 11.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.4416,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "GuanYu",
+      "skillSlot": "Skill3",
+      "skillId": 100004,
+      "animName": "n4",
+      "headColor": [
+        0.14,
+        0.96,
+        0.42,
+        1.0
+      ],
+      "tailColor": [
+        0.96,
+        0.8,
+        0.16,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 3.4,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -6.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.26,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.065
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "5bbcfaa2-2177-426d-b152-e8b63f3b9840",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.52,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "d531775d-cebf-4163-9653-1c8b6c74f272",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.52,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.47840000000000005,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "GuanYu",
+      "skillSlot": "Dodge",
+      "skillId": 100009,
+      "animName": "dodge",
+      "headColor": [
+        0.14,
+        0.96,
+        0.42,
+        1.0
+      ],
+      "tailColor": [
+        0.96,
+        0.8,
+        0.16,
+        1.0
+      ],
+      "weaponTrailDuration": 0.18,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 6,
+      "feedback": {
+        "fovPunchDeg": 0.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.05,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.0
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 0.75,
+          "endScale": 2.1,
+          "yOffset": 0.08,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 180.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.24,
+          "delay": 0.0,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "GuanYu",
+      "skillSlot": "Musou",
+      "skillId": 100008,
+      "animName": "sa_1",
+      "headColor": [
+        0.14,
+        0.96,
+        0.42,
+        1.0
+      ],
+      "tailColor": [
+        0.96,
+        0.8,
+        0.16,
+        1.0
+      ],
+      "weaponTrailDuration": 0.45,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 5.5,
+      "groundCrackLifetime": 3.8,
+      "particleBurstCount": 24,
+      "feedback": {
+        "fovPunchDeg": -8.5,
+        "fovPunchDuration": 0.52,
+        "shakeAmp": 0.35,
+        "shakeDuration": 0.3,
+        "hitStopSeconds": 0.085
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "5bbcfaa2-2177-426d-b152-e8b63f3b9840",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.65,
+          "endScale": 3.45,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 420.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.62,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "d531775d-cebf-4163-9653-1c8b6c74f272",
+          "startScale": 1.9,
+          "endScale": 3.95,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -420.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.62,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "d531775d-cebf-4163-9653-1c8b6c74f272",
+          "startScale": 2.15,
+          "endScale": 4.45,
+          "yOffset": 1.61,
+          "yawDeg": 185.0,
+          "yawSpeedDeg": 420.0,
+          "pitchDeg": 22.0,
+          "rollDeg": -14.0,
+          "duration": 0.62,
+          "delay": 0.1,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 4.4,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.5704,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhaoYun",
+      "skillSlot": "NormalAttack",
+      "skillId": 100012,
+      "animName": "n1",
+      "headColor": [
+        0.22,
+        0.78,
+        1.0,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.94,
+        1.0,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 6,
+      "feedback": {
+        "fovPunchDeg": 0.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.1,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.04
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "f59936de-9c0d-46e9-b5ef-70f6b78804cc",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.35,
+          "endScale": 2.45,
+          "yOffset": 1.12,
+          "yawDeg": -25.0,
+          "yawSpeedDeg": 320.0,
+          "pitchDeg": 12.0,
+          "rollDeg": 8.0,
+          "duration": 0.32,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhaoYun",
+      "skillSlot": "Skill1",
+      "skillId": 100016,
+      "animName": "s1_1",
+      "headColor": [
+        0.22,
+        0.78,
+        1.0,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.94,
+        1.0,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -3.5,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.18,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.05
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "f59936de-9c0d-46e9-b5ef-70f6b78804cc",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.42,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "e4f8f37e-97b8-4d63-97cc-fd3862f390ad",
+          "texGuid": "b014d3b8-c32f-4b5d-b8bd-545c03a122ed",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.42,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.3864,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhaoYun",
+      "skillSlot": "Skill2",
+      "skillId": 100030,
+      "animName": "s2",
+      "headColor": [
+        0.22,
+        0.78,
+        1.0,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.94,
+        1.0,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -5.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.22,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.06
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "f59936de-9c0d-46e9-b5ef-70f6b78804cc",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.48,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "e4f8f37e-97b8-4d63-97cc-fd3862f390ad",
+          "texGuid": "b014d3b8-c32f-4b5d-b8bd-545c03a122ed",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.48,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": true,
+          "projectileSpeed": 11.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.4416,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhaoYun",
+      "skillSlot": "Skill3",
+      "skillId": 100015,
+      "animName": "n4",
+      "headColor": [
+        0.22,
+        0.78,
+        1.0,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.94,
+        1.0,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 3.4,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -6.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.26,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.065
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "f59936de-9c0d-46e9-b5ef-70f6b78804cc",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.52,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "e4f8f37e-97b8-4d63-97cc-fd3862f390ad",
+          "texGuid": "b014d3b8-c32f-4b5d-b8bd-545c03a122ed",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.52,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.47840000000000005,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhaoYun",
+      "skillSlot": "Dodge",
+      "skillId": 100020,
+      "animName": "dodge",
+      "headColor": [
+        0.22,
+        0.78,
+        1.0,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.94,
+        1.0,
+        1.0
+      ],
+      "weaponTrailDuration": 0.18,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 6,
+      "feedback": {
+        "fovPunchDeg": 0.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.05,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.0
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 0.75,
+          "endScale": 2.1,
+          "yOffset": 0.08,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 180.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.24,
+          "delay": 0.0,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhaoYun",
+      "skillSlot": "Musou",
+      "skillId": 100024,
+      "animName": "sa_1",
+      "headColor": [
+        0.22,
+        0.78,
+        1.0,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.94,
+        1.0,
+        1.0
+      ],
+      "weaponTrailDuration": 0.45,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 5.5,
+      "groundCrackLifetime": 3.8,
+      "particleBurstCount": 24,
+      "feedback": {
+        "fovPunchDeg": -8.5,
+        "fovPunchDuration": 0.52,
+        "shakeAmp": 0.35,
+        "shakeDuration": 0.3,
+        "hitStopSeconds": 0.085
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "f59936de-9c0d-46e9-b5ef-70f6b78804cc",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.65,
+          "endScale": 3.45,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 420.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.62,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "e4f8f37e-97b8-4d63-97cc-fd3862f390ad",
+          "texGuid": "b014d3b8-c32f-4b5d-b8bd-545c03a122ed",
+          "startScale": 1.9,
+          "endScale": 3.95,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -420.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.62,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "b014d3b8-c32f-4b5d-b8bd-545c03a122ed",
+          "startScale": 2.15,
+          "endScale": 4.45,
+          "yOffset": 1.61,
+          "yawDeg": 185.0,
+          "yawSpeedDeg": 420.0,
+          "pitchDeg": 22.0,
+          "rollDeg": -14.0,
+          "duration": 0.62,
+          "delay": 0.1,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 4.4,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.5704,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LiuBei",
+      "skillSlot": "NormalAttack",
+      "skillId": 100058,
+      "animName": "n1",
+      "headColor": [
+        1.0,
+        0.82,
+        0.18,
+        1.0
+      ],
+      "tailColor": [
+        1.0,
+        0.5,
+        0.08,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 6,
+      "feedback": {
+        "fovPunchDeg": 0.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.1,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.04
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.35,
+          "endScale": 2.45,
+          "yOffset": 1.12,
+          "yawDeg": -25.0,
+          "yawSpeedDeg": 320.0,
+          "pitchDeg": 12.0,
+          "rollDeg": 8.0,
+          "duration": 0.32,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LiuBei",
+      "skillSlot": "Skill1",
+      "skillId": 100062,
+      "animName": "s3",
+      "headColor": [
+        1.0,
+        0.82,
+        0.18,
+        1.0
+      ],
+      "tailColor": [
+        1.0,
+        0.5,
+        0.08,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -3.5,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.18,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.05
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.42,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "0c9a56ea-4a2a-55a3-837f-91b980022fc3",
+          "texGuid": "b2299c4f-99ef-54e7-8195-62942d4a4493",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.42,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.3864,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LiuBei",
+      "skillSlot": "Skill2",
+      "skillId": 100063,
+      "animName": "s4",
+      "headColor": [
+        1.0,
+        0.82,
+        0.18,
+        1.0
+      ],
+      "tailColor": [
+        1.0,
+        0.5,
+        0.08,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -5.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.22,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.06
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.48,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "0c9a56ea-4a2a-55a3-837f-91b980022fc3",
+          "texGuid": "b2299c4f-99ef-54e7-8195-62942d4a4493",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.48,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": true,
+          "projectileSpeed": 11.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.4416,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LiuBei",
+      "skillSlot": "Skill3",
+      "skillId": 100061,
+      "animName": "n4",
+      "headColor": [
+        1.0,
+        0.82,
+        0.18,
+        1.0
+      ],
+      "tailColor": [
+        1.0,
+        0.5,
+        0.08,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 3.4,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -6.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.26,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.065
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.52,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "0c9a56ea-4a2a-55a3-837f-91b980022fc3",
+          "texGuid": "b2299c4f-99ef-54e7-8195-62942d4a4493",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.52,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.47840000000000005,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LiuBei",
+      "skillSlot": "Dodge",
+      "skillId": 100064,
+      "animName": "dodge",
+      "headColor": [
+        1.0,
+        0.82,
+        0.18,
+        1.0
+      ],
+      "tailColor": [
+        1.0,
+        0.5,
+        0.08,
+        1.0
+      ],
+      "weaponTrailDuration": 0.18,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 6,
+      "feedback": {
+        "fovPunchDeg": 0.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.05,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.0
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 0.75,
+          "endScale": 2.1,
+          "yOffset": 0.08,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 180.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.24,
+          "delay": 0.0,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LiuBei",
+      "skillSlot": "Musou",
+      "skillId": 100066,
+      "animName": "sa",
+      "headColor": [
+        1.0,
+        0.82,
+        0.18,
+        1.0
+      ],
+      "tailColor": [
+        1.0,
+        0.5,
+        0.08,
+        1.0
+      ],
+      "weaponTrailDuration": 0.45,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 5.5,
+      "groundCrackLifetime": 3.8,
+      "particleBurstCount": 24,
+      "feedback": {
+        "fovPunchDeg": -8.5,
+        "fovPunchDuration": 0.52,
+        "shakeAmp": 0.35,
+        "shakeDuration": 0.3,
+        "hitStopSeconds": 0.085
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.65,
+          "endScale": 3.45,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 420.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.62,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "0c9a56ea-4a2a-55a3-837f-91b980022fc3",
+          "texGuid": "b2299c4f-99ef-54e7-8195-62942d4a4493",
+          "startScale": 1.9,
+          "endScale": 3.95,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -420.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.62,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "b2299c4f-99ef-54e7-8195-62942d4a4493",
+          "startScale": 2.15,
+          "endScale": 4.45,
+          "yOffset": 1.61,
+          "yawDeg": 185.0,
+          "yawSpeedDeg": 420.0,
+          "pitchDeg": 22.0,
+          "rollDeg": -14.0,
+          "duration": 0.62,
+          "delay": 0.1,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 4.4,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.5704,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhangFei",
+      "skillSlot": "NormalAttack",
+      "skillId": 100128,
+      "animName": "n1",
+      "headColor": [
+        1.0,
+        0.3,
+        0.08,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.08,
+        0.04,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 6,
+      "feedback": {
+        "fovPunchDeg": 0.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.1,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.04
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "6e1b04a1-9a00-4648-b51a-c7279d65815f",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.35,
+          "endScale": 2.45,
+          "yOffset": 1.12,
+          "yawDeg": -25.0,
+          "yawSpeedDeg": 320.0,
+          "pitchDeg": 12.0,
+          "rollDeg": 8.0,
+          "duration": 0.32,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhangFei",
+      "skillSlot": "Skill1",
+      "skillId": 100132,
+      "animName": "s1",
+      "headColor": [
+        1.0,
+        0.3,
+        0.08,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.08,
+        0.04,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -3.5,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.18,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.05
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "6e1b04a1-9a00-4648-b51a-c7279d65815f",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.42,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "a5f734d5-a0a2-45f7-8753-83629e0b5e76",
+          "texGuid": "b1ee4d31-b896-4987-b99d-f469d8d981b9",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.42,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "71bacad6-2dd2-41ba-a84e-8075874899b7",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.3864,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhangFei",
+      "skillSlot": "Skill2",
+      "skillId": 100133,
+      "animName": "s2",
+      "headColor": [
+        1.0,
+        0.3,
+        0.08,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.08,
+        0.04,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -5.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.22,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.06
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "6e1b04a1-9a00-4648-b51a-c7279d65815f",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.48,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "a5f734d5-a0a2-45f7-8753-83629e0b5e76",
+          "texGuid": "b1ee4d31-b896-4987-b99d-f469d8d981b9",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.48,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": true,
+          "projectileSpeed": 11.0
+        },
+        {
+          "meshGuid": "71bacad6-2dd2-41ba-a84e-8075874899b7",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.4416,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhangFei",
+      "skillSlot": "Skill3",
+      "skillId": 100131,
+      "animName": "n4",
+      "headColor": [
+        1.0,
+        0.3,
+        0.08,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.08,
+        0.04,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 3.4,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -6.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.26,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.065
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "6e1b04a1-9a00-4648-b51a-c7279d65815f",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.52,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "a5f734d5-a0a2-45f7-8753-83629e0b5e76",
+          "texGuid": "b1ee4d31-b896-4987-b99d-f469d8d981b9",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.52,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "71bacad6-2dd2-41ba-a84e-8075874899b7",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.47840000000000005,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhangFei",
+      "skillSlot": "Dodge",
+      "skillId": 100134,
+      "animName": "dodge",
+      "headColor": [
+        1.0,
+        0.3,
+        0.08,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.08,
+        0.04,
+        1.0
+      ],
+      "weaponTrailDuration": 0.18,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 6,
+      "feedback": {
+        "fovPunchDeg": 0.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.05,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.0
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 0.75,
+          "endScale": 2.1,
+          "yOffset": 0.08,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 180.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.24,
+          "delay": 0.0,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "ZhangFei",
+      "skillSlot": "Musou",
+      "skillId": 100136,
+      "animName": "sa_2",
+      "headColor": [
+        1.0,
+        0.3,
+        0.08,
+        1.0
+      ],
+      "tailColor": [
+        0.85,
+        0.08,
+        0.04,
+        1.0
+      ],
+      "weaponTrailDuration": 0.45,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 5.5,
+      "groundCrackLifetime": 3.8,
+      "particleBurstCount": 24,
+      "feedback": {
+        "fovPunchDeg": -8.5,
+        "fovPunchDuration": 0.52,
+        "shakeAmp": 0.35,
+        "shakeDuration": 0.3,
+        "hitStopSeconds": 0.085
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "6e1b04a1-9a00-4648-b51a-c7279d65815f",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.65,
+          "endScale": 3.45,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 420.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.62,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "a5f734d5-a0a2-45f7-8753-83629e0b5e76",
+          "texGuid": "b1ee4d31-b896-4987-b99d-f469d8d981b9",
+          "startScale": 1.9,
+          "endScale": 3.95,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -420.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.62,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "b1ee4d31-b896-4987-b99d-f469d8d981b9",
+          "startScale": 2.15,
+          "endScale": 4.45,
+          "yOffset": 1.61,
+          "yawDeg": 185.0,
+          "yawSpeedDeg": 420.0,
+          "pitchDeg": 22.0,
+          "rollDeg": -14.0,
+          "duration": 0.62,
+          "delay": 0.1,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "71bacad6-2dd2-41ba-a84e-8075874899b7",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 1.15,
+          "endScale": 4.4,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.5704,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LvBu",
+      "skillSlot": "NormalAttack",
+      "skillId": 100635,
+      "animName": "n1",
+      "headColor": [
+        0.98,
+        0.14,
+        0.22,
+        1.0
+      ],
+      "tailColor": [
+        0.42,
+        0.03,
+        0.14,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 6,
+      "feedback": {
+        "fovPunchDeg": 0.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.1,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.04
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "4c99be53-f857-4f2a-b5e2-ab49efcd21bf",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.35,
+          "endScale": 2.45,
+          "yOffset": 1.12,
+          "yawDeg": -25.0,
+          "yawSpeedDeg": 320.0,
+          "pitchDeg": 12.0,
+          "rollDeg": 8.0,
+          "duration": 0.32,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LvBu",
+      "skillSlot": "Skill1",
+      "skillId": 100639,
+      "animName": "s1",
+      "headColor": [
+        0.98,
+        0.14,
+        0.22,
+        1.0
+      ],
+      "tailColor": [
+        0.42,
+        0.03,
+        0.14,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -3.5,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.18,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.05
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "4c99be53-f857-4f2a-b5e2-ab49efcd21bf",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.42,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "260136bb-bfc7-4295-80c4-afc819f5824d",
+          "texGuid": "6a687d13-20da-4a21-a88d-02fb9e14bb25",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.42,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "71bacad6-2dd2-41ba-a84e-8075874899b7",
+          "texGuid": "6a687d13-20da-4a21-a88d-02fb9e14bb25",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.3864,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LvBu",
+      "skillSlot": "Skill2",
+      "skillId": 100640,
+      "animName": "s2",
+      "headColor": [
+        0.98,
+        0.14,
+        0.22,
+        1.0
+      ],
+      "tailColor": [
+        0.42,
+        0.03,
+        0.14,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -5.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.22,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.06
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "4c99be53-f857-4f2a-b5e2-ab49efcd21bf",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.48,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "260136bb-bfc7-4295-80c4-afc819f5824d",
+          "texGuid": "6a687d13-20da-4a21-a88d-02fb9e14bb25",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.48,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": true,
+          "projectileSpeed": 11.0
+        },
+        {
+          "meshGuid": "71bacad6-2dd2-41ba-a84e-8075874899b7",
+          "texGuid": "6a687d13-20da-4a21-a88d-02fb9e14bb25",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.4416,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LvBu",
+      "skillSlot": "Skill3",
+      "skillId": 100656,
+      "animName": "s4",
+      "headColor": [
+        0.98,
+        0.14,
+        0.22,
+        1.0
+      ],
+      "tailColor": [
+        0.42,
+        0.03,
+        0.14,
+        1.0
+      ],
+      "weaponTrailDuration": 0.28,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 3.4,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 14,
+      "feedback": {
+        "fovPunchDeg": -6.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.26,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.065
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "4c99be53-f857-4f2a-b5e2-ab49efcd21bf",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.45,
+          "endScale": 2.75,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 310.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.52,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "260136bb-bfc7-4295-80c4-afc819f5824d",
+          "texGuid": "6a687d13-20da-4a21-a88d-02fb9e14bb25",
+          "startScale": 1.5999999999999999,
+          "endScale": 3.1,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -310.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.52,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "71bacad6-2dd2-41ba-a84e-8075874899b7",
+          "texGuid": "6a687d13-20da-4a21-a88d-02fb9e14bb25",
+          "startScale": 1.15,
+          "endScale": 3.0,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.47840000000000005,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LvBu",
+      "skillSlot": "Dodge",
+      "skillId": 100641,
+      "animName": "dodge",
+      "headColor": [
+        0.98,
+        0.14,
+        0.22,
+        1.0
+      ],
+      "tailColor": [
+        0.42,
+        0.03,
+        0.14,
+        1.0
+      ],
+      "weaponTrailDuration": 0.18,
+      "spawnGroundCrack": false,
+      "groundCrackRadius": 2.6,
+      "groundCrackLifetime": 2.4,
+      "particleBurstCount": 6,
+      "feedback": {
+        "fovPunchDeg": 0.0,
+        "fovPunchDuration": 0.28,
+        "shakeAmp": 0.05,
+        "shakeDuration": 0.16,
+        "hitStopSeconds": 0.0
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "51eaf97c-0164-5627-8679-ace1d20a3245",
+          "texGuid": "f5f2c64d-dc11-525b-9be9-48c6b611c2c5",
+          "startScale": 0.75,
+          "endScale": 2.1,
+          "yOffset": 0.08,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 180.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.24,
+          "delay": 0.0,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    },
+    {
+      "heroName": "LvBu",
+      "skillSlot": "Musou",
+      "skillId": 100643,
+      "animName": "sa_1",
+      "headColor": [
+        0.98,
+        0.14,
+        0.22,
+        1.0
+      ],
+      "tailColor": [
+        0.42,
+        0.03,
+        0.14,
+        1.0
+      ],
+      "weaponTrailDuration": 0.45,
+      "spawnGroundCrack": true,
+      "groundCrackRadius": 5.5,
+      "groundCrackLifetime": 3.8,
+      "particleBurstCount": 24,
+      "feedback": {
+        "fovPunchDeg": -8.5,
+        "fovPunchDuration": 0.52,
+        "shakeAmp": 0.35,
+        "shakeDuration": 0.3,
+        "hitStopSeconds": 0.085
+      },
+      "meshTracks": [
+        {
+          "meshGuid": "4c99be53-f857-4f2a-b5e2-ab49efcd21bf",
+          "texGuid": "21dbb4d7-45d4-5bf8-9efd-cc882391ca7a",
+          "startScale": 1.65,
+          "endScale": 3.45,
+          "yOffset": 1.05,
+          "yawDeg": -35.0,
+          "yawSpeedDeg": 420.0,
+          "pitchDeg": 10.0,
+          "rollDeg": 6.0,
+          "duration": 0.62,
+          "delay": 0.0,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "260136bb-bfc7-4295-80c4-afc819f5824d",
+          "texGuid": "6a687d13-20da-4a21-a88d-02fb9e14bb25",
+          "startScale": 1.9,
+          "endScale": 3.95,
+          "yOffset": 1.33,
+          "yawDeg": 75.0,
+          "yawSpeedDeg": -420.0,
+          "pitchDeg": -16.0,
+          "rollDeg": -14.0,
+          "duration": 0.62,
+          "delay": 0.05,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "7379a6bb-9481-5f76-b06d-03887696fb48",
+          "texGuid": "6a687d13-20da-4a21-a88d-02fb9e14bb25",
+          "startScale": 2.15,
+          "endScale": 4.45,
+          "yOffset": 1.61,
+          "yawDeg": 185.0,
+          "yawSpeedDeg": 420.0,
+          "pitchDeg": 22.0,
+          "rollDeg": -14.0,
+          "duration": 0.62,
+          "delay": 0.1,
+          "isSlash": true,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        },
+        {
+          "meshGuid": "71bacad6-2dd2-41ba-a84e-8075874899b7",
+          "texGuid": "6a687d13-20da-4a21-a88d-02fb9e14bb25",
+          "startScale": 1.15,
+          "endScale": 4.4,
+          "yOffset": 0.12,
+          "yawDeg": 0.0,
+          "yawSpeedDeg": 60.0,
+          "pitchDeg": 0.0,
+          "rollDeg": 0.0,
+          "duration": 0.5704,
+          "delay": 0.02,
+          "isSlash": false,
+          "isProjectile": false,
+          "projectileSpeed": 0.0
+        }
+      ]
+    }
+  ]
+}

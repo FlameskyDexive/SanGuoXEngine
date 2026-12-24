@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 using SanGuoXEngine.Characters;
 
@@ -13,11 +15,64 @@ using XEngine.Vector;
 
 namespace SanGuoXEngine.Battle;
 
+/// <summary>Camera & hitstop feedback emitted by a multi-track hero skill VFX recipe.</summary>
+public struct SanguoVfxFeedback
+{
+    [JsonPropertyName("fovPunchDeg")] public float FovPunchDeg { get; set; }
+    [JsonPropertyName("fovPunchDuration")] public float FovPunchDuration { get; set; }
+    [JsonPropertyName("shakeAmp")] public float ShakeAmp { get; set; }
+    [JsonPropertyName("shakeDuration")] public float ShakeDuration { get; set; }
+    [JsonPropertyName("hitStopSeconds")] public float HitStopSeconds { get; set; }
+}
+
+/// <summary>One 3D slash/shockwave/projectile mesh track inside a hero skill VFX recipe.</summary>
+public sealed class SanguoVfxMeshTrack
+{
+    [JsonPropertyName("meshGuid")] public string MeshGuid { get; set; } = string.Empty;
+    [JsonPropertyName("texGuid")] public string TexGuid { get; set; } = string.Empty;
+    [JsonPropertyName("startScale")] public float StartScale { get; set; } = 1.2f;
+    [JsonPropertyName("endScale")] public float EndScale { get; set; } = 2.6f;
+    [JsonPropertyName("yOffset")] public float YOffset { get; set; } = 1.0f;
+    [JsonPropertyName("yawDeg")] public float YawDeg { get; set; }
+    [JsonPropertyName("yawSpeedDeg")] public float YawSpeedDeg { get; set; } = 280f;
+    [JsonPropertyName("pitchDeg")] public float PitchDeg { get; set; }
+    [JsonPropertyName("rollDeg")] public float RollDeg { get; set; }
+    [JsonPropertyName("duration")] public float Duration { get; set; } = 0.35f;
+    [JsonPropertyName("delay")] public float Delay { get; set; }
+    [JsonPropertyName("isSlash")] public bool IsSlash { get; set; } = true;
+    [JsonPropertyName("isProjectile")] public bool IsProjectile { get; set; }
+    [JsonPropertyName("projectileSpeed")] public float ProjectileSpeed { get; set; }
+}
+
+/// <summary>Data-driven multi-track VFX recipe for one (heroName, skillSlot) pair.</summary>
+public sealed class SanguoHeroSkillVfxRecipe
+{
+    [JsonPropertyName("heroName")] public string HeroName { get; set; } = string.Empty;
+    [JsonPropertyName("skillSlot")] public string SkillSlot { get; set; } = string.Empty;
+    [JsonPropertyName("skillId")] public int SkillId { get; set; }
+    [JsonPropertyName("animName")] public string AnimName { get; set; } = string.Empty;
+    [JsonPropertyName("headColor")] public float[] HeadColor { get; set; } = [1f, 0.85f, 0.35f, 1f];
+    [JsonPropertyName("tailColor")] public float[] TailColor { get; set; } = [0.9f, 0.35f, 0.1f, 0f];
+    [JsonPropertyName("weaponTrailDuration")] public float WeaponTrailDuration { get; set; } = 0.28f;
+    [JsonPropertyName("spawnGroundCrack")] public bool SpawnGroundCrack { get; set; }
+    [JsonPropertyName("groundCrackRadius")] public float GroundCrackRadius { get; set; } = 2.6f;
+    [JsonPropertyName("groundCrackLifetime")] public float GroundCrackLifetime { get; set; } = 2.4f;
+    [JsonPropertyName("particleBurstCount")] public int ParticleBurstCount { get; set; } = 10;
+    [JsonPropertyName("feedback")] public SanguoVfxFeedback Feedback { get; set; }
+    [JsonPropertyName("meshTracks")] public List<SanguoVfxMeshTrack> MeshTracks { get; set; } = [];
+}
+
+internal sealed class SanguoHeroSkillVfxManifest
+{
+    [JsonPropertyName("version")] public int Version { get; set; }
+    [JsonPropertyName("recipes")] public List<SanguoHeroSkillVfxRecipe> Recipes { get; set; } = [];
+}
+
 /// <summary>
-/// Commercial ARPG combat VFX director (Node S4.2): owns hero <see cref="WeaponTrailRenderer"/>s,
-/// pooled hit sparks + <see cref="ParticleRenderMode.HorizontalBillboard"/> ground shockwaves,
-/// Boss AoE telegraph <see cref="DecalProjector"/>s, fading ground impact crack decals,
-/// HitStop <see cref="ParticleSystemComponent.SimulationSpeed"/> freezing, and Musou post-process accents.
+/// Commercial ARPG combat VFX director (Node S4.2 + S9): owns hero <see cref="WeaponTrailRenderer"/>s,
+/// data-driven <c>SanguoHeroSkillVfx.json</c> multi-track recipes with pooled 3D slash/shockwave/
+/// projectile meshes (zero steady-state GC), Boss AoE telegraph <see cref="DecalProjector"/>s,
+/// fading ground impact crack decals, HitStop freezing, and Musou post-process accents.
 /// </summary>
 public sealed class SanguoCombatVfxDirector : MonoBehaviour
 {
@@ -34,8 +89,11 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
     private sealed class ActiveMeshVfx
     {
         public GameObject Go = null!;
-        public Material Material = null!;
+        public MeshRenderer Renderer = null!;
+        public Material SlashMaterial = null!;
+        public Material ShockwaveMaterial = null!;
         public float Elapsed;
+        public float Delay;
         public float Duration;
         public float StartScale;
         public float EndScale;
@@ -43,13 +101,46 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         public float YawSpeedDeg;
         public float PitchDeg;
         public float RollDeg;
+        public Float3 Velocity;
         public bool IsSlash;
     }
 
     private readonly Dictionary<string, WeaponTrailRenderer> _weaponTrails = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, SanguoHeroSkillVfxRecipe> _recipes = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, Mesh?> _meshCache = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, Texture2D?> _textureCache = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<ActiveDecal> _activeDecals = new(16);
-    private readonly List<ActiveMeshVfx> _activeMeshVfx = new(24);
+    private readonly List<ActiveMeshVfx> _activeMeshVfx = new(32);
+    private readonly Stack<ActiveMeshVfx> _meshVfxPool = new(32);
     private readonly List<ParticleSystemComponent> _managedParticles = new(4);
+
+    public int RecipeCount => _recipes.Count;
+    public int PooledMeshVfxCount => _meshVfxPool.Count;
+    public int ActiveMeshVfxCount => _activeMeshVfx.Count;
+
+    public static string RecipeKey(string heroName, string skillSlot)
+    {
+        string h = heroName.StartsWith("Hero_", StringComparison.OrdinalIgnoreCase)
+            ? heroName.Substring(5)
+            : heroName;
+        return $"{h}:{skillSlot}";
+    }
+
+    public static Dictionary<string, SanguoHeroSkillVfxRecipe> LoadRecipeCatalogFromFile(string fullPath)
+    {
+        var result = new Dictionary<string, SanguoHeroSkillVfxRecipe>(StringComparer.OrdinalIgnoreCase);
+        if (!File.Exists(fullPath)) return result;
+        string json = File.ReadAllText(fullPath);
+        SanguoHeroSkillVfxManifest? manifest = JsonSerializer.Deserialize<SanguoHeroSkillVfxManifest>(json);
+        if (manifest?.Recipes == null) return result;
+        for (int i = 0; i < manifest.Recipes.Count; i++)
+        {
+            SanguoHeroSkillVfxRecipe r = manifest.Recipes[i];
+            if (!string.IsNullOrEmpty(r.HeroName) && !string.IsNullOrEmpty(r.SkillSlot))
+                result[RecipeKey(r.HeroName, r.SkillSlot)] = r;
+        }
+        return result;
+    }
 
     private Scene? _scene;
     private ParticleSystemComponent? _hitSparks;
@@ -118,6 +209,80 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
             ParticleRenderMode.HorizontalBillboard, maxParticles: 48, startSize: 3.2f, startLifetime: 0.36f, startSpeed: 0.01f);
         _musouBurst = CreateParticlePool(scene, "CombatVfx_MusouBurst", "Assets/Shaders/SanguoSkillSlash.shader",
             ParticleRenderMode.HorizontalBillboard, maxParticles: 48, startSize: 2.5f, startLifetime: 0.38f, startSpeed: 1.8f);
+
+        _recipes.Clear();
+        string? recipePath = ResolveAssetPath("Assets/Data/TaoYuan/SanguoHeroSkillVfx.json");
+        if (recipePath != null)
+        {
+            Dictionary<string, SanguoHeroSkillVfxRecipe> loaded = LoadRecipeCatalogFromFile(recipePath);
+            foreach (KeyValuePair<string, SanguoHeroSkillVfxRecipe> kv in loaded)
+                _recipes[kv.Key] = kv.Value;
+        }
+    }
+
+    public float GetRecipeDuration(string heroName, string skillSlot)
+    {
+        if (!_recipes.TryGetValue(RecipeKey(heroName, skillSlot), out SanguoHeroSkillVfxRecipe? recipe))
+            return 0.5f;
+        float maxEnd = 0.25f;
+        for (int i = 0; i < recipe.MeshTracks.Count; i++)
+        {
+            float end = recipe.MeshTracks[i].Delay + recipe.MeshTracks[i].Duration;
+            if (end > maxEnd) maxEnd = end;
+        }
+        return maxEnd;
+    }
+
+    /// <summary>
+    /// Executes all VFX tracks for a specific hero skill recipe from <c>SanguoHeroSkillVfx.json</c>
+    /// using pooled mesh instances (zero steady-state GC allocation).
+    /// </summary>
+    public SanguoVfxFeedback PlayHeroSkillRecipe(string heroName, string skillSlot, Float3 origin, Float3 forward, float groundY)
+    {
+        if (!_recipes.TryGetValue(RecipeKey(heroName, skillSlot), out SanguoHeroSkillVfxRecipe? recipe))
+        {
+            SpawnSkillShockwave(new Float3(origin.X, groundY + 0.08f, origin.Z),
+                isMusou: string.Equals(skillSlot, "Musou", StringComparison.OrdinalIgnoreCase), heroName: heroName);
+            return default;
+        }
+
+        Color head = ArrayToColor(recipe.HeadColor, new Color(1f, 0.85f, 0.35f, 1f));
+        Color tail = ArrayToColor(recipe.TailColor, new Color(0.9f, 0.35f, 0.1f, 0f));
+        float fwdLenSq = forward.X * forward.X + forward.Z * forward.Z;
+        Float3 fwdUnit = fwdLenSq > 1e-6f
+            ? new Float3(forward.X / MathF.Sqrt(fwdLenSq), 0f, forward.Z / MathF.Sqrt(fwdLenSq))
+            : new Float3(0f, 0f, -1f);
+        float baseYaw = MathF.Atan2(fwdUnit.X, fwdUnit.Z) * (180f / MathF.PI);
+
+        for (int i = 0; i < recipe.MeshTracks.Count; i++)
+        {
+            SanguoVfxMeshTrack tr = recipe.MeshTracks[i];
+            Mesh? mesh = GetCachedMesh(tr.MeshGuid) ?? (tr.IsSlash ? _crescentSlashMesh : _shockwaveRingMesh);
+            Texture2D? tex = GetCachedTexture(tr.TexGuid) ?? (tr.IsSlash ? _slashPrimaryTex : _shockwaveTex);
+            if (mesh == null) continue;
+
+            Float3 pos = new(origin.X, groundY + tr.YOffset, origin.Z);
+            Float3 vel = tr.IsProjectile ? fwdUnit * tr.ProjectileSpeed : Float3.Zero;
+            SpawnPooledMeshVfx(
+                mesh, tex, pos, head, tail,
+                tr.StartScale, tr.EndScale, tr.Duration, tr.Delay,
+                baseYaw + tr.YawDeg, tr.YawSpeedDeg, tr.PitchDeg, tr.RollDeg,
+                vel, tr.IsSlash);
+        }
+
+        if (recipe.SpawnGroundCrack && _scene != null)
+            SpawnGroundCrack(_scene, new Float3(origin.X, groundY + 0.04f, origin.Z), recipe.GroundCrackRadius, recipe.GroundCrackLifetime);
+
+        if (recipe.ParticleBurstCount > 0 && _hitSparks != null)
+        {
+            _hitSparks.Transform.Position = new Float3(origin.X, groundY + 1.1f, origin.Z);
+            _hitSparks.Emit(recipe.ParticleBurstCount);
+        }
+
+        if (string.Equals(skillSlot, "Musou", StringComparison.OrdinalIgnoreCase))
+            TriggerMusouScreenEffect(0.38f);
+
+        return recipe.Feedback;
     }
 
     public WeaponTrailRenderer? AttachHeroWeaponTrail(GameObject heroRoot, string heroName)
@@ -378,28 +543,38 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         {
             ActiveMeshVfx fx = _activeMeshVfx[i];
             fx.Elapsed += dt;
-            float t = Math.Clamp(fx.Elapsed / fx.Duration, 0f, 1f);
+            if (fx.Elapsed < fx.Delay)
+            {
+                fx.Go.Enabled = false;
+                continue;
+            }
+            fx.Go.Enabled = true;
+
+            float localElapsed = fx.Elapsed - fx.Delay;
+            float t = Math.Clamp(localElapsed / fx.Duration, 0f, 1f);
             float easeOut = 1f - (1f - t) * (1f - t);
             float scale = fx.StartScale + (fx.EndScale - fx.StartScale) * easeOut;
             fx.YawDeg += fx.YawSpeedDeg * dt;
+            if (Float3.LengthSquared(fx.Velocity) > 1e-6f)
+                fx.Go.Transform.Position += fx.Velocity * dt;
             fx.Go.Transform.LocalScale = new Float3(scale, fx.IsSlash ? scale : 1f, scale);
             fx.Go.Transform.LocalEulerAngles = new Float3(fx.PitchDeg, fx.YawDeg, fx.RollDeg);
 
             float fade = t < 0.55f ? 1f : 1f - (t - 0.55f) / 0.45f;
             if (fx.IsSlash)
             {
-                fx.Material.SetFloat("_DissolveAmount", t * 0.75f);
-                fx.Material.SetFloat("_Intensity", 1.45f * fade);
+                fx.SlashMaterial.SetFloat("_DissolveAmount", t * 0.75f);
+                fx.SlashMaterial.SetFloat("_Intensity", 0.95f * fade);
             }
             else
             {
-                fx.Material.SetFloat("_Intensity", 1.40f * fade);
+                fx.ShockwaveMaterial.SetFloat("_Intensity", 0.85f * fade);
             }
 
-            if (fx.Elapsed >= fx.Duration)
+            if (localElapsed >= fx.Duration)
             {
-                fx.Go.Dispose();
-                fx.Material.Dispose();
+                fx.Go.Enabled = false;
+                _meshVfxPool.Push(fx);
                 _activeMeshVfx.RemoveAt(i);
             }
         }
@@ -431,11 +606,87 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         for (int i = 0; i < _activeMeshVfx.Count; i++)
         {
             _activeMeshVfx[i].Go.Dispose();
-            _activeMeshVfx[i].Material.Dispose();
+            _activeMeshVfx[i].SlashMaterial.Dispose();
+            _activeMeshVfx[i].ShockwaveMaterial.Dispose();
         }
         _activeMeshVfx.Clear();
+        while (_meshVfxPool.Count > 0)
+        {
+            ActiveMeshVfx pooled = _meshVfxPool.Pop();
+            pooled.Go.Dispose();
+            pooled.SlashMaterial.Dispose();
+            pooled.ShockwaveMaterial.Dispose();
+        }
         _weaponTrails.Clear();
         _managedParticles.Clear();
+        _recipes.Clear();
+        _meshCache.Clear();
+        _textureCache.Clear();
+    }
+
+    private void SpawnPooledMeshVfx(
+        Mesh mesh, Texture2D? mainTex, Float3 worldPos,
+        Color head, Color tail, float startScale, float endScale, float duration, float delay,
+        float yawDeg, float yawSpeedDeg, float pitchDeg, float rollDeg, Float3 velocity, bool isSlash)
+    {
+        if (_scene == null || _skillSlashBaseMat == null || _shockwaveBaseMat == null) return;
+
+        ActiveMeshVfx fx;
+        if (_meshVfxPool.Count > 0)
+        {
+            fx = _meshVfxPool.Pop();
+        }
+        else
+        {
+            var go = new GameObject("Vfx_PooledMesh");
+            _scene.Add(go);
+            var mr = go.AddComponent<MeshRenderer>();
+            fx = new ActiveMeshVfx
+            {
+                Go = go,
+                Renderer = mr,
+                SlashMaterial = new Material(_skillSlashBaseMat.Shader),
+                ShockwaveMaterial = new Material(_shockwaveBaseMat.Shader),
+            };
+        }
+
+        fx.Renderer.Mesh = new AssetRef<Mesh>(mesh);
+        Material activeMat = isSlash ? fx.SlashMaterial : fx.ShockwaveMaterial;
+        activeMat.SetVector("_TintColor", new Float4(head.R, head.G, head.B, 0.95f));
+        if (isSlash)
+        {
+            if (mainTex != null) activeMat.SetTexture("_MainTex", mainTex);
+            if (_noiseTex != null) activeMat.SetTexture("_DissolveTex", _noiseTex);
+            activeMat.SetVector("_EdgeColor", new Float4(tail.R, tail.G, tail.B, 1.0f));
+            activeMat.SetFloat("_Intensity", 1.25f);
+            activeMat.SetFloat("_DissolveAmount", 0f);
+        }
+        else
+        {
+            if (mainTex != null) activeMat.SetTexture("_MainTex", mainTex);
+            activeMat.SetFloat("_Intensity", 1.15f);
+            activeMat.SetFloat("_RingRadius", 0.84f);
+            activeMat.SetFloat("_RingThickness", 0.07f);
+        }
+        fx.Renderer.Material = new AssetRef<Material>(activeMat);
+
+        fx.Go.Transform.Position = worldPos;
+        fx.Go.Transform.LocalScale = new Float3(startScale, isSlash ? startScale : 1f, startScale);
+        fx.Go.Transform.LocalEulerAngles = new Float3(pitchDeg, yawDeg, rollDeg);
+        fx.Go.Enabled = delay <= 0f;
+
+        fx.Elapsed = 0f;
+        fx.Delay = MathF.Max(0f, delay);
+        fx.Duration = MathF.Max(0.12f, duration);
+        fx.StartScale = startScale;
+        fx.EndScale = endScale;
+        fx.YawDeg = yawDeg;
+        fx.YawSpeedDeg = yawSpeedDeg;
+        fx.PitchDeg = pitchDeg;
+        fx.RollDeg = rollDeg;
+        fx.Velocity = velocity;
+        fx.IsSlash = isSlash;
+        _activeMeshVfx.Add(fx);
     }
 
     private void SpawnAnimatedMeshVfx(
@@ -443,51 +694,34 @@ public sealed class SanguoCombatVfxDirector : MonoBehaviour
         Color head, Color tail, float startScale, float endScale, float duration,
         float yawDeg, float yawSpeedDeg, float pitchDeg, float rollDeg, bool isSlash, bool useSecondarySlashTex)
     {
-        if (_scene == null) return;
-        var go = new GameObject(name);
-        go.Transform.Position = worldPos;
-        go.Transform.LocalScale = new Float3(startScale, isSlash ? startScale : 1f, startScale);
-        go.Transform.LocalEulerAngles = new Float3(pitchDeg, yawDeg, rollDeg);
-        _scene.Add(go);
-
-        var mr = go.AddComponent<MeshRenderer>();
-        mr.Mesh = new AssetRef<Mesh>(mesh);
-
-        var mat = new Material(baseMat.Shader);
-        mat.SetVector("_TintColor", new Float4(head.R, head.G, head.B, 0.95f));
-        if (isSlash)
-        {
-            Texture2D? slashTex = useSecondarySlashTex ? (_slashSecondaryTex ?? _slashPrimaryTex) : (_slashPrimaryTex ?? _slashSecondaryTex);
-            if (slashTex != null) mat.SetTexture("_MainTex", slashTex);
-            if (_noiseTex != null) mat.SetTexture("_DissolveTex", _noiseTex);
-            mat.SetVector("_EdgeColor", new Float4(tail.R, tail.G, tail.B, 1.0f));
-            mat.SetFloat("_Intensity", 2.2f);
-            mat.SetFloat("_DissolveAmount", 0f);
-        }
-        else
-        {
-            if (_shockwaveTex != null) mat.SetTexture("_MainTex", _shockwaveTex);
-            mat.SetFloat("_Intensity", 1.75f);
-            mat.SetFloat("_RingRadius", 0.84f);
-            mat.SetFloat("_RingThickness", 0.07f);
-        }
-        mr.Material = new AssetRef<Material>(mat);
-
-        _activeMeshVfx.Add(new ActiveMeshVfx
-        {
-            Go = go,
-            Material = mat,
-            Elapsed = 0f,
-            Duration = MathF.Max(0.12f, duration),
-            StartScale = startScale,
-            EndScale = endScale,
-            YawDeg = yawDeg,
-            YawSpeedDeg = yawSpeedDeg,
-            PitchDeg = pitchDeg,
-            RollDeg = rollDeg,
-            IsSlash = isSlash,
-        });
+        _ = name; _ = baseMat;
+        Texture2D? tex = isSlash
+            ? (useSecondarySlashTex ? (_slashSecondaryTex ?? _slashPrimaryTex) : (_slashPrimaryTex ?? _slashSecondaryTex))
+            : _shockwaveTex;
+        SpawnPooledMeshVfx(mesh, tex, worldPos, head, tail, startScale, endScale, duration, 0f,
+            yawDeg, yawSpeedDeg, pitchDeg, rollDeg, Float3.Zero, isSlash);
     }
+
+    private Mesh? GetCachedMesh(string guidStr)
+    {
+        if (string.IsNullOrEmpty(guidStr)) return null;
+        if (_meshCache.TryGetValue(guidStr, out Mesh? cached)) return cached;
+        Mesh? loaded = Guid.TryParse(guidStr, out Guid g) ? LoadFirstMeshFromModelGuid(g) : null;
+        _meshCache[guidStr] = loaded;
+        return loaded;
+    }
+
+    private Texture2D? GetCachedTexture(string guidStr)
+    {
+        if (string.IsNullOrEmpty(guidStr)) return null;
+        if (_textureCache.TryGetValue(guidStr, out Texture2D? cached)) return cached;
+        Texture2D? loaded = Guid.TryParse(guidStr, out Guid g) ? LoadTextureByGuid(g) : null;
+        _textureCache[guidStr] = loaded;
+        return loaded;
+    }
+
+    private static Color ArrayToColor(float[]? arr, Color fallback)
+        => arr is { Length: >= 4 } ? new Color(arr[0], arr[1], arr[2], arr[3]) : fallback;
 
     private static Mesh CreateCrescentSlashMesh()
     {
