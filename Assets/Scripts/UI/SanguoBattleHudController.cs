@@ -96,8 +96,9 @@ public sealed class SanguoBattleHudController : MonoBehaviour
         _comboText = CreateLabel(_canvasRoot, "ComboCounter", string.Empty, 36,
             new Color(1f, 0.78f, 0.16f, 1f), new Float2(450f, 120f), new Float2(260f, 56f), _goldGlowTextMat);
 
-        _skillHintText = CreateLabel(_canvasRoot, "SkillStrip", "[WASD]移动  [J]连斩  [K]闪避  [U]无双乱舞  [1-4]换将", 16,
-            new Color(0.95f, 0.94f, 0.90f, 0.92f), new Float2(0f, -315f), new Float2(760f, 32f), _outlinedTextMat);
+        _skillHintText = CreateLabel(_canvasRoot, "SkillStrip",
+            "[WASD]移动  [J/左键]连斩  [Q/E/R]技能  [K/Space]闪避  [U/F]无双  [右键]寻路/拖转  [滚轮]缩放  [V]视角  [1-4]换将", 15,
+            new Color(0.95f, 0.94f, 0.90f, 0.92f), new Float2(0f, -315f), new Float2(1060f, 32f), _outlinedTextMat);
 
         _bannerText = CreateLabel(_canvasRoot, "CutsceneBanner", string.Empty, 44,
             new Color(1f, 0.88f, 0.35f, 1f), new Float2(0f, 40f), new Float2(640f, 72f), _goldGlowTextMat);
@@ -108,6 +109,28 @@ public sealed class SanguoBattleHudController : MonoBehaviour
         if (_bannerText == null) return;
         _bannerText.TextValue = chineseTitle;
         _bannerTimer = MathF.Max(0.25f, durationSeconds);
+    }
+
+    public void SyncState(
+        SanguoFieldActor? leader,
+        IReadOnlyList<SanguoFieldActor> heroes,
+        SanguoFieldActor? boss,
+        SanguoBossController bossController,
+        float musouGauge,
+        int comboCount,
+        int aliveEnemyCount,
+        float deltaTime,
+        string cameraModeLabel,
+        ReadOnlySpan<float> skillCooldowns)
+    {
+        SyncState(leader, heroes, boss, bossController, musouGauge, comboCount, aliveEnemyCount, deltaTime);
+        if (_skillHintText != null && skillCooldowns.Length >= 3)
+        {
+            string q = skillCooldowns[0] > 0.05f ? $"Q:{skillCooldowns[0]:F1}s" : "Q:就绪";
+            string e = skillCooldowns[1] > 0.05f ? $"E:{skillCooldowns[1]:F1}s" : "E:就绪";
+            string r = skillCooldowns[2] > 0.05f ? $"R:{skillCooldowns[2]:F1}s" : "R:就绪";
+            _skillHintText.TextValue = $"[{q} | {e} | {r}]  [J/左键]连斩  [K/Space]闪避  [U/F]无双  [右键]寻路/拖转  [V]视角:{cameraModeLabel}  [1-4]换将";
+        }
     }
 
     public void SyncState(

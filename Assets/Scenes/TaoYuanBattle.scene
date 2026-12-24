@@ -354970,11 +354970,60 @@
         "Children": [
 
         ]
+      },
+      {
+        "$id": 22928,
+        "Name": "SanguoBattleDriver",
+        "AssetPath": "",
+        "Identifier": "c9277634-2b13-4bb6-b45a-f473665a60f2",
+        "Static": 0B,
+        "Enabled": 1B,
+        "EnabledInHierarchy": 1B,
+        "TagIndex": 0,
+        "LayerIndex": 0,
+        "HideFlags": 0,
+        "Transform": {
+          "$id": 22929,
+          "$type": "XEngine.Vector.Transform, XEngine.Runtime",
+          "_localPosition": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 0F
+          },
+          "_localScale": {
+            "X": 1F,
+            "Y": 1F,
+            "Z": 1F
+          },
+          "_localRotation": {
+            "X": 0F,
+            "Y": 0F,
+            "Z": 0F,
+            "W": 1F
+          }
+        },
+        "Components": [
+          {
+            "$id": 22930,
+            "$type": "SanGuoXEngine.Battle.SanguoBattleDriver, SanGuoXEngine.Game",
+            "UseRealtimeScgi": false,
+            "_identifier": "c0392b0e-66d6-4881-aa76-c82213d05e90",
+            "_enabled": true,
+            "_enabledInHierarchy": true,
+            "HideFlags": 0L,
+            "AssetPath": "",
+            "AssetID": "00000000-0000-0000-0000-000000000000",
+            "Name": "NewSanguoBattleDriver"
+          }
+        ],
+        "Children": [
+
+        ]
       }
     ]
   },
   "_goIdentifiers": {
-    "$id": 22928,
+    "$id": 22931,
     "array": [
       "8ea11429-c9a4-4ac5-b9e6-2039a79695af",
       "95c65087-7cd7-4403-874b-eaff0ca85b9e",
@@ -359060,11 +359109,12 @@
       "572bb0fe-ecfd-4d3e-81e8-acc4ee39f487",
       "8787d17f-9805-420a-ae72-12ba3755018d",
       "4001ee85-bc9b-460a-8802-e647d49f40f8",
-      "db9e07cb-b1a1-434d-8412-9b3c2fdbad6c"
+      "db9e07cb-b1a1-434d-8412-9b3c2fdbad6c",
+      "c9277634-2b13-4bb6-b45a-f473665a60f2"
     ]
   },
   "_compIdentifiers": {
-    "$id": 22929,
+    "$id": 22932,
     "array": [
       "50a36440-587d-45b0-9b8a-023af8184fd8",
       "17a1f04c-4a52-437a-964b-1e20e18ba5db",
@@ -364221,11 +364271,12 @@
       "c208f463-1bb8-4cc6-a437-024f2e599cc9",
       "05d41d63-f78d-4ee0-ade6-a793bb75b4dc",
       "36d9c5cd-1557-4fbc-ad0d-2bd850294b98",
-      "f6d4e8dd-10ee-4107-9ea3-087756bbcb55"
+      "f6d4e8dd-10ee-4107-9ea3-087756bbcb55",
+      "c0392b0e-66d6-4881-aa76-c82213d05e90"
     ]
   },
   "_compIdOffsets": {
-    "$id": 22930,
+    "$id": 22933,
     "array": [
       0,
       1,
@@ -368312,7 +368363,8 @@
       5153,
       5154,
       5155,
-      5156
+      5156,
+      5157
     ]
   },
   "Fog": {
@@ -368399,9 +368451,9 @@
   },
   "Provenance": {
     "Author": NULL,
-    "Intent": "Bake TaoYuan NavMesh",
+    "Intent": "Mount SanguoBattleDriver",
     "Source": "editor",
-    "LastEditAtUtcTicks": 639336958595706437L,
+    "LastEditAtUtcTicks": 639336962728259539L,
     "ParentDeltaId": NULL
   },
   "Skybox": {
@@ -368430,9 +368482,9 @@
     }
   },
   "BakedLighting": {
-    "$id": 22931,
+    "$id": 22934,
     "Lightmaps": {
-      "$id": 22932,
+      "$id": 22935,
       "$values": [
         {
           "AssetID": "72063c5e-25a5-1bba-9d47-52d384c0b50f"
@@ -368443,7 +368495,7 @@
       ]
     },
     "DirectionalLightmaps": {
-      "$id": 22933,
+      "$id": 22936,
       "$values": [
         {
           "AssetID": "7ee59270-3443-a261-b317-e9ffaf7912b6"
@@ -368454,7 +368506,7 @@
       ]
     },
     "ShadowMasks": {
-      "$id": 22934,
+      "$id": 22937,
       "$values": [
         {
           "AssetID": "f12fa368-6218-c576-7d06-cd01590c3313"
@@ -368472,29 +368524,29 @@
       "A": 1F
     },
     "ProbePositions": {
-      "$id": 22935,
+      "$id": 22938,
       "array": [
 
       ]
     },
     "ProbeSH": {
-      "$id": 22936,
+      "$id": 22939,
       "array": [
 
       ]
     },
     "ProbeTetrahedra": {
-      "$id": 22937,
+      "$id": 22940,
       "array": [
 
       ]
     },
     "ProbeTetNeighbours": {
-      "$id": 22937
+      "$id": 22940
     }
   },
   "LightmapBake": {
-    "$id": 22938,
+    "$id": 22941,
     "AtlasSize": 1024,
     "TexelsPerUnit": 20F,
     "DilatePixels": 2,
