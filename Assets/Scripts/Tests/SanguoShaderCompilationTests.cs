@@ -81,6 +81,11 @@ public sealed class SanguoShaderCompilationTests
     [InlineData("Shaders/SanguoHitSpark.shader", "Sanguo/HitSpark")]
     [InlineData("Shaders/SanguoShockwave.shader", "Sanguo/Shockwave")]
     [InlineData("Shaders/SanguoMusouAura.shader", "Sanguo/MusouAura")]
+    [InlineData("Shaders/SanguoJwsKnife.shader", "Sanguo/JwsKnife")]
+    [InlineData("Shaders/SanguoJwsAdd.shader", "Sanguo/JwsAdd")]
+    [InlineData("Shaders/SanguoJwsDistortAdd.shader", "Sanguo/JwsDistortAdd")]
+    [InlineData("Shaders/SanguoJwsAlpha.shader", "Sanguo/JwsAlpha")]
+    [InlineData("Shaders/SanguoJwsDragon.shader", "Sanguo/JwsDragon")]
     public void Sanguo_Shader_Parses_And_Compiles_To_D3D12_And_Vulkan(string relPath, string expectedName)
     {
         string fullPath = Path.Combine(FindAssetsDir(), relPath);
@@ -184,6 +189,42 @@ public sealed class SanguoShaderCompilationTests
                 Assert.True(result.Success,
                     $"GPU_INSTANCING compile failed for {expectedName}/{pass.Name} ({backend}): {result.ErrorMessage}\n{result.Diagnostics}");
             }
+        }
+    }
+
+    [Theory]
+    [InlineData("Shaders/SanguoJwsKnife.shader", "Sanguo/JwsKnife")]
+    [InlineData("Shaders/SanguoJwsAdd.shader", "Sanguo/JwsAdd")]
+    [InlineData("Shaders/SanguoJwsDistortAdd.shader", "Sanguo/JwsDistortAdd")]
+    [InlineData("Shaders/SanguoJwsAlpha.shader", "Sanguo/JwsAlpha")]
+    [InlineData("Shaders/SanguoJwsDragon.shader", "Sanguo/JwsDragon")]
+    public void Sanguo_JwsVfx_Shaders_Compile_Instanced_And_ParticleMesh_Variants(string relPath, string expectedName)
+    {
+        string fullPath = Path.Combine(FindAssetsDir(), relPath);
+        using Shader shader = Shader.LoadFromFile(fullPath);
+        Assert.Equal(expectedName, shader.Name);
+
+        string[][] defineSets =
+        [
+            ["GPU_INSTANCING"],
+            ["GPU_INSTANCING", "PARTICLE_MESH"],
+        ];
+        foreach (ShaderPass pass in shader.Passes)
+        foreach (string[] defines in defineSets)
+        foreach (GraphicsBackend backend in new[] { GraphicsBackend.Direct3D12, GraphicsBackend.Vulkan })
+        {
+            ShaderCompileResult result = s_compiler.Compile(new ShaderCompileRequest
+            {
+                TargetBackend = backend,
+                Language = ShaderLanguage.Hlsl,
+                ShaderName = expectedName,
+                PassName = pass.Name,
+                VertexSource = pass.HlslVertexSource,
+                FragmentSource = pass.HlslFragmentSource,
+                ExtraDefines = defines,
+            });
+            Assert.True(result.Success,
+                $"JwsVfx compile failed for {expectedName}/{pass.Name} ({backend}, {string.Join(',', defines)}): {result.ErrorMessage}\n{result.Diagnostics}");
         }
     }
 }
