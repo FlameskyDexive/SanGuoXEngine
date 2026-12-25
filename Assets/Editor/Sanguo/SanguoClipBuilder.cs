@@ -300,6 +300,14 @@ public static class SanguoClipBuilder
         return curve;
     }
 
+    private static AnimationCurve ConstantCurve(float value)
+    {
+        AnimationCurve curve = new();
+        curve.Keys.Clear();
+        curve.Keys.Add(new KeyFrame(0f, value));
+        return curve;
+    }
+
     private static float FirstTime(AnimationCurve curve) => curve.Keys.Count > 0 ? curve.Keys[0].Position : 0f;
     private static float LastTime(AnimationCurve curve) => curve.Keys.Count > 0 ? curve.Keys[^1].Position : 0f;
 
@@ -356,6 +364,15 @@ public static class SanguoClipBuilder
         curves.TryGetValue("", out Dictionary<string, AnimationCurve>? root);
         Dictionary<string, AnimationCurve> trajectory = Channel(root, "RootT.", "xyz");
         string? motionNode = FindMotionNode(curves, trajectory, frames, sampleRate);
+        // Unity's "Bake Into Pose" flags (loopBlendPositionY / loopBlendPositionXZ) keep that
+        // component on the motion bone (e.g. Monster_YellowArmy_Dao's Bip001 pelvis at Y=0.82..1.04m)
+        // instead of extracting it onto the root-motion trajectory.
+        bool bakePoseY = settings.TryGetProperty("loopBlendPositionY", out JsonElement bakeYEl)
+            && bakeYEl.ValueKind == JsonValueKind.True;
+        bool bakePoseXZ = settings.TryGetProperty("loopBlendPositionXZ", out JsonElement bakeXZEl)
+            && bakeXZEl.ValueKind == JsonValueKind.True;
+        bool bakeOrientation = settings.TryGetProperty("loopBlendOrientation", out JsonElement bakeOrientEl)
+            && bakeOrientEl.ValueKind == JsonValueKind.True;
 
         foreach (KeyValuePair<string, Dictionary<string, AnimationCurve>> node in curves)
         {
@@ -367,10 +384,16 @@ public static class SanguoClipBuilder
             Dictionary<string, AnimationCurve> position = Channel(node.Value, "m_LocalPosition.", "xyz");
             if (position.Count > 0)
             {
-                // Unity keeps the root-motion node at its own curve minus the extracted travel.
+                // Unity keeps the root-motion node at its own curve minus the extracted travel,
+                // except on axes baked into the pose (loopBlendPositionY / loopBlendPositionXZ).
                 if (path == motionNode)
                 {
-                    foreach (string axis in PositionAxes) position[axis] = PinnedCurve(position[axis], trajectory[axis], sampleRate);
+                    foreach (string axis in PositionAxes)
+                    {
+                        bool baked = axis == "y" ? bakePoseY : bakePoseXZ;
+                        if (!baked)
+                            position[axis] = PinnedCurve(position[axis], trajectory[axis], sampleRate);
+                    }
                 }
                 bone.PosX = position["x"]; bone.PosY = position["y"]; bone.PosZ = position["z"];
                 animated = true;
@@ -396,13 +419,26 @@ public static class SanguoClipBuilder
         if (trajectory.Count > 0)
         {
             // The trajectory is not a bone: its empty path and the explicit "." root selection make
-            // the Animator apply it as root motion instead of writing it anywhere.
+            // the Animator apply it as root motion instead of writing it anywhere. Axes baked into
+            // the pose emit zero root translation so the actor does not drift vertically or horizontally.
             AnimationClip.AnimBone rootBone = new() { BoneName = "" };
-            rootBone.PosX = trajectory["x"]; rootBone.PosY = trajectory["y"]; rootBone.PosZ = trajectory["z"];
+            rootBone.PosX = bakePoseXZ ? ConstantCurve(0f) : trajectory["x"];
+            rootBone.PosY = bakePoseY ? ConstantCurve(0f) : trajectory["y"];
+            rootBone.PosZ = bakePoseXZ ? ConstantCurve(0f) : trajectory["z"];
             Dictionary<string, AnimationCurve> orientation = Channel(root, "RootQ.", "xyzw");
             if (orientation.Count > 0)
             {
-                rootBone.RotX = orientation["x"]; rootBone.RotY = orientation["y"]; rootBone.RotZ = orientation["z"]; rootBone.RotW = orientation["w"];
+                if (bakeOrientation)
+                {
+                    rootBone.RotX = ConstantCurve(0f);
+                    rootBone.RotY = ConstantCurve(0f);
+                    rootBone.RotZ = ConstantCurve(0f);
+                    rootBone.RotW = ConstantCurve(1f);
+                }
+                else
+                {
+                    rootBone.RotX = orientation["x"]; rootBone.RotY = orientation["y"]; rootBone.RotZ = orientation["z"]; rootBone.RotW = orientation["w"];
+                }
             }
             native.AddBone(rootBone);
             native.RootBonePath = ".";

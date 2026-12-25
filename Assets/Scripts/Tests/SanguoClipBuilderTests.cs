@@ -355,8 +355,14 @@ public sealed class SanguoClipBuilderTests
     {
         string? repository = FindRepository();
         string export = Path.Combine(repository ?? AppContext.BaseDirectory, SanguoClipBuilder.ExportRelativePath);
-        string[] documents = Directory.Exists(export) ? Directory.GetFiles(export, "Hero_*.json") : Array.Empty<string>();
-        if (documents.Length == 0) return;   // the export needs the jws2 editor; see docs/evidence/m2
+        List<string> documents = new();
+        if (Directory.Exists(export))
+        {
+            documents.AddRange(Directory.GetFiles(export, "Hero_*.json"));
+            documents.AddRange(Directory.GetFiles(export, "Monster_*.json"));
+            documents.Sort(StringComparer.Ordinal);
+        }
+        if (documents.Count == 0) return;   // the export needs the jws2 editor; see docs/evidence/m2
 
         List<Parity> parities = new();
         foreach (string document in documents)

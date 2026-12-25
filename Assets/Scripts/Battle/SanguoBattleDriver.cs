@@ -888,7 +888,14 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     }
 
     private Float3 ResolveActorWorldPosition(SanguoFieldActor actor)
-        => ResolveWorldPosition(actor.Position);
+    {
+        if (_navMotors.TryGetValue(actor, out SanguoNavMotor? motor)
+            && motor is { UsedNavMesh: true, HasLastGroundY: true })
+        {
+            return new Float3(actor.Position.X, motor.LastGroundY, actor.Position.Y);
+        }
+        return ResolveWorldPosition(actor.Position);
+    }
 
     private float ResolveActorScale(SanguoFieldActor actor)
         => _monsterModelScales.TryGetValue(actor.ID, out float authoredScale)
