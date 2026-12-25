@@ -8,6 +8,7 @@ using System.Text.Json;
 using SanGuoXEngine.SceneEnv;
 using XEngine.Echo;
 using XEngine.Editor;
+using XEngine.Editor.GUI.SceneView;
 using XEngine.Editor.Projects;
 using XEngine.Runtime;
 using XEngine.Runtime.ParticleSystem;
@@ -129,6 +130,147 @@ public static class SanguoSceneBuilder
             + $"{warnings.Count} warning(s)";
         foreach (string warning in warnings) summary += "\n  ! " + warning;
         return summary;
+    }
+
+    /// <summary>
+    /// Surgically repairs an existing TaoYuan scene in-place while preserving all post-generation
+    /// scene wiring (NavMeshSurface, NavMeshModifiers, BoxColliders, MeshColliders, PostFX effects,
+    /// static flags, ForcedLevel overrides, and disabled proxy/LOD nodes):
+    /// 1) Rebinds every LODGroup's L0/L1/L2 renderers strictly within its own subtree using scene.json.
+    /// 2) Fixes double-scaled LODGroup.Size via ComputeUnscaledLodSize.
+    /// 3) Strips MeshRenderer from Layer-31 Root/wall/ collision proxy cubes (keeping BoxCollider/NavMeshModifier).
+    /// 4) Strips empty-material MeshRenderers (e.g. Root/sky) so StaticBatchRegistry stays complete.
+    /// </summary>
+    public static string RepairExistingScene(string sceneRelativePath)
+    {
+        string rootPath = Project.Current?.RootPath ?? throw new InvalidOperationException("No project is open.");
+        string assetsPath = Project.Current!.AssetsPath;
+        List<string> warnings = new();
+        EnsureBuiltinMeshes(assetsPath, warnings);
+
+        if (!EditorSceneManager.OpenScene(sceneRelativePath))
+            throw new InvalidOperationException($"Failed to open scene '{sceneRelativePath}'.");
+
+        Scene scene = Scene.Current ?? throw new InvalidOperationException("No active scene after OpenScene.");
+
+        using JsonDocument sceneDocument = JsonDocument.Parse(
+            File.ReadAllText(Path.Combine(rootPath, SceneDocumentRelativePath)));
+        JsonElement nodes = sceneDocument.RootElement.GetProperty("nodes");
+
+        // Index scene.json LOD metadata by (fullPath, occurrenceIndex) to disambiguate the 49 duplicate paths.
+        Dictionary<string, int> jsonCounts = new(StringComparer.Ordinal);
+        Dictionary<(string Path, int Occ), (float LodWorldSize, List<List<string>> LevelRenderers)> lodSpecByKey = new();
+        for (int i = 0; i < nodes.GetArrayLength(); i++)
+        {
+            JsonElement node = nodes[i];
+            string path = node.GetProperty("path").GetString()!;
+            jsonCounts.TryGetValue(path, out int occ);
+            jsonCounts[path] = occ + 1;
+
+            if (!node.TryGetProperty("lods", out JsonElement lods))
+                continue;
+            float lodWorldSize = node.GetProperty("lodWorldSize").GetSingle();
+            List<List<string>> levels = new(lods.GetArrayLength());
+            for (int lv = 0; lv < lods.GetArrayLength(); lv++)
+            {
+                JsonElement renderersEl = lods[lv].GetProperty("renderers");
+                List<string> refs = new(renderersEl.GetArrayLength());
+                for (int r = 0; r < renderersEl.GetArrayLength(); r++)
+                {
+                    if (renderersEl[r].GetString() is string rp && rp.Length > 0)
+                        refs.Add(rp);
+                }
+                levels.Add(refs);
+            }
+            lodSpecByKey[(path, occ)] = (lodWorldSize, levels);
+        }
+
+        Dictionary<string, int> sceneCounts = new(StringComparer.Ordinal);
+        Dictionary<string, MeshRenderer> rendererByPath = new(StringComparer.Ordinal);
+        List<(GameObject Go, string FullPath, int Occ, LODGroup Group)> lodGroups = new();
+        int removedWallMrs = 0;
+        int removedEmptyMrs = 0;
+
+        void Walk(GameObject go, string parentPath)
+        {
+            string fullPath = parentPath.Length == 0 ? go.Name : parentPath + "/" + go.Name;
+            sceneCounts.TryGetValue(fullPath, out int occ);
+            sceneCounts[fullPath] = occ + 1;
+
+            MeshRenderer? mr = go.GetComponent<MeshRenderer>();
+            if (mr != null)
+            {
+                if (go.LayerIndex == 31 && fullPath.StartsWith("Root/wall/", StringComparison.Ordinal))
+                {
+                    go.RemoveComponent(mr);
+                    removedWallMrs++;
+                    mr = null;
+                }
+                else if (mr.Materials.Count == 0)
+                {
+                    go.RemoveComponent(mr);
+                    removedEmptyMrs++;
+                    mr = null;
+                }
+                else
+                {
+                    rendererByPath[fullPath] = mr;
+                }
+            }
+
+            if (go.GetComponent<LODGroup>() is LODGroup group)
+                lodGroups.Add((go, fullPath, occ, group));
+
+            List<GameObject> children = go.Children;
+            for (int i = 0; i < children.Count; i++)
+                Walk(children[i], fullPath);
+        }
+
+        foreach (GameObject root in scene.RootObjects)
+            Walk(root, string.Empty);
+
+        int repairedGroups = 0;
+        int fixedSizes = 0;
+        int boundRenderers = 0;
+        foreach ((GameObject go, string fullPath, int occ, LODGroup group) in lodGroups)
+        {
+            if (!lodSpecByKey.TryGetValue((fullPath, occ), out var spec))
+                continue;
+
+            float unscaled = ComputeUnscaledLodSize(spec.LodWorldSize, go.Transform.LossyScale);
+            if (MathF.Abs(group.Size - unscaled) > 1e-4f)
+            {
+                group.Size = unscaled;
+                fixedSizes++;
+            }
+
+            int levelCount = Math.Min(group.Levels.Count, spec.LevelRenderers.Count);
+            for (int lv = 0; lv < levelCount; lv++)
+            {
+                LODLevel level = group.Levels[lv];
+                level.Renderers.Clear();
+                List<string> refs = spec.LevelRenderers[lv];
+                for (int r = 0; r < refs.Count; r++)
+                {
+                    string rendererPath = refs[r];
+                    MeshRenderer? found = ResolveLodRendererInSubtree(go, fullPath, rendererPath);
+                    if (found == null)
+                        rendererByPath.TryGetValue(rendererPath, out found);
+                    if (found != null && !level.Renderers.Contains(found))
+                    {
+                        level.Renderers.Add(found);
+                        boundRenderers++;
+                    }
+                }
+            }
+            repairedGroups++;
+        }
+
+        if (!EditorSceneManager.Save())
+            throw new InvalidOperationException($"Failed to save repaired scene '{sceneRelativePath}'.");
+
+        return $"{sceneRelativePath}: repairedGroups={repairedGroups}, fixedSizes={fixedSizes}, "
+            + $"boundRenderers={boundRenderers}, removedWallMrs={removedWallMrs}, removedEmptyMrs={removedEmptyMrs}";
     }
 
     // ------------------------------------------------------------ scene assembly
