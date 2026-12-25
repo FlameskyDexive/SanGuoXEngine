@@ -23,7 +23,7 @@ Properties
 
 Pass "Forward"
 {
-    Tags { "RenderOrder" = "Opaque" }
+    Tags { "RenderOrder" = "Opaque", "DisableBatching" = "True" }
     Cull None
     ZWrite On
     ZTest LEqual

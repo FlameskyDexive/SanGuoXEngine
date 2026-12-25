@@ -205,7 +205,7 @@ public static class SanguoSceneBuilder
         // Hierarchy first: every node in scene order (parents always precede children).
         Dictionary<string, GameObject> nodeByPath = new(StringComparer.Ordinal);
         Dictionary<string, MeshRenderer> rendererByPath = new(StringComparer.Ordinal);
-        List<(LODLevel Level, string RendererPath, string GroupPath)> pendingLodRenderers = new();
+        List<(LODLevel Level, string RendererPath, string GroupPath, GameObject GroupObject)> pendingLodRenderers = new();
         JsonElement nodes = scene.GetProperty("nodes");
         for (int i = 0; i < nodes.GetArrayLength(); i++)
             CreateNode(nodes[i], nativeScene, nodeByPath, rendererByPath, manifest, builtinMeshes,
@@ -294,10 +294,104 @@ public static class SanguoSceneBuilder
         }
     }
 
+    /// <summary>
+    /// Subtree-scoped LOD renderer resolution. Resolves self/descendant/sibling renderers relative to
+    /// <c>GroupObject</c> first so duplicate hierarchy paths (e.g. two identically named props under
+    /// the same parent) never cross-wire each other's LOD0/LOD1/LOD2 meshes.
+    /// </summary>
+    public static void ResolvePendingLodRenderers(
+        List<(LODLevel Level, string RendererPath, string GroupPath, GameObject GroupObject)> pendingLodRenderers,
+        Dictionary<string, MeshRenderer> rendererByPath,
+        List<string> warnings)
+    {
+        foreach ((LODLevel level, string rendererPath, string groupPath, GameObject groupGo) in pendingLodRenderers)
+        {
+            MeshRenderer? renderer = ResolveLodRendererInSubtree(groupGo, groupPath, rendererPath);
+            if (renderer == null)
+                rendererByPath.TryGetValue(rendererPath, out renderer);
+
+            if (renderer != null)
+            {
+                if (!level.Renderers.Contains(renderer))
+                    level.Renderers.Add(renderer);
+            }
+            else
+            {
+                warnings.Add($"LOD renderer '{rendererPath}' was not found for group '{groupPath}'");
+            }
+        }
+    }
+
+    private static MeshRenderer? ResolveLodRendererInSubtree(GameObject groupGo, string groupPath, string rendererPath)
+    {
+        if (string.Equals(rendererPath, groupPath, StringComparison.Ordinal))
+            return groupGo.GetComponent<MeshRenderer>();
+
+        if (rendererPath.Length > groupPath.Length
+            && rendererPath.StartsWith(groupPath, StringComparison.Ordinal)
+            && rendererPath[groupPath.Length] == '/')
+        {
+            string relative = rendererPath[(groupPath.Length + 1)..];
+            return FindDescendantRenderer(groupGo, relative);
+        }
+
+        // Handle sibling LOD references (e.g. Replaced_0 referencing sibling Replaced_1 / Replaced_2).
+        int lastSlash = groupPath.LastIndexOf('/');
+        if (lastSlash > 0 && groupGo.Parent != null)
+        {
+            string parentPrefix = groupPath[..lastSlash];
+            if (rendererPath.Length > parentPrefix.Length
+                && rendererPath.StartsWith(parentPrefix, StringComparison.Ordinal)
+                && rendererPath[parentPrefix.Length] == '/')
+            {
+                string siblingRelative = rendererPath[(parentPrefix.Length + 1)..];
+                return FindDescendantRenderer(groupGo.Parent, siblingRelative);
+            }
+        }
+
+        return null;
+    }
+
+    private static MeshRenderer? FindDescendantRenderer(GameObject root, string relativePath)
+    {
+        string[] segments = relativePath.Split('/');
+        return FindDescendantRendererRecursive(root, segments, 0);
+    }
+
+    private static MeshRenderer? FindDescendantRendererRecursive(GameObject current, string[] segments, int depth)
+    {
+        if (depth >= segments.Length)
+            return current.GetComponent<MeshRenderer>();
+
+        string targetName = segments[depth];
+        List<GameObject> children = current.Children;
+        for (int i = 0; i < children.Count; i++)
+        {
+            GameObject child = children[i];
+            if (!string.Equals(child.Name, targetName, StringComparison.Ordinal))
+                continue;
+            MeshRenderer? found = FindDescendantRendererRecursive(child, segments, depth + 1);
+            if (found != null)
+                return found;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Unity's exported <c>lodWorldSize</c> already includes <c>lossyScale</c>; XEngine's
+    /// <see cref="LODGroup.UpdateWorldValues"/> multiplies <see cref="LODGroup.Size"/> by
+    /// <c>max(|lossyScale|)</c>, so divide once here to prevent double-scaling.
+    /// </summary>
+    public static float ComputeUnscaledLodSize(float lodWorldSize, Float3 lossyScale)
+    {
+        float maxScale = MathF.Max(MathF.Abs(lossyScale.X), MathF.Max(MathF.Abs(lossyScale.Y), MathF.Abs(lossyScale.Z)));
+        return maxScale > 1e-4f ? lodWorldSize / maxScale : lodWorldSize;
+    }
+
     private static void CreateNode(JsonElement node, Scene scene,
         Dictionary<string, GameObject> nodeByPath, Dictionary<string, MeshRenderer> rendererByPath,
         JsonElement manifest, Dictionary<string, Guid> builtinMeshes,
-        List<(LODLevel Level, string RendererPath, string GroupPath)> pendingLodRenderers,
+        List<(LODLevel Level, string RendererPath, string GroupPath, GameObject GroupObject)> pendingLodRenderers,
         List<string> warnings)
     {
         string path = node.GetProperty("path").GetString()!;
@@ -323,7 +417,7 @@ public static class SanguoSceneBuilder
         if (node.TryGetProperty("lods", out JsonElement lods))
         {
             LODGroup group = go.AddComponent<LODGroup>();
-            group.Size = node.GetProperty("lodWorldSize").GetSingle();
+            group.Size = ComputeUnscaledLodSize(node.GetProperty("lodWorldSize").GetSingle(), go.Transform.LossyScale);
             group.LocalReferencePoint = ReadFloat3(node.GetProperty("lodReference"));
             for (int i = 0; i < lods.GetArrayLength(); i++)
             {
@@ -336,10 +430,8 @@ public static class SanguoSceneBuilder
                 foreach (JsonElement rendererPath in level.GetProperty("renderers").EnumerateArray())
                 {
                     string? rendererRef = rendererPath.GetString();
-                    if (rendererRef != null && rendererByPath.TryGetValue(rendererRef, out MeshRenderer? renderer))
-                        lodLevel.Renderers.Add(renderer);
-                    else if (rendererRef != null)
-                        pendingLodRenderers.Add((lodLevel, rendererRef, path));
+                    if (rendererRef != null)
+                        pendingLodRenderers.Add((lodLevel, rendererRef, path, go));
                 }
                 group.Levels.Add(lodLevel);
             }
@@ -350,6 +442,11 @@ public static class SanguoSceneBuilder
         Dictionary<string, MeshRenderer> rendererByPath, JsonElement manifest,
         Dictionary<string, Guid> builtinMeshes, List<string> warnings)
     {
+        // jws2 stores 65 solid collision-proxy cubes under Root/wall/ on Layer 31. Game Camera
+        // excludes Layer 31, while SceneView renders all layers and Z-fights against real walls/rocks.
+        if (go.LayerIndex == 31 && path.StartsWith("Root/wall/", StringComparison.Ordinal))
+            return;
+
         JsonElement mesh = node.GetProperty("mesh");
         string meshPath = mesh.GetProperty("path").GetString()!;
         string meshName = mesh.GetProperty("name").GetString()!;
@@ -376,24 +473,35 @@ public static class SanguoSceneBuilder
                 Guid.Parse(fbxGuid), path, warnings);
         }
 
-        MeshRenderer renderer = go.AddComponent<MeshRenderer>();
-        renderer.Mesh = new AssetRef<Mesh>(meshGuid);
+        List<AssetRef<Material>> resolvedMaterials = new();
         bool isLod2Material = false;
         if (node.TryGetProperty("materials", out JsonElement materialsElement))
-        foreach (JsonElement material in materialsElement.EnumerateArray())
         {
-            string materialPath = material.GetProperty("path").GetString()!;
-            if (material.TryGetProperty("shader", out JsonElement shEl)
-                && string.Equals(shEl.GetString(), "Standards/S_Standard_Scene_Lod2", StringComparison.Ordinal))
+            foreach (JsonElement material in materialsElement.EnumerateArray())
             {
-                isLod2Material = true;
-            }
-            if (manifest.GetProperty("materials").TryGetProperty(materialPath, out JsonElement materialEntry)
-                && materialEntry.GetProperty("guid").GetString() is string materialGuid)
-            {
-                renderer.Materials.Add(new AssetRef<Material>(Guid.Parse(materialGuid)));
+                string materialPath = material.GetProperty("path").GetString()!;
+                if (material.TryGetProperty("shader", out JsonElement shEl)
+                    && string.Equals(shEl.GetString(), "Standards/S_Standard_Scene_Lod2", StringComparison.Ordinal))
+                {
+                    isLod2Material = true;
+                }
+                if (manifest.GetProperty("materials").TryGetProperty(materialPath, out JsonElement materialEntry)
+                    && materialEntry.GetProperty("guid").GetString() is string materialGuid)
+                {
+                    resolvedMaterials.Add(new AssetRef<Material>(Guid.Parse(materialGuid)));
+                }
             }
         }
+
+        // Never attach an empty-material MeshRenderer (e.g. Root/sky whose skybox renders via Scene.Skybox):
+        // empty materials draw nothing and can prevent Scene.IsStaticBatchingComplete from completing.
+        if (resolvedMaterials.Count == 0)
+            return;
+
+        MeshRenderer renderer = go.AddComponent<MeshRenderer>();
+        renderer.Mesh = new AssetRef<Mesh>(meshGuid);
+        for (int i = 0; i < resolvedMaterials.Count; i++)
+            renderer.Materials.Add(resolvedMaterials[i]);
         bool disableShadows = isLod2Material
             || path.StartsWith("Root/DynamicObject/Effect/", StringComparison.Ordinal)
             || path.StartsWith("Root/StaticObject/ReceiveShadow/", StringComparison.Ordinal)
@@ -730,10 +838,39 @@ public static class SanguoSceneBuilder
 
     private static Guid[] WriteSkyMaterials(string assetsPath)
     {
-        string shaderPath = Path.Combine(assetsPath, SkyShaderRelativePath);
-        Shader shader = File.Exists(shaderPath)
-            ? Shader.LoadFromFile(shaderPath)
-            : throw new InvalidOperationException($"the sky shader is missing: {SkyShaderRelativePath}");
+        // Preserve already-authored sky materials on disk (e.g. tuned SkyYuanNei.mat + SkyDusk.mat)
+        // so scene regeneration never clobbers hand-tuned skybox properties or breaks tracked GUIDs.
+        Guid? existingYuanNei = TryReadExistingAssetGuid(assetsPath, SkyMaterialRelativePath);
+        Guid? existingYuanWai = TryReadExistingAssetGuid(assetsPath, SkyYuanWaiMaterialRelativePath);
+        Guid? existingNight = TryReadExistingAssetGuid(assetsPath, SkyNightMaterialRelativePath);
+        Guid? existingDusk = TryReadExistingAssetGuid(assetsPath, "Environment/SkyDusk.mat");
+
+        if (existingYuanNei.HasValue)
+        {
+            Guid fallback = existingDusk ?? existingYuanNei.Value;
+            return
+            [
+                existingYuanNei.Value,
+                existingYuanWai ?? fallback,
+                existingNight ?? fallback,
+            ];
+        }
+
+        Shader? shader = null;
+        AssetEntry? shaderEntry = EditorAssetBackend.Instance?.GetEntry(SkyShaderRelativePath);
+        if (shaderEntry != null)
+        {
+            AssetRef<Shader> shaderRef = new(shaderEntry.Guid);
+            shaderRef.EnsureLoaded();
+            shader = shaderRef.Res;
+        }
+        if (shader == null)
+        {
+            string shaderPath = Path.Combine(assetsPath, SkyShaderRelativePath);
+            shader = File.Exists(shaderPath)
+                ? Shader.LoadFromFile(shaderPath)
+                : throw new InvalidOperationException($"the sky shader is missing: {SkyShaderRelativePath}");
+        }
 
         Guid yuanNei = WriteOneSkyMaterial(shader, "SkyYuanNei", SkyMaterialRelativePath,
             SkyCubeYuanNeiGuid, new Color(0.5660378f, 0.5660378f, 0.5660378f, 0.5f), 1.0f, 99f, "yuannei");
@@ -742,6 +879,12 @@ public static class SanguoSceneBuilder
         Guid night = WriteOneSkyMaterial(shader, "SkyNight", SkyNightMaterialRelativePath,
             SkyCubeNightGuid, new Color(0.49056602f, 0.49056602f, 0.49056602f, 0.6156863f), 0.73f, 308f, "night");
         return [yuanNei, yuanWai, night];
+    }
+
+    private static Guid? TryReadExistingAssetGuid(string assetsPath, string relativePath)
+    {
+        string absolute = Path.Combine(assetsPath, relativePath);
+        return File.Exists(absolute) ? ReadGuid(absolute + ".meta") : null;
     }
 
     private static Guid WriteOneSkyMaterial(Shader shader, string name, string relativePath,
@@ -765,18 +908,19 @@ public static class SanguoSceneBuilder
     {
         Dictionary<string, Guid> guids = new(StringComparer.Ordinal)
         {
-            ["Quad"] = EnsureBuiltinMesh(assetsPath, "Quad", BuiltinQuad, BuildQuad),
+            // Force-rebuild Quad so its symmetric [-0.5, 0.5]^3 bounding box prevents billboard frustum popping.
+            ["Quad"] = EnsureBuiltinMesh(assetsPath, "Quad", BuiltinQuad, BuildQuad, forceRebuild: true),
             ["Cube"] = EnsureBuiltinMesh(assetsPath, "Cube", BuiltinCube, BuildCube),
             ["Sphere"] = EnsureBuiltinMesh(assetsPath, "Sphere", BuiltinSphere, BuildSphere),
         };
         return guids;
     }
 
-    private static Guid EnsureBuiltinMesh(string assetsPath, string name, string enginePath, Func<Mesh> build)
+    private static Guid EnsureBuiltinMesh(string assetsPath, string name, string enginePath, Func<Mesh> build, bool forceRebuild = false)
     {
         string absolute = Path.Combine(assetsPath, enginePath);
         Guid guid = StableGuid("builtin", "mesh", name.ToLowerInvariant());
-        if (File.Exists(absolute) && ReadGuid(absolute + ".meta") == guid)
+        if (!forceRebuild && File.Exists(absolute) && ReadGuid(absolute + ".meta") == guid)
             return guid;            // already on disk: keep the file and its guid
 
         Mesh mesh = build();
@@ -787,11 +931,16 @@ public static class SanguoSceneBuilder
 
     private static Mesh BuildQuad()
     {
+        // Vertices 4..5 are unindexed bounding vertices expanding the local AABB to [-0.5, 0.5]^3
+        // so Y-billboarded trees and camera-facing VFX quads never frustum-cull pop at grazing angles.
         Mesh mesh = new()
         {
-            Vertices = [new(-0.5f, -0.5f, 0f), new(0.5f, -0.5f, 0f), new(-0.5f, 0.5f, 0f), new(0.5f, 0.5f, 0f)],
-            Normals = [new(0f, 0f, -1f), new(0f, 0f, -1f), new(0f, 0f, -1f), new(0f, 0f, -1f)],
-            UV = [new(0f, 0f), new(1f, 0f), new(0f, 1f), new(1f, 1f)],
+            Vertices = [new(-0.5f, -0.5f, 0f), new(0.5f, -0.5f, 0f), new(-0.5f, 0.5f, 0f), new(0.5f, 0.5f, 0f),
+                new(0f, 0f, -0.5f), new(0f, 0f, 0.5f)],
+            Normals = [new(0f, 0f, -1f), new(0f, 0f, -1f), new(0f, 0f, -1f), new(0f, 0f, -1f),
+                new(0f, 0f, -1f), new(0f, 0f, -1f)],
+            UV = [new(0f, 0f), new(1f, 0f), new(0f, 1f), new(1f, 1f),
+                new(0.5f, 0.5f), new(0.5f, 0.5f)],
             Indices = [0u, 2u, 1u, 1u, 2u, 3u],
         };
         mesh.RecalculateBounds();

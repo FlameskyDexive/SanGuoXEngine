@@ -3,6 +3,8 @@ Shader "Sanguo/Sequence"
 Variants
 {
     Variant("HAS_UV")
+    Variant("GPU_INSTANCING")
+    Variant("GPU_INSTANCING", "HAS_UV")
 }
 
 Properties
@@ -14,16 +16,15 @@ Properties
     _EndIndex ("End Index", Float) = 15.0
     _Speed ("Playback Speed (FPS)", Float) = 12.0
     _Offset ("Time Offset", Float) = 0.0
-    _AlphaCutoff ("Alpha Cutoff", Range(0.0, 1.0)) = 0.1
+    _AlphaCutoff ("Alpha Cutoff", Range(0.0, 1.0)) = 0.3
     _MainTex_SrgbDecode ("MainTex sRGB Decode", Float) = 1.0
 }
 
 Pass "Forward"
 {
-    Tags { "RenderOrder" = "Transparent" }
+    Tags { "RenderOrder" = "Opaque" }
     Cull None
-    Blend SrcAlpha OneMinusSrcAlpha
-    ZWrite Off
+    ZWrite On
     ZTest LEqual
 
     GLSLPROGRAM
@@ -44,7 +45,8 @@ Pass "Forward"
 
             void main()
             {
-                vec4 worldPos = xengine_ObjectToWorld * vec4(vertexPosition, 1.0);
+                mat4 modelMat = GetModelMatrix();
+                vec4 worldPos = modelMat * vec4(vertexPosition, 1.0);
                 vWorldPos = worldPos.xyz;
                 gl_Position = xengine_MatVP * worldPos;
 
@@ -92,6 +94,7 @@ Pass "Forward"
     SLANGPROGRAM
         Vertex
         {
+            #define XENGINE_STANDARD_INSTANCE_VERTEX
             #include "XEngineCG"
 
             cbuffer SequenceProperties : register(b2)
@@ -111,6 +114,7 @@ Pass "Forward"
 
             struct VSInput
             {
+                XENGINE_INSTANCE_ATTRIBUTES
                 float3 vertexPosition : POSITION;
                 #ifdef HAS_UV
                     float2 vertexTexCoord0 : TEXCOORD0;
@@ -126,8 +130,9 @@ Pass "Forward"
 
             VSOutput main(VSInput input)
             {
+                XENGINE_SETUP_INSTANCE(input);
                 VSOutput o;
-                float4 worldPos = mul(xengine_ObjectToWorld, float4(input.vertexPosition, 1.0));
+                float4 worldPos = mul(XENGINE_MATRIX_M, float4(input.vertexPosition, 1.0));
                 o.vWorldPos = worldPos.xyz;
                 o.position = mul(xengine_MatVP, worldPos);
 

@@ -197,6 +197,12 @@
       "_YOffset"
     ]
   },
+  "_userKeywords": {
+    "$id": 20,
+    "$values": [
+      "_ALPHATEST_ON"
+    ]
+  },
   "AssetPath": "",
   "AssetID": "00000000-0000-0000-0000-000000000000",
   "Name": "p_zx_taohuaban01"

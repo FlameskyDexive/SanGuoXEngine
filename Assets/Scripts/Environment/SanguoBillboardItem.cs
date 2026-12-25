@@ -23,18 +23,24 @@ public sealed class SanguoBillboardItem : MonoBehaviour
     public Float4 AddColor = new(1f, 1f, 1f, 1f);
     public float AddColorWeight = 1f;
 
-    private MaterialPropertyBlock? _mpb;
+    private MeshRenderer? _cachedRenderer;
     private int _lastSliceIndex = -1;
-    private Float3 _lastTreePos;
-    private bool _hasUploadedPos;
-    private readonly List<Camera> _cameraScratch = [];
+    private bool _hasUploaded;
+
+    private static long s_cachedCameraFrame = -1;
+    private static Float3 s_cachedCameraPos;
+    private static readonly List<Camera> s_cameraScratch = [];
+
+    private readonly record struct SharedBlockKey(int Ux, int Uy, int Uw, int R, int G, int B);
+    private static readonly Dictionary<SharedBlockKey, MaterialPropertyBlock> s_sharedBlocks = new(32);
 
     public int LastSliceIndex => _lastSliceIndex;
 
     public override void OnEnable()
     {
+        _cachedRenderer = GameObject?.GetComponent<MeshRenderer>();
         _lastSliceIndex = -1;
-        _hasUploadedPos = false;
+        _hasUploaded = false;
         UpdateForCameraPosition(ResolveCameraPosition());
     }
 
@@ -58,7 +64,7 @@ public sealed class SanguoBillboardItem : MonoBehaviour
         AddColor = SanguoScenePresetBundle.ToFloat4(template.AddColor, new Float4(1f, 1f, 1f, 1f));
         AddColorWeight = template.AddColorWeight;
         _lastSliceIndex = -1;
-        _hasUploadedPos = false;
+        _hasUploaded = false;
     }
 
     /// <summary>Computes the 0..(sliceCount-1) azimuth index for a camera viewing this tree on the XZ plane.</summary>
@@ -78,7 +84,7 @@ public sealed class SanguoBillboardItem : MonoBehaviour
 
     public bool UpdateForCameraPosition(Float3 cameraPos)
     {
-        MeshRenderer? renderer = GameObject?.GetComponent<MeshRenderer>();
+        MeshRenderer? renderer = _cachedRenderer ??= GameObject?.GetComponent<MeshRenderer>();
         if (renderer == null)
             return false;
 
@@ -86,44 +92,57 @@ public sealed class SanguoBillboardItem : MonoBehaviour
         int sliceCount = UvX.Length;
         int slice = SelectAzimuthSlice(cameraPos, treePos, sliceCount);
 
-        if (_hasUploadedPos
-            && slice == _lastSliceIndex
-            && MathF.Abs(treePos.X - _lastTreePos.X) < 1e-4f
-            && MathF.Abs(treePos.Y - _lastTreePos.Y) < 1e-4f
-            && MathF.Abs(treePos.Z - _lastTreePos.Z) < 1e-4f)
-        {
+        if (_hasUploaded && slice == _lastSliceIndex)
             return false;
-        }
 
-        _mpb ??= new MaterialPropertyBlock();
         float ux = slice < UvX.Length ? UvX[slice] : 0f;
         float uy = slice < UvY.Length ? UvY[slice] : 0f;
         float uw = slice < UvWidth.Length ? UvWidth[slice] : 1f;
+        float r = AddColor.X * AddColorWeight;
+        float g = AddColor.Y * AddColorWeight;
+        float b = AddColor.Z * AddColorWeight;
 
-        _mpb.SetVector("_TreePosition", new Float4(treePos.X, treePos.Y, treePos.Z, 1f));
-        _mpb.SetVector("_UV_Offset", new Float4(ux, uy, uw, 0f));
-        _mpb.SetVector("_AddColor", new Float4(
-            AddColor.X * AddColorWeight,
-            AddColor.Y * AddColorWeight,
-            AddColor.Z * AddColorWeight,
-            1f));
-        renderer.SetPropertyBlock(_mpb);
+        // Share one pooled MPB per (azimuth UV slice + tint) and omit per-tree _TreePosition:
+        // Sanguo/BillBoard falls back to modelMat[3].xyz when _TreePosition.w <= 0.5, letting
+        // all 109 billboard trees GPU-instance into <= 8..16 batches instead of 109 draws.
+        SharedBlockKey key = new(
+            (int)MathF.Round(ux * 10000f),
+            (int)MathF.Round(uy * 10000f),
+            (int)MathF.Round(uw * 10000f),
+            (int)MathF.Round(r * 1000f),
+            (int)MathF.Round(g * 1000f),
+            (int)MathF.Round(b * 1000f));
+        if (!s_sharedBlocks.TryGetValue(key, out MaterialPropertyBlock? mpb))
+        {
+            mpb = new MaterialPropertyBlock();
+            mpb.SetVector("_UV_Offset", new Float4(ux, uy, uw, 0f));
+            mpb.SetVector("_AddColor", new Float4(r, g, b, 1f));
+            s_sharedBlocks[key] = mpb;
+        }
+        renderer.SetPropertyBlock(mpb);
 
         _lastSliceIndex = slice;
-        _lastTreePos = treePos;
-        _hasUploadedPos = true;
+        _hasUploaded = true;
         return true;
     }
 
     private Float3 ResolveCameraPosition()
     {
+        long frame = Time.FrameCount;
+        if (frame > 0 && frame == s_cachedCameraFrame)
+            return s_cachedCameraPos;
+
         Scene? scene = GameObject?.Scene ?? Scene.Current;
         if (scene != null)
         {
-            _cameraScratch.Clear();
-            scene.CollectEnabledCameras(_cameraScratch);
-            if (_cameraScratch.Count > 0)
-                return _cameraScratch[0].Transform.Position;
+            s_cameraScratch.Clear();
+            scene.CollectEnabledCameras(s_cameraScratch);
+            if (s_cameraScratch.Count > 0)
+            {
+                s_cachedCameraPos = s_cameraScratch[0].Transform.Position;
+                s_cachedCameraFrame = frame;
+                return s_cachedCameraPos;
+            }
         }
         return Transform.Position + new Float3(0f, 0f, 10f);
     }

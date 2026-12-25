@@ -135,7 +135,10 @@ public static class SanguoSceneGenerator
                         throw new InvalidDataException($"property '{property.Name}' is an array of {count}, expected 2 or 4.");
                     break;
                 case JsonValueKind.Number:
-                    native.SetFloat(property.Name, property.Value.GetSingle());
+                    float numVal = property.Value.GetSingle();
+                    native.SetFloat(property.Name, numVal);
+                    if (string.Equals(property.Name, "_AlphaClip", StringComparison.Ordinal) && numVal > 0.5f)
+                        native.EnableKeyword("_ALPHATEST_ON");
                     break;
                 case JsonValueKind.Null:
                     break;   // "keep the shader default"

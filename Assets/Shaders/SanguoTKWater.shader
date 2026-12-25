@@ -117,8 +117,9 @@ Pass "Forward"
             void main()
             {
                 float tile = max(_WavesTiling * 0.001, 0.01);
-                vec2 uvA = vWorldPos.xz * tile + vec2(_Time.x * _LargeWavesSpeed * 0.002, _Time.x * _LargeWavesSpeed * 0.0013);
-                vec2 uvB = vWorldPos.xz * tile * 1.47 + vec2(-_Time.x * _MediumWavesSpeed * 0.0017, _Time.x * _MediumWavesSpeed * 0.0021);
+                float tUnity = _Time.y * 0.05;
+                vec2 uvA = vWorldPos.xz * tile + vec2(tUnity * _LargeWavesSpeed * 0.002, tUnity * _LargeWavesSpeed * 0.0013);
+                vec2 uvB = vWorldPos.xz * tile * 1.47 + vec2(-tUnity * _MediumWavesSpeed * 0.0017, tUnity * _MediumWavesSpeed * 0.0021);
 
                 vec3 nA = texture(_BumpMap, uvA).rgb * 2.0 - 1.0;
                 vec3 nB = texture(_BumpMap, uvB).rgb * 2.0 - 1.0;
@@ -164,7 +165,7 @@ Pass "Forward"
                 vec3 foamRgb = vec3(0.0);
                 if (_FoamToggle > 0.5)
                 {
-                    vec2 foamUV = vWorldPos.xz * tile * 2.0 + vec2(_Time.x * _InterSectionWaveSpeed * 0.01, 0.0);
+                    vec2 foamUV = vWorldPos.xz * tile * 2.0 + vec2(tUnity * _InterSectionWaveSpeed * 0.01, 0.0);
                     float foamMask = texture(_FoamTex, foamUV).g * (1.0 - smoothstep(0.0, max(_InterSectionFoamDepth * 0.25, 0.05), depthFade));
                     foamRgb = _FoamColor.rgb * _FoamColor.a * foamMask;
                 }
@@ -290,8 +291,9 @@ Pass "Forward"
             float4 main(PSInput input) : SV_Target
             {
                 float tile = max(_WavesTiling * 0.001, 0.01);
-                float2 uvA = input.vWorldPos.xz * tile + float2(_Time.x * _LargeWavesSpeed * 0.002, _Time.x * _LargeWavesSpeed * 0.0013);
-                float2 uvB = input.vWorldPos.xz * tile * 1.47 + float2(-_Time.x * _MediumWavesSpeed * 0.0017, _Time.x * _MediumWavesSpeed * 0.0021);
+                float tUnity = _Time.y * 0.05;
+                float2 uvA = input.vWorldPos.xz * tile + float2(tUnity * _LargeWavesSpeed * 0.002, tUnity * _LargeWavesSpeed * 0.0013);
+                float2 uvB = input.vWorldPos.xz * tile * 1.47 + float2(-tUnity * _MediumWavesSpeed * 0.0017, tUnity * _MediumWavesSpeed * 0.0021);
 
                 float3 nA = _BumpMap.Sample(_BumpMapSampler, uvA).rgb * 2.0 - 1.0;
                 float3 nB = _BumpMap.Sample(_BumpMapSampler, uvB).rgb * 2.0 - 1.0;
@@ -337,7 +339,7 @@ Pass "Forward"
                 float3 foamRgb = 0.0.xxx;
                 if (_FoamToggle > 0.5)
                 {
-                    float2 foamUV = input.vWorldPos.xz * tile * 2.0 + float2(_Time.x * _InterSectionWaveSpeed * 0.01, 0.0);
+                    float2 foamUV = input.vWorldPos.xz * tile * 2.0 + float2(tUnity * _InterSectionWaveSpeed * 0.01, 0.0);
                     float foamMask = _FoamTex.Sample(_FoamTexSampler, foamUV).g * (1.0 - smoothstep(0.0, max(_InterSectionFoamDepth * 0.25, 0.05), depthFade));
                     foamRgb = _FoamColor.rgb * _FoamColor.a * foamMask;
                 }

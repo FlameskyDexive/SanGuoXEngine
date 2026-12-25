@@ -39,7 +39,7 @@ Properties
 
 Pass "Forward"
 {
-    Tags { "RenderOrder" = "Opaque" }
+    Tags { "RenderOrder" = "Opaque", "DisableBatching" = "True" }
     Cull [_Cull]
     ZWrite On
     ZTest LEqual
@@ -71,8 +71,8 @@ Pass "Forward"
                 vec3 preWorld = (modelMat * vec4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
-                float sx = sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0;
-                float sz = sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                float sx = sin(preWorld.x / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0;
+                float sz = sin(preWorld.z / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0;
                 localPos.x += sx * _SwayMax;
                 localPos.z += sz * _SwayMax;
 
@@ -156,8 +156,10 @@ Pass "Forward"
 
             void main()
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, gl_FragCoord.xy))
                     discard;
+            #endif
 
                 vec4 albedo = texture(_MainTex, vUV0);
                 albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
@@ -290,8 +292,8 @@ Pass "Forward"
                 float3 preWorld = mul(objToWorld, float4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
-                float sx = sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0;
-                float sz = sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                float sx = sin(preWorld.x / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0;
+                float sz = sin(preWorld.z / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0;
                 localPos.x += sx * _SwayMax;
                 localPos.z += sz * _SwayMax;
 
@@ -387,8 +389,10 @@ Pass "Forward"
 
             float4 main(PSInput input, bool isFrontFace : SV_IsFrontFace) : SV_Target
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, input.position.xy))
                     discard;
+            #endif
 
                 float4 albedo = _MainTex.Sample(_MainTexSampler, input.vUV0);
                 albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
@@ -457,7 +461,7 @@ Pass "Forward"
 
 Pass "Prepass"
 {
-    Tags { "LightMode" = "Prepass" }
+    Tags { "LightMode" = "Prepass", "DisableBatching" = "True" }
     Cull [_Cull]
     ZWrite On
     ZTest LEqual
@@ -483,8 +487,8 @@ Pass "Prepass"
                 vec3 preWorld = (modelMat * vec4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
-                float sx = sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0;
-                float sz = sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                float sx = sin(preWorld.x / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0;
+                float sz = sin(preWorld.z / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0;
                 localPos.x += sx * _SwayMax;
                 localPos.z += sz * _SwayMax;
                 vec4 worldPos = modelMat * vec4(localPos, 1.0);
@@ -504,8 +508,10 @@ Pass "Prepass"
 
             void main()
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, gl_FragCoord.xy))
                     discard;
+            #endif
                 if (_AlphaClip > 0.5 && texture(_MainTex, vUV0).a * _MainColor.a < _AlphaCutoff)
                     discard;
                 fragColor = vec4(0.0, 0.0, 0.0, 1.0);
@@ -557,8 +563,8 @@ Pass "Prepass"
                 float3 preWorld = mul(objToWorld, float4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
-                float sx = sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0;
-                float sz = sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0;
+                float sx = sin(preWorld.x / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0;
+                float sz = sin(preWorld.z / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0;
                 localPos.x += sx * _SwayMax;
                 localPos.z += sz * _SwayMax;
                 float4 worldPos = mul(objToWorld, float4(localPos, 1.0));
@@ -600,8 +606,10 @@ Pass "Prepass"
 
             float4 main(PSInput input) : SV_Target
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, input.position.xy))
                     discard;
+            #endif
                 if (_AlphaClip > 0.5 && _MainTex.Sample(_MainTexSampler, input.vUV0).a * _MainColor.a < _AlphaCutoff)
                     discard;
                 return float4(0.0, 0.0, 0.0, 1.0);
@@ -612,7 +620,7 @@ Pass "Prepass"
 
 Pass "ShadowCaster"
 {
-    Tags { "LightMode" = "ShadowCaster" }
+    Tags { "LightMode" = "ShadowCaster", "DisableBatching" = "True" }
     Cull [_Cull]
     ZWrite On
     ZTest LEqual
@@ -638,8 +646,8 @@ Pass "ShadowCaster"
                 vec3 preWorld = (modelMat * vec4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
-                localPos.x += sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
-                localPos.z += sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
+                localPos.x += sin(preWorld.x / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0 * _SwayMax;
+                localPos.z += sin(preWorld.z / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0 * _SwayMax;
                 gl_Position = ApplyShadowPancakeClamp(TransformClip(localPos));
                 vUV0 = vertexTexCoord0 * _Tiling + _Offset;
             }
@@ -655,11 +663,12 @@ Pass "ShadowCaster"
 
             void main()
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, gl_FragCoord.xy))
                     discard;
+            #endif
                 if (_AlphaClip > 0.5 && texture(_MainTex, vUV0).a * _MainColor.a < _AlphaCutoff)
                     discard;
-                gl_FragDepth = gl_FragCoord.z;
             }
         }
     ENDGLSL
@@ -708,8 +717,8 @@ Pass "ShadowCaster"
                 float3 preWorld = mul(objToWorld, float4(localPos, 1.0)).xyz;
                 float swayH = max(0.0, localPos.y - _YOffset);
                 float rigid = max(_Rigidness, 0.001);
-                localPos.x += sin(preWorld.x / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
-                localPos.z += sin(preWorld.z / rigid + (_Time.x * _Speed)) * swayH * 5.0 * _SwayMax;
+                localPos.x += sin(preWorld.x / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0 * _SwayMax;
+                localPos.z += sin(preWorld.z / rigid + ((_Time.y * 0.05) * _Speed)) * swayH * 5.0 * _SwayMax;
                 o.position = ApplyShadowPancakeClamp(mul(xengine_MatVP, mul(objToWorld, float4(localPos, 1.0))));
                 #ifdef HAS_UV
                     o.vUV0 = input.vertexTexCoord0 * _Tiling + _Offset;
@@ -748,8 +757,10 @@ Pass "ShadowCaster"
 
             void main(PSInput input)
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, input.position.xy))
                     discard;
+            #endif
                 if (_AlphaClip > 0.5 && _MainTex.Sample(_MainTexSampler, input.vUV0).a * _MainColor.a < _AlphaCutoff)
                     discard;
             }

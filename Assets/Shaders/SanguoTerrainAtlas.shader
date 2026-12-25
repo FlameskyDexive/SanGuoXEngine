@@ -6,6 +6,10 @@ Variants
     Variant("HAS_UV", "HAS_UV2")
     Variant("HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
     Variant("HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("DIRECTIONAL_ONLY", "HAS_UV")
+    Variant("DIRECTIONAL_ONLY", "HAS_UV", "HAS_UV2")
+    Variant("DIRECTIONAL_ONLY", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("DIRECTIONAL_ONLY", "HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
 }
 
 Properties
@@ -270,10 +274,14 @@ Pass "Forward"
                     }
                 }
 
+            #ifdef DIRECTIONAL_ONLY
+                vec3 localLights = vec3(0.0);
+            #else
                 vec3 localLights = CalculateForwardLightingWithShadowMask(
                     vWorldPos, worldNormal, viewDir,
                     baseColor, metallic, perceptualRoughness, 1.0,
                     0.0, 1.0, 0.0, 0.0, bakedShadowMask, true);
+            #endif
 
                 vec3 color = clamp(diffuseGI + specIBL + directSun + localLights, vec3(0.0), vec3(10.0));
                 color = ApplyFog(color, vWorldPos);
@@ -604,9 +612,13 @@ Pass "Forward"
                     }
                 }
 
+            #ifdef DIRECTIONAL_ONLY
+                float3 localLights = 0.0.xxx;
+            #else
                 float3 localLights = SanguoTerrainEvaluateLocalLights(
                     input.vWorldPos, worldNormal, viewDir, input.position.xy,
                     baseColor, metallic, perceptualRoughness);
+            #endif
 
                 float3 color = clamp(diffuseGI + specIBL + directSun + localLights, 0.0.xxx, 10.0.xxx);
                 color = StandardApplyFog(color, input.vWorldPos);
@@ -723,7 +735,6 @@ Pass "ShadowCaster"
         {
             void main()
             {
-                gl_FragDepth = gl_FragCoord.z;
             }
         }
     ENDGLSL

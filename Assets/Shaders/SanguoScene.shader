@@ -11,6 +11,17 @@ Variants
     Variant("GPU_INSTANCING", "HAS_UV", "HAS_UV2")
     Variant("GPU_INSTANCING", "HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
     Variant("GPU_INSTANCING", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("DIRECTIONAL_ONLY", "HAS_UV")
+    Variant("DIRECTIONAL_ONLY", "HAS_UV", "HAS_UV2")
+    Variant("DIRECTIONAL_ONLY", "HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("DIRECTIONAL_ONLY", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("DIRECTIONAL_ONLY", "GPU_INSTANCING")
+    Variant("DIRECTIONAL_ONLY", "GPU_INSTANCING", "HAS_UV")
+    Variant("DIRECTIONAL_ONLY", "GPU_INSTANCING", "HAS_UV", "HAS_UV2")
+    Variant("DIRECTIONAL_ONLY", "GPU_INSTANCING", "HAS_UV", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("DIRECTIONAL_ONLY", "GPU_INSTANCING", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("DIRECTIONAL_ONLY", "_ALPHATEST_ON", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
+    Variant("DIRECTIONAL_ONLY", "_ALPHATEST_ON", "GPU_INSTANCING", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS")
 }
 
 Properties
@@ -166,15 +177,19 @@ Pass "Forward"
 
             void main()
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, gl_FragCoord.xy))
                     discard;
+            #endif
 
                 vec4 albedo = texture(_MainTex, vUV0);
                 albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
                 vec4 mainCol = (dot(_MainColor.rgb, vec3(1.0)) > 0.001) ? _MainColor : vec4(1.0, 1.0, 1.0, 1.0);
                 albedo *= mainCol;
+            #ifdef _ALPHATEST_ON
                 if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff)
                     discard;
+            #endif
 
                 vec3 lmTint = length(_GlobalLightMapColor.rgb) > 0.001 ? _GlobalLightMapColor.rgb : vec3(1.0);
                 vec3 reflTint = length(_ReflectionColor.rgb) > 0.001 ? _ReflectionColor.rgb : vec3(1.0);
@@ -291,10 +306,14 @@ Pass "Forward"
                 }
 
                 // Local lights only (suppress directional to avoid double counting; AO = 1.0 for direct light)
+            #ifdef DIRECTIONAL_ONLY
+                vec3 localLights = vec3(0.0);
+            #else
                 vec3 localLights = CalculateForwardLightingWithShadowMask(
                     vWorldPos, worldNormal, viewDir,
                     albedo.rgb, metallic, perceptualRoughness, 1.0,
                     0.0, 1.0, 0.0, 0.0, bakedShadowMask, true);
+            #endif
 
                 vec3 emission = vec3(0.0);
                 if (_CustomEmission > 0.5)
@@ -541,15 +560,19 @@ Pass "Forward"
 
             float4 main(PSInput input) : SV_Target
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, input.position.xy))
                     discard;
+            #endif
 
                 float4 albedo = _MainTex.Sample(_MainTexSampler, input.vUV0);
                 albedo.rgb = DecodeColorTexture(albedo.rgb, _MainTex_SrgbDecode);
                 float4 mainCol = (dot(_MainColor.rgb, 1.0.xxx) > 0.001) ? _MainColor : float4(1.0, 1.0, 1.0, 1.0);
                 albedo *= mainCol;
+            #ifdef _ALPHATEST_ON
                 if (_AlphaClip > 0.5 && albedo.a < _AlphaCutoff)
                     discard;
+            #endif
 
                 float3 lmTint = length(_GlobalLightMapColor.rgb) > 0.001 ? _GlobalLightMapColor.rgb : 1.0.xxx;
                 float3 reflTint = length(_ReflectionColor.rgb) > 0.001 ? _ReflectionColor.rgb : 1.0.xxx;
@@ -667,9 +690,13 @@ Pass "Forward"
                     }
                 }
 
+            #ifdef DIRECTIONAL_ONLY
+                float3 localLights = 0.0.xxx;
+            #else
                 float3 localLights = SanguoEvaluateLocalLights(
                     input.vWorldPos, worldNormal, viewDir, input.position.xy,
                     albedo.rgb, metallic, perceptualRoughness);
+            #endif
 
                 float3 emission = 0.0.xxx;
                 if (_CustomEmission > 0.5)
@@ -737,13 +764,17 @@ Pass "Prepass"
 
             void main()
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, gl_FragCoord.xy))
                     discard;
+            #endif
+            #ifdef _ALPHATEST_ON
                 if (_AlphaClip > 0.5)
                 {
                     float a = texture(_MainTex, vUV0).a * _MainColor.a;
                     if (a < _AlphaCutoff) discard;
                 }
+            #endif
                 fragColor = vec4(normalize(vViewNormal) * 0.5 + 0.5, 1.0);
             }
         }
@@ -833,13 +864,17 @@ Pass "Prepass"
 
             float4 main(PSInput input) : SV_Target
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, input.position.xy))
                     discard;
+            #endif
+            #ifdef _ALPHATEST_ON
                 if (_AlphaClip > 0.5)
                 {
                     float a = _MainTex.Sample(_MainTexSampler, input.vUV0).a * _MainColor.a;
                     if (a < _AlphaCutoff) discard;
                 }
+            #endif
                 return float4(normalize(input.vViewNormal) * 0.5 + 0.5, 1.0);
             }
         }
@@ -880,14 +915,17 @@ Pass "ShadowCaster"
 
             void main()
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, gl_FragCoord.xy))
                     discard;
+            #endif
+            #ifdef _ALPHATEST_ON
                 if (_AlphaClip > 0.5)
                 {
                     float a = texture(_MainTex, vUV0).a * _MainColor.a;
                     if (a < _AlphaCutoff) discard;
                 }
-                gl_FragDepth = gl_FragCoord.z;
+            #endif
             }
         }
     ENDGLSL
@@ -963,13 +1001,17 @@ Pass "ShadowCaster"
 
             void main(PSInput input)
             {
+            #ifdef LOD_FADE_CROSSFADE
                 if (!XEngineLodDitherVisible(_LodFade, input.position.xy))
                     discard;
+            #endif
+            #ifdef _ALPHATEST_ON
                 if (_AlphaClip > 0.5)
                 {
                     float a = _MainTex.Sample(_MainTexSampler, input.vUV0).a * _MainColor.a;
                     if (a < _AlphaCutoff) discard;
                 }
+            #endif
             }
         }
     ENDSLANG

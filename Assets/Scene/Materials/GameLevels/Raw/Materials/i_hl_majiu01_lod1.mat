@@ -147,6 +147,12 @@
       "_SceneLodTier"
     ]
   },
+  "_userKeywords": {
+    "$id": 20,
+    "$values": [
+      "_ALPHATEST_ON"
+    ]
+  },
   "AssetPath": "",
   "AssetID": "00000000-0000-0000-0000-000000000000",
   "Name": "i_hl_majiu01_lod1"

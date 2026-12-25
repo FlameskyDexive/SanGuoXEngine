@@ -165,13 +165,16 @@ public sealed class SanguoShaderCompilationTests
     [Theory]
     [InlineData("Shaders/SanguoBillBoard.shader", "Sanguo/BillBoard")]
     [InlineData("Shaders/SanguoCjFire01.shader", "Sanguo/CjFire01")]
+    [InlineData("Shaders/SanguoSequence.shader", "Sanguo/Sequence")]
+    [InlineData("Shaders/SanguoScene.shader", "Sanguo/Scene")]
+    [InlineData("Shaders/SanguoScenePlant.shader", "Sanguo/ScenePlant")]
     public void Sanguo_Environment_Shaders_Compile_GpuInstancing_Variants(string relPath, string expectedName)
     {
         string fullPath = Path.Combine(FindAssetsDir(), relPath);
         using Shader shader = Shader.LoadFromFile(fullPath);
         Assert.Equal(expectedName, shader.Name);
 
-        string[] defines = ["ENABLE_HEIGHT_FOG", "GPU_INSTANCING", "HAS_UV", "HAS_COLORS"];
+        string[] defines = ["ENABLE_HEIGHT_FOG", "DIRECTIONAL_ONLY", "GPU_INSTANCING", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS", "HAS_COLORS"];
         foreach (ShaderPass pass in shader.Passes)
         {
             foreach (GraphicsBackend backend in new[] { GraphicsBackend.Direct3D12, GraphicsBackend.Vulkan })
@@ -189,6 +192,39 @@ public sealed class SanguoShaderCompilationTests
                 Assert.True(result.Success,
                     $"GPU_INSTANCING compile failed for {expectedName}/{pass.Name} ({backend}): {result.ErrorMessage}\n{result.Diagnostics}");
             }
+        }
+    }
+
+    [Theory]
+    [InlineData("Shaders/SanguoScene.shader", "Sanguo/Scene")]
+    [InlineData("Shaders/SanguoTerrainAtlas.shader", "Sanguo/TerrainAtlas")]
+    public void Sanguo_Scene_Shaders_Compile_DirectionalOnly_And_AlphaTest_Variants(string relPath, string expectedName)
+    {
+        string fullPath = Path.Combine(FindAssetsDir(), relPath);
+        using Shader shader = Shader.LoadFromFile(fullPath);
+        Assert.Equal(expectedName, shader.Name);
+
+        string[][] defineSets =
+        [
+            ["ENABLE_HEIGHT_FOG", "DIRECTIONAL_ONLY", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS"],
+            ["ENABLE_HEIGHT_FOG", "DIRECTIONAL_ONLY", "_ALPHATEST_ON", "HAS_UV", "HAS_UV2", "HAS_NORMALS", "HAS_TANGENTS"],
+        ];
+        foreach (ShaderPass pass in shader.Passes)
+        foreach (string[] defines in defineSets)
+        foreach (GraphicsBackend backend in new[] { GraphicsBackend.Direct3D12, GraphicsBackend.Vulkan })
+        {
+            ShaderCompileResult result = s_compiler.Compile(new ShaderCompileRequest
+            {
+                TargetBackend = backend,
+                Language = ShaderLanguage.Hlsl,
+                ShaderName = expectedName,
+                PassName = pass.Name,
+                VertexSource = pass.HlslVertexSource,
+                FragmentSource = pass.HlslFragmentSource,
+                ExtraDefines = defines,
+            });
+            Assert.True(result.Success,
+                $"Variant compile failed for {expectedName}/{pass.Name} ({backend}, {string.Join(',', defines)}): {result.ErrorMessage}\n{result.Diagnostics}");
         }
     }
 
