@@ -12,7 +12,10 @@ public sealed class SanguoHealth
 
     public int MaxHp { get; }
     public int Hp { get; private set; }
-    public bool Dead => Hp <= 0;
+    /// <summary>When true (skill-testing mode), hits still compute and return positive damage for
+    /// floating numbers/flash/poise feedback while locking HP at MaxHp so the actor never dies.</summary>
+    public bool Invincible { get; set; }
+    public bool Dead => !Invincible && Hp <= 0;
 
     /// <summary>Raised once when hp reaches zero.</summary>
     public event Action? Died;
@@ -38,6 +41,8 @@ public sealed class SanguoHealth
     {
         if (Dead) return 0;
         int damage = Math.Max(1, (int)MathF.Round(attackerAtk * multiplier - _def));
+        if (Invincible)
+            return damage;
         Hp = Math.Max(0, Hp - damage);
         if (Dead) Died?.Invoke();
         return damage;

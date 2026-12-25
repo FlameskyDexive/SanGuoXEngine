@@ -43,6 +43,8 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     public bool ExternalUpdate;
     /// <summary>Resolved MonsterData.ModelID for diagnostics and visual variant binding.</summary>
     public int ModelID;
+    /// <summary>Base animation playback speed multiplier (1.0 = exact Unity 30fps timing).</summary>
+    public float BaseAnimSpeed = 1.0f;
 
     private SanguoAnimator? _animator;
     private Animator? _nativeAnimator;
@@ -59,6 +61,7 @@ public sealed class SanguoActorPresenter : MonoBehaviour
     {
         _animator = GetComponent<SanguoAnimator>();
         _nativeAnimator = GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
+        SetAnimatorSpeed(1f);
         PlayState(SanguoActorState.Idle, 0f);
     }
 
@@ -68,12 +71,22 @@ public sealed class SanguoActorPresenter : MonoBehaviour
         ApplyKernelPose();
     }
 
-    /// <summary>Sets real-time Animator speed (0f for HitStop freeze, 1f normal playback).</summary>
+    /// <summary>Sets real-time Animator speed (0f for HitStop freeze, 1f normal playback scaled by <see cref="BaseAnimSpeed"/>).</summary>
     public void SetAnimatorSpeed(float speed)
     {
+        float effective = speed <= 0f ? 0f : speed * MathF.Max(0.1f, BaseAnimSpeed);
+        if (_animator != null && !_animatorBroken)
+        {
+            try
+            {
+                _animator.Speed = effective;
+                return;
+            }
+            catch (Exception) { }
+        }
         _nativeAnimator ??= GetComponent<Animator>() ?? GetComponentInChildren<Animator>();
         if (_nativeAnimator != null)
-            _nativeAnimator.Speed = speed;
+            _nativeAnimator.Speed = effective;
     }
 
     public void ApplyKernelPose()
@@ -139,25 +152,29 @@ public sealed class SanguoActorPresenter : MonoBehaviour
         return apply;
     }
 
-    /// <summary>Plays the skill's animation by name (the controller's states are the skills'
-    /// AnimName entries); returns false when the animator lacks it.</summary>
-    public bool PlaySkillClip(string animName)
+    /// <summary>Plays the skill's animation by name (resolving jws2 short aliases to full hero
+    /// controller states), returns its authored clip duration, and marks <c>_lastPlayed</c> so the
+    /// same-frame <see cref="ApplyKernelPose"/> does not overwrite it with <c>NormalAttack_1</c>.</summary>
+    public bool PlaySkillClip(string animName) => PlaySkillClip(animName, out _);
+
+    public bool PlaySkillClip(string animName, out float clipDuration)
     {
-        if (_animator == null || _animatorBroken) return false;
+        clipDuration = 0f;
+        if (_animator == null || _animatorBroken || string.IsNullOrEmpty(animName)) return false;
         try
         {
-            if (_animator.Play(animName, 0.05f)) return true;
-            // The battle tables use compact n1/attack names while the imported Yellow Army
-            // controller keeps Unity's clip names.  Keep the authored name as the first lookup,
-            // then resolve only the small aliases shared by the demo actors.
-            string alias = animName switch
+            if (TryPlayStateAndMeasure(animName, 0.06f, out clipDuration))
+                return true;
+
+            // Map jws2 battle-table short AnimName entries (n1..n4, s1..s4, sa_1/sa_2) to the
+            // actual imported Hero_*.controller state names.
+            string[] candidates = ResolveSkillStateCandidates(animName);
+            for (int i = 0; i < candidates.Length; i++)
             {
-                "n1" or "attack" => "NormalAttack_1",
-                "idle" => "idle_loop",
-                "run" => "run_loop",
-                _ => "",
-            };
-            return alias.Length > 0 && _animator.Play(alias, 0.05f);
+                if (TryPlayStateAndMeasure(candidates[i], 0.06f, out clipDuration))
+                    return true;
+            }
+            return false;
         }
         catch (Exception error)
         {
@@ -166,6 +183,41 @@ public sealed class SanguoActorPresenter : MonoBehaviour
             return false;
         }
     }
+
+    private bool TryPlayStateAndMeasure(string stateName, float fade, out float clipDuration)
+    {
+        clipDuration = 0f;
+        if (_animator == null || !_animator.Play(stateName, fade))
+            return false;
+        // Prevent same-frame LateUpdate ApplyKernelPose() from overwriting a skill/Musou/combo clip
+        // with NormalAttack_1 when StateMachine just transitioned Idle/Run -> Attack!
+        if (Kernel != null)
+            _lastPlayed = Kernel.StateMachine.State;
+        float rawDuration = _animator.GetClipDuration(stateName);
+        clipDuration = rawDuration > 0f ? rawDuration / MathF.Max(0.1f, BaseAnimSpeed) : 0f;
+        return true;
+    }
+
+    public static string[] ResolveSkillStateCandidates(string animName) => animName.ToLowerInvariant() switch
+    {
+        "n1" or "attack" => ["NormalAttack_1", "NormalAttack_1_1"],
+        "n1_1" => ["NormalAttack_1_1", "NormalAttack_1"],
+        "n2" => ["NormalAttack_2", "NormalAttack_1"],
+        "n3" => ["NormalAttack_3", "NormalAttack_2"],
+        "n4" => ["NormalAttack_4", "NormalAttack_3"],
+        "s1" or "s1_1" or "skill1" or "skillattack_1" => ["SkillAttack_1", "SkillAttack_1_1"],
+        "s1_2" => ["SkillAttack_1_2", "SkillAttack_1"],
+        "s1_3" => ["SkillAttack_1_3", "SkillAttack_2"],
+        "s2" or "skill2" or "skillattack_2" => ["SkillAttack_2", "SkillAttack_1_2", "SkillAttack_1"],
+        "s3" or "skill3" or "skillattack_3" => ["SkillAttack_3", "SkillAttack_1_3", "SkillAttack_2"],
+        "s4" or "skill4" or "skillattack_4" => ["SkillAttack_4", "SA_2", "SA_1"],
+        "sa" or "sa_1" or "musou" => ["SA_1", "SA_2", "SkillAttack_2"],
+        "sa_2" => ["SA_2", "SA_1"],
+        "dodge" => ["dodge"],
+        "idle" => ["idle_loop"],
+        "run" => ["run_loop"],
+        _ => Array.Empty<string>(),
+    };
 
     public void PlayHurt()
     {
@@ -189,6 +241,7 @@ public sealed class SanguoActorPresenter : MonoBehaviour
             SanguoActorState.Idle => "idle_loop",
             SanguoActorState.Run => "run_loop",
             SanguoActorState.Attack => "NormalAttack_1",
+            SanguoActorState.Dodge => "dodge",
             SanguoActorState.Hurt => "hurt",
             SanguoActorState.Dead => "die",
             _ => "",
@@ -308,8 +361,13 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private int _navStaggerCounter;
     private float _dodgeRemaining;
     private Float3 _dodgeDirection;
-    private const float DodgeSpeed = 12.5f;
-    private const float DodgeDuration = 0.28f;
+    private const float DodgeSpeed = 8.5f;
+    private const float DodgeDuration = 0.55f;
+    /// <summary>Keep all 4 playable heroes and Boss LvBu invincible (full HP lock while preserving
+    /// damage numbers, hit flash, combo, Musou gain, and poise break) for skill testing.</summary>
+    public bool InvincibleHeroesAndBoss = true;
+    /// <summary>Global hero animation playback speed multiplier (1.0 = exact Unity 30fps speed).</summary>
+    public float HeroAnimSpeed = 1.0f;
     private readonly List<GameObject> _runtimeRoots = new();
     private readonly List<Transform> _weaponMeshTransforms = new(8);
     private GameObject? _outcomeCanvas;
@@ -522,6 +580,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         List<SanguoFieldActor> heroes = _stage.SpawnHeroes(
             new[] { HeroFirstSkillId("GuanYu"), HeroFirstSkillId("ZhaoYun"), HeroFirstSkillId("LiuBei"), HeroFirstSkillId("ZhangFei") },
             new[] { "GuanYu", "ZhaoYun", "LiuBei", "ZhangFei" }, heroValues);
+        for (int i = 0; i < heroes.Count; i++)
+        {
+            heroes[i].Health.Invincible = InvincibleHeroesAndBoss;
+            heroes[i].StateMachine.DodgeLock = 0.72f;
+        }
 
         // Position the 4-hero squad on the open TaoYuan plaza facing LvBu & the Yellow Turban vanguard,
         // snapped cleanly onto the baked DotRecast NavMesh when available.
@@ -624,7 +687,8 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         if (XEngine.Runtime.Navigation.NavMesh.HasNavMesh
             && XEngine.Runtime.Navigation.NavMesh.SamplePosition(new Float3(bossXZ.X, 204f, bossXZ.Y), out XEngine.Runtime.Navigation.NavMeshHit bossHit, 6f))
             bossXZ = new Float2(bossHit.Position.X, bossHit.Position.Z);
-        _stage.SpawnBoss(bossXZ, new Float2(0f, -1f));
+        SanguoFieldActor boss = _stage.SpawnBoss(bossXZ, new Float2(0f, -1f));
+        boss.Health.Invincible = InvincibleHeroesAndBoss;
 
         // spawn every wave now: the stage queues them and the AI engages as they walk in
         int spawned = 0;
@@ -718,7 +782,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         foreach (SanguoSkill skill in _skills.Values)
             if (skill.KeyPosition == keyPosition && skill.SkillResource.Contains(folder, StringComparison.Ordinal))
                 return skill.ID;
-        // Fallback: pick nth distinct non-opener skill for this hero if KeyPosition differs in imported table.
+        // Fallback: pick nth distinct active combat skill for this hero (never dodge/getin/getout/win).
         if (keyPosition > 1)
         {
             int seen = 1;
@@ -726,6 +790,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             {
                 if (!skill.SkillResource.Contains(folder, StringComparison.Ordinal)) continue;
                 if (skill.KeyPosition == 1) continue;
+                if (skill.AnimName is "dodge" or "getin" or "getout" or "win" or "idle" or "run") continue;
                 seen++;
                 if (seen == keyPosition) return skill.ID;
             }
@@ -1025,9 +1090,11 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             ?? instance.AddComponent<SanguoActorPresenter>();
         presenter.Kernel = actor;
         presenter.ModelID = actor.ModelID;
+        presenter.BaseAnimSpeed = actor.Camp == SanguoBattleStage.PlayerCamp ? HeroAnimSpeed : 1.0f;
         presenter.HeightField = _heightField;
         presenter.NavMotor = GetOrCreateNavMotor(actor, actor.ShoveRadius > 0f ? actor.ShoveRadius : 0.45f);
         presenter.ExternalUpdate = true;
+        presenter.SetAnimatorSpeed(1f);
         _presenters[actor] = presenter;
         if (!_presenterList.Contains(presenter)) _presenterList.Add(presenter);
         EnsureHud(actor, instance.Transform);
@@ -1723,7 +1790,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             Float3 worldDir = _rpgCamera.ProjectMoveInput(move);
             leaderMotor.ClearPath();
             leader.Motor.Stop();
-            leaderMotor.MoveByDirection(leader, worldDir, leader.Motor.Speed * 1.4f, deltaTime, _heightField);
+            leaderMotor.MoveByDirection(leader, worldDir, leader.Motor.Speed, deltaTime, _heightField);
             leader.StateMachine.TryRun();
             _casts.Remove(leader);
         }
@@ -1740,7 +1807,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         else if (leaderMotor.HasPath && leader.StateMachine.CanMove)
         {
             leader.Motor.Stop();
-            if (leaderMotor.AdvancePath(leader, leader.Motor.Speed * 1.4f, deltaTime, _heightField))
+            if (leaderMotor.AdvancePath(leader, leader.Motor.Speed, deltaTime, _heightField))
                 leader.StateMachine.TryRun();
             else if (leader.StateMachine.State == SanguoActorState.Run)
                 leader.StateMachine.Reset();
@@ -1852,8 +1919,24 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             leader.Motor.FaceTowards(target.Position);
         leader.Motor.Stop();
 
-        float lockSec = MathF.Max(0.45f, skill.SwitchAllTime / 1000f);
+        float lockSec = MathF.Max(1.0f, skill.SwitchAllTime / 1000f);
+        var presenter = _presenters.GetValueOrDefault(leader);
+        string fallbackSlotClip = slotIndex switch
+        {
+            0 => "SkillAttack_1",
+            1 => "SkillAttack_2",
+            _ => "SkillAttack_3",
+        };
         if (!leader.StateMachine.TryStartAttack(lockSec)) return false;
+
+        float clipDuration = 0f;
+        if (presenter != null)
+        {
+            if (!presenter.PlaySkillClip(skill.AnimName, out clipDuration))
+                presenter.PlaySkillClip(fallbackSlotClip, out clipDuration);
+        }
+        if (clipDuration > lockSec)
+            leader.StateMachine.ForceStartAttack(clipDuration);
 
         _skillCooldowns[slotIndex] = skill.SkillCD > 0 ? Math.Clamp(skill.SkillCD / 1000f, 2f, 18f) : 4f + slotIndex * 2f;
         _casts[leader] = new SanguoCastState(skill);
@@ -1873,8 +1956,6 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             _rpgCamera.TriggerFovPunch(-4f - slotIndex * 1.5f, 0.30f);
             EmitSkillParticles(leader);
         }
-        var presenter = _presenters.GetValueOrDefault(leader);
-        _ = presenter != null && (presenter.PlaySkillClip(skill.AnimName) || presenter.PlaySkillClip($"SkillAttack_{slotIndex + 1}"));
         return true;
     }
 
@@ -1911,7 +1992,12 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         _musouGauge = MathF.Max(0f, _musouGauge - 50f);
         _musouCooldown = 6f;
         SanguoFieldActor leader = _leader;
-        leader.StateMachine.TryStartAttack(0.85f);
+        leader.StateMachine.ForceStartAttack(2.5f);
+        var presenter = _presenters.GetValueOrDefault(leader);
+        if (presenter != null && presenter.PlaySkillClip("SA_1", out float musouDur) && musouDur > 0.5f)
+            leader.StateMachine.ForceStartAttack(musouDur);
+        else if (presenter != null && presenter.PlaySkillClip("SA_2", out float musouDur2) && musouDur2 > 0.5f)
+            leader.StateMachine.ForceStartAttack(musouDur2);
         _audioDirector?.PlayMusou();
         _cutsceneDirector?.PlayMusouCutscene();
         _battleHud?.ShowBanner($"无双乱舞 · {SanguoBattleHudController.LocalizedHeroName(leader.Name)}!", 1.4f);
@@ -1953,8 +2039,6 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         if (landedAny)
             TriggerHitStop(0.085f);
 
-        var presenter = _presenters.GetValueOrDefault(leader);
-        _ = presenter != null && (presenter.PlaySkillClip("SkillAttack_2") || presenter.PlaySkillClip("SkillAttack_1"));
         return true;
     }
 
@@ -1988,14 +2072,17 @@ public sealed class SanguoBattleDriver : MonoBehaviour
                     allyMotor.ClearPath();
                     ally.Motor.FaceTowards(target.Position);
                     ally.Motor.Stop();
-                    ally.StateMachine.TryStartAttack(0.55f);
-                    ally.AiCooldown = 1.25f;
+                    var allyPres = _presenters.GetValueOrDefault(ally);
+                    float allyDur = 1.4f;
+                    ally.StateMachine.TryStartAttack(allyDur);
+                    if (allyPres != null && allyPres.PlaySkillClip("NormalAttack_1", out float clipDur) && clipDur > 0.5f)
+                        ally.StateMachine.ForceStartAttack(clipDur);
+                    ally.AiCooldown = 1.65f;
                     int dmg = target.Health.ApplyHit(95, 1f);
                     _hitEvents++;
                     if (target.ID == SanguoBossController.LvBuActorId)
                         _bossController.ApplyPoiseDamage(28f);
                     PopHudNumber(target, dmg);
-                    _presenters.GetValueOrDefault(ally)?.PlaySkillClip("NormalAttack_1");
                 }
                 else
                 {
@@ -2051,16 +2138,25 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     private void StartLeaderAttack()
     {
         SanguoFieldActor leader = _leader!;
-        if (!leader.StateMachine.CanAttack) return;
+        if (leader.Dead) return;
 
         int skillId;
+        bool chaining = false;
         if (_casts.TryGetValue(leader, out SanguoCastState? open))
         {
             skillId = SanguoSkillRules.ChainNext(open.Skill, SanguoSkillRules.AttackChainKey, open.ElapsedMs);
-            if (skillId == 0 && open.ElapsedMs < open.DurationMs) return;   // swing still busy, no window
+            if (skillId != 0)
+            {
+                chaining = true;
+            }
+            else if (!leader.StateMachine.CanAttack)
+            {
+                return;   // swing still playing and not inside a combo cancel window
+            }
         }
         else
         {
+            if (!leader.StateMachine.CanAttack) return;
             skillId = 0;
         }
         if (skillId == 0) skillId = HeroFirstSkillId(leader.Name);
@@ -2071,7 +2167,7 @@ public sealed class SanguoBattleDriver : MonoBehaviour
         if (target != null)
         {
             leader.Motor.FaceTowards(target.Position);
-            if (Float2.Length(target.Position - leader.Position) > 4.5f)
+            if (!chaining && Float2.Length(target.Position - leader.Position) > 4.5f)
             {
                 leader.Motor.MoveTo(target.Position);
                 leader.StateMachine.TryRun();
@@ -2079,7 +2175,16 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             }
             leader.Motor.Stop();
         }
-        if (!leader.StateMachine.TryStartAttack(MathF.Max(0.3f, skill.SwitchAllTime / 1000f))) return;
+        float minLockSec = MathF.Max(0.6f, skill.SwitchAllTime / 1000f);
+        bool entered = chaining
+            ? leader.StateMachine.ForceStartAttack(minLockSec)
+            : leader.StateMachine.TryStartAttack(minLockSec);
+        if (!entered) return;
+
+        var presenter = _presenters.GetValueOrDefault(leader);
+        if (presenter != null && presenter.PlaySkillClip(skill.AnimName, out float clipDur) && clipDur > minLockSec)
+            leader.StateMachine.ForceStartAttack(clipDur);
+
         _casts[leader] = new SanguoCastState(skill);
         _audioDirector?.PlaySkill();
         Float3 atkGround = ResolveWorldPosition(leader.Position);
@@ -2095,8 +2200,6 @@ public sealed class SanguoBattleDriver : MonoBehaviour
             TriggerCameraShake(0.18f, 0.12f);
             EmitSkillParticles(leader);
         }
-        var presenter = _presenters.GetValueOrDefault(leader);
-        _ = presenter != null && presenter.PlaySkillClip(skill.AnimName);
     }
 
     // ------------------------------------------------------------ AI
@@ -2404,12 +2507,19 @@ public sealed class SanguoBattleDriver : MonoBehaviour
     {
         // the kernel already applied the damage (ResolveHits); this only drives the feedback
         _hitEvents++;
-        TriggerCameraShake(0.28f, 0.16f);
+        TriggerCameraShake(hero.Health.Invincible ? 0.12f : 0.28f, 0.12f);
         PopHudNumber(hero, damage);
         if (hero.Health.Dead) return;
-        hero.StateMachine.TakeHurt();
         var presenter = _presenters.GetValueOrDefault(hero);
-        presenter?.PlayHurt();
+        // When invincible (skill-testing mode) or mid-attack super-armor, never interrupt the
+        // player's skill/Musou animation with TakeHurt(); apply only additive recoil when idle/running.
+        if (hero.Health.Invincible || hero.StateMachine.State == SanguoActorState.Attack)
+        {
+            if (hero.StateMachine.State != SanguoActorState.Attack)
+                presenter?.PlayHurt();
+            return;
+        }
+        hero.StateMachine.TakeHurt();
     }
 
     private void TriggerCameraShake(float amplitude, float duration)

@@ -69,6 +69,16 @@ public sealed class SanguoStateMachine
         return true;
     }
 
+    /// <summary>Starts or chains into an attack state (used when player chains a combo step inside
+    /// a skill's cancel window without dropping back to Idle).</summary>
+    public bool ForceStartAttack(float lockSeconds)
+    {
+        if (Dead || lockSeconds <= 0f) return false;
+        Enter(SanguoActorState.Attack);
+        RemainingLock = lockSeconds;
+        return true;
+    }
+
     public bool TryDodge()
     {
         if (Dead || State == SanguoActorState.Attack) return false;   // dodge cancels run/idle, not a swing

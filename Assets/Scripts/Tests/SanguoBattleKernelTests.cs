@@ -73,6 +73,30 @@ public sealed class SanguoBattleKernelTests
         Assert.Equal(95, health.MaxHp);
     }
 
+    [Fact]
+    public void Health_Invincible_PreservesPositiveDamageWithoutKilling()
+    {
+        SanguoHealth health = new(1200, atk: 120, def: 25) { Invincible = true };
+        int deaths = 0;
+        health.Died += () => deaths++;
+
+        int dmg = health.ApplyHit(attackerAtk: 5000, multiplier: 2f);
+        Assert.True(dmg > 0);
+        Assert.Equal(1200, health.Hp);
+        Assert.False(health.Dead);
+        Assert.Equal(0, deaths);
+    }
+
+    [Fact]
+    public void ActorPresenter_SkillAliasResolution_MapsComboSkillsAndMusou()
+    {
+        Assert.Contains("NormalAttack_2", SanguoActorPresenter.ResolveSkillStateCandidates("n2"));
+        Assert.Contains("SkillAttack_1_1", SanguoActorPresenter.ResolveSkillStateCandidates("s1"));
+        Assert.Contains("SkillAttack_2", SanguoActorPresenter.ResolveSkillStateCandidates("s2"));
+        Assert.Contains("SA_1", SanguoActorPresenter.ResolveSkillStateCandidates("sa_1"));
+        Assert.Contains("dodge", SanguoActorPresenter.ResolveSkillStateCandidates("dodge"));
+    }
+
     // ---------------------------------------------------------------- state machine
 
     [Fact]

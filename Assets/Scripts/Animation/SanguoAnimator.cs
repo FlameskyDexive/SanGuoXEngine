@@ -74,11 +74,16 @@ public sealed class SanguoAnimator : MonoBehaviour
         {
             Animator animator = Animator;
             animator.Speed = value;
-            // A controller state's speed is its own times the parameter, read every frame.
-            animator.SetFloat(SpeedParameter, value);
+            // Keep the controller state SpeedMultiplier parameter at 1f so Animator.Speed is NOT
+            // squared (Animator.StepLive multiplies deltaTime by Animator.Speed, and
+            // AnimatorControllerRuntime also multiplies playable.Speed by SpeedMultiplier).
+            animator.SetFloat(SpeedParameter, 1f);
             if (_hurt != null) _hurt.Speed = value;
         }
     }
+
+    /// <summary>Returns the authored clip duration in seconds for <paramref name="state"/>, or 0 if not found.</summary>
+    public float GetClipDuration(string state) => FindMotion(state)?.Duration ?? 0f;
 
     /// <summary>The hit-reaction state on the additive layer, or null when none is playing.</summary>
     public string? Hurt => _hurt != null && _hurt.Weight > 0f ? _hurt.Clip?.Name : null;
